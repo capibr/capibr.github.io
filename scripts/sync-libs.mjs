@@ -1,6 +1,6 @@
 // Copies the TypeScript source of the Capibr packages the site runs in the
-// browser (the tools under /ferramentas) into vendor/capibr/, from a local
-// clone of github.com/capibr/br. The copies are committed, so the site builds
+// browser (the tools under /ferramentas) and their spec cases (for npm test)
+// into vendor/capibr/, from a local clone of github.com/capibr/br. The copies are committed, so the site builds
 // in CI without that repository.
 //
 // Usage: CAPIBR_BR_PATH=/path/to/br node scripts/sync-libs.mjs
@@ -13,9 +13,24 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const vendorDir = join(root, 'vendor', 'capibr');
 
-// Packages copied, in dependency order (pix uses cpf and cnpj). Each entry is
-// packages/js/<name>/src.
-const packages = ['core', 'cpf', 'cnpj', 'pix', 'ie'];
+// Packages copied, in dependency order (pix uses cpf and cnpj; every other
+// package uses only core). Each entry is packages/js/<name>/src.
+const packages = [
+    'core',
+    'cpf',
+    'cnpj',
+    'pix',
+    'ie',
+    'cnh',
+    'renavam',
+    'placa',
+    'pis',
+    'cns',
+    'titulo-eleitor',
+    'certidao',
+    'cartao',
+    'cep',
+];
 
 const source = process.env.CAPIBR_BR_PATH;
 if (!source) {
@@ -52,6 +67,19 @@ for (const name of packages) {
     lines.push(`| \`${pkg.name}\` | ${pkg.version} | \`packages/js/${name}/src\` |`);
 }
 
+// The spec cases of every package that has them, so `npm test` can run the
+// tools against the same cases the packages pass (core has none).
+const specDir = join(vendorDir, 'spec');
+await rm(specDir, { recursive: true, force: true });
+await mkdir(specDir, { recursive: true });
+const specs = [];
+for (const name of packages) {
+    const file = join(brDir, 'spec', `${name}.json`);
+    if (!existsSync(file)) continue;
+    await cp(file, join(specDir, `${name}.json`));
+    specs.push(`\`${name}.json\``);
+}
+
 await cp(join(brDir, 'LICENSE'), join(vendorDir, 'LICENSE'));
 
 const readme = `# vendor/capibr
@@ -66,6 +94,9 @@ Origem: commit \`${git(brDir, 'rev-parse', 'HEAD')}\` (branch \`${git(brDir, 're
 | ------ | ------ | --------------- |
 ${lines.join('\n')}
 
+Os casos do spec (\`spec/\`) também vêm de lá, para o \`npm test\` rodar as ferramentas contra
+eles: ${specs.join(', ')}.
+
 Para atualizar:
 
 \`\`\`sh
@@ -73,4 +104,6 @@ CAPIBR_BR_PATH=../br npm run sync-libs
 \`\`\`
 `;
 await writeFile(join(vendorDir, 'README.md'), readme);
-console.log(`Copied ${packages.join(', ')} from ${brDir} into vendor/capibr.`);
+console.log(
+    `Copied ${packages.join(', ')} and ${specs.length} spec files from ${brDir} into vendor/capibr.`,
+);

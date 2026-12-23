@@ -23,19 +23,28 @@ bibliotecas, a documentação de cada uma e as ferramentas online, publicado em
 
 ## O que tem no site
 
-| Página                                               | O que mostra                                                     |
-| ---------------------------------------------------- | ---------------------------------------------------------------- |
-| [Início](https://capibr.github.io/)                  | O que é o Capibr, o que as bibliotecas têm em comum, instalação. |
-| [Começar](https://capibr.github.io/guia/comecar)     | Instalação com npm e composer e o primeiro exemplo.              |
-| [Bibliotecas](https://capibr.github.io/bibliotecas/) | O catálogo, com o que está disponível e o que vem por aí.        |
-| [core](https://capibr.github.io/bibliotecas/core)    | A base comum: códigos de motivo, resultado, classe base.         |
-| [cpf](https://capibr.github.io/bibliotecas/cpf)      | A API completa do pacote de CPF, em TypeScript e PHP.            |
-| [cnpj](https://capibr.github.io/bibliotecas/cnpj)    | CNPJ numérico e alfanumérico, com matriz ou filial.              |
-| [ie](https://capibr.github.io/bibliotecas/ie)        | Inscrição Estadual dos 27 estados, com a regra de cada UF.       |
-| [pix](https://capibr.github.io/bibliotecas/pix)      | Chaves PIX dos cinco tipos, com o tipo detectado.                |
-| [Ferramentas](https://capibr.github.io/ferramentas/) | Validadores e geradores de CPF, CNPJ, PIX e IE no navegador.     |
-| [Spec](https://capibr.github.io/spec)                | Os casos de teste que toda linguagem precisa passar.             |
-| [Sobre](https://capibr.github.io/sobre)              | A mascote, o roteiro em fases, como contribuir, segurança.       |
+| Página                                                                | O que mostra                                                     |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| [Início](https://capibr.github.io/)                                   | O que é o Capibr, o que as bibliotecas têm em comum, instalação. |
+| [Começar](https://capibr.github.io/guia/comecar)                      | Instalação com npm e composer e o primeiro exemplo.              |
+| [Bibliotecas](https://capibr.github.io/bibliotecas/)                  | O catálogo, com o que está disponível e o que vem por aí.        |
+| [core](https://capibr.github.io/bibliotecas/core)                     | A base comum: códigos de motivo, resultado, classe base.         |
+| [cpf](https://capibr.github.io/bibliotecas/cpf)                       | A API completa do pacote de CPF, em TypeScript e PHP.            |
+| [cnpj](https://capibr.github.io/bibliotecas/cnpj)                     | CNPJ numérico e alfanumérico, com matriz ou filial.              |
+| [ie](https://capibr.github.io/bibliotecas/ie)                         | Inscrição Estadual dos 27 estados, com a regra de cada UF.       |
+| [pix](https://capibr.github.io/bibliotecas/pix)                       | Chaves PIX dos cinco tipos, com o tipo detectado.                |
+| [cnh](https://capibr.github.io/bibliotecas/cnh)                       | Número de registro da CNH.                                       |
+| [renavam](https://capibr.github.io/bibliotecas/renavam)               | RENAVAM de 11 dígitos.                                           |
+| [placa](https://capibr.github.io/bibliotecas/placa)                   | Placa Mercosul e antiga, com o padrão detectado.                 |
+| [titulo-eleitor](https://capibr.github.io/bibliotecas/titulo-eleitor) | Título de eleitor, com o código do estado de 01 a 28.            |
+| [certidao](https://capibr.github.io/bibliotecas/certidao)             | Matrícula das certidões de nascimento, casamento e óbito.        |
+| [pis](https://capibr.github.io/bibliotecas/pis)                       | PIS, PASEP, NIS e NIT.                                           |
+| [cns](https://capibr.github.io/bibliotecas/cns)                       | Cartão Nacional de Saúde, definitivo ou provisório.              |
+| [cartao](https://capibr.github.io/bibliotecas/cartao)                 | Número de cartão pelo Luhn, com a bandeira.                      |
+| [cep](https://capibr.github.io/bibliotecas/cep)                       | CEP: formato, máscara e geração.                                 |
+| [Ferramentas](https://capibr.github.io/ferramentas/)                  | Validadores e geradores dos 13 documentos no navegador.          |
+| [Spec](https://capibr.github.io/spec)                                 | Os casos de teste que toda linguagem precisa passar.             |
+| [Sobre](https://capibr.github.io/sobre)                               | A mascote, o roteiro em fases, como contribuir, segurança.       |
 
 Para modelos de linguagem, o build também publica
 [`llms.txt`](https://capibr.github.io/llms.txt) e
@@ -65,7 +74,7 @@ O build falha se algum link interno estiver quebrado.
 | `site/.vitepress/theme/`     | Tema: estilos (`styles/`), componentes da home, das ferramentas e lógica.    |
 | `site/public/`               | Logo, favicons e a imagem de compartilhamento.                               |
 | `vendor/capibr/`             | **Cópias sincronizadas** do código TypeScript das bibliotecas (veja abaixo). |
-| `scripts/sync-libs.mjs`      | Copia o código das bibliotecas de um clone de `capibr/br` para `vendor/`.    |
+| `scripts/sync-libs.mjs`      | Copia o código e os casos do spec de um clone de `capibr/br` para `vendor/`. |
 | `scripts/smoke.mjs`          | Roda a lógica das ferramentas no Node contra os casos do spec (`npm test`).  |
 | `scripts/llms.mjs`           | Gera `llms.txt`, `llms-full.txt` e as cópias em Markdown depois do build.    |
 
@@ -86,8 +95,8 @@ O build falha se algum link interno estiver quebrado.
 As ferramentas online rodam o próprio código-fonte dos pacotes, para mostrar exatamente o que
 eles devolvem. Como o CI deste repositório não enxerga o
 [capibr/br](https://github.com/capibr/br), o código usado fica copiado em `vendor/capibr/`
-(`core`, `cpf`, `cnpj`, `pix` e `ie`, cada um com o seu `src`) e o VitePress aponta os
-`@capibr/<nome>` para essas cópias.
+(os 14 pacotes, cada um com o seu `src`, e os casos do spec em `vendor/capibr/spec`) e o VitePress
+aponta os `@capibr/<nome>` para essas cópias. O `npm test` roda as ferramentas contra esses casos.
 
 **Não edite `vendor/` à mão.** Para atualizar depois de uma mudança no `br`:
 

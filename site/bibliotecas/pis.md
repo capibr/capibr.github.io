@@ -1,0 +1,231 @@
+---
+description: '@capibr/pis e capibr/pis: validação, formatação e geração de PIS, PASEP, NIS e NIT em TypeScript e PHP.'
+---
+
+# pis <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
+
+<LibHeader name="pis" />
+
+Validação, formatação e geração do número do PIS (Programa de Integração Social). PIS, PASEP,
+NIS e NIT são o mesmo número de 11 dígitos com o mesmo dígito verificador, então um pacote só
+valida os quatro. Funciona offline: confere o tamanho, as sequências reservadas
+(`111.11111.11-1`) e o dígito verificador (módulo 11).
+
+| Linguagem               | Pacote                                                     | Requisito  | Código-fonte                                                                |
+| ----------------------- | ---------------------------------------------------------- | ---------- | --------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/pis`](https://www.npmjs.com/package/@capibr/pis) | Node.js 22 | [packages/js/pis](https://github.com/capibr/br/tree/main/packages/js/pis)   |
+| PHP                     | [`capibr/pis`](https://packagist.org/packages/capibr/pis)  | PHP 8.3    | [packages/php/pis](https://github.com/capibr/br/tree/main/packages/php/pis) |
+
+Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada. Para
+testar agora, use o [validador e o gerador online](/ferramentas/#pis), que rodam este mesmo
+código.
+
+## Instalação
+
+::: code-group
+
+```sh [npm]
+npm install @capibr/pis
+```
+
+```sh [composer]
+composer require capibr/pis
+```
+
+:::
+
+## API em um relance
+
+| O que                  | TypeScript             | PHP                         | Devolve                                                                                          |
+| ---------------------- | ---------------------- | --------------------------- | ------------------------------------------------------------------------------------------------ |
+| Validar com detalhes   | `validate(v)`          | `Pis::validateValue($v)`    | `ValidationResult`, sempre com `meta: null`                                                      |
+| Validar com sim ou não | `isValid(v)`           | `Pis::isValidValue($v)`     | `boolean`                                                                                        |
+| Aplicar a máscara      | `format(v)`            | `Pis::formatValue($v)`      | `'000.00000.00-0'`                                                                               |
+| Tirar a máscara        | `strip(v)`             | `Pis::stripValue($v)`       | só os dígitos                                                                                    |
+| Gerar um PIS válido    | `generate(formatted?)` | `Pis::generate($formatted)` | 11 dígitos, com máscara se pedido                                                                |
+| Listas e exceção       | `new Pis(v)`           | `new Pis($v)`               | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
+
+## Validar
+
+`validate()` devolve o resultado completo; `isValid()` só o sim ou não. A entrada pode vir com
+ou sem máscara.
+
+::: code-group
+
+```ts [TypeScript]
+import { isValid, validate } from '@capibr/pis';
+
+isValid('329.95061.58-9'); // true
+isValid('32995061589'); // true
+
+validate('329.95061.58-9');
+// { valid: true, reason: null, normalized: '32995061589', meta: null }
+
+validate('329.95061.58-0');
+// { valid: false, reason: 'bad_check_digit', normalized: '32995061580', meta: null }
+```
+
+```php [PHP]
+use Capibr\Pis\Pis;
+
+Pis::isValidValue('329.95061.58-9'); // true
+Pis::isValidValue('32995061589');    // true
+
+$ok = Pis::validateValue('329.95061.58-9');
+$ok->valid;      // true
+$ok->normalized; // '32995061589'
+
+$bad = Pis::validateValue('329.95061.58-0');
+$bad->valid;          // false
+$bad->reason?->value; // 'bad_check_digit'
+```
+
+:::
+
+O PIS não traz `meta`: o número não diz se é PIS, PASEP, NIS ou NIT, porque todos vêm da mesma
+numeração. O resultado sempre tem `meta: null`.
+
+### Motivos de um PIS inválido
+
+| Entrada                  | `reason`          | Por quê                                   |
+| ------------------------ | ----------------- | ----------------------------------------- |
+| `'3299506158'`           | `wrong_length`    | Tem 10 dígitos; o PIS tem 11.             |
+| `'329.95061.58'`         | `wrong_length`    | Idem, com máscara.                        |
+| `'111.11111.11-1'`       | `known_invalid`   | Todos os dígitos iguais: nunca é emitido. |
+| `'00000000000'`          | `known_invalid`   | Idem.                                     |
+| `'329.95061.58-0'`       | `bad_check_digit` | O último dígito deveria ser 9.            |
+| na `denyList`            | `denied`          | Bloqueado por quem chamou.                |
+| `null`, número ou objeto | `invalid_format`  | Só no JavaScript sem tipos: não é texto.  |
+
+Esses casos (menos os dois últimos) estão em
+[`pis.json`](https://github.com/capibr/br/blob/main/spec/pis.json) e as duas linguagens precisam
+dar exatamente essas respostas.
+
+## Formatar e tirar a máscara
+
+`format()` aplica a máscara `000.00000.00-0`. Ele não valida: um valor que não tem 11 dígitos
+volta sem máscara, só com os dígitos. `strip()` remove tudo o que não é dígito.
+
+::: code-group
+
+```ts [TypeScript]
+import { format, strip } from '@capibr/pis';
+
+format('32995061589'); // '329.95061.58-9'
+format('123'); // '123' (não cabe na máscara)
+
+strip('329.95061.58-9'); // '32995061589'
+```
+
+```php [PHP]
+use Capibr\Pis\Pis;
+
+Pis::formatValue('32995061589'); // '329.95061.58-9'
+Pis::formatValue('123');         // '123' (não cabe na máscara)
+
+Pis::stripValue('329.95061.58-9'); // '32995061589'
+```
+
+:::
+
+## Gerar números para teste
+
+`generate()` cria um PIS que sempre passa na validação, nunca uma sequência repetida. Com
+`true`, vem com máscara.
+
+::: code-group
+
+```ts [TypeScript]
+import { generate } from '@capibr/pis';
+
+generate(); // por exemplo '33820022604'
+generate(true); // por exemplo '315.66693.36-4'
+```
+
+```php [PHP]
+use Capibr\Pis\Pis;
+
+Pis::generate();     // por exemplo '33820022604'
+Pis::generate(true); // por exemplo '315.66693.36-4'
+```
+
+:::
+
+::: warning Só para testes
+Os números gerados são aleatórios e válidos, então podem coincidir com o PIS de uma pessoa real.
+Use-os em testes e dados de exemplo, nunca para se passar por alguém.
+:::
+
+## Listas de permissão e bloqueio
+
+Com a classe você ganha `allowList()` e `denyList()`. A comparação ignora a máscara. A lista de
+permissão vence tudo, até o dígito verificador.
+
+::: code-group
+
+```ts [TypeScript]
+import { Pis } from '@capibr/pis';
+
+new Pis('329.95061.58-9').denyList(['32995061589']).validate().reason; // 'denied'
+
+new Pis('111.11111.11-1').allowList(['111.11111.11-1']).isValid(); // true
+```
+
+```php [PHP]
+use Capibr\Pis\Pis;
+
+(new Pis('329.95061.58-9'))->denyList(['32995061589'])->validate()->reason;
+// ReasonCode::Denied
+
+(new Pis('111.11111.11-1'))->allowList(['111.11111.11-1'])->isValid(); // true
+```
+
+:::
+
+## Validar ou lançar exceção
+
+`validateOrFail()` não devolve nada quando o PIS é válido e lança `ValidationException` quando
+não é.
+
+::: code-group
+
+```ts [TypeScript]
+import { Pis, ValidationException } from '@capibr/pis';
+
+try {
+    new Pis('111.11111.11-1').validateOrFail();
+} catch (e) {
+    if (e instanceof ValidationException) {
+        e.reason; // 'known_invalid'
+        e.message; // 'pis: known_invalid'
+    }
+}
+```
+
+```php [PHP]
+use Capibr\Core\Exceptions\ValidationException;
+use Capibr\Pis\Pis;
+
+try {
+    (new Pis('111.11111.11-1'))->validateOrFail();
+} catch (ValidationException $e) {
+    $e->reason;       // ReasonCode::KnownInvalid
+    $e->getMessage(); // 'pis: known_invalid'
+}
+```
+
+:::
+
+No TypeScript, `@capibr/pis` reexporta `ReasonCode`, `ValidationException` e os tipos
+`ValidationResult` e `DocumentMeta`, então um import basta. No PHP eles ficam no namespace
+`Capibr\Core`.
+
+## Como o dígito verificador é calculado
+
+Multiplique os 10 primeiros dígitos por 3, 2, 9, 8, 7, 6, 5, 4, 3 e 2, some e tire o resto da
+divisão por 11. O dígito é 11 menos o resto; quando dá 10 ou 11, vira 0.
+
+Para `329.95061.58-9`: a soma é 266, o resto é 2 e o dígito é 11 - 2 = **9**.
+
+O [CNS](/bibliotecas/cns) definitivo, que começa com 1 ou 2, é montado a partir de um número
+de PIS: ele ocupa os 11 primeiros dígitos do cartão.

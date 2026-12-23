@@ -1,0 +1,259 @@
+{
+    "$schema": "./schema/document.schema.json",
+    "document": "pis",
+    "description": "PIS/PASEP/NIT, the worker's social integration number (11 digits, the last one a Mod-11 check digit with weights 3, 2, 9, 8, 7, 6, 5, 4, 3, 2).",
+    "cases": [
+        {
+            "input": "329.95061.58-9",
+            "valid": true,
+            "normalized": "32995061589",
+            "formatted": "329.95061.58-9",
+            "meta": null
+        },
+        {
+            "input": "32995061589",
+            "valid": true,
+            "normalized": "32995061589",
+            "formatted": "329.95061.58-9",
+            "meta": null
+        },
+        {
+            "input": "  329 9506..158-9 \n\t",
+            "valid": true,
+            "normalized": "32995061589",
+            "formatted": "329.95061.58-9",
+            "meta": null
+        },
+        {
+            "input": "329.9506.158-9",
+            "valid": true,
+            "normalized": "32995061589",
+            "formatted": "329.95061.58-9",
+            "meta": null
+        },
+        {
+            "input": "191.21693.12-1",
+            "valid": true,
+            "normalized": "19121693121",
+            "formatted": "191.21693.12-1",
+            "meta": null
+        },
+        {
+            "input": "19121693121",
+            "valid": true,
+            "normalized": "19121693121",
+            "formatted": "191.21693.12-1",
+            "meta": null
+        },
+        {
+            "input": "40000000000",
+            "valid": true,
+            "normalized": "40000000000",
+            "formatted": "400.00000.00-0",
+            "meta": null
+        },
+        {
+            "input": "76000000000",
+            "valid": true,
+            "normalized": "76000000000",
+            "formatted": "760.00000.00-0",
+            "meta": null
+        },
+        {
+            "input": "00000000019",
+            "valid": true,
+            "normalized": "00000000019",
+            "formatted": "000.00000.01-9",
+            "meta": null
+        },
+        {
+            "input": "00000000108",
+            "valid": true,
+            "normalized": "00000000108",
+            "formatted": "000.00000.10-8",
+            "meta": null
+        },
+        {
+            "input": "12032531242",
+            "valid": true,
+            "normalized": "12032531242",
+            "formatted": "120.32531.24-2",
+            "meta": null
+        },
+        {
+            "input": "10000000008",
+            "valid": true,
+            "normalized": "10000000008",
+            "formatted": "100.00000.00-8",
+            "meta": null
+        },
+        {
+            "input": "10008765437",
+            "valid": true,
+            "normalized": "10008765437",
+            "formatted": "100.08765.43-7",
+            "meta": null
+        },
+        {
+            "input": "10017530862",
+            "valid": true,
+            "normalized": "10017530862",
+            "formatted": "100.17530.86-2",
+            "meta": null
+        },
+        {
+            "input": "10026296290",
+            "valid": true,
+            "normalized": "10026296290",
+            "formatted": "100.26296.29-0",
+            "meta": null
+        },
+        {
+            "input": "11111111116",
+            "valid": true,
+            "normalized": "11111111116",
+            "formatted": "111.11111.11-6",
+            "meta": null
+        },
+        {
+            "input": "PIS 329.95061.58-9",
+            "valid": true,
+            "normalized": "32995061589",
+            "formatted": "329.95061.58-9",
+            "meta": null
+        },
+        {
+            "input": "329.95061.58-9é",
+            "valid": true,
+            "normalized": "32995061589",
+            "formatted": "329.95061.58-9",
+            "meta": null
+        },
+        {
+            "input": "329.95061.58-0",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "32995061580",
+            "formatted": "329.95061.58-0"
+        },
+        {
+            "input": "19121693120",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "19121693120",
+            "formatted": "191.21693.12-0"
+        },
+        {
+            "input": "40000000001",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "40000000001",
+            "formatted": "400.00000.00-1"
+        },
+        {
+            "input": "76000000001",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "76000000001",
+            "formatted": "760.00000.00-1"
+        },
+        {
+            "input": "923.95061.58-9",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "92395061589",
+            "formatted": "923.95061.58-9"
+        },
+        {
+            "input": "3299506158",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "3299506158",
+            "formatted": "3299506158"
+        },
+        {
+            "input": "329950615890",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "329950615890",
+            "formatted": "329950615890"
+        },
+        {
+            "input": "329.95061.58",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "3299506158",
+            "formatted": "3299506158"
+        },
+        {
+            "input": "12",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "12",
+            "formatted": "12"
+        },
+        {
+            "input": "",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "   ",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": ".-.-",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "３２９９５０６１５８９",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "00000000000",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "00000000000",
+            "formatted": "000.00000.00-0"
+        },
+        {
+            "input": "11111111111",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "11111111111",
+            "formatted": "111.11111.11-1"
+        },
+        {
+            "input": "99999999999",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "99999999999",
+            "formatted": "999.99999.99-9"
+        },
+        {
+            "input": "111.11111.11-1",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "11111111111",
+            "formatted": "111.11111.11-1"
+        },
+        {
+            "input": "555.55555.55-5",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "55555555555",
+            "formatted": "555.55555.55-5"
+        }
+    ]
+}

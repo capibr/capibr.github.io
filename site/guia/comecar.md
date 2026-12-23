@@ -9,8 +9,12 @@ assim por diante. Você instala só o que usa. Todas seguem o mesmo desenho, ent
 primeira as outras ficam óbvias.
 
 ::: warning Pré-lançamento
-`@capibr/core`, [`cpf`](/bibliotecas/cpf), [`cnpj`](/bibliotecas/cnpj), [`ie`](/bibliotecas/ie)
-e [`pix`](/bibliotecas/pix) (e as versões PHP `capibr/<nome>`) já estão prontos no
+`@capibr/core`, [`cpf`](/bibliotecas/cpf), [`cnpj`](/bibliotecas/cnpj), [`ie`](/bibliotecas/ie),
+[`pix`](/bibliotecas/pix), [`cnh`](/bibliotecas/cnh), [`renavam`](/bibliotecas/renavam),
+[`placa`](/bibliotecas/placa), [`titulo-eleitor`](/bibliotecas/titulo-eleitor),
+[`certidao`](/bibliotecas/certidao), [`pis`](/bibliotecas/pis), [`cns`](/bibliotecas/cns),
+[`cartao`](/bibliotecas/cartao) e [`cep`](/bibliotecas/cep) (e as versões PHP `capibr/<nome>`)
+já estão prontos no
 [repositório br](https://github.com/capibr/br), com 100% de cobertura e teste de mutação, mas a
 primeira versão ainda não foi publicada no npm nem no Packagist. Os comandos abaixo passam a
 funcionar quando ela sair. Precisa validar documentos hoje? Use a

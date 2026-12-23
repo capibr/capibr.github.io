@@ -1,0 +1,323 @@
+{
+    "$schema": "./schema/document.schema.json",
+    "document": "cns",
+    "description": "CNS, the Cartão Nacional de Saúde (15 digits): definitive cards start with 1 or 2 and are built from a PIS number, provisional cards start with 7, 8 or 9 and have a weighted sum divisible by 11; the card type goes in meta.type.",
+    "cases": [
+        {
+            "input": "100 0000 0006 0018",
+            "valid": true,
+            "normalized": "100000000060018",
+            "formatted": "100 0000 0006 0018",
+            "meta": {
+                "type": "definitive"
+            }
+        },
+        {
+            "input": "100000000060018",
+            "valid": true,
+            "normalized": "100000000060018",
+            "formatted": "100 0000 0006 0018",
+            "meta": {
+                "type": "definitive"
+            }
+        },
+        {
+            "input": " 1000 0000 0060-018 ",
+            "valid": true,
+            "normalized": "100000000060018",
+            "formatted": "100 0000 0006 0018",
+            "meta": {
+                "type": "definitive"
+            }
+        },
+        {
+            "input": "100000000000007",
+            "valid": true,
+            "normalized": "100000000000007",
+            "formatted": "100 0000 0000 0007",
+            "meta": {
+                "type": "definitive"
+            }
+        },
+        {
+            "input": "100000000080000",
+            "valid": true,
+            "normalized": "100000000080000",
+            "formatted": "100 0000 0008 0000",
+            "meta": {
+                "type": "definitive"
+            }
+        },
+        {
+            "input": "123456789010000",
+            "valid": true,
+            "normalized": "123456789010000",
+            "formatted": "123 4567 8901 0000",
+            "meta": {
+                "type": "definitive"
+            }
+        },
+        {
+            "input": "200000000000003",
+            "valid": true,
+            "normalized": "200000000000003",
+            "formatted": "200 0000 0000 0003",
+            "meta": {
+                "type": "definitive"
+            }
+        },
+        {
+            "input": "298765432100018",
+            "valid": true,
+            "normalized": "298765432100018",
+            "formatted": "298 7654 3210 0018",
+            "meta": {
+                "type": "definitive"
+            }
+        },
+        {
+            "input": "700 0000 0000 0005",
+            "valid": true,
+            "normalized": "700000000000005",
+            "formatted": "700 0000 0000 0005",
+            "meta": {
+                "type": "provisional"
+            }
+        },
+        {
+            "input": "700000000000005",
+            "valid": true,
+            "normalized": "700000000000005",
+            "formatted": "700 0000 0000 0005",
+            "meta": {
+                "type": "provisional"
+            }
+        },
+        {
+            "input": "7000 0000 0000-005",
+            "valid": true,
+            "normalized": "700000000000005",
+            "formatted": "700 0000 0000 0005",
+            "meta": {
+                "type": "provisional"
+            }
+        },
+        {
+            "input": "700000000012100",
+            "valid": true,
+            "normalized": "700000000012100",
+            "formatted": "700 0000 0001 2100",
+            "meta": {
+                "type": "provisional"
+            }
+        },
+        {
+            "input": "700000000000080",
+            "valid": true,
+            "normalized": "700000000000080",
+            "formatted": "700 0000 0000 0080",
+            "meta": {
+                "type": "provisional"
+            }
+        },
+        {
+            "input": "799999999999994",
+            "valid": true,
+            "normalized": "799999999999994",
+            "formatted": "799 9999 9999 9994",
+            "meta": {
+                "type": "provisional"
+            }
+        },
+        {
+            "input": "800000000000001",
+            "valid": true,
+            "normalized": "800000000000001",
+            "formatted": "800 0000 0000 0001",
+            "meta": {
+                "type": "provisional"
+            }
+        },
+        {
+            "input": "898765432101233",
+            "valid": true,
+            "normalized": "898765432101233",
+            "formatted": "898 7654 3210 1233",
+            "meta": {
+                "type": "provisional"
+            }
+        },
+        {
+            "input": "900000000000008",
+            "valid": true,
+            "normalized": "900000000000008",
+            "formatted": "900 0000 0000 0008",
+            "meta": {
+                "type": "provisional"
+            }
+        },
+        {
+            "input": "CNS 898 7654 3210 1233",
+            "valid": true,
+            "normalized": "898765432101233",
+            "formatted": "898 7654 3210 1233",
+            "meta": {
+                "type": "provisional"
+            }
+        },
+        {
+            "input": "100000000060019",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "100000000060019",
+            "formatted": "100 0000 0006 0019"
+        },
+        {
+            "input": "100000000000107",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "100000000000107",
+            "formatted": "100 0000 0000 0107"
+        },
+        {
+            "input": "100000000060008",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "100000000060008",
+            "formatted": "100 0000 0006 0008"
+        },
+        {
+            "input": "100000000080001",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "100000000080001",
+            "formatted": "100 0000 0008 0001"
+        },
+        {
+            "input": "200000000000004",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "200000000000004",
+            "formatted": "200 0000 0000 0004"
+        },
+        {
+            "input": "700000000000004",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "700000000000004",
+            "formatted": "700 0000 0000 0004"
+        },
+        {
+            "input": "800000000000002",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "800000000000002",
+            "formatted": "800 0000 0000 0002"
+        },
+        {
+            "input": "900000000000009",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "900000000000009",
+            "formatted": "900 0000 0000 0009"
+        },
+        {
+            "input": "000000000000000",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "000000000000000",
+            "formatted": "000 0000 0000 0000"
+        },
+        {
+            "input": "300000000000000",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "300000000000000",
+            "formatted": "300 0000 0000 0000"
+        },
+        {
+            "input": "300000000000050",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "300000000000050",
+            "formatted": "300 0000 0000 0050"
+        },
+        {
+            "input": "400000000000000",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "400000000000000",
+            "formatted": "400 0000 0000 0000"
+        },
+        {
+            "input": "500000000000000",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "500000000000000",
+            "formatted": "500 0000 0000 0000"
+        },
+        {
+            "input": "600000000000000",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "600000000000000",
+            "formatted": "600 0000 0000 0000"
+        },
+        {
+            "input": "111111111111111",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "111111111111111",
+            "formatted": "111 1111 1111 1111"
+        },
+        {
+            "input": "777777777777777",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "777777777777777",
+            "formatted": "777 7777 7777 7777"
+        },
+        {
+            "input": "10000000006001",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "10000000006001",
+            "formatted": "10000000006001"
+        },
+        {
+            "input": "1000000000600180",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "1000000000600180",
+            "formatted": "1000000000600180"
+        },
+        {
+            "input": "700 0000 0000 000",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "70000000000000",
+            "formatted": "70000000000000"
+        },
+        {
+            "input": "",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "   ",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "７００００００００００００００５",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        }
+    ]
+}

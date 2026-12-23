@@ -6,7 +6,7 @@ const siteUrl = 'https://capibr.github.io';
 const org = 'https://github.com/capibr';
 const title = 'Capibr';
 const description =
-    'Bibliotecas abertas e sem dependências para o que só existe no Brasil: validar, formatar e gerar CPF, CNPJ, IE, PIX, boleto, CEP e mais, com a mesma API em TypeScript e PHP.';
+    'Bibliotecas abertas e sem dependências para o que só existe no Brasil: validar, formatar e gerar CPF, CNPJ, IE, PIX, CNH, placa, CEP, cartão e mais, com a mesma API em TypeScript e PHP.';
 
 const vendor = (path: string): string =>
     fileURLToPath(new URL(`../../vendor/capibr/${path}`, import.meta.url));
@@ -97,6 +97,15 @@ export default defineConfig({
                 '@capibr/cnpj': vendor('cnpj/src/index.ts'),
                 '@capibr/pix': vendor('pix/src/index.ts'),
                 '@capibr/ie': vendor('ie/src/index.ts'),
+                '@capibr/cnh': vendor('cnh/src/index.ts'),
+                '@capibr/renavam': vendor('renavam/src/index.ts'),
+                '@capibr/placa': vendor('placa/src/index.ts'),
+                '@capibr/pis': vendor('pis/src/index.ts'),
+                '@capibr/cns': vendor('cns/src/index.ts'),
+                '@capibr/titulo-eleitor': vendor('titulo-eleitor/src/index.ts'),
+                '@capibr/certidao': vendor('certidao/src/index.ts'),
+                '@capibr/cartao': vendor('cartao/src/index.ts'),
+                '@capibr/cep': vendor('cep/src/index.ts'),
             },
         },
     },
@@ -177,6 +186,15 @@ function sidebar() {
                 { text: 'cnpj', link: '/bibliotecas/cnpj' },
                 { text: 'ie', link: '/bibliotecas/ie' },
                 { text: 'pix', link: '/bibliotecas/pix' },
+                { text: 'cnh', link: '/bibliotecas/cnh' },
+                { text: 'renavam', link: '/bibliotecas/renavam' },
+                { text: 'placa', link: '/bibliotecas/placa' },
+                { text: 'titulo-eleitor', link: '/bibliotecas/titulo-eleitor' },
+                { text: 'certidao', link: '/bibliotecas/certidao' },
+                { text: 'pis', link: '/bibliotecas/pis' },
+                { text: 'cns', link: '/bibliotecas/cns' },
+                { text: 'cartao', link: '/bibliotecas/cartao' },
+                { text: 'cep', link: '/bibliotecas/cep' },
             ],
         },
         {

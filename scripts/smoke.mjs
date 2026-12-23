@@ -1,9 +1,11 @@
 // Smoke test for the browser tools: bundles the logic behind /ferramentas with
 // the vendored libraries (the same aliases the VitePress config uses) and runs
 // it in Node against known values, taken from the spec files of capibr/br
-// (spec/cpf.json, cnpj.json, pix.json and ie.json). Run with `npm test`.
+// (spec/cpf.json, cnpj.json, pix.json and ie.json), and against every case of
+// the spec files of the other packages, synced to vendor/capibr/spec. Run with
+// `npm test`.
 import assert from 'node:assert/strict';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -23,6 +25,7 @@ await build({
             `export * from ${JSON.stringify(join(tools, 'ie.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'reasons.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'detect.ts'))};`,
+            `export * from ${JSON.stringify(join(tools, 'docs.ts'))};`,
             `export * from ${JSON.stringify(join(root, 'site', '.vitepress', 'theme', 'data', 'quality.ts'))};`,
             `export { StateEnum } from '@capibr/ie';`,
             `export { ReasonCode } from '@capibr/core';`,
@@ -41,6 +44,22 @@ await build({
         '@capibr/cnpj': join(root, 'vendor', 'capibr', 'cnpj', 'src', 'index.ts'),
         '@capibr/pix': join(root, 'vendor', 'capibr', 'pix', 'src', 'index.ts'),
         '@capibr/ie': join(root, 'vendor', 'capibr', 'ie', 'src', 'index.ts'),
+        ...Object.fromEntries(
+            [
+                'cnh',
+                'renavam',
+                'placa',
+                'pis',
+                'cns',
+                'titulo-eleitor',
+                'certidao',
+                'cartao',
+                'cep',
+            ].map((name) => [
+                `@capibr/${name}`,
+                join(root, 'vendor', 'capibr', name, 'src', 'index.ts'),
+            ]),
+        ),
     },
 });
 
@@ -64,7 +83,20 @@ const {
     inspectDocument,
     specCases,
     totalSpecCases,
+    DOC_TOOLS,
+    DOC_GROUPS,
+    CARD_BRANDS,
+    PLATE_LAYOUTS,
+    TITULO_STATES,
+    inspectDoc,
+    generateDocs,
+    defaultOptions,
 } = await import(pathToFileURL(outfile).href);
+
+const specDir = join(root, 'vendor', 'capibr', 'spec');
+async function readSpec(name) {
+    return JSON.parse(await readFile(join(specDir, `${name}.json`), 'utf8'));
+}
 
 let checks = 0;
 function check(name, fn) {
@@ -370,13 +402,171 @@ check('home demo: verdicts, reasons and facts', () => {
     assert.equal(inspectDocument(' .-/ ').empty, true);
 });
 
-check('quality numbers add up', () => {
+// The other documents (tools/docs.ts), against every case of their spec files
+
+const DOC_IDS = [
+    'cnh',
+    'renavam',
+    'placa',
+    'titulo-eleitor',
+    'certidao',
+    'pis',
+    'cns',
+    'cartao',
+    'cep',
+];
+
+check('docs: nine cards, each in exactly one group of the tools page', () => {
+    assert.deepEqual(Object.keys(DOC_TOOLS).sort(), [...DOC_IDS].sort());
+    const grouped = DOC_GROUPS.flatMap((g) => g.ids);
+    assert.deepEqual([...grouped].sort(), [...DOC_IDS].sort());
+    assert.deepEqual(
+        DOC_GROUPS.map((g) => g.title),
+        ['Documentos pessoais', 'Veículos', 'Saúde e trabalho', 'Pagamentos', 'Endereço'],
+    );
+    for (const id of DOC_IDS) assert.equal(DOC_TOOLS[id].id, id);
+});
+
+for (const id of DOC_IDS) {
+    const spec = await readSpec(id);
+
+    check(`${id}: every case of spec/${id}.json (${spec.cases.length})`, () => {
+        assert.equal(spec.document, id);
+        for (const c of spec.cases) {
+            const label = `${id} ${JSON.stringify(c.input)}`;
+            const r = inspectDoc(id, c.input);
+            assert.equal(r.valid, c.valid, label);
+            assert.equal(r.reason, c.valid ? null : c.reason, label);
+            assert.equal(r.normalized, c.normalized, label);
+            assert.equal(r.formatted, c.formatted, label);
+            assert.deepEqual(r.meta, c.valid ? c.meta : null, label);
+            if (c.valid) {
+                assert.equal(r.reasonText, null, label);
+            } else {
+                assert.ok(r.reasonText, label);
+                assert.deepEqual(r.facts, [], label);
+            }
+        }
+    });
+
+    check(`${id}: the examples of the card come from the spec`, () => {
+        const inputs = new Set(spec.cases.map((c) => c.input));
+        const tool = DOC_TOOLS[id];
+        for (const example of tool.examples) assert.ok(inputs.has(example), example);
+        const verdicts = tool.examples.map((e) => inspectDoc(id, e).valid);
+        assert.equal(verdicts[0], true, 'the first example is valid');
+        assert.ok(verdicts.includes(false), 'at least one example is invalid');
+    });
+
+    check(`${id}: generated values are valid with every option, clamped to 1..100`, () => {
+        const tool = DOC_TOOLS[id];
+        const choices = tool.choice ? tool.choice.options.map((o) => o.value) : [''];
+        for (const choice of choices) {
+            for (const formatted of [false, true]) {
+                for (const value of generateDocs(id, 20, { formatted, choice })) {
+                    const r = inspectDoc(id, value);
+                    assert.equal(r.valid, true, `${id} ${value}`);
+                    if (formatted && tool.maskLabel) assert.equal(value, r.formatted, value);
+                    if (!formatted) assert.equal(value, r.normalized, value);
+                }
+            }
+        }
+        assert.equal(generateDocs(id, 0, defaultOptions(id)).length, 1);
+        assert.equal(generateDocs(id, 500, defaultOptions(id)).length, 100);
+    });
+}
+
+check('docs: facts of the cards', () => {
+    assert.deepEqual(inspectDoc('placa', 'bra-1a23').facts, [
+        { label: 'padrão', value: 'Mercosul' },
+    ]);
+    assert.deepEqual(inspectDoc('placa', 'abc-1234').facts, [
+        { label: 'padrão', value: 'Antigo (cinza)' },
+    ]);
+    assert.deepEqual(inspectDoc('cns', '100 0000 0006 0018').facts, [
+        { label: 'tipo', value: 'Definitivo' },
+    ]);
+    assert.deepEqual(inspectDoc('cns', '700 0000 0000 0005').facts, [
+        { label: 'tipo', value: 'Provisório' },
+    ]);
+    assert.deepEqual(inspectDoc('cartao', '6362970000457013').facts, [
+        { label: 'bandeira', value: 'Elo' },
+    ]);
+    assert.deepEqual(inspectDoc('cartao', '6011111111111117').facts, [
+        { label: 'bandeira', value: 'Não identificada' },
+    ]);
+    assert.deepEqual(inspectDoc('certidao', '001883 01 55 1987 1 00018 050 0000566 65').facts, [
+        { label: 'certidão', value: 'Nascimento' },
+        { label: 'ano do registro', value: '1987' },
+    ]);
+    assert.deepEqual(inspectDoc('certidao', '00188301551987600018050000056698').facts[0], {
+        label: 'certidão',
+        value: 'Tipo de livro não identificado',
+    });
+    assert.deepEqual(inspectDoc('titulo-eleitor', '1234 5678 1295').facts, [
+        { label: 'estado de emissão', value: '12 (PB)' },
+    ]);
+    assert.deepEqual(inspectDoc('titulo-eleitor', '999999992801').facts, [
+        { label: 'estado de emissão', value: '28 (exterior)' },
+    ]);
+    assert.deepEqual(inspectDoc('cep', '78000-000').facts, []);
+    assert.equal(TITULO_STATES.length, 28);
+    assert.equal(new Set(TITULO_STATES).size, 28);
+});
+
+check('docs: the generators follow the choice (plate layout, card brand)', () => {
+    for (const plate of generateDocs('placa', 20, { formatted: true, choice: 'old' })) {
+        assert.match(plate, /^[A-Z]{3}-\d{4}$/);
+        assert.equal(inspectDoc('placa', plate).meta.pattern, 'old');
+    }
+    for (const plate of generateDocs('placa', 20, { formatted: true, choice: 'mercosul' })) {
+        assert.match(plate, /^[A-Z]{3}\d[A-Z]\d{2}$/);
+    }
+    assert.deepEqual(
+        PLATE_LAYOUTS.map((o) => o.value),
+        ['mercosul', 'old'],
+    );
+    assert.deepEqual(
+        CARD_BRANDS.map((b) => b.value),
+        ['visa', 'mastercard', 'amex', 'elo', 'hipercard'],
+    );
+    for (const { value: brand } of CARD_BRANDS) {
+        for (const card of generateDocs('cartao', 20, { formatted: false, choice: brand })) {
+            assert.equal(inspectDoc('cartao', card).meta.brand, brand, card);
+        }
+    }
+    for (const cns of generateDocs('cns', 20, { formatted: false, choice: '' })) {
+        assert.equal(inspectDoc('cns', cns).meta.type, 'provisional', cns);
+    }
+    assert.match(DOC_TOOLS.cartao.generateNote, /testes/);
+    assert.equal(DOC_TOOLS.cartao.generateWarning, true);
+});
+
+check('docs: every reason code has a pt-BR explanation for the new documents', () => {
+    for (const code of Object.values(ReasonCode)) {
+        for (const doc of DOC_IDS) assert.ok(explainReason(doc, code), `${doc} ${code}`);
+    }
+    assert.match(explainReason('cep', 'wrong_length'), /8/);
+    assert.match(explainReason('titulo-eleitor', 'unknown_uf'), /01 a 28/);
+});
+
+check('quality numbers add up and match the spec files', () => {
     assert.equal(
         totalSpecCases,
         specCases.reduce((sum, item) => sum + item.cases, 0),
     );
-    assert.equal(totalSpecCases, 600);
+    assert.equal(totalSpecCases, 955);
+    assert.equal(specCases.length, 13);
 });
+
+const byLink = Object.fromEntries(specCases.map((item) => [item.link, item.cases]));
+for (const name of ['cpf', 'cnpj', 'pix', 'ie', ...DOC_IDS]) {
+    const spec = await readSpec(name);
+    const count = spec.cases.length + (spec.stateCases?.length ?? 0);
+    check(`quality: ${name} has ${count} spec cases on the home page`, () => {
+        assert.equal(byLink[`/bibliotecas/${name}`], count);
+    });
+}
 
 await rm(out, { recursive: true, force: true });
 console.log(`\n${checks} checks passed.`);

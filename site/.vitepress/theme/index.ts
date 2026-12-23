@@ -61,5 +61,10 @@ export default {
             'IeGenerator',
             defineAsyncComponent(() => import('./components/IeGenerator.vue')),
         );
+        // One card (validator and generator) for each of the other documents.
+        app.component(
+            'DocTool',
+            defineAsyncComponent(() => import('./components/DocTool.vue')),
+        );
     },
 } satisfies Theme;

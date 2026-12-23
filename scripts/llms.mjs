@@ -23,6 +23,15 @@ const sections = [
             'bibliotecas/cnpj.md',
             'bibliotecas/ie.md',
             'bibliotecas/pix.md',
+            'bibliotecas/cnh.md',
+            'bibliotecas/renavam.md',
+            'bibliotecas/placa.md',
+            'bibliotecas/titulo-eleitor.md',
+            'bibliotecas/certidao.md',
+            'bibliotecas/pis.md',
+            'bibliotecas/cns.md',
+            'bibliotecas/cartao.md',
+            'bibliotecas/cep.md',
         ],
     ],
     ['Projeto', ['spec.md', 'sobre.md']],
@@ -30,7 +39,7 @@ const sections = [
 const skipped = new Set(['index.md', 'ferramentas/index.md']);
 
 const summary =
-    'Capibr: bibliotecas abertas e sem dependências para o que só existe no Brasil (CPF, CNPJ, IE, PIX, boleto, CEP e mais), com a mesma API em TypeScript (@capibr/<nome> no npm, Node.js 22+) e PHP (capibr/<nome> no Packagist, PHP 8.3+), e casos de teste compartilhados no repositório capibr/spec. Hoje: @capibr/core, @capibr/cpf, @capibr/cnpj (com o CNPJ alfanumérico), @capibr/ie (27 estados) e @capibr/pix em pré-lançamento; @safeaccess/identum publicada com 13 documentos.';
+    'Capibr: bibliotecas abertas e sem dependências para o que só existe no Brasil (CPF, CNPJ, IE, PIX, CNH, placa, CEP, cartão e mais), com a mesma API em TypeScript (@capibr/<nome> no npm, Node.js 22+) e PHP (capibr/<nome> no Packagist, PHP 8.3+), e casos de teste compartilhados no repositório capibr/spec. Hoje: @capibr/core, @capibr/cpf, @capibr/cnpj (com o CNPJ alfanumérico), @capibr/ie (27 estados), @capibr/pix, @capibr/cnh, @capibr/renavam, @capibr/placa, @capibr/titulo-eleitor, @capibr/certidao, @capibr/pis, @capibr/cns, @capibr/cartao e @capibr/cep em pré-lançamento; @safeaccess/identum publicada com 13 documentos.';
 
 function stripFrontmatter(markdown) {
     return markdown.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
@@ -121,9 +130,9 @@ for (const [section, files] of sections) {
 index.push(
     '## Optional',
     '',
-    '- [Ferramentas online](https://capibr.github.io/ferramentas/): validadores e geradores de CPF, CNPJ, chave PIX e IE no navegador',
+    '- [Ferramentas online](https://capibr.github.io/ferramentas/): validadores e geradores de CPF, CNPJ, chave PIX, IE, CNH, RENAVAM, placa, título de eleitor, certidão, PIS, CNS, cartão (números de teste) e CEP no navegador',
     '- [Organização no GitHub](https://github.com/capibr): código, issues e discussões',
-    '- [Repositório br](https://github.com/capibr/br): os pacotes @capibr/core, cpf, cnpj, ie e pix em TypeScript e PHP',
+    '- [Repositório br](https://github.com/capibr/br): os 14 pacotes @capibr (core, cpf, cnpj, ie, pix, cnh, renavam, placa, titulo-eleitor, certidao, pis, cns, cartao e cep) em TypeScript e PHP',
     '- [Spec](https://github.com/capibr/spec): os casos de teste compartilhados',
     '- [Safe Access Identum](https://capibr.github.io/safeaccess-identum/llms.txt): llms.txt da identum, com 13 documentos',
     '',

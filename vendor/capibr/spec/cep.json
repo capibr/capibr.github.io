@@ -1,0 +1,266 @@
+{
+    "$schema": "./schema/document.schema.json",
+    "document": "cep",
+    "description": "CEP, the postal code (8 digits, format only: no check digit and no range check).",
+    "cases": [
+        {
+            "input": "78000-000",
+            "valid": true,
+            "normalized": "78000000",
+            "formatted": "78000-000",
+            "meta": null
+        },
+        {
+            "input": "78000000",
+            "valid": true,
+            "normalized": "78000000",
+            "formatted": "78000-000",
+            "meta": null
+        },
+        {
+            "input": "01310923",
+            "valid": true,
+            "normalized": "01310923",
+            "formatted": "01310-923",
+            "meta": null
+        },
+        {
+            "input": "01310-923",
+            "valid": true,
+            "normalized": "01310923",
+            "formatted": "01310-923",
+            "meta": null
+        },
+        {
+            "input": "  78000-000 ",
+            "valid": true,
+            "normalized": "78000000",
+            "formatted": "78000-000",
+            "meta": null
+        },
+        {
+            "input": "\t78000-000\n",
+            "valid": true,
+            "normalized": "78000000",
+            "formatted": "78000-000",
+            "meta": null
+        },
+        {
+            "input": "78.000-000",
+            "valid": true,
+            "normalized": "78000000",
+            "formatted": "78000-000",
+            "meta": null
+        },
+        {
+            "input": "78 000 000",
+            "valid": true,
+            "normalized": "78000000",
+            "formatted": "78000-000",
+            "meta": null
+        },
+        {
+            "input": "78000/000",
+            "valid": true,
+            "normalized": "78000000",
+            "formatted": "78000-000",
+            "meta": null
+        },
+        {
+            "input": "7800-0000",
+            "valid": true,
+            "normalized": "78000000",
+            "formatted": "78000-000",
+            "meta": null
+        },
+        {
+            "input": "7.8.0.0.0.0.0.0",
+            "valid": true,
+            "normalized": "78000000",
+            "formatted": "78000-000",
+            "meta": null
+        },
+        {
+            "input": "CEP 78000-000",
+            "valid": true,
+            "normalized": "78000000",
+            "formatted": "78000-000",
+            "meta": null
+        },
+        {
+            "input": "78000-000é",
+            "valid": true,
+            "normalized": "78000000",
+            "formatted": "78000-000",
+            "meta": null
+        },
+        {
+            "input": "70040-010",
+            "valid": true,
+            "normalized": "70040010",
+            "formatted": "70040-010",
+            "meta": null
+        },
+        {
+            "input": "00000-000",
+            "valid": true,
+            "normalized": "00000000",
+            "formatted": "00000-000",
+            "meta": null
+        },
+        {
+            "input": "99999-999",
+            "valid": true,
+            "normalized": "99999999",
+            "formatted": "99999-999",
+            "meta": null
+        },
+        {
+            "input": "01000-000",
+            "valid": true,
+            "normalized": "01000000",
+            "formatted": "01000-000",
+            "meta": null
+        },
+        {
+            "input": "78000-00",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "7800000",
+            "formatted": "7800000"
+        },
+        {
+            "input": "013109230",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "013109230",
+            "formatted": "013109230"
+        },
+        {
+            "input": "",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "   ",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "-",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": ".-/",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "abcdefgh",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "1234567",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "1234567",
+            "formatted": "1234567"
+        },
+        {
+            "input": "123456789",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "123456789",
+            "formatted": "123456789"
+        },
+        {
+            "input": "78000-0000",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "780000000",
+            "formatted": "780000000"
+        },
+        {
+            "input": "780000-000",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "780000000",
+            "formatted": "780000000"
+        },
+        {
+            "input": "1",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "1",
+            "formatted": "1"
+        },
+        {
+            "input": "12345678901234567890",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "12345678901234567890",
+            "formatted": "12345678901234567890"
+        },
+        {
+            "input": "78000-00a",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "7800000",
+            "formatted": "7800000"
+        },
+        {
+            "input": "0000000",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "0000000",
+            "formatted": "0000000"
+        },
+        {
+            "input": "000000000",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "000000000",
+            "formatted": "000000000"
+        },
+        {
+            "input": "７８０００-０００",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "٧٨٠٠٠٠٠٠",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "78000-00٧",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "7800000",
+            "formatted": "7800000"
+        },
+        {
+            "input": "é1234567",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "1234567",
+            "formatted": "1234567"
+        }
+    ]
+}

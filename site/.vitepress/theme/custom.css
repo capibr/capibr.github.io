@@ -286,6 +286,52 @@
     margin-top: 0;
 }
 
+/* The compact cards of the other documents: validator and generator in one. */
+.capi-tool.is-compact {
+    gap: 14px;
+    margin: 14px 0 24px;
+    padding: 18px;
+}
+
+.capi-tool.is-compact input[type='text'] {
+    padding: 10px 12px;
+    font-size: 16px;
+}
+
+.capi-tool.is-compact .capi-verdict {
+    font-size: 17px;
+}
+
+.capi-tool-gen {
+    display: grid;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--capi-line-strong);
+}
+
+.vp-doc .capi-tool-gen-title {
+    margin: 0;
+    font-family: var(--capi-font-display);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.vp-doc .capi-tool-gen-note {
+    margin: 0;
+    color: var(--vp-c-text-2);
+    font-size: 14px;
+}
+
+.vp-doc .capi-tool-gen-note.is-warning {
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, var(--capi-warm) 45%, transparent);
+    border-left-width: 4px;
+    border-radius: 10px;
+    background: var(--capi-warm-soft);
+    color: var(--vp-c-text-1);
+    font-weight: 600;
+}
+
 .dark .capi-tool {
     background: var(--capi-tronco-2);
 }

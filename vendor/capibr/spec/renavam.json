@@ -1,0 +1,252 @@
+{
+    "$schema": "./schema/document.schema.json",
+    "document": "renavam",
+    "description": "RENAVAM, the national vehicle registry number: 10 base digits and 1 check digit (modulo 11). No mask.",
+    "cases": [
+        {
+            "input": "60390908553",
+            "valid": true,
+            "normalized": "60390908553",
+            "formatted": "60390908553",
+            "meta": null
+        },
+        {
+            "input": "34118026873",
+            "valid": true,
+            "normalized": "34118026873",
+            "formatted": "34118026873",
+            "meta": null
+        },
+        {
+            "input": "44666210669",
+            "valid": true,
+            "normalized": "44666210669",
+            "formatted": "44666210669",
+            "meta": null
+        },
+        {
+            "input": " 6039 0908-553 ",
+            "valid": true,
+            "normalized": "60390908553",
+            "formatted": "60390908553",
+            "meta": null
+        },
+        {
+            "input": "34.118.026-873",
+            "valid": true,
+            "normalized": "34118026873",
+            "formatted": "34118026873",
+            "meta": null
+        },
+        {
+            "input": "341.180.268-73",
+            "valid": true,
+            "normalized": "34118026873",
+            "formatted": "34118026873",
+            "meta": null
+        },
+        {
+            "input": "  341 180..268-73 \n\t",
+            "valid": true,
+            "normalized": "34118026873",
+            "formatted": "34118026873",
+            "meta": null
+        },
+        {
+            "input": "RENAVAM 60390908553",
+            "valid": true,
+            "normalized": "60390908553",
+            "formatted": "60390908553",
+            "meta": null
+        },
+        {
+            "input": "60390908553é",
+            "valid": true,
+            "normalized": "60390908553",
+            "formatted": "60390908553",
+            "meta": null
+        },
+        {
+            "input": "00100000010",
+            "valid": true,
+            "normalized": "00100000010",
+            "formatted": "00100000010",
+            "meta": null
+        },
+        {
+            "input": "10000000008",
+            "valid": true,
+            "normalized": "10000000008",
+            "formatted": "10000000008",
+            "meta": null
+        },
+        {
+            "input": "10876543210",
+            "valid": true,
+            "normalized": "10876543210",
+            "formatted": "10876543210",
+            "meta": null
+        },
+        {
+            "input": "11753086420",
+            "valid": true,
+            "normalized": "11753086420",
+            "formatted": "11753086420",
+            "meta": null
+        },
+        {
+            "input": "12629629637",
+            "valid": true,
+            "normalized": "12629629637",
+            "formatted": "12629629637",
+            "meta": null
+        },
+        {
+            "input": "00000000019",
+            "valid": true,
+            "normalized": "00000000019",
+            "formatted": "00000000019",
+            "meta": null
+        },
+        {
+            "input": "00000000027",
+            "valid": true,
+            "normalized": "00000000027",
+            "formatted": "00000000027",
+            "meta": null
+        },
+        {
+            "input": "00000000108",
+            "valid": true,
+            "normalized": "00000000108",
+            "formatted": "00000000108",
+            "meta": null
+        },
+        {
+            "input": "01234567897",
+            "valid": true,
+            "normalized": "01234567897",
+            "formatted": "01234567897",
+            "meta": null
+        },
+        {
+            "input": "98765432103",
+            "valid": true,
+            "normalized": "98765432103",
+            "formatted": "98765432103",
+            "meta": null
+        },
+        {
+            "input": "60390908550",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "60390908550",
+            "formatted": "60390908550"
+        },
+        {
+            "input": "34118026870",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "34118026870",
+            "formatted": "34118026870"
+        },
+        {
+            "input": "60390908554",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "60390908554",
+            "formatted": "60390908554"
+        },
+        {
+            "input": "00100000011",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "00100000011",
+            "formatted": "00100000011"
+        },
+        {
+            "input": "10000000000",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "10000000000",
+            "formatted": "10000000000"
+        },
+        {
+            "input": "6039090855",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "6039090855",
+            "formatted": "6039090855"
+        },
+        {
+            "input": "603909085530",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "603909085530",
+            "formatted": "603909085530"
+        },
+        {
+            "input": "",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "RENAVAM",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "390908553",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "390908553",
+            "formatted": "390908553"
+        },
+        {
+            "input": "6039090855é",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "6039090855",
+            "formatted": "6039090855"
+        },
+        {
+            "input": "00000000000",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "00000000000",
+            "formatted": "00000000000"
+        },
+        {
+            "input": "11111111111",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "11111111111",
+            "formatted": "11111111111"
+        },
+        {
+            "input": "99999999999",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "99999999999",
+            "formatted": "99999999999"
+        },
+        {
+            "input": "1111111111",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "1111111111",
+            "formatted": "1111111111"
+        },
+        {
+            "input": "111111111111",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "111111111111",
+            "formatted": "111111111111"
+        }
+    ]
+}

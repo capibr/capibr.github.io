@@ -88,15 +88,15 @@ O que dá para saber pelo próprio número, sem consultar nenhum serviço. O for
 os campos existem sempre, e os que não fazem sentido para o documento ficam `null`. No
 TypeScript, monte um com `documentMeta({ uf: 'SP' })`, que preenche o resto com `null`.
 
-| Campo            | Tipo              | Usado por                                    |
-| ---------------- | ----------------- | -------------------------------------------- |
-| `uf`             | `string \| null`  | CPF (região fiscal, como `ES-RJ`) e IE       |
-| `type`           | `string \| null`  | CNS (`definitive` ou `provisional`)          |
-| `brand`          | `string \| null`  | Cartão (bandeira pelo BIN)                   |
-| `keyType`        | `string \| null`  | PIX (`cpf`, `cnpj`, `email`, `phone`, `evp`) |
-| `isMatriz`       | `boolean \| null` | CNPJ (matriz ou filial)                      |
-| `isAlphanumeric` | `boolean \| null` | CNPJ (formato com letras)                    |
-| `pattern`        | `string \| null`  | Placa (`mercosul` ou `old`)                  |
+| Campo            | Tipo              | Usado por                                                                                                                                         |
+| ---------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `uf`             | `string \| null`  | CPF (região fiscal, como `ES-RJ`) e IE                                                                                                            |
+| `type`           | `string \| null`  | [CNS](/bibliotecas/cns) (`definitive` ou `provisional`) e [certidão](/bibliotecas/certidao) (`birth`, `marriage`, `death`, `stillbirth`, `other`) |
+| `brand`          | `string \| null`  | [Cartão](/bibliotecas/cartao) (bandeira pelo BIN)                                                                                                 |
+| `keyType`        | `string \| null`  | PIX (`cpf`, `cnpj`, `email`, `phone`, `evp`)                                                                                                      |
+| `isMatriz`       | `boolean \| null` | CNPJ (matriz ou filial)                                                                                                                           |
+| `isAlphanumeric` | `boolean \| null` | CNPJ (formato com letras)                                                                                                                         |
+| `pattern`        | `string \| null`  | [Placa](/bibliotecas/placa) (`mercosul` ou `old`)                                                                                                 |
 
 ## A classe base (`AbstractValidatableDocument`)
 

@@ -1,0 +1,348 @@
+{
+    "$schema": "./schema/document.schema.json",
+    "document": "placa",
+    "description": "Vehicle plate in the Mercosul layout (LLLNLNN: three letters, a digit, a letter and two digits, no separator) or the old layout (LLLNNNN: three letters and four digits, written ABC-1234).",
+    "cases": [
+        {
+            "input": "BRA1A23",
+            "valid": true,
+            "normalized": "BRA1A23",
+            "formatted": "BRA1A23",
+            "meta": {
+                "pattern": "mercosul"
+            }
+        },
+        {
+            "input": "bra-1a23",
+            "valid": true,
+            "normalized": "BRA1A23",
+            "formatted": "BRA1A23",
+            "meta": {
+                "pattern": "mercosul"
+            }
+        },
+        {
+            "input": "ABC3D45",
+            "valid": true,
+            "normalized": "ABC3D45",
+            "formatted": "ABC3D45",
+            "meta": {
+                "pattern": "mercosul"
+            }
+        },
+        {
+            "input": "AAA0A00",
+            "valid": true,
+            "normalized": "AAA0A00",
+            "formatted": "AAA0A00",
+            "meta": {
+                "pattern": "mercosul"
+            }
+        },
+        {
+            "input": "ZZZ9Z99",
+            "valid": true,
+            "normalized": "ZZZ9Z99",
+            "formatted": "ZZZ9Z99",
+            "meta": {
+                "pattern": "mercosul"
+            }
+        },
+        {
+            "input": "   BRA1A23   ",
+            "valid": true,
+            "normalized": "BRA1A23",
+            "formatted": "BRA1A23",
+            "meta": {
+                "pattern": "mercosul"
+            }
+        },
+        {
+            "input": "\tBRA1A23\n",
+            "valid": true,
+            "normalized": "BRA1A23",
+            "formatted": "BRA1A23",
+            "meta": {
+                "pattern": "mercosul"
+            }
+        },
+        {
+            "input": "bra 1a23",
+            "valid": true,
+            "normalized": "BRA1A23",
+            "formatted": "BRA1A23",
+            "meta": {
+                "pattern": "mercosul"
+            }
+        },
+        {
+            "input": "B.R.A-1.A.2.3",
+            "valid": true,
+            "normalized": "BRA1A23",
+            "formatted": "BRA1A23",
+            "meta": {
+                "pattern": "mercosul"
+            }
+        },
+        {
+            "input": "Bra1a23",
+            "valid": true,
+            "normalized": "BRA1A23",
+            "formatted": "BRA1A23",
+            "meta": {
+                "pattern": "mercosul"
+            }
+        },
+        {
+            "input": "BRA1A23é",
+            "valid": true,
+            "normalized": "BRA1A23",
+            "formatted": "BRA1A23",
+            "meta": {
+                "pattern": "mercosul"
+            }
+        },
+        {
+            "input": "BRA1A2",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "BRA1A2",
+            "formatted": "BRA1A2"
+        },
+        {
+            "input": "BRA1A234",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "BRA1A234",
+            "formatted": "BRA1A234"
+        },
+        {
+            "input": "",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "BR",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "BR",
+            "formatted": "BR"
+        },
+        {
+            "input": "ABC-12345",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "ABC12345",
+            "formatted": "ABC12345"
+        },
+        {
+            "input": "ABC-1234",
+            "valid": true,
+            "normalized": "ABC1234",
+            "formatted": "ABC-1234",
+            "meta": {
+                "pattern": "old"
+            }
+        },
+        {
+            "input": "ABC1234",
+            "valid": true,
+            "normalized": "ABC1234",
+            "formatted": "ABC-1234",
+            "meta": {
+                "pattern": "old"
+            }
+        },
+        {
+            "input": "abc1234",
+            "valid": true,
+            "normalized": "ABC1234",
+            "formatted": "ABC-1234",
+            "meta": {
+                "pattern": "old"
+            }
+        },
+        {
+            "input": "AB1CD23",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "AB1CD23",
+            "formatted": "AB1CD23"
+        },
+        {
+            "input": "ABCD123",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "ABCD123",
+            "formatted": "ABCD123"
+        },
+        {
+            "input": "1234567",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "1234567",
+            "formatted": "1234567"
+        },
+        {
+            "input": "BRA1AA3",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "BRA1AA3",
+            "formatted": "BRA1AA3"
+        },
+        {
+            "input": "BRA11A3",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "BRA11A3",
+            "formatted": "BRA11A3"
+        },
+        {
+            "input": "BRAAA23",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "BRAAA23",
+            "formatted": "BRAAA23"
+        },
+        {
+            "input": "1RA1A23",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "1RA1A23",
+            "formatted": "1RA1A23"
+        },
+        {
+            "input": "ßB1C23",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "B1C23",
+            "formatted": "B1C23"
+        },
+        {
+            "input": "ÁBC1D23",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "BC1D23",
+            "formatted": "BC1D23"
+        },
+        {
+            "input": "ıBC1D23",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "BC1D23",
+            "formatted": "BC1D23"
+        },
+        {
+            "input": "ＡBC1D23",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "BC1D23",
+            "formatted": "BC1D23"
+        },
+        {
+            "input": "ABC1D2٣",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "ABC1D2",
+            "formatted": "ABC1D2"
+        },
+        {
+            "input": "AAA0000",
+            "valid": true,
+            "normalized": "AAA0000",
+            "formatted": "AAA-0000",
+            "meta": {
+                "pattern": "old"
+            }
+        },
+        {
+            "input": "ZZZ9999",
+            "valid": true,
+            "normalized": "ZZZ9999",
+            "formatted": "ZZZ-9999",
+            "meta": {
+                "pattern": "old"
+            }
+        },
+        {
+            "input": " abc 1234 ",
+            "valid": true,
+            "normalized": "ABC1234",
+            "formatted": "ABC-1234",
+            "meta": {
+                "pattern": "old"
+            }
+        },
+        {
+            "input": "ABC.1234",
+            "valid": true,
+            "normalized": "ABC1234",
+            "formatted": "ABC-1234",
+            "meta": {
+                "pattern": "old"
+            }
+        },
+        {
+            "input": "Abc-1234é",
+            "valid": true,
+            "normalized": "ABC1234",
+            "formatted": "ABC-1234",
+            "meta": {
+                "pattern": "old"
+            }
+        },
+        {
+            "input": "ABC1C34",
+            "valid": true,
+            "normalized": "ABC1C34",
+            "formatted": "ABC1C34",
+            "meta": {
+                "pattern": "mercosul"
+            }
+        },
+        {
+            "input": "1BC1234",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "1BC1234",
+            "formatted": "1BC1234"
+        },
+        {
+            "input": "AB11234",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "AB11234",
+            "formatted": "AB11234"
+        },
+        {
+            "input": "ABC123A",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "ABC123A",
+            "formatted": "ABC123A"
+        },
+        {
+            "input": "ABC12A4",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "ABC12A4",
+            "formatted": "ABC12A4"
+        },
+        {
+            "input": "ABC-123",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "ABC123",
+            "formatted": "ABC123"
+        },
+        {
+            "input": "ÁBC-1234",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "BC1234",
+            "formatted": "BC1234"
+        }
+    ]
+}

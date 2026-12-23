@@ -112,8 +112,9 @@ const cnpj = ['12.', 'ABC', '.345/01', 'DE', '-35'];
                 <article class="capi-tile is-browser">
                     <h3>Teste no navegador</h3>
                     <p>
-                        Validadores e geradores de CPF, CNPJ, chave PIX e IE rodam o próprio código
-                        das bibliotecas, direto na página. Nada do que você digita sai dela.
+                        Validadores e geradores de 13 documentos, de CPF e CNPJ a placa, CNH e
+                        cartão, rodam o próprio código das bibliotecas, direto na página. Nada do
+                        que você digita sai dela.
                     </p>
                     <a class="capi-tile-link" :href="withBase('/ferramentas/')">
                         Abrir as ferramentas

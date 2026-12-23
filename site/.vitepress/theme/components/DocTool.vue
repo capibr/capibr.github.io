@@ -1,0 +1,160 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import CopyButton from './CopyButton.vue';
+import GeneratedList from './GeneratedList.vue';
+import {
+    defaultOptions,
+    DOC_TOOLS,
+    generateDocs,
+    inspectDoc,
+    type DocId,
+    type GenerateOptions,
+} from '../tools/docs';
+
+// One compact card per document: the validator on top (input, examples and the
+// result as the package returns it) and the generator below, with the options
+// the package's generate() takes.
+const props = defineProps<{ doc: DocId }>();
+
+const tool = DOC_TOOLS[props.doc];
+const resultId = `${props.doc}-tool-result`;
+const value = ref(tool.examples[0]);
+const outcome = computed(() => inspectDoc(props.doc, value.value));
+
+const options = ref<GenerateOptions>(defaultOptions(props.doc));
+const count = ref(1);
+const items = ref<string[]>([]);
+const hint = `Clique em "${tool.generateLabel}" para criar valores válidos.`;
+
+const verdict = computed(() => {
+    const word = tool.feminine
+        ? outcome.value.valid
+            ? 'válida'
+            : 'inválida'
+        : outcome.value.valid
+          ? 'válido'
+          : 'inválido';
+    return `${tool.label} ${word}`;
+});
+
+function run(): void {
+    items.value = generateDocs(props.doc, count.value, options.value);
+}
+
+function useGenerated(): void {
+    value.value = generateDocs(props.doc, 1, options.value)[0];
+}
+</script>
+
+<template>
+    <div class="capi-tool is-compact">
+        <label class="capi-field">
+            <span>{{ tool.field }}</span>
+            <input
+                v-model="value"
+                type="text"
+                :inputmode="tool.numeric ? 'numeric' : 'text'"
+                spellcheck="false"
+                autocomplete="off"
+                :autocapitalize="tool.numeric ? 'off' : 'characters'"
+                :placeholder="tool.placeholder"
+                :aria-describedby="resultId"
+            />
+        </label>
+
+        <div class="capi-row">
+            <span class="capi-hint">Exemplos:</span>
+            <button
+                v-for="example in tool.examples"
+                :key="example"
+                type="button"
+                class="capi-chip"
+                @click="value = example"
+            >
+                {{ example }}
+            </button>
+            <button type="button" class="capi-button" @click="useGenerated">
+                {{ tool.feminine ? 'Gerar uma válida' : 'Gerar um válido' }}
+            </button>
+        </div>
+
+        <div
+            :id="resultId"
+            class="capi-result"
+            :class="outcome.valid ? 'is-valid' : 'is-invalid'"
+            aria-live="polite"
+        >
+            <p class="capi-verdict">
+                {{ verdict }}
+                <span v-if="outcome.reasonText" class="capi-reason-text">
+                    {{ outcome.reasonText }}</span
+                >
+            </p>
+            <dl>
+                <dt>reason</dt>
+                <dd>
+                    <code>{{ outcome.reason ?? 'null' }}</code>
+                </dd>
+                <dt>normalized</dt>
+                <dd>
+                    <code>{{ JSON.stringify(outcome.normalized) }}</code>
+                </dd>
+                <dt>format()</dt>
+                <dd>
+                    <code>{{ JSON.stringify(outcome.formatted) }}</code>
+                    <CopyButton
+                        v-if="outcome.valid"
+                        :text="outcome.formatted"
+                        compact
+                        label="Copiar o valor formatado"
+                    />
+                </dd>
+                <dt>meta</dt>
+                <dd>
+                    <code>{{ outcome.meta ? JSON.stringify(outcome.meta) : 'null' }}</code>
+                </dd>
+                <template v-for="fact in outcome.facts" :key="fact.label">
+                    <dt>{{ fact.label }}</dt>
+                    <dd>{{ fact.value }}</dd>
+                </template>
+            </dl>
+        </div>
+
+        <div class="capi-tool-gen">
+            <p class="capi-tool-gen-title">Gerar para teste</p>
+            <div class="capi-row">
+                <label v-if="tool.choice" class="capi-inline">
+                    <span>{{ tool.choice.label }}</span>
+                    <select v-model="options.choice">
+                        <option
+                            v-for="option in tool.choice.options"
+                            :key="option.value"
+                            :value="option.value"
+                        >
+                            {{ option.label }}
+                        </option>
+                    </select>
+                </label>
+                <label v-if="tool.maskLabel" class="capi-check">
+                    <input v-model="options.formatted" type="checkbox" />
+                    <span>{{ tool.maskLabel }}</span>
+                </label>
+                <label class="capi-inline">
+                    <span>Quantidade</span>
+                    <input v-model.number="count" type="number" min="1" max="100" />
+                </label>
+                <button type="button" class="capi-button is-brand" @click="run">
+                    {{ tool.generateLabel }}
+                </button>
+            </div>
+            <p
+                v-if="tool.generateNote"
+                class="capi-tool-gen-note"
+                :class="{ 'is-warning': tool.generateWarning }"
+            >
+                {{ tool.generateNote }}
+            </p>
+            <GeneratedList :items="items" :hint="hint" />
+        </div>
+    </div>
+</template>

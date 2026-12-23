@@ -419,7 +419,7 @@
 
 @media (min-width: 960px) {
     .capi-strip-inner {
-        grid-template-columns: auto 1fr;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
         gap: 40px;
     }
 }
@@ -1025,7 +1025,7 @@
 
 .capi-bars {
     display: grid;
-    gap: 6px;
+    gap: 2px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1033,10 +1033,10 @@
 
 .capi-bar-row {
     display: grid;
-    grid-template-columns: 52px 1fr 48px;
+    grid-template-columns: 76px 1fr 48px;
     align-items: center;
     gap: 12px;
-    padding: 8px 6px;
+    padding: 5px 6px;
     border-radius: 10px;
     color: var(--capi-ink);
     text-decoration: none;

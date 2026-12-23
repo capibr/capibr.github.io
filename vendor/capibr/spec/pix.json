@@ -1,0 +1,411 @@
+{
+    "$schema": "./schema/document.schema.json",
+    "document": "pix",
+    "description": "PIX keys (Banco Central DICT): CPF, CNPJ, e-mail, phone in E.164 and random key (EVP), with the key type in meta.keyType.",
+    "cases": [
+        {
+            "input": "52998224725",
+            "valid": true,
+            "normalized": "52998224725",
+            "formatted": "52998224725",
+            "meta": {
+                "keyType": "cpf"
+            }
+        },
+        {
+            "input": " 52998224725 ",
+            "valid": true,
+            "normalized": "52998224725",
+            "formatted": "52998224725",
+            "meta": {
+                "keyType": "cpf"
+            }
+        },
+        {
+            "input": "\t12345678909\n",
+            "valid": true,
+            "normalized": "12345678909",
+            "formatted": "12345678909",
+            "meta": {
+                "keyType": "cpf"
+            }
+        },
+        {
+            "input": "52998224724",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "52998224724",
+            "formatted": "52998224724"
+        },
+        {
+            "input": "11111111111",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "11111111111",
+            "formatted": "11111111111"
+        },
+        {
+            "input": "529.982.247-25",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "529.982.247-25",
+            "formatted": "529.982.247-25"
+        },
+        {
+            "input": "5299822472",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "5299822472",
+            "formatted": "5299822472"
+        },
+        {
+            "input": "84773274000103",
+            "valid": true,
+            "normalized": "84773274000103",
+            "formatted": "84773274000103",
+            "meta": {
+                "keyType": "cnpj"
+            }
+        },
+        {
+            "input": "00000000000191",
+            "valid": true,
+            "normalized": "00000000000191",
+            "formatted": "00000000000191",
+            "meta": {
+                "keyType": "cnpj"
+            }
+        },
+        {
+            "input": "84773274000104",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "84773274000104",
+            "formatted": "84773274000104"
+        },
+        {
+            "input": "00000000000000",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "00000000000000",
+            "formatted": "00000000000000"
+        },
+        {
+            "input": "84.773.274/0001-03",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "84.773.274/0001-03",
+            "formatted": "84.773.274/0001-03"
+        },
+        {
+            "input": "12ABC34501DE35",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "12ABC34501DE35",
+            "formatted": "12ABC34501DE35"
+        },
+        {
+            "input": "847732740001030",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "847732740001030",
+            "formatted": "847732740001030"
+        },
+        {
+            "input": "pix@bcb.gov.br",
+            "valid": true,
+            "normalized": "pix@bcb.gov.br",
+            "formatted": "pix@bcb.gov.br",
+            "meta": {
+                "keyType": "email"
+            }
+        },
+        {
+            "input": "  pix@bcb.gov.br  ",
+            "valid": true,
+            "normalized": "pix@bcb.gov.br",
+            "formatted": "pix@bcb.gov.br",
+            "meta": {
+                "keyType": "email"
+            }
+        },
+        {
+            "input": "a.b+c@d-e.f.g",
+            "valid": true,
+            "normalized": "a.b+c@d-e.f.g",
+            "formatted": "a.b+c@d-e.f.g",
+            "meta": {
+                "keyType": "email"
+            }
+        },
+        {
+            "input": "joão@exemplo.com.br",
+            "valid": true,
+            "normalized": "joão@exemplo.com.br",
+            "formatted": "joão@exemplo.com.br",
+            "meta": {
+                "keyType": "email"
+            }
+        },
+        {
+            "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.com",
+            "valid": true,
+            "normalized": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.com",
+            "formatted": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.com",
+            "meta": {
+                "keyType": "email"
+            }
+        },
+        {
+            "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.com",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.com",
+            "formatted": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.com"
+        },
+        {
+            "input": "éaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.com",
+            "valid": true,
+            "normalized": "éaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.com",
+            "formatted": "éaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.com",
+            "meta": {
+                "keyType": "email"
+            }
+        },
+        {
+            "input": "ééaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.com",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "ééaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.com",
+            "formatted": "ééaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.com"
+        },
+        {
+            "input": "notanemail@",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "notanemail@",
+            "formatted": "notanemail@"
+        },
+        {
+            "input": "@bcb.gov.br",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "@bcb.gov.br",
+            "formatted": "@bcb.gov.br"
+        },
+        {
+            "input": "pix@bcb",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "pix@bcb",
+            "formatted": "pix@bcb"
+        },
+        {
+            "input": "pix@bcb.",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "pix@bcb.",
+            "formatted": "pix@bcb."
+        },
+        {
+            "input": "a@b@c.d",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "a@b@c.d",
+            "formatted": "a@b@c.d"
+        },
+        {
+            "input": "pix @bcb.gov.br",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "pix @bcb.gov.br",
+            "formatted": "pix @bcb.gov.br"
+        },
+        {
+            "input": "pix@bcb.gov.br\f",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "pix@bcb.gov.br\f",
+            "formatted": "pix@bcb.gov.br\f"
+        },
+        {
+            "input": "+5511987654321",
+            "valid": true,
+            "normalized": "+5511987654321",
+            "formatted": "+5511987654321",
+            "meta": {
+                "keyType": "phone"
+            }
+        },
+        {
+            "input": "+5510998765432",
+            "valid": true,
+            "normalized": "+5510998765432",
+            "formatted": "+5510998765432",
+            "meta": {
+                "keyType": "phone"
+            }
+        },
+        {
+            "input": "+12025550123",
+            "valid": true,
+            "normalized": "+12025550123",
+            "formatted": "+12025550123",
+            "meta": {
+                "keyType": "phone"
+            }
+        },
+        {
+            "input": "+551",
+            "valid": true,
+            "normalized": "+551",
+            "formatted": "+551",
+            "meta": {
+                "keyType": "phone"
+            }
+        },
+        {
+            "input": "+111111111111111",
+            "valid": true,
+            "normalized": "+111111111111111",
+            "formatted": "+111111111111111",
+            "meta": {
+                "keyType": "phone"
+            }
+        },
+        {
+            "input": "+55",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "+55",
+            "formatted": "+55"
+        },
+        {
+            "input": "+1111111111111111",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "+1111111111111111",
+            "formatted": "+1111111111111111"
+        },
+        {
+            "input": "+0511987654321",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "+0511987654321",
+            "formatted": "+0511987654321"
+        },
+        {
+            "input": "++5511987654321",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "++5511987654321",
+            "formatted": "++5511987654321"
+        },
+        {
+            "input": "+55 11 98765-4321",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "+55 11 98765-4321",
+            "formatted": "+55 11 98765-4321"
+        },
+        {
+            "input": "5511987654321",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "5511987654321",
+            "formatted": "5511987654321"
+        },
+        {
+            "input": "550e8400-e29b-41d4-a716-446655440000",
+            "valid": true,
+            "normalized": "550e8400-e29b-41d4-a716-446655440000",
+            "formatted": "550e8400-e29b-41d4-a716-446655440000",
+            "meta": {
+                "keyType": "evp"
+            }
+        },
+        {
+            "input": "123e4567-e89b-12d3-a456-426655440000",
+            "valid": true,
+            "normalized": "123e4567-e89b-12d3-a456-426655440000",
+            "formatted": "123e4567-e89b-12d3-a456-426655440000",
+            "meta": {
+                "keyType": "evp"
+            }
+        },
+        {
+            "input": "F81D4FAE-7DEC-11D0-A765-00A0C91E6BF6",
+            "valid": true,
+            "normalized": "F81D4FAE-7DEC-11D0-A765-00A0C91E6BF6",
+            "formatted": "F81D4FAE-7DEC-11D0-A765-00A0C91E6BF6",
+            "meta": {
+                "keyType": "evp"
+            }
+        },
+        {
+            "input": "550e8400-e29b-41d4-a716-44665544000g",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "550e8400-e29b-41d4-a716-44665544000g",
+            "formatted": "550e8400-e29b-41d4-a716-44665544000g"
+        },
+        {
+            "input": "550e8400e29b41d4a716446655440000",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "550e8400e29b41d4a716446655440000",
+            "formatted": "550e8400e29b41d4a716446655440000"
+        },
+        {
+            "input": "not-a-uuid-value",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "not-a-uuid-value",
+            "formatted": "not-a-uuid-value"
+        },
+        {
+            "input": "abc",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "abc",
+            "formatted": "abc"
+        },
+        {
+            "input": "",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "   ",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "999.999.999-99",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "999.999.999-99",
+            "formatted": "999.999.999-99"
+        },
+        {
+            "input": " 52998224725",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": " 52998224725",
+            "formatted": " 52998224725"
+        },
+        {
+            "input": "\u000052998224725\u000b",
+            "valid": true,
+            "normalized": "52998224725",
+            "formatted": "52998224725",
+            "meta": {
+                "keyType": "cpf"
+            }
+        }
+    ]
+}

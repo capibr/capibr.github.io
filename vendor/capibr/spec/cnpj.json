@@ -1,0 +1,447 @@
+{
+    "$schema": "./schema/document.schema.json",
+    "document": "cnpj",
+    "description": "CNPJ, the company taxpayer number (14 characters): numeric, or alphanumeric from July 2026 (letters A-Z in the first 12 positions, check digits from the ASCII value minus 48).",
+    "cases": [
+        {
+            "input": "84.773.274/0001-03",
+            "valid": true,
+            "normalized": "84773274000103",
+            "formatted": "84.773.274/0001-03",
+            "meta": {
+                "isMatriz": true,
+                "isAlphanumeric": false
+            }
+        },
+        {
+            "input": "84773274000103",
+            "valid": true,
+            "normalized": "84773274000103",
+            "formatted": "84.773.274/0001-03",
+            "meta": {
+                "isMatriz": true,
+                "isAlphanumeric": false
+            }
+        },
+        {
+            "input": "  84 773.274//0001-03 \n\t",
+            "valid": true,
+            "normalized": "84773274000103",
+            "formatted": "84.773.274/0001-03",
+            "meta": {
+                "isMatriz": true,
+                "isAlphanumeric": false
+            }
+        },
+        {
+            "input": "31.605.328/0001-65",
+            "valid": true,
+            "normalized": "31605328000165",
+            "formatted": "31.605.328/0001-65",
+            "meta": {
+                "isMatriz": true,
+                "isAlphanumeric": false
+            }
+        },
+        {
+            "input": "52838678000141",
+            "valid": true,
+            "normalized": "52838678000141",
+            "formatted": "52.838.678/0001-41",
+            "meta": {
+                "isMatriz": true,
+                "isAlphanumeric": false
+            }
+        },
+        {
+            "input": "40.670.922/0001-20",
+            "valid": true,
+            "normalized": "40670922000120",
+            "formatted": "40.670.922/0001-20",
+            "meta": {
+                "isMatriz": true,
+                "isAlphanumeric": false
+            }
+        },
+        {
+            "input": "10000765432131",
+            "valid": true,
+            "normalized": "10000765432131",
+            "formatted": "10.000.765/4321-31",
+            "meta": {
+                "isMatriz": false,
+                "isAlphanumeric": false
+            }
+        },
+        {
+            "input": "10003827160576",
+            "valid": true,
+            "normalized": "10003827160576",
+            "formatted": "10.003.827/1605-76",
+            "meta": {
+                "isMatriz": false,
+                "isAlphanumeric": false
+            }
+        },
+        {
+            "input": "00000000001406",
+            "valid": true,
+            "normalized": "00000000001406",
+            "formatted": "00.000.000/0014-06",
+            "meta": {
+                "isMatriz": false,
+                "isAlphanumeric": false
+            }
+        },
+        {
+            "input": "00000000000604",
+            "valid": true,
+            "normalized": "00000000000604",
+            "formatted": "00.000.000/0006-04",
+            "meta": {
+                "isMatriz": false,
+                "isAlphanumeric": false
+            }
+        },
+        {
+            "input": "00000000001910",
+            "valid": true,
+            "normalized": "00000000001910",
+            "formatted": "00.000.000/0019-10",
+            "meta": {
+                "isMatriz": false,
+                "isAlphanumeric": false
+            }
+        },
+        {
+            "input": "00000000001830",
+            "valid": true,
+            "normalized": "00000000001830",
+            "formatted": "00.000.000/0018-30",
+            "meta": {
+                "isMatriz": false,
+                "isAlphanumeric": false
+            }
+        },
+        {
+            "input": "00000000000191",
+            "valid": true,
+            "normalized": "00000000000191",
+            "formatted": "00.000.000/0001-91",
+            "meta": {
+                "isMatriz": true,
+                "isAlphanumeric": false
+            }
+        },
+        {
+            "input": "00000000000949",
+            "valid": true,
+            "normalized": "00000000000949",
+            "formatted": "00.000.000/0009-49",
+            "meta": {
+                "isMatriz": false,
+                "isAlphanumeric": false
+            }
+        },
+        {
+            "input": "12.ABC.345/01DE-35",
+            "valid": true,
+            "normalized": "12ABC34501DE35",
+            "formatted": "12.ABC.345/01DE-35",
+            "meta": {
+                "isMatriz": false,
+                "isAlphanumeric": true
+            }
+        },
+        {
+            "input": "12ABC34501DE35",
+            "valid": true,
+            "normalized": "12ABC34501DE35",
+            "formatted": "12.ABC.345/01DE-35",
+            "meta": {
+                "isMatriz": false,
+                "isAlphanumeric": true
+            }
+        },
+        {
+            "input": "12.abc.345/01de-35",
+            "valid": true,
+            "normalized": "12ABC34501DE35",
+            "formatted": "12.ABC.345/01DE-35",
+            "meta": {
+                "isMatriz": false,
+                "isAlphanumeric": true
+            }
+        },
+        {
+            "input": "A0000000000032",
+            "valid": true,
+            "normalized": "A0000000000032",
+            "formatted": "A0.000.000/0000-32",
+            "meta": {
+                "isMatriz": false,
+                "isAlphanumeric": true
+            }
+        },
+        {
+            "input": "a0.000.000/0000-32",
+            "valid": true,
+            "normalized": "A0000000000032",
+            "formatted": "A0.000.000/0000-32",
+            "meta": {
+                "isMatriz": false,
+                "isAlphanumeric": true
+            }
+        },
+        {
+            "input": "Z0000000000001",
+            "valid": true,
+            "normalized": "Z0000000000001",
+            "formatted": "Z0.000.000/0000-01",
+            "meta": {
+                "isMatriz": false,
+                "isAlphanumeric": true
+            }
+        },
+        {
+            "input": "AB.CDE.FGH/IJKL-80",
+            "valid": true,
+            "normalized": "ABCDEFGHIJKL80",
+            "formatted": "AB.CDE.FGH/IJKL-80",
+            "meta": {
+                "isMatriz": false,
+                "isAlphanumeric": true
+            }
+        },
+        {
+            "input": "AB12CD34EF5602",
+            "valid": true,
+            "normalized": "AB12CD34EF5602",
+            "formatted": "AB.12C.D34/EF56-02",
+            "meta": {
+                "isMatriz": false,
+                "isAlphanumeric": true
+            }
+        },
+        {
+            "input": "ZZZZZZZZZZZZ62",
+            "valid": true,
+            "normalized": "ZZZZZZZZZZZZ62",
+            "formatted": "ZZ.ZZZ.ZZZ/ZZZZ-62",
+            "meta": {
+                "isMatriz": false,
+                "isAlphanumeric": true
+            }
+        },
+        {
+            "input": "00000000000000",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "00000000000000",
+            "formatted": "00.000.000/0000-00"
+        },
+        {
+            "input": "11.111.111/1111-11",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "11111111111111",
+            "formatted": "11.111.111/1111-11"
+        },
+        {
+            "input": "22222222222222",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "22222222222222",
+            "formatted": "22.222.222/2222-22"
+        },
+        {
+            "input": "99999999999999",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "99999999999999",
+            "formatted": "99.999.999/9999-99"
+        },
+        {
+            "input": "84.773.274/0001-04",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "84773274000104",
+            "formatted": "84.773.274/0001-04"
+        },
+        {
+            "input": "84773274000102",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "84773274000102",
+            "formatted": "84.773.274/0001-02"
+        },
+        {
+            "input": "84773274000113",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "84773274000113",
+            "formatted": "84.773.274/0001-13"
+        },
+        {
+            "input": "46.543.423/0001-22",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "46543423000122",
+            "formatted": "46.543.423/0001-22"
+        },
+        {
+            "input": "09387424300012",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "09387424300012",
+            "formatted": "09.387.424/3000-12"
+        },
+        {
+            "input": "A0000000000033",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "A0000000000033",
+            "formatted": "A0.000.000/0000-33"
+        },
+        {
+            "input": "12.ABC.345/01DE-53",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "12ABC34501DE53",
+            "formatted": "12.ABC.345/01DE-53"
+        },
+        {
+            "input": "11111111111112",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "11111111111112",
+            "formatted": "11.111.111/1111-12"
+        },
+        {
+            "input": "A00000000000AA",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "A00000000000AA",
+            "formatted": "A00000000000AA"
+        },
+        {
+            "input": "0000000000000A",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "0000000000000A",
+            "formatted": "0000000000000A"
+        },
+        {
+            "input": "000000000000A0",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "000000000000A0",
+            "formatted": "000000000000A0"
+        },
+        {
+            "input": "A@000000000032",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "A@000000000032",
+            "formatted": "A@000000000032"
+        },
+        {
+            "input": "AA00#000000032",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "AA00#000000032",
+            "formatted": "AA00#000000032"
+        },
+        {
+            "input": "84773274000_03",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "84773274000_03",
+            "formatted": "84773274000_03"
+        },
+        {
+            "input": "84,773,274/0001-03",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "84,773,274000103",
+            "formatted": "84,773,274000103"
+        },
+        {
+            "input": "8477327400010_",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "8477327400010_",
+            "formatted": "8477327400010_"
+        },
+        {
+            "input": "847732740001é",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "847732740001é",
+            "formatted": "847732740001é"
+        },
+        {
+            "input": "847732740001",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "847732740001",
+            "formatted": "847732740001"
+        },
+        {
+            "input": "847732740001030",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "847732740001030",
+            "formatted": "847732740001030"
+        },
+        {
+            "input": "9999999999999",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "9999999999999",
+            "formatted": "9999999999999"
+        },
+        {
+            "input": "A@0000000000032",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "A@0000000000032",
+            "formatted": "A@0000000000032"
+        },
+        {
+            "input": "",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "   ",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "./-",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "é1111111111111",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "é1111111111111",
+            "formatted": "é1111111111111"
+        },
+        {
+            "input": "8477327400010é",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "8477327400010é",
+            "formatted": "8477327400010é"
+        }
+    ]
+}

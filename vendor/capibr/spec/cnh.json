@@ -1,0 +1,357 @@
+{
+    "$schema": "./schema/document.schema.json",
+    "document": "cnh",
+    "description": "CNH registration number: 9 base digits and 2 check digits (modulo 11, with the DV2 adjustment when DV1 overflows). No mask.",
+    "cases": [
+        {
+            "input": "22522791508",
+            "valid": true,
+            "normalized": "22522791508",
+            "formatted": "22522791508",
+            "meta": null
+        },
+        {
+            "input": "12345678900",
+            "valid": true,
+            "normalized": "12345678900",
+            "formatted": "12345678900",
+            "meta": null
+        },
+        {
+            "input": "  225227915-08 ",
+            "valid": true,
+            "normalized": "22522791508",
+            "formatted": "22522791508",
+            "meta": null
+        },
+        {
+            "input": "225.227.915-08",
+            "valid": true,
+            "normalized": "22522791508",
+            "formatted": "22522791508",
+            "meta": null
+        },
+        {
+            "input": "CNH 225227915/08",
+            "valid": true,
+            "normalized": "22522791508",
+            "formatted": "22522791508",
+            "meta": null
+        },
+        {
+            "input": "22522791508é",
+            "valid": true,
+            "normalized": "22522791508",
+            "formatted": "22522791508",
+            "meta": null
+        },
+        {
+            "input": "٢22522791508",
+            "valid": true,
+            "normalized": "22522791508",
+            "formatted": "22522791508",
+            "meta": null
+        },
+        {
+            "input": "10005500000",
+            "valid": true,
+            "normalized": "10005500000",
+            "formatted": "10005500000",
+            "meta": null
+        },
+        {
+            "input": "10000003600",
+            "valid": true,
+            "normalized": "10000003600",
+            "formatted": "10000003600",
+            "meta": null
+        },
+        {
+            "input": "10000001550",
+            "valid": true,
+            "normalized": "10000001550",
+            "formatted": "10000001550",
+            "meta": null
+        },
+        {
+            "input": "00000000994",
+            "valid": true,
+            "normalized": "00000000994",
+            "formatted": "00000000994",
+            "meta": null
+        },
+        {
+            "input": "90000000049",
+            "valid": true,
+            "normalized": "90000000049",
+            "formatted": "90000000049",
+            "meta": null
+        },
+        {
+            "input": "00000001460",
+            "valid": true,
+            "normalized": "00000001460",
+            "formatted": "00000001460",
+            "meta": null
+        },
+        {
+            "input": "10000000091",
+            "valid": true,
+            "normalized": "10000000091",
+            "formatted": "10000000091",
+            "meta": null
+        },
+        {
+            "input": "92000000092",
+            "valid": true,
+            "normalized": "92000000092",
+            "formatted": "92000000092",
+            "meta": null
+        },
+        {
+            "input": "30000000053",
+            "valid": true,
+            "normalized": "30000000053",
+            "formatted": "30000000053",
+            "meta": null
+        },
+        {
+            "input": "00000001244",
+            "valid": true,
+            "normalized": "00000001244",
+            "formatted": "00000001244",
+            "meta": null
+        },
+        {
+            "input": "50000000015",
+            "valid": true,
+            "normalized": "50000000015",
+            "formatted": "50000000015",
+            "meta": null
+        },
+        {
+            "input": "00000000886",
+            "valid": true,
+            "normalized": "00000000886",
+            "formatted": "00000000886",
+            "meta": null
+        },
+        {
+            "input": "00000000227",
+            "valid": true,
+            "normalized": "00000000227",
+            "formatted": "00000000227",
+            "meta": null
+        },
+        {
+            "input": "00000001028",
+            "valid": true,
+            "normalized": "00000001028",
+            "formatted": "00000001028",
+            "meta": null
+        },
+        {
+            "input": "00000000660",
+            "valid": true,
+            "normalized": "00000000660",
+            "formatted": "00000000660",
+            "meta": null
+        },
+        {
+            "input": "00000017409",
+            "valid": true,
+            "normalized": "00000017409",
+            "formatted": "00000017409",
+            "meta": null
+        },
+        {
+            "input": "00000018200",
+            "valid": true,
+            "normalized": "00000018200",
+            "formatted": "00000018200",
+            "meta": null
+        },
+        {
+            "input": "73000000000",
+            "valid": true,
+            "normalized": "73000000000",
+            "formatted": "73000000000",
+            "meta": null
+        },
+        {
+            "input": "00000001801",
+            "valid": true,
+            "normalized": "00000001801",
+            "formatted": "00000001801",
+            "meta": null
+        },
+        {
+            "input": "00000002602",
+            "valid": true,
+            "normalized": "00000002602",
+            "formatted": "00000002602",
+            "meta": null
+        },
+        {
+            "input": "00000003403",
+            "valid": true,
+            "normalized": "00000003403",
+            "formatted": "00000003403",
+            "meta": null
+        },
+        {
+            "input": "00000004204",
+            "valid": true,
+            "normalized": "00000004204",
+            "formatted": "00000004204",
+            "meta": null
+        },
+        {
+            "input": "32000000005",
+            "valid": true,
+            "normalized": "32000000005",
+            "formatted": "32000000005",
+            "meta": null
+        },
+        {
+            "input": "12100000006",
+            "valid": true,
+            "normalized": "12100000006",
+            "formatted": "12100000006",
+            "meta": null
+        },
+        {
+            "input": "94100000007",
+            "valid": true,
+            "normalized": "94100000007",
+            "formatted": "94100000007",
+            "meta": null
+        },
+        {
+            "input": "58000000008",
+            "valid": true,
+            "normalized": "58000000008",
+            "formatted": "58000000008",
+            "meta": null
+        },
+        {
+            "input": "22522791509",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "22522791509",
+            "formatted": "22522791509"
+        },
+        {
+            "input": "92079525000",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "92079525000",
+            "formatted": "92079525000"
+        },
+        {
+            "input": "22522791518",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "22522791518",
+            "formatted": "22522791518"
+        },
+        {
+            "input": "22522791500",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "22522791500",
+            "formatted": "22522791500"
+        },
+        {
+            "input": "10005500009",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "10005500009",
+            "formatted": "10005500009"
+        },
+        {
+            "input": "00000017400",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "00000017400",
+            "formatted": "00000017400"
+        },
+        {
+            "input": "2252279150",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "2252279150",
+            "formatted": "2252279150"
+        },
+        {
+            "input": "225227915080",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "225227915080",
+            "formatted": "225227915080"
+        },
+        {
+            "input": "",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "CNH",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "2252279150é",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "2252279150",
+            "formatted": "2252279150"
+        },
+        {
+            "input": "00000000000",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "00000000000",
+            "formatted": "00000000000"
+        },
+        {
+            "input": "11111111111",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "11111111111",
+            "formatted": "11111111111"
+        },
+        {
+            "input": "99999999999",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "99999999999",
+            "formatted": "99999999999"
+        },
+        {
+            "input": "999.999.999-99",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "99999999999",
+            "formatted": "99999999999"
+        },
+        {
+            "input": "1111111111",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "1111111111",
+            "formatted": "1111111111"
+        },
+        {
+            "input": "111111111111",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "111111111111",
+            "formatted": "111111111111"
+        }
+    ]
+}

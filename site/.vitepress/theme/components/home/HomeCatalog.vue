@@ -41,8 +41,8 @@ import { libraries, statusLabel, upcoming } from '../../data/catalog';
                         </span>
                         <span class="capi-status is-published">{{ statusLabel.published }}</span>
                         <span class="capi-lib-summary">
-                            13 documentos num pacote só, já no npm e no Packagist. Vai ser dividida
-                            nos pacotes Capibr.
+                            13 documentos num pacote só, já no npm e no Packagist. Foi dividida nos
+                            pacotes Capibr acima.
                         </span>
                     </a>
                 </li>
@@ -51,7 +51,7 @@ import { libraries, statusLabel, upcoming } from '../../data/catalog';
                         <span class="capi-lib-name">Mais {{ upcoming.length }} a caminho</span>
                         <span class="capi-status is-soon">{{ statusLabel.soon }}</span>
                         <span class="capi-lib-summary">
-                            Boleto, CEP, CNH, placa, NF-e, feriados e outros. Veja o roteiro
+                            Boleto, bancos, chave de NF-e, NCM, feriados e outros. Veja o roteiro
                             completo no catálogo.
                         </span>
                     </a>

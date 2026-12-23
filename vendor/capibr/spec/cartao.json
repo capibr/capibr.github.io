@@ -1,0 +1,270 @@
+{
+    "$schema": "./schema/document.schema.json",
+    "document": "cartao",
+    "description": "Payment card number (PAN): 8 to 19 digits that pass Luhn (ISO/IEC 7812), one repeated digit rejected, the brand inferred from the BIN in meta.brand (best-effort).",
+    "cases": [
+        {
+            "input": "4111111111111111",
+            "valid": true,
+            "normalized": "4111111111111111",
+            "formatted": "4111 1111 1111 1111",
+            "meta": {
+                "brand": "visa"
+            }
+        },
+        {
+            "input": "4111 1111 1111 1111",
+            "valid": true,
+            "normalized": "4111111111111111",
+            "formatted": "4111 1111 1111 1111",
+            "meta": {
+                "brand": "visa"
+            }
+        },
+        {
+            "input": "4111-1111-1111-1111",
+            "valid": true,
+            "normalized": "4111111111111111",
+            "formatted": "4111 1111 1111 1111",
+            "meta": {
+                "brand": "visa"
+            }
+        },
+        {
+            "input": " 4111.1111.1111.1111\n",
+            "valid": true,
+            "normalized": "4111111111111111",
+            "formatted": "4111 1111 1111 1111",
+            "meta": {
+                "brand": "visa"
+            }
+        },
+        {
+            "input": "5555555555554444",
+            "valid": true,
+            "normalized": "5555555555554444",
+            "formatted": "5555 5555 5555 4444",
+            "meta": {
+                "brand": "mastercard"
+            }
+        },
+        {
+            "input": "2223003122003222",
+            "valid": true,
+            "normalized": "2223003122003222",
+            "formatted": "2223 0031 2200 3222",
+            "meta": {
+                "brand": "mastercard"
+            }
+        },
+        {
+            "input": "378282246310005",
+            "valid": true,
+            "normalized": "378282246310005",
+            "formatted": "3782 822463 10005",
+            "meta": {
+                "brand": "amex"
+            }
+        },
+        {
+            "input": "3782 822463 10005",
+            "valid": true,
+            "normalized": "378282246310005",
+            "formatted": "3782 822463 10005",
+            "meta": {
+                "brand": "amex"
+            }
+        },
+        {
+            "input": "6362970000457013",
+            "valid": true,
+            "normalized": "6362970000457013",
+            "formatted": "6362 9700 0045 7013",
+            "meta": {
+                "brand": "elo"
+            }
+        },
+        {
+            "input": "6062825624254001",
+            "valid": true,
+            "normalized": "6062825624254001",
+            "formatted": "6062 8256 2425 4001",
+            "meta": {
+                "brand": "hipercard"
+            }
+        },
+        {
+            "input": "5090000000000000",
+            "valid": true,
+            "normalized": "5090000000000000",
+            "formatted": "5090 0000 0000 0000",
+            "meta": {
+                "brand": "elo"
+            }
+        },
+        {
+            "input": "6500500000000001",
+            "valid": true,
+            "normalized": "6500500000000001",
+            "formatted": "6500 5000 0000 0001",
+            "meta": {
+                "brand": "elo"
+            }
+        },
+        {
+            "input": "3841400000000009",
+            "valid": true,
+            "normalized": "3841400000000009",
+            "formatted": "3841 4000 0000 0009",
+            "meta": {
+                "brand": "hipercard"
+            }
+        },
+        {
+            "input": "30569309025904",
+            "valid": true,
+            "normalized": "30569309025904",
+            "formatted": "3056 930902 5904",
+            "meta": {}
+        },
+        {
+            "input": "6011111111111117",
+            "valid": true,
+            "normalized": "6011111111111117",
+            "formatted": "6011 1111 1111 1117",
+            "meta": {}
+        },
+        {
+            "input": "79927398713",
+            "valid": true,
+            "normalized": "79927398713",
+            "formatted": "79927398713",
+            "meta": {}
+        },
+        {
+            "input": "12345674",
+            "valid": true,
+            "normalized": "12345674",
+            "formatted": "12345674",
+            "meta": {}
+        },
+        {
+            "input": "4111111111111111110",
+            "valid": true,
+            "normalized": "4111111111111111110",
+            "formatted": "4111 1111 1111 1111 110",
+            "meta": {
+                "brand": "visa"
+            }
+        },
+        {
+            "input": "4401178000000001",
+            "valid": true,
+            "normalized": "4401178000000001",
+            "formatted": "4401 1780 0000 0001",
+            "meta": {
+                "brand": "visa"
+            }
+        },
+        {
+            "input": "Cartão 4111 1111 1111 1111",
+            "valid": true,
+            "normalized": "4111111111111111",
+            "formatted": "4111 1111 1111 1111",
+            "meta": {
+                "brand": "visa"
+            }
+        },
+        {
+            "input": "",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": ""
+        },
+        {
+            "input": "1234567",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "1234567",
+            "formatted": "1234567"
+        },
+        {
+            "input": "12345678901234567890",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "12345678901234567890",
+            "formatted": "12345678901234567890"
+        },
+        {
+            "input": "0000000",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "0000000",
+            "formatted": "0000000"
+        },
+        {
+            "input": "4111111111111112",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "4111111111111112",
+            "formatted": "4111 1111 1111 1112"
+        },
+        {
+            "input": "4111111111111111111",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "4111111111111111111",
+            "formatted": "4111 1111 1111 1111 111"
+        },
+        {
+            "input": "123456740",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "123456740",
+            "formatted": "123456740"
+        },
+        {
+            "input": "0000000000000000",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "0000000000000000",
+            "formatted": "0000 0000 0000 0000"
+        },
+        {
+            "input": "00000000",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "00000000",
+            "formatted": "00000000"
+        },
+        {
+            "input": "9999999999999999999",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "9999999999999999999",
+            "formatted": "9999 9999 9999 9999 999"
+        },
+        {
+            "input": "1111 1111 1111 1111",
+            "valid": false,
+            "reason": "known_invalid",
+            "normalized": "1111111111111111",
+            "formatted": "1111 1111 1111 1111"
+        },
+        {
+            "input": "4111 1111 1111 111X",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "411111111111111",
+            "formatted": "4111 1111 1111 111"
+        },
+        {
+            "input": "378282246310006",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "378282246310006",
+            "formatted": "3782 822463 10006"
+        }
+    ]
+}
