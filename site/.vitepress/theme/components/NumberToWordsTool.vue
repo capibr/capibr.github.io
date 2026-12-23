@@ -89,10 +89,15 @@ function pick(next: SpellMode): void {
         <div
             id="number-to-words-tool-result"
             class="capi-result"
-            :class="outcome.ok ? 'is-info' : 'is-invalid'"
+            :class="outcome.ok || !value.trim() ? 'is-info' : 'is-invalid'"
             aria-live="polite"
         >
-            <template v-if="outcome.ok">
+            <!-- Campo vazio não é erro: só pede um valor. -->
+            <p v-if="!value.trim()" class="capi-verdict">
+                Digite um valor
+                <span class="capi-reason-text">O texto por extenso aparece aqui.</span>
+            </p>
+            <template v-else-if="outcome.ok">
                 <p class="capi-big">
                     {{ outcome.text }}
                     <CopyButton :text="outcome.text" compact label="Copiar o texto" />

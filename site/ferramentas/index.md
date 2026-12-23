@@ -1,5 +1,5 @@
 ---
-description: Valide e gere CPF, CNPJ (com o alfanumérico), chave PIX, Pix copia e cola, boleto, agência e conta, chave de NF-e, Inscrição Estadual, CNH, RENAVAM, placa, título de eleitor, RG, certidão, PIS, CNS, cartão de teste, CEP e telefone online, consulte bancos, NCM, CFOP, municípios do IBGE, DDD e feriados, conte dias úteis, escreva valores por extenso e gere pessoas, empresas e veículos falsos para teste, no navegador, com o código das bibliotecas Capibr. Nada do que você digita sai da página.
+description: Valide e gere CPF, CNPJ (com o alfanumérico), chave Pix, Pix copia e cola, boleto, agência e conta, chave de NF-e, Inscrição Estadual, CNH, RENAVAM, placa, título de eleitor, RG, certidão, PIS, CNS, cartão de teste, CEP e telefone online, consulte bancos, NCM, CFOP, municípios do IBGE, DDD e feriados, conte dias úteis, escreva valores por extenso e gere pessoas, empresas e veículos falsos para teste, no navegador, com o código das bibliotecas Capibr. Nada do que você digita sai da página.
 outline: [2, 3]
 ---
 
@@ -25,7 +25,7 @@ exatamente o que o pacote devolveria. **Nada do que você digita sai da página.
 
 | Grupo               | Ferramentas                                                                                                                                                                        |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cadastro e empresas | [CPF](#validador-de-cpf), [CNPJ](#validador-de-cnpj), [chave PIX](#validador-de-chave-pix) e [IE](#validador-de-ie)                                                                |
+| Cadastro e empresas | [CPF](#validador-de-cpf), [CNPJ](#validador-de-cnpj), [chave Pix](#validador-de-chave-pix) e [IE](#validador-de-ie)                                                                |
 | Documentos pessoais | [Título de eleitor](#titulo-eleitor), [certidão](#certidao) e [RG](#rg)                                                                                                            |
 | Veículos            | [CNH](#cnh), [RENAVAM](#renavam) e [placa](#license-plate)                                                                                                                         |
 | Saúde e trabalho    | [PIS](#pis) e [CNS](#cns)                                                                                                                                                          |
@@ -34,6 +34,12 @@ exatamente o que o pacote devolveria. **Nada do que você digita sai da página.
 | Endereço e telefone | [CEP](#cep), [telefone](#phone), [DDD](#ddd) e [estados e municípios](#ibge)                                                                                                       |
 | Datas               | [Feriados](#holidays) e [dias úteis](#business-days)                                                                                                                               |
 | Utilidades          | [Por extenso](#number-to-words) e [gerador de dados de teste](#fake-data)                                                                                                          |
+
+::: warning Só para testes
+Os números, as placas, as chaves, os boletos, as contas, os códigos e os registros gerados nesta
+página são aleatórios e válidos, então podem coincidir com os de uma pessoa, empresa ou veículo real.
+Use-os em testes e dados de exemplo, nunca para se passar por alguém.
+:::
 
 ## Validador de CPF
 
@@ -90,6 +96,8 @@ ou sem máscara e em qualquer caixa. O resultado diz também se é a matriz e se
     <CnpjValidator />
 </ClientOnly>
 
+O mesmo resultado em código:
+
 ::: code-group
 
 ```ts [TypeScript]
@@ -127,15 +135,17 @@ uma letra nas 12 primeiras posições), até 100 de uma vez.
     <CnpjGenerator />
 </ClientOnly>
 
-## Validador de chave PIX
+## Validador de chave Pix
 
-Digite ou cole uma chave PIX: CPF ou CNPJ só com dígitos, e-mail, telefone com `+` ou chave
+Digite ou cole uma chave Pix: CPF ou CNPJ só com dígitos, e-mail, telefone com `+` ou chave
 aleatória. O resultado mostra o tipo detectado (`meta.keyType`). A ferramenta confere a forma da
 chave, não se ela está cadastrada no DICT.
 
 <ClientOnly>
     <PixValidator />
 </ClientOnly>
+
+O mesmo resultado em código:
 
 ::: code-group
 
@@ -174,30 +184,32 @@ Escolha o estado e digite a Inscrição Estadual, com ou sem máscara. Cada esta
     <IeValidator />
 </ClientOnly>
 
+O mesmo resultado em código:
+
 ::: code-group
 
 ```ts [TypeScript]
 import { validate } from '@capibr/ie';
 
-validate('0013000001-9', 'MT');
+validate('343.173.196.450', 'SP');
 ```
 
 ```php [PHP]
 use Capibr\Ie\Ie;
 
-Ie::validateValue('0013000001-9', 'MT');
+Ie::validateValue('343.173.196.450', 'SP');
 ```
 
 ```python [Python]
 from capibr import ie
 
-ie.validate("0013000001-9", "MT")
+ie.validate("343.173.196.450", "SP")
 ```
 
 ```java [Java]
 import io.github.capibr.ie.Ie;
 
-Ie.validate("0013000001-9", "MT");
+Ie.validate("343.173.196.450", "SP");
 ```
 
 :::
@@ -343,6 +355,8 @@ divulgar.
     <PixCodeBuilder />
 </ClientOnly>
 
+O mesmo resultado em código:
+
 ::: code-group
 
 ```ts [TypeScript]
@@ -391,6 +405,8 @@ conta existe. Documentação: [bank-account](/bibliotecas/bank-account).
     <BankAccountTool />
 </ClientOnly>
 
+O mesmo resultado em código:
+
 ::: code-group
 
 ```ts [TypeScript]
@@ -430,6 +446,8 @@ Banco Central de 24/12/2026. A lista só é baixada quando o cartão aparece. Do
 <ClientOnly>
     <BanksTool />
 </ClientOnly>
+
+O mesmo resultado em código:
 
 ::: code-group
 
@@ -484,6 +502,8 @@ desde 01/04/2022. A tabela é a vigente em 24/12/2026 (Resolução Gecex nº 948
     <NcmTool />
 </ClientOnly>
 
+O mesmo resultado em código:
+
 ::: code-group
 
 ```ts [TypeScript]
@@ -526,6 +546,8 @@ versão 2.10, e só é baixada quando o cartão aparece. Documentação: [cfop](
 <ClientOnly>
     <CfopTool />
 </ClientOnly>
+
+O mesmo resultado em código:
 
 ::: code-group
 
@@ -602,6 +624,8 @@ fora da regra, e o pacote os aceita como estão. A tabela é a DTB 2025 do IBGE 
     <IbgeTool />
 </ClientOnly>
 
+O mesmo resultado em código:
+
 ::: code-group
 
 ```ts [TypeScript]
@@ -639,8 +663,8 @@ Ibge.isValidMunicipalityCode("5103403");
 ### Feriados {#holidays}
 
 Os feriados nacionais de um ano, de 1950 a 9999, e os do estado escolhido, com os pontos
-facultativos federais (Carnaval e Corpus Christi) se você quiser. Passe o mouse sobre o nome para
-ver a base legal. Abaixo, confira uma data. Feriados municipais não entram. Documentação:
+facultativos federais (Carnaval e Corpus Christi) se você quiser. A base legal aparece abaixo de cada
+nome. Abaixo da lista, confira uma data. Feriados municipais não entram. Documentação:
 [holidays](/bibliotecas/holidays).
 
 <ClientOnly>
@@ -676,15 +700,11 @@ UF escolhida. Com uma semente (e a data de referência), as mesmas opções dão
 registro, igual ao do pacote nas quatro linguagens. Copie o registro como JSON para usar num
 teste. Documentação: [fake-data](/bibliotecas/fake-data).
 
-::: danger Dados falsos
-Tudo o que sai daqui é inventado e serve só para testes. Os números podem coincidir com os de uma
-pessoa, empresa ou veículo real: não use estes dados em cadastros de verdade nem para se passar
-por ninguém. O cartão de teste não paga nada.
-:::
-
 <ClientOnly>
     <FakeDataTool />
 </ClientOnly>
+
+O mesmo resultado em código:
 
 ::: code-group
 
@@ -714,10 +734,4 @@ FakeData.person(PersonOptions.defaults()
         .withSeed(42).withUf("MT").withFormatted(true).withReferenceDate("2026-12-23"));
 ```
 
-:::
-
-::: warning Só para testes
-Os números, as placas, as chaves, os boletos, as contas, os códigos e os registros gerados aqui
-são aleatórios e válidos, então podem coincidir com os de uma pessoa, empresa ou veículo real.
-Use-os em testes e dados de exemplo, nunca para se passar por alguém.
 :::

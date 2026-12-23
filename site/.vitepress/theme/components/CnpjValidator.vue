@@ -10,7 +10,8 @@ const examples = [
     '00.000.000/0000-00',
     'A00000000000AA',
 ];
-const value = ref(examples[0]);
+// Começa no mesmo valor do código de exemplo logo abaixo da ferramenta.
+const value = ref(examples[1]);
 
 const outcome = computed(() => inspectCnpj(value.value));
 

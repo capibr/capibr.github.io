@@ -7,7 +7,7 @@ description: '@capibr/cnpj, capibr/cnpj e capibr-cnpj: validação, formatação
 <LibHeader name="cnpj" />
 
 Validação, formatação e geração de CNPJ (Cadastro Nacional da Pessoa Jurídica), no formato
-numérico e no **CNPJ alfanumérico** que a Receita Federal emite a partir de julho de 2026.
+numérico e no **CNPJ alfanumérico** que a Receita Federal emite desde julho de 2026.
 Funciona offline: confere o tamanho, os caracteres, as sequências reservadas
 (`00.000.000/0000-00`) e os dois dígitos verificadores (módulo 11), e informa se é a matriz e se
 é alfanumérico.
@@ -180,7 +180,7 @@ Esses casos (menos os dois últimos) estão em
 
 ## O CNPJ alfanumérico
 
-A partir de **julho de 2026** a Receita Federal passa a emitir CNPJs com letras, porque os
+Desde **julho de 2026** a Receita Federal emite CNPJs com letras, porque os
 números estão acabando. A regra:
 
 - as **12 primeiras posições** (a raiz, com 8, e a ordem do estabelecimento, com 4) aceitam

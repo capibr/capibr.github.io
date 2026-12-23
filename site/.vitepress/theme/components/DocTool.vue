@@ -12,6 +12,7 @@ import {
     type GenerateOptions,
 } from '../tools/docs';
 import { UF_OPTIONS } from '../tools/ufs';
+import { clampCount } from '../tools/shared';
 
 // Um cartão compacto por documento: o validador em cima (campo, exemplos e o resultado como o
 // pacote devolve) e o gerador embaixo, com as opções que o generate() do pacote recebe.
@@ -40,6 +41,8 @@ const verdict = computed(() => {
 });
 
 function run(): void {
+    // O campo mostra a quantidade que foi gerada de fato (de 1 a 100).
+    count.value = clampCount(count.value);
     items.value = generateDocs(props.doc, count.value, options.value);
 }
 
@@ -124,6 +127,10 @@ function useGenerated(): void {
                 >
             </p>
             <dl>
+                <dt>valid</dt>
+                <dd>
+                    <code>{{ outcome.valid }}</code>
+                </dd>
                 <dt>reason</dt>
                 <dd>
                     <code>{{ outcome.reason ?? 'null' }}</code>

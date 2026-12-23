@@ -35,7 +35,7 @@ instalada hoje. <Badge type="info" text="Em breve" /> planejada, o nome do pacot
 | [pis](/bibliotecas/pis)                                 | <Badge type="warning" text="Pré-lançamento" /> | PIS, PASEP, NIS e NIT.                                                                                                                              |
 | [cns](/bibliotecas/cns)                                 | <Badge type="warning" text="Pré-lançamento" /> | Cartão Nacional de Saúde, definitivo ou provisório.                                                                                                 |
 | [certidao](/bibliotecas/certidao)                       | <Badge type="warning" text="Pré-lançamento" /> | Matrícula das certidões de nascimento, casamento e óbito, com o tipo de certidão.                                                                   |
-| [identum](https://capibr.github.io/safeaccess-identum/) | <Badge type="tip" text="Publicada" />          | 13 documentos num pacote só: CPF, CNPJ (com o alfanumérico), CNH, CEP, CNS, PIS, IE dos 27 estados, RENAVAM, placa, título, cartão, PIX e certidão. |
+| [identum](https://capibr.github.io/safeaccess-identum/) | <Badge type="tip" text="Publicada" />          | 13 documentos num pacote só: CPF, CNPJ (com o alfanumérico), CNH, CEP, CNS, PIS, IE dos 27 estados, RENAVAM, placa, título, cartão, Pix e certidão. |
 
 A `@safeaccess/identum` está publicada no npm e no Packagist (`safeaccess/identum`) e foi dividida
 nos pacotes desta página, um por documento, sem perder nenhum caso de teste: todos os 13
@@ -46,7 +46,7 @@ o SINTEGRA em BA, RS e PE de 14 dígitos, onde a identum divergia.
 
 | Biblioteca                                        | Status                                         | O que faz                                                                                                                            |
 | ------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| [pix](/bibliotecas/pix)                           | <Badge type="warning" text="Pré-lançamento" /> | Chaves PIX (CPF, CNPJ, e-mail, telefone e aleatória), com o tipo da chave.                                                           |
+| [pix](/bibliotecas/pix)                           | <Badge type="warning" text="Pré-lançamento" /> | Chaves Pix (CPF, CNPJ, e-mail, telefone e aleatória), com o tipo da chave.                                                           |
 | [pix-copia-e-cola](/bibliotecas/pix-copia-e-cola) | <Badge type="warning" text="Pré-lançamento" /> | Pix copia e cola (BR Code): lê os campos, confere a estrutura, a chave e o CRC, e monta o código estático.                           |
 | [payment-card](/bibliotecas/payment-card)         | <Badge type="warning" text="Pré-lançamento" /> | Número de cartão de pagamento (Luhn), com a bandeira: Visa, Mastercard, Amex, Elo e Hipercard.                                       |
 | [boleto](/bibliotecas/boleto)                     | <Badge type="warning" text="Pré-lançamento" /> | Linha digitável e código de barras de boletos bancários e de arrecadação, com banco, vencimento e valor.                             |
@@ -83,13 +83,13 @@ o SINTEGRA em BA, RS e PE de 14 dígitos, onde a identum divergia.
 
 | Biblioteca                  | Linguagens       | Status                                         | O que faz                                                                                                      |
 | --------------------------- | ---------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| [cli](/bibliotecas/cli)     | JavaScript       | <Badge type="warning" text="Pré-lançamento" /> | A linha de comando `capibr`: valida, formata e gera documentos, lê boletos, Pix copia e cola e chaves de NF-e. |
-| [faker](/bibliotecas/faker) | JavaScript e PHP | <Badge type="warning" text="Pré-lançamento" /> | Plugin do Faker com os documentos daqui, reproduzível pela semente do próprio Faker.                           |
+| [cli](/bibliotecas/cli)     | TypeScript       | <Badge type="warning" text="Pré-lançamento" /> | A linha de comando `capibr`: valida, formata e gera documentos, lê boletos, Pix copia e cola e chaves de NF-e. |
+| [faker](/bibliotecas/faker) | TypeScript e PHP | <Badge type="warning" text="Pré-lançamento" /> | Plugin do Faker com os documentos daqui, reproduzível pela semente do próprio Faker.                           |
 
 ## Linguagens
 
 Todo pacote de documento e de utilidade existe nas quatro linguagens, com os mesmos nomes e os
-mesmos casos do spec. A CLI existe só em JavaScript, e o plugin do Faker em JavaScript e PHP.
+mesmos casos do spec. A CLI existe só em TypeScript, e o plugin do Faker em TypeScript e PHP.
 
 | Linguagem               | Pacotes                       | Registro                                        | Requisito   | Status                                         |
 | ----------------------- | ----------------------------- | ----------------------------------------------- | ----------- | ---------------------------------------------- |

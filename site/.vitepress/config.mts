@@ -7,7 +7,7 @@ const siteUrl = 'https://capibr.github.io';
 const org = 'https://github.com/capibr';
 const title = 'Capibr';
 const description =
-    'Bibliotecas abertas e sem dependências para o que só existe no Brasil: validar, formatar e gerar CPF, CNPJ, IE, PIX, boleto, agência e conta, CNH, placa, telefone, CEP e mais, consultar bancos, municípios do IBGE, NCM e CFOP, além de feriados, dias úteis, valores por extenso e dados de teste coerentes, com a mesma API em TypeScript, PHP, Python e Java, além de uma linha de comando e um plugin do Faker.';
+    'Bibliotecas abertas e sem dependências para o que só existe no Brasil: validar, formatar e gerar CPF, CNPJ, IE, Pix, boleto, agência e conta, CNH, placa, telefone, CEP e mais, consultar bancos, municípios do IBGE, NCM e CFOP, além de feriados, dias úteis, valores por extenso e dados de teste coerentes, com a mesma API em TypeScript, PHP, Python e Java, além de uma linha de comando e um plugin do Faker.';
 
 const vendor = (path: string): string =>
     fileURLToPath(new URL(`../../vendor/capibr/${path}`, import.meta.url));
@@ -40,6 +40,16 @@ const icons: HeadConfig[] = [
         ? [['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }] as HeadConfig]
         : []),
 ];
+// Rótulos de acessibilidade que o tema padrão do VitePress 1.6 deixa fixos em inglês, sem
+// opção no themeConfig. O plugin troca o texto no próprio componente na hora do build.
+const themeLabels: Record<string, [string, string][]> = {
+    'VPNavBarMenu.vue': [['Main Navigation', 'Navegação principal']],
+    'VPSidebar.vue': [['Sidebar Navigation', 'Navegação lateral']],
+    'VPDocFooter.vue': [['>Pager<', '>Navegação entre páginas<']],
+    'VPNavBarHamburger.vue': [['"mobile navigation"', '"Menu de navegação"']],
+    'VPNavBarExtra.vue': [['"extra navigation"', '"Mais opções"']],
+};
+
 const ogImage = hasPublic('social-preview.png') ? `${siteUrl}/social-preview.png` : null;
 
 export default defineConfig({
@@ -109,7 +119,52 @@ export default defineConfig({
             ['meta', { name: 'twitter:description', content: pageDescription }],
         ];
     },
+    markdown: {
+        codeCopyButtonTitle: 'Copiar o código',
+        config(md) {
+            // Cada tabela vai numa caixa que rola na horizontal; a tabela em si ocupa a
+            // largura toda, para o fundo das linhas chegar até a borda.
+            md.renderer.rules.table_open = () =>
+                '<div class="capi-table-scroll" tabindex="0">\n<table>\n';
+            md.renderer.rules.table_close = () => '</table>\n</div>\n';
+            // O rótulo do link de cada título vem em inglês e com o texto cru da linha
+            // (um <Badge> ou um {#id}). Aqui ele vira "Link para a seção" com o texto limpo.
+            md.core.ruler.push('capi_anchor_label', (state) => {
+                for (const token of state.tokens) {
+                    if (token.type !== 'inline' || !token.children) continue;
+                    const link = token.children.find(
+                        (child) =>
+                            child.type === 'link_open' && child.attrGet('class') === 'header-anchor',
+                    );
+                    if (!link) continue;
+                    const text = token.children
+                        .filter((child) => child.type === 'text' || child.type === 'code_inline')
+                        .map((child) => child.content)
+                        .join('')
+                        .replace(/\{#[^}]*\}/g, '')
+                        .replace(/\u200b/g, '')
+                        .trim();
+                    link.attrSet('aria-label', `Link para a seção “${text}”`);
+                }
+            });
+        },
+    },
     vite: {
+        plugins: [
+            {
+                name: 'capi-theme-labels',
+                enforce: 'pre',
+                transform(code, id) {
+                    const file = Object.keys(themeLabels).find((name) =>
+                        id.split('?')[0].endsWith(`/theme-default/components/${name}`),
+                    );
+                    if (!file) return null;
+                    let out = code;
+                    for (const [from, to] of themeLabels[file]) out = out.replace(from, to);
+                    return out;
+                },
+            },
+        ],
         build: {
             // A tabela da NCM fica num pedaço próprio de cerca de 800 kB (190 kB com gzip), que
             // a página das ferramentas só baixa quando o cartão da NCM aparece.
@@ -194,7 +249,9 @@ export default defineConfig({
         docFooter: { prev: 'Página anterior', next: 'Próxima página' },
         lastUpdated: {
             text: 'Atualizado em',
-            formatOptions: { dateStyle: 'short', timeStyle: 'short' },
+            // forceLocale: a data sai no formato brasileiro, qualquer que seja o idioma do
+            // navegador de quem lê.
+            formatOptions: { dateStyle: 'short', timeStyle: 'short', forceLocale: true },
         },
         notFound: {
             title: 'Página não encontrada',
@@ -202,6 +259,7 @@ export default defineConfig({
             linkLabel: 'Ir para o início',
             linkText: 'Voltar para o início',
         },
+        skipToContentLabel: 'Pular para o conteúdo',
         darkModeSwitchLabel: 'Aparência',
         lightModeSwitchTitle: 'Mudar para o tema claro',
         darkModeSwitchTitle: 'Mudar para o tema escuro',

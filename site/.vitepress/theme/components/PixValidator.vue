@@ -13,7 +13,8 @@ const examples = [
     '529.982.247-25',
     '52998224724',
 ];
-const value = ref(examples[0]);
+// Começa no mesmo valor do código de exemplo logo abaixo da ferramenta.
+const value = ref(examples[1]);
 const type = ref<PixKeyType>('evp');
 
 const outcome = computed(() => inspectPix(value.value));
@@ -26,7 +27,7 @@ function useGenerated(): void {
 <template>
     <div class="capi-tool">
         <label class="capi-field">
-            <span>Chave PIX</span>
+            <span>Chave Pix</span>
             <input
                 v-model="value"
                 type="text"

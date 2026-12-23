@@ -6,7 +6,7 @@ description: '@capibr/faker e capibr/faker-provider: documentos brasileiros vál
 
 Plugin do Faker com documentos brasileiros que passam na validação dos pacotes Capibr: CPF, CNPJ
 (numérico e alfanumérico), Inscrição Estadual, CNH, RENAVAM, placa, PIS, CNS, título de eleitor,
-CEP, telefone, boleto, chave PIX, chave de acesso da NF-e e agência e conta, além de pessoa,
+CEP, telefone, boleto, chave Pix, chave de acesso da NF-e e agência e conta, além de pessoa,
 empresa e veículo coerentes, do [`fake-data`](/bibliotecas/fake-data). Os valores saem do gerador do
 próprio Faker, então a semente do Faker os torna reproduzíveis. Funciona offline.
 
@@ -124,7 +124,7 @@ faker.br.person({ uf: 'SP' });
 | `cep()`           | `formatted`                                                             | CEP                                                       |
 | `phone()`         | `type` (`'mobile'` por padrão), `ddd`, `formatted`                      | Telefone do tipo pedido                                   |
 | `boleto()`        | `type` (`'bank'` ou `'collection'`), `formatted`                        | Linha digitável                                           |
-| `pixKey()`        | `type` (`'cpf'`, `'cnpj'`, `'email'`, `'phone'` ou `'evp'`, o padrão)   | Chave PIX                                                 |
+| `pixKey()`        | `type` (`'cpf'`, `'cnpj'`, `'email'`, `'phone'` ou `'evp'`, o padrão)   | Chave Pix                                                 |
 | `chaveNfe()`      | `model` (`'55'` por padrão), `formatted`, `alphanumeric`                | Chave de acesso de 44 posições                            |
 | `bankAccount()`   | `bank` (código COMPE; sorteado entre os suportados), `formatted`        | `{ bank, branch, account }`, com os dígitos verificadores |
 | `person()`        | as do `person()` do [`fake-data`](/bibliotecas/fake-data), menos `seed` | Pessoa com documentos coerentes entre si e com a UF       |

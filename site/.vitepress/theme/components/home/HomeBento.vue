@@ -51,7 +51,7 @@ const cnpj = ['12.', 'ABC', '.345/01', 'DE', '-35'];
                 <article class="capi-tile is-cnpj">
                     <h3>CNPJ alfanumérico, desde já</h3>
                     <p>
-                        A Receita passa a emitir CNPJ com letras em julho de 2026. O pacote
+                        A Receita emite CNPJ com letras desde julho de 2026. O pacote
                         <code>cnpj</code> aceita os dois formatos com a mesma regra de dígito
                         verificador, em qualquer caixa.
                     </p>

@@ -237,6 +237,8 @@
     max-height: 460px;
     overflow: auto;
     border-top: 1px solid var(--capi-line);
+    scrollbar-width: thin;
+    scrollbar-color: var(--capi-line-strong) transparent;
 }
 
 .vp-doc .capi-table {
@@ -263,6 +265,18 @@
 
 .vp-doc .capi-table tr.is-optional td {
     color: var(--vp-c-text-2);
+}
+
+.vp-doc .capi-table td.is-nowrap {
+    white-space: nowrap;
+}
+
+/* A base legal de cada feriado, visível também no celular, onde não há passar o mouse. */
+.capi-table-note {
+    display: block;
+    color: var(--vp-c-text-2);
+    font-size: 12.5px;
+    line-height: 1.4;
 }
 
 .capi-ddd-grid {
@@ -353,11 +367,22 @@
 .capi-result dd {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
     gap: 8px;
+    min-width: 0;
     margin: 0;
     min-height: 32px;
-    word-break: break-all;
+}
+
+/* Valores longos (um BR Code, um JSON de meta) quebram onde precisam, sem cortar no meio de
+   uma palavra curta, e o botão de copiar fica ao lado. */
+.capi-result dd > code {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.capi-result dd > .capi-copybtn {
+    flex-shrink: 0;
+    align-self: flex-start;
 }
 
 .capi-list {

@@ -156,16 +156,39 @@ html {
     border-radius: 6px;
     padding: 2px 6px;
     font-size: 0.86em;
+    font-variant-ligatures: none;
 }
 
-/* Tabelas: moldura arredondada e cabeçalho mais discreto. */
-.vp-doc table {
-    border-collapse: separate;
-    border-spacing: 0;
+/* Barras de rolagem finas e no tom do tema em código, tabelas e campos que rolam. */
+.vp-doc div[class*='language-'] pre,
+.capi-install-line code,
+.capi-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--capi-line-strong) transparent;
+}
+
+.vp-doc td .VPBadge,
+.vp-doc th .VPBadge {
+    white-space: nowrap;
+}
+
+/* Tabelas: moldura arredondada e cabeçalho mais discreto. A moldura e a rolagem ficam na
+   caixa em volta (config.mts), e a tabela ocupa a largura toda dela. */
+.vp-doc .capi-table-scroll {
+    margin: 20px 0;
     border: 1px solid var(--capi-line);
     border-radius: var(--capi-radius-m);
-    display: block;
     overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--capi-line-strong) transparent;
+}
+
+.vp-doc .capi-table-scroll > table {
+    display: table;
+    width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
 }
 
 .vp-doc th,
@@ -426,6 +449,13 @@ html {
     padding: 6px 6px 0;
     border-bottom: 1px solid var(--capi-line);
     overflow-x: auto;
+    /* O sublinhado da aba ativa passa 1px da borda; sem isto aparece rolagem vertical. */
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+
+.capi-install-tabs::-webkit-scrollbar {
+    display: none;
 }
 
 .capi-install-tabs button {
@@ -470,6 +500,8 @@ html {
     flex: 1;
     min-width: 0;
     overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
     white-space: nowrap;
     color: var(--capi-ink);
     font-family: inherit;

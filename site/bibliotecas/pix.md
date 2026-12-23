@@ -1,12 +1,12 @@
 ---
-description: '@capibr/pix, capibr/pix, capibr-pix e io.github.capibr:capibr-pix: validação e geração de chaves PIX (CPF, CNPJ, e-mail, telefone e chave aleatória) em TypeScript, PHP, Python e Java, com o tipo da chave.'
+description: '@capibr/pix, capibr/pix, capibr-pix e io.github.capibr:capibr-pix: validação e geração de chaves Pix (CPF, CNPJ, e-mail, telefone e chave aleatória) em TypeScript, PHP, Python e Java, com o tipo da chave.'
 ---
 
 # pix <Badge type="warning" text="Pré-lançamento" />
 
 <LibHeader name="pix" />
 
-Validação e geração de chaves PIX dos cinco tipos do DICT do Banco Central: CPF, CNPJ, e-mail,
+Validação e geração de chaves Pix dos cinco tipos do DICT do Banco Central: CPF, CNPJ, e-mail,
 telefone e chave aleatória (EVP). Funciona offline: descobre o tipo pela forma da chave, confere
 o dígito verificador do CPF e do CNPJ e devolve o tipo em `meta.keyType`.
 
@@ -23,7 +23,7 @@ online](/ferramentas/#validador-de-chave-pix), que roda este mesmo código.
 
 ::: info Só a forma da chave
 A validação confere a forma e o dígito verificador, não se a chave está cadastrada no DICT:
-isso é uma consulta online, feita pelo seu banco ou PSP. O PIX copia e cola (BR Code) fica para
+isso é uma consulta online, feita pelo seu banco ou PSP. O Pix copia e cola (BR Code) fica para
 uma versão futura.
 :::
 
@@ -67,7 +67,7 @@ desses dois tipos, e eles vêm junto como dependência.
 | Validar com detalhes   | `validate(v)`            | `Pix::validateValue($v)` | `pix.validate(v)`              | `Pix.validate(v)`          | `ValidationResult`, com o tipo em `meta.keyType`                                                 |
 | Validar com sim ou não | `isValid(v)`             | `Pix::isValidValue($v)`  | `pix.is_valid(v)`              | `Pix.isValid(v)`           | `boolean`                                                                                        |
 | Tirar os espaços       | `strip(v)`               | `Pix::stripValue($v)`    | `pix.strip(v)`                 | `Pix.strip(v)`             | a chave sem os espaços em volta                                                                  |
-| Formatar               | `format(v)`              | `Pix::formatValue($v)`   | `pix.format(v)`                | `Pix.format(v)`            | o mesmo que `strip()`: a chave PIX não tem máscara                                               |
+| Formatar               | `format(v)`              | `Pix::formatValue($v)`   | `pix.format(v)`                | `Pix.format(v)`            | o mesmo que `strip()`: a chave Pix não tem máscara                                               |
 | Gerar uma chave válida | `generate(type = 'evp')` | `Pix::generate($type)`   | `pix.generate(key_type="evp")` | `Pix.generate(PixKeyType)` | uma chave do tipo pedido                                                                         |
 | Listas e exceção       | `new Pix(v)`             | `new Pix($v)`            | `Pix(v)`                       | `new Pix(v)`               | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
 
@@ -180,7 +180,7 @@ Algumas decisões de formato, iguais nas quatro linguagens:
 - **CPF e CNPJ entram só com dígitos**, como o DICT guarda: `'529.982.247-25'` e
   `'84.773.274/0001-03'` são `invalid_format`. Um CPF ou CNPJ com todos os dígitos iguais é
   `bad_check_digit`.
-- **O CNPJ alfanumérico ainda não é chave PIX:** só 14 dígitos contam como CNPJ, então
+- **O CNPJ alfanumérico ainda não é chave Pix:** só 14 dígitos contam como CNPJ, então
   `'12ABC34501DE35'` é `invalid_format`.
 - **O telefone segue o E.164 em geral**, sem exigir o `+55`: `'+12025550123'` é válido. Sem o
   `+` (`'5511987654321'`) ou com espaços e traço (`'+55 11 98765-4321'`), não é.
@@ -211,7 +211,7 @@ Esses casos (menos os dois últimos) estão em
 
 ## Tirar os espaços
 
-A chave PIX não tem máscara: `strip()` e `format()` devolvem a chave sem os espaços em volta,
+A chave Pix não tem máscara: `strip()` e `format()` devolvem a chave sem os espaços em volta,
 igual ao `normalized` do resultado.
 
 ::: code-group
@@ -315,7 +315,7 @@ Pix.generate(PixKeyType.PHONE);  // por exemplo "+5574917344901"
 ::: warning Só para testes
 As chaves geradas são aleatórias. O CPF e o CNPJ podem coincidir com os de alguém, e o telefone
 pode ser o celular de uma pessoa real. Use-as em testes e dados de exemplo, nunca para fazer um
-PIX.
+Pix.
 :::
 
 ## Listas de permissão e bloqueio

@@ -39,7 +39,7 @@ export const specCases: SpecCount[] = [
     { doc: 'RG', cases: 58, link: '/bibliotecas/rg' },
     { doc: 'CNPJ', cases: 53, link: '/bibliotecas/cnpj' },
     { doc: 'Chave NF-e', cases: 53, link: '/bibliotecas/chave-nfe' },
-    { doc: 'PIX', cases: 52, link: '/bibliotecas/pix' },
+    { doc: 'Pix', cases: 52, link: '/bibliotecas/pix' },
     { doc: 'CNH', cases: 50, link: '/bibliotecas/cnh' },
     { doc: 'Conta', cases: 49, link: '/bibliotecas/bank-account' },
     { doc: 'Título', cases: 48, link: '/bibliotecas/titulo-eleitor' },

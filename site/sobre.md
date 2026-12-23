@@ -5,7 +5,7 @@ description: O que é o Capibr, quem é a Capi, o roteiro em fases, a licença e
 # Sobre o Capibr
 
 O Capibr é uma organização de código aberto com **ferramentas para o que só existe no Brasil**: CPF,
-CNPJ, Inscrição Estadual, PIX, boleto, agência e conta, CEP, telefone, feriados, dias úteis, valores
+CNPJ, Inscrição Estadual, Pix, boleto, agência e conta, CEP, telefone, feriados, dias úteis, valores
 por extenso, dados de teste e outras coisas que toda empresa brasileira precisa tratar e que todo
 projeto acaba reescrevendo do zero, cada um de um jeito.
 

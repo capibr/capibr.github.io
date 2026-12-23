@@ -432,9 +432,9 @@
 
 .capi-strip-group {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
 }
 
 .capi-strip-title {
@@ -900,11 +900,12 @@
 }
 
 .capi-lib-card {
-    display: grid;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 10px;
     width: 100%;
-    padding: 22px;
+    padding: 22px 20px;
     border: 1px solid var(--capi-line);
     border-radius: var(--capi-radius-m);
     background: var(--capi-surface);
@@ -929,7 +930,7 @@
 
 .capi-lib-name {
     font-family: var(--capi-font-mono);
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
 }
 
@@ -940,6 +941,7 @@
 
 .capi-lib-scope {
     color: var(--capi-ink-3);
+    font-size: 13px;
     font-weight: 500;
 }
 
@@ -953,11 +955,13 @@
 .capi-lib-langs {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 5px;
+    margin-top: auto;
+    padding-top: 4px;
 }
 
 .capi-lib-langs span {
-    padding: 0 8px;
+    padding: 0 7px;
     border: 1px solid var(--capi-line);
     border-radius: 999px;
     color: var(--capi-ink-3);
@@ -979,8 +983,13 @@
 @media (min-width: 1024px) {
     .capi-quality-grid {
         grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-        align-items: center;
+        align-items: start;
         gap: 64px;
+    }
+
+    .capi-quality-grid > div:first-child {
+        position: sticky;
+        top: calc(var(--vp-nav-height) + 32px);
     }
 }
 
@@ -1011,9 +1020,9 @@
 
 .capi-gate dt {
     display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 4px 10px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
 }
 
 .capi-gate-value {
@@ -1207,19 +1216,36 @@
 }
 
 .capi-footer-legal {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 6px 24px;
     padding-top: 20px;
     padding-bottom: 28px;
-    border-top: 1px solid var(--capi-line);
     color: var(--capi-ink-3);
     font-size: 14px;
 }
 
 .capi-footer-legal p {
     margin: 0;
+}
+
+/* A linha fica na largura do conteúdo, sem o recuo lateral do .capi-wrap. */
+.capi-footer-legal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    border-top: 1px solid var(--capi-line);
+}
+
+@media (min-width: 768px) {
+    .capi-footer-legal::before {
+        left: 40px;
+        right: 40px;
+    }
 }
 
 /*

@@ -9,7 +9,7 @@ description: '@capibr/fake-data, capibr/fake-data, capibr-fake-data e io.github.
 Dados de teste coerentes do Brasil: pessoa, empresa, veículo e cartão, com documentos que passam
 na validação dos próprios pacotes Capibr e que combinam entre si (o título de eleitor, o CEP, o
 DDD e a Inscrição Estadual são da mesma UF). Com uma semente, a mesma chamada devolve os mesmos
-dados, em TypeScript e em PHP. Funciona offline.
+dados, em TypeScript, PHP, Python e Java. Funciona offline.
 
 ::: danger Dados falsos, só para testes
 Tudo o que o gerador devolve é inventado e serve só para testes, exemplos e desenvolvimento. Um
@@ -72,8 +72,8 @@ dependência de fora do Capibr.
 | ------------------------------- | ---------------------- | -------------------------------- | ----------------------------------------- | ------------------------------------------ | ----------------------------------------------------------- |
 | Uma pessoa                      | `person(options)`      | `FakeData::person(...)`          | `fake_data.person(seed=, uf=, ...)`       | `FakeData.person(PersonOptions)`           | nome, nascimento, CPF, RG, CNH, título, PIS, CNS e contatos |
 | Uma empresa                     | `company(options)`     | `FakeData::company(...)`         | `fake_data.company(seed=, uf=, ...)`      | `FakeData.company(CompanyOptions)`         | razão social, nome fantasia, CNPJ, IE, abertura e contatos  |
-| Um veículo                      | `vehicle(options)`     | `FakeData::vehicle(...)`         | `fake_data.vehicle(seed=, uf=, ...)`      | `FakeData.vehicle(VehicleOptions)`         | placa, RENAVAM e ano do modelo                              |
-| Um cartão de teste              | `paymentCard(options)` | `FakeData::paymentCard(...)`     | `fake_data.payment_card(seed=, uf=, ...)` | `FakeData.paymentCard(PaymentCardOptions)` | número de uma bandeira e validade                           |
+| Um veículo                      | `vehicle(options)`     | `FakeData::vehicle(...)`         | `fake_data.vehicle(seed=, ...)`           | `FakeData.vehicle(VehicleOptions)`         | placa, RENAVAM e ano do modelo                              |
+| Um cartão de teste              | `paymentCard(options)` | `FakeData::paymentCard(...)`     | `fake_data.payment_card(seed=, ...)`      | `FakeData.paymentCard(PaymentCardOptions)` | número de uma bandeira e validade                           |
 | Vários registros de uma semente | `withSeed(seed, fn)`   | `FakeData::withSeed($seed, $fn)` | `fake_data.with_seed(seed, fn)`           | `FakeData.withSeed(seed, fn)`              | o que `fn` devolver                                         |
 
 No TypeScript as opções vão num objeto; no PHP e no Python, como argumentos nomeados (no Python em
@@ -86,7 +86,7 @@ mesmos campos, na mesma ordem, do objeto TypeScript.
 ## Pessoa
 
 `person()` devolve nome, sexo, data de nascimento e idade, CPF, RG, CNH, título de eleitor, PIS,
-CNS, UF, CEP, telefone fixo e celular, e-mail e, se você pedir, uma chave PIX montada com os
+CNS, UF, CEP, telefone fixo e celular, e-mail e, se você pedir, uma chave Pix montada com os
 dados da própria pessoa.
 
 ::: code-group
@@ -314,8 +314,8 @@ segurança.
 ## Mesma semente, mesmos dados
 
 Sem `seed`, cada chamada sorteia dados novos. Com `seed`, o resultado não muda entre execuções nem
-entre linguagens: a mesma chamada com as mesmas opções devolve o mesmo registro em TypeScript e em
-PHP. Como idade, abertura, ano do modelo e validade contam a partir de hoje (UTC), passe também
+entre linguagens: a mesma chamada com as mesmas opções devolve o mesmo registro em TypeScript, PHP,
+Python e Java. Como idade, abertura, ano do modelo e validade contam a partir de hoje (UTC), passe também
 `referenceDate` para que o registro não mude com o passar dos dias.
 
 Para gerar vários registros a partir de uma semente só, use `withSeed()`:
@@ -400,7 +400,7 @@ A sequência é a Mulberry32, que não é criptográfica: serve para dados de te
 - **E-mail**: vem do nome, sem acentos, num domínio reservado para documentação e testes
   (`example.com`, `example.net` e `example.org`, RFC 2606), que nunca entrega mensagem a ninguém.
   O da empresa usa um subdomínio de `example.com`.
-- **PIX**: com `pix`, a chave sai dos dados da própria pessoa: o CPF sem máscara, o e-mail, o
+- **Pix**: com `pix`, a chave sai dos dados da própria pessoa: o CPF sem máscara, o e-mail, o
   celular com `+55` ou uma chave aleatória (EVP).
 
 Cada documento passa no `isValid()` do seu pacote, e os testes conferem isso para centenas de
@@ -447,7 +447,7 @@ precisam dar exatamente essas respostas, byte a byte.
   ilustrativos: não são estatística, não seguem a frequência real dos nomes e não vêm de nenhuma
   base de terceiros. Os veículos não têm marca nem modelo.
 - **Documentos**: todos os números (CPF, CNPJ, IE, RG, CNH, título de eleitor, PIS, CNS, CEP,
-  telefones, chave PIX, placa, RENAVAM e cartão) saem do `generate()` dos pacotes Capibr de cada
+  telefones, chave Pix, placa, RENAVAM e cartão) saem do `generate()` dos pacotes Capibr de cada
   documento e passam no validador do próprio pacote. As regras e as fontes oficiais de cada um
   estão na página do pacote.
 - **Faixas de CEP por UF**: as faixas que os Correios atribuem a cada estado (os cinco primeiros

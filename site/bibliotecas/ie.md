@@ -290,8 +290,8 @@ combina essas regras de um jeito.
 | qualquer                 | `'XX'` | `unknown_uf`      | Lançado na exceção `InvalidStateRuleException`.                       |
 | `null`, número ou objeto | SP     | `invalid_format`  | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java). |
 
-Os 398 casos de [`ie.json`](https://github.com/capibr/br/blob/main/spec/ie.json) cobrem os 27
-estados, e as quatro linguagens (TypeScript, PHP, Python e Java) precisam dar exatamente essas
+Os 453 casos de [`ie.json`](https://github.com/capibr/br/blob/main/spec/ie.json) (398 gerais e 55 sobre
+como a UF é lida) cobrem os 27 estados, e as quatro linguagens (TypeScript, PHP, Python e Java) precisam dar exatamente essas
 respostas.
 
 ## Os 27 estados

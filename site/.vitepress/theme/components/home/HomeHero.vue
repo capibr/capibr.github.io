@@ -21,7 +21,7 @@ const DocDemo = defineAsyncComponent(() => import('./DocDemo.vue'));
                     Documento brasileiro, validado de primeira.
                 </h1>
                 <p class="capi-hero-lede">
-                    Bibliotecas abertas e sem dependências para CPF, CNPJ, IE, PIX e o que mais só
+                    Bibliotecas abertas e sem dependências para CPF, CNPJ, IE, Pix e o que mais só
                     existe no Brasil. A mesma API em TypeScript, PHP, Python e Java, com os mesmos
                     casos de teste nas quatro.
                 </p>

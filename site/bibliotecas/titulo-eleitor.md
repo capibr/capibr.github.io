@@ -192,7 +192,7 @@ Os motivos são conferidos nesta ordem: tamanho, sequência repetida, dígitos v
 | `null`, número ou objeto | `invalid_format`  | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java). |
 
 Esses casos (menos os dois últimos) estão em
-[`titulo-eleitor.json`](https://github.com/capibr/br/blob/main/spec/titulo-eleitor.json) e as duas
+[`titulo-eleitor.json`](https://github.com/capibr/br/blob/main/spec/titulo-eleitor.json) e as quatro
 linguagens precisam dar exatamente essas respostas.
 
 ## Formatar e tirar a máscara

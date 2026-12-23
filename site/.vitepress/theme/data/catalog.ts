@@ -57,8 +57,8 @@ export const libraries: Library[] = [
     },
     {
         name: 'pix',
-        label: 'PIX',
-        summary: 'Chaves PIX dos cinco tipos, com o tipo detectado.',
+        label: 'Pix',
+        summary: 'Chaves Pix dos cinco tipos, com o tipo detectado.',
         status: 'prerelease',
         link: '/bibliotecas/pix',
     },

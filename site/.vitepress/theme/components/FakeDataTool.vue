@@ -86,7 +86,7 @@ function pick(kind: RecordKind): void {
                 </select>
             </label>
             <label v-if="form.kind === 'person'" class="capi-field">
-                <span>Chave PIX</span>
+                <span>Chave Pix</span>
                 <select v-model="form.pix">
                     <option v-for="option in PIX_OPTIONS" :key="option.value" :value="option.value">
                         {{ option.label }}
@@ -139,7 +139,7 @@ function pick(kind: RecordKind): void {
         </div>
         <p class="capi-hint">
             Com a mesma semente e a mesma data de referência, as mesmas opções dão sempre o mesmo
-            registro, aqui, no pacote TypeScript e no PHP. Sem semente, cada clique sorteia outro.
+            registro, aqui e nos pacotes das quatro linguagens. Sem semente, cada clique sorteia outro.
         </p>
 
         <div

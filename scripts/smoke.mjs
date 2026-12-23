@@ -320,9 +320,9 @@ check('CNPJ: os gerados são válidos, numéricos ou alfanuméricos, com ou sem 
     assert.equal(generateCnpjs(500, false, false).length, 100);
 });
 
-// PIX (spec/pix.json)
+// Pix (spec/pix.json)
 
-check('PIX: chaves válidas dos cinco tipos, com o tipo no meta', () => {
+check('Pix: chaves válidas dos cinco tipos, com o tipo no meta', () => {
     const cases = [
         ['52998224725', '52998224725', 'cpf'],
         [' 52998224725 ', '52998224725', 'cpf'],
@@ -345,7 +345,7 @@ check('PIX: chaves válidas dos cinco tipos, com o tipo no meta', () => {
     }
 });
 
-check('PIX: as chaves inválidas dão o motivo do spec', () => {
+check('Pix: as chaves inválidas dão o motivo do spec', () => {
     const cases = [
         ['52998224724', 'bad_check_digit'],
         ['11111111111', 'bad_check_digit'],
@@ -371,7 +371,7 @@ check('PIX: as chaves inválidas dão o motivo do spec', () => {
     }
 });
 
-check('PIX: uma chave gerada de cada tipo é válida e detectada como desse tipo', () => {
+check('Pix: uma chave gerada de cada tipo é válida e detectada como desse tipo', () => {
     assert.deepEqual(
         PIX_KEY_TYPES.map((k) => k.type),
         ['phone', 'email', 'evp', 'cpf', 'cnpj'],

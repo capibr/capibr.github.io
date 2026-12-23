@@ -1,4 +1,4 @@
-// Lógica da ferramenta de chave PIX de /ferramentas, rodando o @capibr/pix a partir do código
+// Lógica da ferramenta de chave Pix de /ferramentas, rodando o @capibr/pix a partir do código
 // copiado em vendor (veja tools/cpf.ts).
 import { generate, validate, type PixKeyType } from '@capibr/pix';
 import { explainReason } from './reasons';
@@ -40,7 +40,7 @@ export function inspectPix(value: string): PixInspection {
     };
 }
 
-/** Uma chave PIX válida de `type`, para dados de teste (nenhuma está registrada no DICT). */
+/** Uma chave Pix válida de `type`, para dados de teste (nenhuma está registrada no DICT). */
 export function generatePixKey(type: PixKeyType): string {
     return generate(type);
 }

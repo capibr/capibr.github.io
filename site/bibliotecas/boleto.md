@@ -164,13 +164,13 @@ Na ordem em que são conferidos (as listas vêm antes do cálculo):
 
 | Entrada                                              | `reason`          | Por quê                                                               |
 | ---------------------------------------------------- | ----------------- | --------------------------------------------------------------------- |
+| `null`, número ou objeto                             | `invalid_format`  | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java). |
+| na `denyList`                                        | `denied`          | Bloqueado por quem chamou.                                            |
 | `'0339902827033566612435780020101482046000002737'`   | `wrong_length`    | Sobram 46 dígitos; o boleto tem 44, 47 ou 48.                         |
 | `'766200001232456700010006000000000000000000000000'` | `invalid_format`  | Linha de 48 dígitos que não começa com 8.                             |
 | `'80620000123456700010000000000000000000000000'`     | `invalid_format`  | Arrecadação com segmento `0`, que não existe.                         |
 | `'03399028280335666124357800201014820460000027371'`  | `bad_check_digit` | O dígito verificador do primeiro campo não confere.                   |
 | `'03399204600000273719028203356661245780020101'`     | `bad_check_digit` | O dígito verificador geral do código de barras não confere.           |
-| na `denyList`                                        | `denied`          | Bloqueado por quem chamou.                                            |
-| `null`, número ou objeto                             | `invalid_format`  | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java). |
 
 Esses casos (menos os dois últimos) estão em
 [`boleto.json`](https://github.com/capibr/br/blob/main/spec/boleto.json) e as quatro linguagens

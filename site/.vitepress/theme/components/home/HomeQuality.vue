@@ -2,7 +2,9 @@
 import { withBase } from 'vitepress';
 import { gates, specCases, totalSpecCases } from '../../data/quality';
 
-const max = Math.max(...specCases.map((item) => item.cases));
+// Em ordem decrescente, mesmo que alguém edite a lista fora de ordem.
+const bars = [...specCases].sort((a, b) => b.cases - a.cases);
+const max = Math.max(...bars.map((item) => item.cases));
 </script>
 
 <template>
@@ -39,7 +41,7 @@ const max = Math.max(...specCases.map((item) => item.cases));
                     </span>
                 </figcaption>
                 <ul class="capi-bars">
-                    <li v-for="item in specCases" :key="item.doc">
+                    <li v-for="item in bars" :key="item.doc">
                         <a :href="withBase(item.link)" class="capi-bar-row">
                             <span class="capi-bar-doc">{{ item.doc }}</span>
                             <span class="capi-bar-track" aria-hidden="true">

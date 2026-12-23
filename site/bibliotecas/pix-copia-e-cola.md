@@ -185,11 +185,11 @@ Na ordem em que são conferidos (as listas vêm antes):
 
 | `reason`          | Quando                                                                                                                                                                  |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `denied`          | O valor está na lista de bloqueio de quem chamou                                                                                                                        |
 | `invalid_format`  | A estrutura não fecha: campo cortado, ID ou tamanho que não são dígitos, `00` que não vem primeiro, `63` que não vem por último, campo repetido ou obrigatório faltando |
 | `wrong_length`    | Um campo com tamanho fora do permitido, como o nome (`59`) com 26 caracteres                                                                                            |
 | `invalid_format`  | Um valor fora do permitido (moeda que não é `986`, país que não é `BR`), sem chave nem URL, URL com protocolo ou chave Pix inválida                                     |
 | `bad_check_digit` | A chave é um CPF ou CNPJ com dígito verificador errado, ou o CRC não bate                                                                                               |
-| `denied`          | O valor está na lista de bloqueio de quem chamou                                                                                                                        |
 
 Os 81 casos de
 [`pix-copia-e-cola.json`](https://github.com/capibr/br/blob/main/spec/pix-copia-e-cola.json) cobrem

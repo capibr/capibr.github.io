@@ -228,6 +228,7 @@ Na ordem em que são conferidos (as listas vêm antes):
 
 | Entrada                         | `reason`          | Por quê                                                 |
 | ------------------------------- | ----------------- | ------------------------------------------------------- |
+| na `denyList`                   | `denied`          | Bloqueado por quem chamou.                              |
 | `'MG-12.345.678'`               | `invalid_format`  | Letras de UF antes do número: passe a UF na opção `uf`. |
 | `'12345X6'`                     | `invalid_format`  | O `X` só pode vir no fim.                               |
 | `'1234'`                        | `wrong_length`    | Menos de 5 caracteres.                                  |
@@ -235,7 +236,6 @@ Na ordem em que são conferidos (as listas vêm antes):
 | `'111.111.111-11'` com `cin`    | `known_invalid`   | CIN com os 11 dígitos iguais.                           |
 | `'529.982.247-24'` com `cin`    | `bad_check_digit` | Os dígitos verificadores do CPF não conferem.           |
 | `'12.345.678-9'` com `uf: 'XX'` | `unknown_uf`      | `XX` não é sigla de estado.                             |
-| na `denyList`                   | `denied`          | Bloqueado por quem chamou.                              |
 
 Esses casos (menos o último) estão em
 [`rg.json`](https://github.com/capibr/br/blob/main/spec/rg.json) e as quatro linguagens (TypeScript,

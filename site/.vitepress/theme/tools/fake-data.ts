@@ -96,7 +96,7 @@ export const FIELD_LABELS: Readonly<Record<string, string>> = {
     phone: 'telefone fixo',
     mobile: 'celular',
     email: 'e-mail',
-    pix: 'chave PIX',
+    pix: 'chave Pix',
     legalName: 'razão social',
     tradeName: 'nome fantasia',
     cnpj: 'CNPJ',

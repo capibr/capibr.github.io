@@ -2,7 +2,7 @@
 layout: home
 title: Capibr
 titleTemplate: Ferramentas abertas para o que só existe no Brasil
-description: Bibliotecas abertas e sem dependências para validar, formatar e gerar CPF, CNPJ, IE, PIX e o que mais só existe no Brasil, com a mesma API em TypeScript, PHP, Python e Java.
+description: Bibliotecas abertas e sem dependências para validar, formatar e gerar CPF, CNPJ, IE, Pix e o que mais só existe no Brasil, com a mesma API em TypeScript, PHP, Python e Java.
 markdownStyles: false
 ---
 
@@ -23,14 +23,14 @@ markdownStyles: false
 <p class="capi-code-file"><span class="capi-code-lang is-ts">TS</span> cadastro.ts</p>
 
 ```ts
-import { format, generate, isValid, validate } from '@capibr/cpf';
+import * as cpf from '@capibr/cpf';
 
-isValid('529.982.247-25'); // true
-format('52998224725'); // '529.982.247-25'
-generate(true); // um CPF válido, com máscara
+cpf.isValid('529.982.247-25'); // true
+cpf.format('52998224725');     // '529.982.247-25'
+cpf.generate(true);            // CPF válido, com máscara
 
-const r = validate('529.982.247-24');
-r.reason; // 'bad_check_digit'
+const r = cpf.validate('529.982.247-24');
+r.reason;                      // 'bad_check_digit'
 ```
 
 </div>
@@ -42,7 +42,7 @@ use Capibr\Cpf\Cpf;
 
 Cpf::isValidValue('529.982.247-25'); // true
 Cpf::formatValue('52998224725');     // '529.982.247-25'
-Cpf::generate(true);                 // um CPF válido, com máscara
+Cpf::generate(true);                 // CPF válido, com máscara
 
 $r = Cpf::validateValue('529.982.247-24');
 $r->reason?->value;                  // 'bad_check_digit'
@@ -57,10 +57,10 @@ from capibr import cpf
 
 cpf.is_valid("529.982.247-25")  # True
 cpf.format("52998224725")       # '529.982.247-25'
-cpf.generate(formatted=True)    # um CPF válido, com máscara
+cpf.generate(formatted=True)    # CPF válido, com máscara
 
 r = cpf.validate("529.982.247-24")
-r.reason                        # ReasonCode.BAD_CHECK_DIGIT
+r.reason.value                  # 'bad_check_digit'
 ```
 
 </div>
@@ -72,7 +72,7 @@ import io.github.capibr.cpf.Cpf;
 
 Cpf.isValid("529.982.247-25"); // true
 Cpf.format("52998224725");     // "529.982.247-25"
-Cpf.generate(true);            // um CPF válido, com máscara
+Cpf.generate(true);            // CPF válido, com máscara
 
 var r = Cpf.validate("529.982.247-24");
 r.reason().code();             // "bad_check_digit"

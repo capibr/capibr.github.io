@@ -158,6 +158,8 @@ Na ordem em que são conferidos (as listas vêm antes do cálculo):
 
 | Entrada                                          | `reason`          | Por quê                                                               |
 | ------------------------------------------------ | ----------------- | --------------------------------------------------------------------- |
+| `null`, número ou objeto                         | `invalid_format`  | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java). |
+| na `denyList`                                    | `denied`          | Bloqueado por quem chamou.                                            |
 | `'5206043300991100250655012000000780026730161'`  | `wrong_length`    | Sobram 43 caracteres; a chave tem 44.                                 |
 | `'é2060433009911002506550120000007800267301615'` | `wrong_length`    | O tamanho conta bytes UTF-8, como o `strlen()` do PHP: `é` conta 2.   |
 | `'520604330099110025A6550120000007800267301615'` | `invalid_format`  | Uma letra fora das posições 7 a 18, as do CNPJ.                       |
@@ -166,11 +168,9 @@ Na ordem em que são conferidos (as listas vêm antes do cálculo):
 | `'35260184773274000103590010000000011000000011'` | `invalid_format`  | Modelo `59`, que não está na tabela.                                  |
 | `'52060433009911002506550120000007800267301616'` | `bad_check_digit` | O dígito verificador da chave não confere.                            |
 | `'35260184773274000104550010000000011000000019'` | `bad_check_digit` | O dígito da chave confere, mas o CNPJ do emitente não é válido.       |
-| na `denyList`                                    | `denied`          | Bloqueado por quem chamou.                                            |
-| `null`, número ou objeto                         | `invalid_format`  | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java). |
 
 Esses casos (menos os dois últimos) estão em
-[`chave-nfe.json`](https://github.com/capibr/br/blob/main/spec/chave-nfe.json) e as duas
+[`chave-nfe.json`](https://github.com/capibr/br/blob/main/spec/chave-nfe.json) e as quatro
 linguagens precisam dar exatamente essas respostas.
 
 ## A chave de acesso

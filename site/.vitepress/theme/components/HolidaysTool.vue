@@ -71,8 +71,13 @@ const call = computed(() =>
                                 <td>
                                     <code>{{ row.day }}</code>
                                 </td>
-                                <td>{{ row.weekday }}</td>
-                                <td :title="row.law">{{ row.name }}</td>
+                                <td class="is-nowrap">{{ row.weekday }}</td>
+                                <td>
+                                    {{ row.name }}
+                                    <span v-if="row.law" class="capi-table-note">{{
+                                        row.law
+                                    }}</span>
+                                </td>
                                 <td>{{ row.typeLabel }}{{ row.uf ? ` (${row.uf})` : '' }}</td>
                             </tr>
                         </tbody>

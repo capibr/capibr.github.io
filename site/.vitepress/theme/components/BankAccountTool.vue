@@ -9,7 +9,7 @@ import {
     generateAccounts,
     inspectAccount,
 } from '../tools/bank-account';
-import { literal } from '../tools/shared';
+import { clampCount, literal } from '../tools/shared';
 
 // Valida, formata e gera a agência e a conta dos bancos que o @capibr/bank-account confere.
 // "Outro banco" aceita qualquer código COMPE, para mostrar que o pacote responde unsupported_bank
@@ -59,6 +59,8 @@ function useGenerated(): void {
 }
 
 function run(): void {
+    // O campo mostra a quantidade que foi gerada de fato (de 1 a 100).
+    count.value = clampCount(count.value);
     items.value = generateAccounts(genBank.value, count.value, formatted.value).map(accountLine);
 }
 </script>
