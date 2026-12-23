@@ -1,8 +1,8 @@
 ---
-description: '@capibr/chave-nfe e capibr/chave-nfe: validação, formatação, leitura e geração da chave de acesso de 44 posições de NF-e, NFC-e, CT-e, MDF-e e outros documentos fiscais, com o CNPJ alfanumérico, em TypeScript e PHP.'
+description: '@capibr/chave-nfe, capibr/chave-nfe, capibr-chave-nfe e io.github.capibr:capibr-chave-nfe: validação, formatação, leitura e geração da chave de acesso de 44 posições de NF-e, NFC-e, CT-e, MDF-e e outros documentos fiscais, com o CNPJ alfanumérico, em TypeScript, PHP, Python e Java.'
 ---
 
-# chave-nfe <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
+# chave-nfe <Badge type="warning" text="Pré-lançamento" />
 
 <LibHeader name="chave-nfe" />
 
@@ -12,14 +12,16 @@ DC-e. Funciona offline: confere o tamanho, os caracteres (com o **CNPJ alfanumé
 emitente), a UF, o mês, o modelo, o dígito verificador (módulo 11) e o CNPJ ou o CPF do emitente,
 e devolve cada campo da chave já separado.
 
-| Linguagem               | Pacote                                                                 | Requisito  | Código-fonte                                                                            |
-| ----------------------- | ---------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------- |
-| JavaScript / TypeScript | [`@capibr/chave-nfe`](https://www.npmjs.com/package/@capibr/chave-nfe) | Node.js 22 | [packages/js/chave-nfe](https://github.com/capibr/br/tree/main/packages/js/chave-nfe)   |
-| PHP                     | [`capibr/chave-nfe`](https://packagist.org/packages/capibr/chave-nfe)  | PHP 8.3    | [packages/php/chave-nfe](https://github.com/capibr/br/tree/main/packages/php/chave-nfe) |
+| Linguagem               | Pacote                                                                                                         | Requisito   | Código-fonte                                                                                  |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/chave-nfe`](https://www.npmjs.com/package/@capibr/chave-nfe)                                         | Node.js 22  | [packages/js/chave-nfe](https://github.com/capibr/br/tree/main/packages/js/chave-nfe)         |
+| PHP                     | [`capibr/chave-nfe`](https://packagist.org/packages/capibr/chave-nfe)                                          | PHP 8.3     | [packages/php/chave-nfe](https://github.com/capibr/br/tree/main/packages/php/chave-nfe)       |
+| Python                  | [`capibr-chave-nfe`](https://pypi.org/project/capibr-chave-nfe/)                                               | Python 3.10 | [packages/python/chave-nfe](https://github.com/capibr/br/tree/main/packages/python/chave-nfe) |
+| Java                    | [`io.github.capibr:capibr-chave-nfe`](https://central.sonatype.com/artifact/io.github.capibr/capibr-chave-nfe) | Java 17     | [packages/java/chave-nfe](https://github.com/capibr/br/tree/main/packages/java/chave-nfe)     |
 
-Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada. Para
-testar agora, use o [validador e o gerador online](/ferramentas/#chave-nfe), que rodam este mesmo
-código.
+Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
+versão for publicada. Para testar agora, use o [validador e o gerador
+online](/ferramentas/#chave-nfe), que rodam este mesmo código.
 
 ::: info Validar não é consultar a SEFAZ
 A validação prova que a chave está bem formada, não que a nota foi autorizada, cancelada ou
@@ -39,19 +41,35 @@ npm install @capibr/chave-nfe
 composer require capibr/chave-nfe
 ```
 
+```sh [pip]
+pip install capibr-chave-nfe
+```
+
+```xml [Maven]
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-chave-nfe</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+```kotlin [Gradle]
+implementation("io.github.capibr:capibr-chave-nfe:0.1.0")
+```
+
 :::
 
 ## API em um relance
 
-| O que                  | TypeScript                                 | PHP                                                     | Devolve                                                                                          |
-| ---------------------- | ------------------------------------------ | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Validar com detalhes   | `validate(v)`                              | `ChaveNfe::validateValue($v)`                           | `ValidationResult`, com `meta.uf`, `meta.type` (o modelo) e `meta.isAlphanumeric`                |
-| Validar com sim ou não | `isValid(v)`                               | `ChaveNfe::isValidValue($v)`                            | `boolean`                                                                                        |
-| Ler os campos          | `parse(v)`                                 | `ChaveNfe::parseValue($v)`                              | UF, ano e mês, emitente, modelo, série, número e o resto; `null` quando a chave não é válida     |
-| Formatar               | `format(v)`                                | `ChaveNfe::formatValue($v)`                             | os 44 caracteres em blocos de 4; o resto volta só sem os separadores                             |
-| Normalizar             | `strip(v)`                                 | `ChaveNfe::stripValue($v)`                              | sem espaços, `.`, `/` e `-`, e com as letras em maiúsculas                                       |
-| Gerar uma chave        | `generate(model, formatted, alphanumeric)` | `ChaveNfe::generate($model, $formatted, $alphanumeric)` | uma chave válida do modelo, NF-e (`55`) por padrão                                               |
-| Listas e exceção       | `new ChaveNfe(v)`                          | `new ChaveNfe($v)`                                      | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
+| O que                  | TypeScript                                 | PHP                                                     | Python                                                 | Java                                                                                     | Devolve                                                                                          |
+| ---------------------- | ------------------------------------------ | ------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Validar com detalhes   | `validate(v)`                              | `ChaveNfe::validateValue($v)`                           | `chave_nfe.validate(v)`                                | `ChaveNfe.validate(v)`                                                                   | `ValidationResult`, com `meta.uf`, `meta.type` (o modelo) e `meta.isAlphanumeric`                |
+| Validar com sim ou não | `isValid(v)`                               | `ChaveNfe::isValidValue($v)`                            | `chave_nfe.is_valid(v)`                                | `ChaveNfe.isValid(v)`                                                                    | `boolean`                                                                                        |
+| Ler os campos          | `parse(v)`                                 | `ChaveNfe::parseValue($v)`                              | `chave_nfe.parse(v)`                                   | `ChaveNfe.parse(v)`                                                                      | UF, ano e mês, emitente, modelo, série, número e o resto; `null` quando a chave não é válida     |
+| Formatar               | `format(v)`                                | `ChaveNfe::formatValue($v)`                             | `chave_nfe.format(v)`                                  | `ChaveNfe.format(v)`                                                                     | os 44 caracteres em blocos de 4; o resto volta só sem os separadores                             |
+| Normalizar             | `strip(v)`                                 | `ChaveNfe::stripValue($v)`                              | `chave_nfe.strip(v)`                                   | `ChaveNfe.strip(v)`                                                                      | sem espaços, `.`, `/` e `-`, e com as letras em maiúsculas                                       |
+| Gerar uma chave        | `generate(model, formatted, alphanumeric)` | `ChaveNfe::generate($model, $formatted, $alphanumeric)` | `chave_nfe.generate(model, formatted=, alphanumeric=)` | `ChaveNfe.generate(model, formatted)`, `ChaveNfe.generateAlphanumeric(model, formatted)` | uma chave válida do modelo, NF-e (`55`) por padrão                                               |
+| Listas e exceção       | `new ChaveNfe(v)`                          | `new ChaveNfe($v)`                                      | `ChaveNfe(v)`                                          | `new ChaveNfe(v)`                                                                        | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
 
 ## Validar
 
@@ -96,24 +114,60 @@ $bad->valid;          // false
 $bad->reason?->value; // 'bad_check_digit'
 ```
 
+```python [Python]
+from capibr import chave_nfe
+
+chave_nfe.is_valid("52060433009911002506550120000007800267301615")            # True
+chave_nfe.is_valid("5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615")  # True
+chave_nfe.is_valid("35260712ABC34501DE35550010000000011123456784")  # True (CNPJ alfanumérico)
+chave_nfe.is_valid("52060433009911002506550120000007800267301616")            # False
+
+ok = chave_nfe.validate("52060433009911002506550120000007800267301615")
+ok.valid                 # True
+ok.normalized            # '52060433009911002506550120000007800267301615'
+ok.meta.uf               # 'GO'
+ok.meta.type             # 'nfe'
+ok.meta.is_alphanumeric  # False
+
+chave_nfe.validate("52060433009911002506550120000007800267301616").reason  # ReasonCode.BAD_CHECK_DIGIT
+```
+
+```java [Java]
+import io.github.capibr.chavenfe.ChaveNfe;
+
+ChaveNfe.isValid("52060433009911002506550120000007800267301615");           // true
+ChaveNfe.isValid("5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615"); // true
+ChaveNfe.isValid("35260712ABC34501DE35550010000000011123456784"); // true (CNPJ alfanumérico)
+ChaveNfe.isValid("52060433009911002506550120000007800267301616");           // false
+
+var ok = ChaveNfe.validate("52060433009911002506550120000007800267301615");
+ok.valid();                 // true
+ok.normalized();            // "52060433009911002506550120000007800267301615"
+ok.meta().uf();             // "GO"
+ok.meta().type();           // "nfe"
+ok.meta().isAlphanumeric(); // false
+
+ChaveNfe.validate("52060433009911002506550120000007800267301616").reason(); // ReasonCode.BAD_CHECK_DIGIT
+```
+
 :::
 
 ### Motivos de uma chave inválida
 
 Na ordem em que são conferidos (as listas vêm antes do cálculo):
 
-| Entrada                                          | `reason`          | Por quê                                                             |
-| ------------------------------------------------ | ----------------- | ------------------------------------------------------------------- |
-| `'5206043300991100250655012000000780026730161'`  | `wrong_length`    | Sobram 43 caracteres; a chave tem 44.                               |
-| `'é2060433009911002506550120000007800267301615'` | `wrong_length`    | O tamanho conta bytes UTF-8, como o `strlen()` do PHP: `é` conta 2. |
-| `'520604330099110025A6550120000007800267301615'` | `invalid_format`  | Uma letra fora das posições 7 a 18, as do CNPJ.                     |
-| `'00260184773274000103550010000000011000000011'` | `unknown_uf`      | `00` não é o código IBGE de uma UF.                                 |
-| `'35261384773274000103550010000000011000000017'` | `invalid_format`  | Mês `13`.                                                           |
-| `'35260184773274000103590010000000011000000011'` | `invalid_format`  | Modelo `59`, que não está na tabela.                                |
-| `'52060433009911002506550120000007800267301616'` | `bad_check_digit` | O dígito verificador da chave não confere.                          |
-| `'35260184773274000104550010000000011000000019'` | `bad_check_digit` | O dígito da chave confere, mas o CNPJ do emitente não é válido.     |
-| na `denyList`                                    | `denied`          | Bloqueado por quem chamou.                                          |
-| `null`, número ou objeto                         | `invalid_format`  | Só no JavaScript sem tipos: não é texto.                            |
+| Entrada                                          | `reason`          | Por quê                                                               |
+| ------------------------------------------------ | ----------------- | --------------------------------------------------------------------- |
+| `'5206043300991100250655012000000780026730161'`  | `wrong_length`    | Sobram 43 caracteres; a chave tem 44.                                 |
+| `'é2060433009911002506550120000007800267301615'` | `wrong_length`    | O tamanho conta bytes UTF-8, como o `strlen()` do PHP: `é` conta 2.   |
+| `'520604330099110025A6550120000007800267301615'` | `invalid_format`  | Uma letra fora das posições 7 a 18, as do CNPJ.                       |
+| `'00260184773274000103550010000000011000000011'` | `unknown_uf`      | `00` não é o código IBGE de uma UF.                                   |
+| `'35261384773274000103550010000000011000000017'` | `invalid_format`  | Mês `13`.                                                             |
+| `'35260184773274000103590010000000011000000011'` | `invalid_format`  | Modelo `59`, que não está na tabela.                                  |
+| `'52060433009911002506550120000007800267301616'` | `bad_check_digit` | O dígito verificador da chave não confere.                            |
+| `'35260184773274000104550010000000011000000019'` | `bad_check_digit` | O dígito da chave confere, mas o CNPJ do emitente não é válido.       |
+| na `denyList`                                    | `denied`          | Bloqueado por quem chamou.                                            |
+| `null`, número ou objeto                         | `invalid_format`  | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java). |
 
 Esses casos (menos os dois últimos) estão em
 [`chave-nfe.json`](https://github.com/capibr/br/blob/main/spec/chave-nfe.json) e as duas
@@ -205,6 +259,50 @@ $info->toArray(); // os mesmos campos do TypeScript, num array
 ChaveNfe::parseValue('123'); // null
 ```
 
+```python [Python]
+from capibr import chave_nfe
+
+info = chave_nfe.parse("5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615")
+info.uf            # 'GO'
+info.year          # 2006
+info.month         # 4
+info.issuer        # '33009911002506'
+info.issuer_type   # 'cnpj'
+info.model_name    # 'NF-e'
+info.series        # '012'
+info.number        # '000000780'
+info.numeric_code  # '26730161'
+
+chave_nfe.parse("51251200052998224725558900000000011000000010").issuer        # '52998224725'
+chave_nfe.parse("51251200052998224725558900000000011000000010").issuer_type   # 'cpf'
+chave_nfe.parse("13261284773274000103990010000123451234567895").numeric_code  # '456789' (DC-e)
+chave_nfe.parse("123")                                                        # None
+```
+
+```java [Java]
+import io.github.capibr.chavenfe.ChaveNfe;
+import io.github.capibr.chavenfe.ChaveNfeInfo;
+
+ChaveNfeInfo info = ChaveNfe.parse("5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615").orElseThrow();
+info.uf();          // "GO"
+info.year();        // 2006
+info.month();       // 4
+info.issuer();      // "33009911002506"
+info.issuerType();  // IssuerType.CNPJ
+info.modelName();   // "NF-e"
+info.series();      // "012"
+info.number();      // "000000780"
+info.numericCode(); // "26730161"
+
+ChaveNfe.parse("51251200052998224725558900000000011000000010").orElseThrow().issuer();
+// "52998224725"
+ChaveNfe.parse("51251200052998224725558900000000011000000010").orElseThrow().issuerType();
+// IssuerType.CPF
+ChaveNfe.parse("13261284773274000103990010000123451234567895").orElseThrow().numericCode();
+// "456789" (DC-e)
+ChaveNfe.parse("123"); // Optional.empty
+```
+
 :::
 
 `year` é 2000 mais os dois dígitos do ano; `issuer` é o CNPJ de 14 caracteres ou o CPF de 11
@@ -238,13 +336,36 @@ ChaveNfe::stripValue('5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615');
 // '52060433009911002506550120000007800267301615'
 ```
 
+```python [Python]
+from capibr import chave_nfe
+
+chave_nfe.format("52060433009911002506550120000007800267301615")
+# '5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615'
+chave_nfe.format("35260712abc34501de35550010000000011123456784")
+# '3526 0712 ABC3 4501 DE35 5500 1000 0000 0111 2345 6784'
+chave_nfe.strip("5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615")
+# '52060433009911002506550120000007800267301615'
+```
+
+```java [Java]
+import io.github.capibr.chavenfe.ChaveNfe;
+
+ChaveNfe.format("52060433009911002506550120000007800267301615");
+// "5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615"
+ChaveNfe.format("35260712abc34501de35550010000000011123456784");
+// "3526 0712 ABC3 4501 DE35 5500 1000 0000 0111 2345 6784"
+ChaveNfe.strip("5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615");
+// "52060433009911002506550120000007800267301615"
+```
+
 :::
 
 ## Gerar chaves para teste
 
-`generate()` cria uma chave válida do modelo pedido (NF-e por padrão). `formatted` separa em
-blocos de 4 e `alphanumeric` põe letras no CNPJ do emitente. Um modelo fora da tabela lança
-`RangeError` no TypeScript e `InvalidArgumentException` no PHP.
+`generate()` cria uma chave válida do modelo pedido (NF-e por padrão). `formatted` separa em blocos
+de 4 e `alphanumeric` põe letras no CNPJ do emitente. Um modelo fora da tabela lança `RangeError` no
+TypeScript, `InvalidArgumentException` no PHP, `ValueError` no Python e `IllegalArgumentException`
+no Java. No Java a chave alfanumérica sai de `generateAlphanumeric(model, formatted)`.
 
 ::: code-group
 
@@ -263,6 +384,24 @@ use Capibr\ChaveNfe\ChaveNfe;
 ChaveNfe::generate();                 // uma chave de NF-e, sem máscara
 ChaveNfe::generate('57', true);       // uma chave de CT-e, em blocos de 4
 ChaveNfe::generate('55', false, true); // uma NF-e com CNPJ alfanumérico
+```
+
+```python [Python]
+from capibr import chave_nfe
+
+chave_nfe.generate()                         # uma chave de NF-e, sem máscara
+chave_nfe.generate("57", formatted=True)     # uma chave de CT-e, em blocos de 4
+chave_nfe.generate("55", alphanumeric=True)  # uma NF-e com CNPJ alfanumérico
+chave_nfe.generate("10")                     # ValueError: Unknown model: 10
+```
+
+```java [Java]
+import io.github.capibr.chavenfe.ChaveNfe;
+
+ChaveNfe.generate();                        // uma chave de NF-e, sem máscara
+ChaveNfe.generate("57", true);              // uma chave de CT-e, em blocos de 4
+ChaveNfe.generateAlphanumeric("55", false); // uma NF-e com CNPJ alfanumérico
+ChaveNfe.generate("10");                    // IllegalArgumentException: Unknown model: 10
 ```
 
 :::
@@ -294,6 +433,22 @@ use Capibr\ChaveNfe\ChaveNfe;
 $chave = '52060433009911002506550120000007800267301615';
 (new ChaveNfe($chave))->denyList([$chave])->validate()->reason; // ReasonCode::Denied
 (new ChaveNfe('123'))->allowList(['123'])->isValid(); // true
+```
+
+```python [Python]
+from capibr.chave_nfe import ChaveNfe
+
+chave = "52060433009911002506550120000007800267301615"
+ChaveNfe(chave).deny_list([chave]).validate().reason  # ReasonCode.DENIED
+ChaveNfe("123").allow_list(["123"]).is_valid()        # True
+```
+
+```java [Java]
+import io.github.capibr.chavenfe.ChaveNfe;
+
+String chave = "52060433009911002506550120000007800267301615";
+new ChaveNfe(chave).denyList(chave).validate().reason(); // ReasonCode.DENIED
+new ChaveNfe("123").allowList("123").isValid();          // true
 ```
 
 :::
@@ -330,11 +485,35 @@ try {
 }
 ```
 
+```python [Python]
+from capibr.chave_nfe import ChaveNfe, ValidationError
+
+try:
+    ChaveNfe("123").validate_or_fail()
+except ValidationError as e:
+    e.reason  # ReasonCode.WRONG_LENGTH
+    str(e)    # 'chave-nfe: wrong_length'
+```
+
+```java [Java]
+import io.github.capibr.chavenfe.ChaveNfe;
+import io.github.capibr.core.ValidationException;
+
+try {
+    new ChaveNfe("123").validateOrFail();
+} catch (ValidationException e) {
+    e.reason();     // ReasonCode.WRONG_LENGTH
+    e.getMessage(); // "chave-nfe: wrong_length"
+}
+```
+
 :::
 
 No TypeScript, `@capibr/chave-nfe` reexporta `ReasonCode`, `ValidationException` e os tipos
 `ValidationResult` e `DocumentMeta`, então um import basta. No PHP eles ficam no namespace
-`Capibr\Core`.
+`Capibr\Core`. No Python, `capibr.chave_nfe` reexporta `ReasonCode`, `ValidationError` (também como
+`ValidationException`), `ValidationResult` e `DocumentMeta`. No Java eles ficam no pacote
+`io.github.capibr.core`, que o módulo `io.github.capibr.chavenfe` já traz.
 
 ## Fontes
 

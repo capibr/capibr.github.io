@@ -6,13 +6,13 @@ const siteUrl = 'https://capibr.github.io';
 const org = 'https://github.com/capibr';
 const title = 'Capibr';
 const description =
-    'Bibliotecas abertas e sem dependências para o que só existe no Brasil: validar, formatar e gerar CPF, CNPJ, IE, PIX, boleto, agência e conta, CNH, placa, telefone, CEP e mais, além de feriados, dias úteis, valores por extenso e dados de teste coerentes, com a mesma API em TypeScript e PHP, e em Python para CPF e CNPJ.';
+    'Bibliotecas abertas e sem dependências para o que só existe no Brasil: validar, formatar e gerar CPF, CNPJ, IE, PIX, boleto, agência e conta, CNH, placa, telefone, CEP e mais, além de feriados, dias úteis, valores por extenso e dados de teste coerentes, com a mesma API em TypeScript, PHP, Python e Java, além de uma linha de comando e um plugin do Faker.';
 
 const vendor = (path: string): string =>
     fileURLToPath(new URL(`../../vendor/capibr/${path}`, import.meta.url));
 
-// Favicon links are added only for the files that exist in public/, so the
-// head never points at a missing asset.
+// Os links de favicon entram só para os arquivos que existem em public/, para o
+// head nunca apontar para um arquivo que falta.
 const publicDir = new URL('../public/', import.meta.url);
 const hasPublic = (file: string): boolean => existsSync(new URL(file, publicDir));
 const icons: HeadConfig[] = [
@@ -74,7 +74,7 @@ export default defineConfig({
               ] as HeadConfig[])
             : []),
     ],
-    // Per-page Open Graph title, description and URL.
+    // Título, descrição e URL do Open Graph de cada página.
     transformHead({ pageData, title: pageTitle, description: pageDescription }) {
         const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '');
         const url = `${siteUrl}/${path}`;
@@ -90,8 +90,9 @@ export default defineConfig({
     vite: {
         resolve: {
             alias: {
-                // The tools run the libraries from source (synced copies in
-                // vendor/capibr), so the site shows what the packages return.
+                // As ferramentas rodam as bibliotecas a partir do código-fonte (cópias
+                // sincronizadas em vendor/capibr), para o site mostrar o que os pacotes
+                // devolvem.
                 '@capibr/core': vendor('core/src/index.ts'),
                 '@capibr/cpf': vendor('cpf/src/index.ts'),
                 '@capibr/cnpj': vendor('cnpj/src/index.ts'),
@@ -177,8 +178,8 @@ export default defineConfig({
         returnToTopLabel: 'Voltar ao topo',
         langMenuLabel: 'Idioma',
         externalLinkIcon: true,
-        // The footer is theme/components/CapiFooter.vue, with the license and
-        // the copyright, on the pages without a sidebar.
+        // O rodapé é o theme/components/CapiFooter.vue, com a licença e o copyright,
+        // nas páginas sem barra lateral.
     },
 });
 
@@ -217,6 +218,13 @@ function sidebar() {
                 { text: 'dias-uteis', link: '/bibliotecas/dias-uteis' },
                 { text: 'extenso', link: '/bibliotecas/extenso' },
                 { text: 'gerador', link: '/bibliotecas/gerador' },
+            ],
+        },
+        {
+            text: 'CLI e Faker',
+            items: [
+                { text: 'cli', link: '/bibliotecas/cli' },
+                { text: 'faker', link: '/bibliotecas/faker' },
             ],
         },
         {

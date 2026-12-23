@@ -1,5 +1,5 @@
 ---
-description: Instale um pacote Capibr com npm, composer ou pip e valide, formate e gere seu primeiro CPF.
+description: Instale um pacote Capibr com npm, composer, pip, Maven ou Gradle e valide, formate e gere seu primeiro CPF.
 ---
 
 # Começar
@@ -9,31 +9,24 @@ assim por diante. Você instala só o que usa. Todas seguem o mesmo desenho, ent
 primeira as outras ficam óbvias.
 
 ::: warning Pré-lançamento
-`@capibr/core`, [`cpf`](/bibliotecas/cpf), [`cnpj`](/bibliotecas/cnpj), [`ie`](/bibliotecas/ie),
-[`pix`](/bibliotecas/pix), [`cnh`](/bibliotecas/cnh), [`renavam`](/bibliotecas/renavam),
-[`placa`](/bibliotecas/placa), [`titulo-eleitor`](/bibliotecas/titulo-eleitor),
-[`certidao`](/bibliotecas/certidao), [`pis`](/bibliotecas/pis), [`cns`](/bibliotecas/cns),
-[`cartao`](/bibliotecas/cartao), [`cep`](/bibliotecas/cep), [`rg`](/bibliotecas/rg),
-[`boleto`](/bibliotecas/boleto), [`pix-copia-e-cola`](/bibliotecas/pix-copia-e-cola),
-[`chave-nfe`](/bibliotecas/chave-nfe), [`telefone`](/bibliotecas/telefone),
-[`ddd`](/bibliotecas/ddd), [`feriados`](/bibliotecas/feriados),
-[`dias-uteis`](/bibliotecas/dias-uteis), [`extenso`](/bibliotecas/extenso),
-[`conta-bancaria`](/bibliotecas/conta-bancaria) e [`gerador`](/bibliotecas/gerador) (e as versões
-PHP `capibr/<nome>`), além de `capibr-core`, `capibr-cpf` e `capibr-cnpj` em Python, já estão
-prontos no [repositório br](https://github.com/capibr/br), com 100% de cobertura e teste de
-mutação, mas a primeira versão ainda não foi publicada no npm, no Packagist nem no PyPI. Os
-comandos abaixo passam a funcionar quando ela sair. Precisa validar documentos hoje? Use a
-[`@safeaccess/identum`](https://capibr.github.io/safeaccess-identum/), que já está publicada e
-vai migrar para o Capibr.
+Os pacotes de documentos e utilidades, do [`cpf`](/bibliotecas/cpf) ao
+[`gerador`](/bibliotecas/gerador), e a base `core` estão prontos no
+[repositório br](https://github.com/capibr/br) em TypeScript, PHP, Python e Java, assim como a
+[linha de comando](/bibliotecas/cli) e o [plugin do Faker](/bibliotecas/faker), com 100% de
+cobertura e teste de mutação. A primeira versão ainda não foi publicada no npm, no Packagist, no
+PyPI nem no Maven Central: os comandos abaixo passam a funcionar quando ela sair. Precisa validar
+documentos hoje? Use a [`@safeaccess/identum`](https://capibr.github.io/safeaccess-identum/), que
+já está publicada e vai migrar para o Capibr.
 :::
 
 ## Requisitos
 
-| Linguagem               | Versão mínima | Gerenciador | Formato do pacote                                                      |
-| ----------------------- | ------------- | ----------- | ---------------------------------------------------------------------- |
-| JavaScript / TypeScript | Node.js 22    | npm         | Só ESM, com tipos incluídos                                            |
-| PHP                     | PHP 8.3       | Composer    | PSR-4, namespace `Capibr\<Nome>`                                       |
-| Python                  | Python 3.10   | pip         | Pacote `capibr.<nome>`, com tipos; por enquanto `core`, `cpf` e `cnpj` |
+| Linguagem               | Versão mínima | Gerenciador     | Formato do pacote                                                  |
+| ----------------------- | ------------- | --------------- | ------------------------------------------------------------------ |
+| JavaScript / TypeScript | Node.js 22    | npm             | Só ESM, com tipos incluídos                                        |
+| PHP                     | PHP 8.3       | Composer        | PSR-4, namespace `Capibr\<Nome>`                                   |
+| Python                  | Python 3.10   | pip             | Pacote `capibr.<nome>`, com tipos (`py.typed`)                     |
+| Java                    | Java 17       | Maven ou Gradle | `io.github.capibr:capibr-<nome>`, módulo `io.github.capibr.<nome>` |
 
 Nos navegadores, o pacote JavaScript funciona em qualquer bundler moderno (Vite, webpack,
 esbuild): ele não usa nenhuma API do Node.
@@ -60,6 +53,18 @@ composer require capibr/cpf
 
 ```sh [pip]
 pip install capibr-cpf
+```
+
+```xml [Maven]
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-cpf</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+```kotlin [Gradle]
+implementation("io.github.capibr:capibr-cpf:0.1.0")
 ```
 
 :::
@@ -109,6 +114,19 @@ result.valid   # False
 result.reason  # ReasonCode.BAD_CHECK_DIGIT (igual a 'bad_check_digit')
 ```
 
+```java [Java]
+import io.github.capibr.cpf.Cpf;
+
+Cpf.isValid("529.982.247-25"); // true
+Cpf.format("52998224725");     // "529.982.247-25"
+Cpf.strip("529.982.247-25");   // "52998224725"
+Cpf.generate();                // um CPF válido, sem máscara
+
+var result = Cpf.validate("529.982.247-24");
+result.valid();                // false
+result.reason();               // ReasonCode.BAD_CHECK_DIGIT (code() é "bad_check_digit")
+```
+
 :::
 
 ## O resultado de uma validação
@@ -122,28 +140,30 @@ result.reason  # ReasonCode.BAD_CHECK_DIGIT (igual a 'bad_check_digit')
 | `normalized` | `string`                 | O valor sem máscara (só dígitos no CPF), válido ou não.               |
 | `meta`       | `DocumentMeta` ou `null` | O que dá para saber pelo próprio número, como a região fiscal do CPF. |
 
-Os códigos de motivo não são traduzidos: use-os como chave para as suas mensagens. A lista
-completa, e a ordem em que são verificados, está na [página do core](/bibliotecas/core#codigos-de-motivo).
+Os códigos de motivo não são traduzidos: use-os como chave para as suas mensagens. A lista completa,
+e a ordem em que são verificados, está na [página do core](/bibliotecas/core#codigos-de-motivo).
 
 ## Os mesmos nomes em todas as linguagens
 
 No TypeScript cada pacote exporta funções soltas e uma classe; no PHP a classe tem atalhos
 estáticos com o sufixo `Value` (porque o PHP não deixa um método estático e um de instância
 terem o mesmo nome); no Python o módulo tem funções soltas e uma classe, com os nomes em
-`snake_case`.
+`snake_case`; no Java a classe tem métodos estáticos com os nomes do TypeScript, ao lado dos de
+instância.
 
-| TypeScript          | PHP                         | Python                      |
-| ------------------- | --------------------------- | --------------------------- |
-| `validate(v)`       | `Cpf::validateValue($v)`    | `cpf.validate(v)`           |
-| `isValid(v)`        | `Cpf::isValidValue($v)`     | `cpf.is_valid(v)`           |
-| `format(v)`         | `Cpf::formatValue($v)`      | `cpf.format(v)`             |
-| `strip(v)`          | `Cpf::stripValue($v)`       | `cpf.strip(v)`              |
-| `generate(f)`       | `Cpf::generate($formatted)` | `cpf.generate(formatted=f)` |
-| `new Cpf(v)`        | `new Cpf($v)`               | `Cpf(v)`                    |
-| `.validateOrFail()` | `->validateOrFail()`        | `.validate_or_fail()`       |
+| TypeScript          | PHP                         | Python                      | Java                |
+| ------------------- | --------------------------- | --------------------------- | ------------------- |
+| `validate(v)`       | `Cpf::validateValue($v)`    | `cpf.validate(v)`           | `Cpf.validate(v)`   |
+| `isValid(v)`        | `Cpf::isValidValue($v)`     | `cpf.is_valid(v)`           | `Cpf.isValid(v)`    |
+| `format(v)`         | `Cpf::formatValue($v)`      | `cpf.format(v)`             | `Cpf.format(v)`     |
+| `strip(v)`          | `Cpf::stripValue($v)`       | `cpf.strip(v)`              | `Cpf.strip(v)`      |
+| `generate(f)`       | `Cpf::generate($formatted)` | `cpf.generate(formatted=f)` | `Cpf.generate(f)`   |
+| `new Cpf(v)`        | `new Cpf($v)`               | `Cpf(v)`                    | `new Cpf(v)`        |
+| `.validateOrFail()` | `->validateOrFail()`        | `.validate_or_fail()`       | `.validateOrFail()` |
 
 ## Próximos passos
 
 - Veja tudo o que o pacote de CPF faz em [cpf](/bibliotecas/cpf).
 - Confira o que já existe e o que vem por aí no [catálogo](/bibliotecas/).
 - Teste no navegador, sem instalar nada, nas [ferramentas online](/ferramentas/).
+- No terminal, use a [linha de comando `capibr`](/bibliotecas/cli).

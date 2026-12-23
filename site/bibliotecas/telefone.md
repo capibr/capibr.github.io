@@ -1,8 +1,8 @@
 ---
-description: '@capibr/telefone e capibr/telefone: validação, formatação e geração de telefones do Brasil (fixo, celular, satélite, 0800 e afins e códigos de emergência) em TypeScript e PHP, pelas regras de numeração da Anatel.'
+description: '@capibr/telefone, capibr/telefone, capibr-telefone e io.github.capibr:capibr-telefone: validação, formatação e geração de telefones do Brasil (fixo, celular, satélite, 0800 e afins e códigos de emergência) em TypeScript, PHP, Python e Java, pelas regras de numeração da Anatel.'
 ---
 
-# telefone <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
+# telefone <Badge type="warning" text="Pré-lançamento" />
 
 <LibHeader name="telefone" />
 
@@ -12,14 +12,16 @@ códigos de serviços de utilidade pública e de emergência (190, 192, 193 e ou
 offline: o DDD é conferido na tabela de códigos em vigor do [`ddd`](/bibliotecas/ddd), e o tipo
 do número vem em `meta.type`.
 
-| Linguagem               | Pacote                                                               | Requisito  | Código-fonte                                                                          |
-| ----------------------- | -------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------- |
-| JavaScript / TypeScript | [`@capibr/telefone`](https://www.npmjs.com/package/@capibr/telefone) | Node.js 22 | [packages/js/telefone](https://github.com/capibr/br/tree/main/packages/js/telefone)   |
-| PHP                     | [`capibr/telefone`](https://packagist.org/packages/capibr/telefone)  | PHP 8.3    | [packages/php/telefone](https://github.com/capibr/br/tree/main/packages/php/telefone) |
+| Linguagem               | Pacote                                                                                                       | Requisito   | Código-fonte                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/telefone`](https://www.npmjs.com/package/@capibr/telefone)                                         | Node.js 22  | [packages/js/telefone](https://github.com/capibr/br/tree/main/packages/js/telefone)         |
+| PHP                     | [`capibr/telefone`](https://packagist.org/packages/capibr/telefone)                                          | PHP 8.3     | [packages/php/telefone](https://github.com/capibr/br/tree/main/packages/php/telefone)       |
+| Python                  | [`capibr-telefone`](https://pypi.org/project/capibr-telefone/)                                               | Python 3.10 | [packages/python/telefone](https://github.com/capibr/br/tree/main/packages/python/telefone) |
+| Java                    | [`io.github.capibr:capibr-telefone`](https://central.sonatype.com/artifact/io.github.capibr/capibr-telefone) | Java 17     | [packages/java/telefone](https://github.com/capibr/br/tree/main/packages/java/telefone)     |
 
-Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada. Para
-testar agora, use o [validador e o gerador online](/ferramentas/#telefone), que rodam este mesmo
-código.
+Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
+versão for publicada. Para testar agora, use o [validador e o gerador
+online](/ferramentas/#telefone), que rodam este mesmo código.
 
 ::: info Só a forma
 A validação confere se o número segue o plano de numeração, não se ele existe, está ativo ou de
@@ -39,20 +41,36 @@ npm install @capibr/telefone
 composer require capibr/telefone
 ```
 
+```sh [pip]
+pip install capibr-telefone
+```
+
+```xml [Maven]
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-telefone</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+```kotlin [Gradle]
+implementation("io.github.capibr:capibr-telefone:0.1.0")
+```
+
 :::
 
 ## API em um relance
 
-| O que                  | TypeScript                       | PHP                                           | Devolve                                                                                          |
-| ---------------------- | -------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Validar com detalhes   | `validate(v)`                    | `Telefone::validateValue($v)`                 | `ValidationResult`, com `meta.type` e `meta.uf`                                                  |
-| Validar com sim ou não | `isValid(v)`                     | `Telefone::isValidValue($v)`                  | `boolean`                                                                                        |
-| Tipo, DDD e estado     | `info(v)`                        | `Telefone::infoValue($v)`                     | `{ type, ddd, uf }` de um número válido, ou `null`                                               |
-| Formatar               | `format(v)`                      | `Telefone::formatValue($v)`                   | a forma nacional, como `(11) 98765-4321` e `0800 123 4567`                                       |
-| Formato internacional  | `formatE164(v)`                  | `Telefone::formatE164Value($v)`               | `+55` e o número, para os que têm DDD                                                            |
-| Normalizar             | `strip(v)`                       | `Telefone::stripValue($v)`                    | a forma nacional sem separadores, sem `+55` e sem o prefixo `0`                                  |
-| Gerar um número        | `generate(type, ddd, formatted)` | `Telefone::generate($type, $ddd, $formatted)` | um número válido do tipo pedido, celular por padrão                                              |
-| Listas e exceção       | `new Telefone(v)`                | `new Telefone($v)`                            | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
+| O que                  | TypeScript                       | PHP                                           | Python                                     | Java                                              | Devolve                                                                                          |
+| ---------------------- | -------------------------------- | --------------------------------------------- | ------------------------------------------ | ------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Validar com detalhes   | `validate(v)`                    | `Telefone::validateValue($v)`                 | `telefone.validate(v)`                     | `Telefone.validate(v)`                            | `ValidationResult`, com `meta.type` e `meta.uf`                                                  |
+| Validar com sim ou não | `isValid(v)`                     | `Telefone::isValidValue($v)`                  | `telefone.is_valid(v)`                     | `Telefone.isValid(v)`                             | `boolean`                                                                                        |
+| Tipo, DDD e estado     | `info(v)`                        | `Telefone::infoValue($v)`                     | `telefone.info(v)`                         | `Telefone.info(v)`                                | `{ type, ddd, uf }` de um número válido, ou `null`                                               |
+| Formatar               | `format(v)`                      | `Telefone::formatValue($v)`                   | `telefone.format(v)`                       | `Telefone.format(v)`                              | a forma nacional, como `(11) 98765-4321` e `0800 123 4567`                                       |
+| Formato internacional  | `formatE164(v)`                  | `Telefone::formatE164Value($v)`               | `telefone.format_e164(v)`                  | `Telefone.formatE164(v)`                          | `+55` e o número, para os que têm DDD                                                            |
+| Normalizar             | `strip(v)`                       | `Telefone::stripValue($v)`                    | `telefone.strip(v)`                        | `Telefone.strip(v)`                               | a forma nacional sem separadores, sem `+55` e sem o prefixo `0`                                  |
+| Gerar um número        | `generate(type, ddd, formatted)` | `Telefone::generate($type, $ddd, $formatted)` | `telefone.generate(type, ddd, formatted=)` | `Telefone.generate(TelefoneType, ddd, formatted)` | um número válido do tipo pedido, celular por padrão                                              |
+| Listas e exceção       | `new Telefone(v)`                | `new Telefone($v)`                            | `Telefone(v)`                              | `new Telefone(v)`                                 | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
 
 ## Validar
 
@@ -104,6 +122,48 @@ $bad->valid;          // false
 $bad->reason?->value; // 'unknown_uf'
 ```
 
+```python [Python]
+from capibr import telefone
+
+telefone.is_valid("(11) 98765-4321")     # True
+telefone.is_valid("+55 11 98765-4321")   # True
+telefone.is_valid("0 21 11 98765-4321")  # True (com o código da prestadora)
+telefone.is_valid("0800 123 4567")       # True
+telefone.is_valid("190")                 # True
+telefone.is_valid("(11) 18765-4321")     # False
+
+ok = telefone.validate("(11) 98765-4321")
+ok.valid       # True
+ok.normalized  # '11987654321'
+ok.meta.uf     # 'SP'
+ok.meta.type   # 'mobile'
+
+bad = telefone.validate("(20) 98765-4321")
+bad.valid   # False
+bad.reason  # ReasonCode.UNKNOWN_UF
+```
+
+```java [Java]
+import io.github.capibr.telefone.Telefone;
+
+Telefone.isValid("(11) 98765-4321");    // true
+Telefone.isValid("+55 11 98765-4321");  // true
+Telefone.isValid("0 21 11 98765-4321"); // true (com o código da prestadora)
+Telefone.isValid("0800 123 4567");      // true
+Telefone.isValid("190");                // true
+Telefone.isValid("(11) 18765-4321");    // false
+
+var ok = Telefone.validate("(11) 98765-4321");
+ok.valid();       // true
+ok.normalized();  // "11987654321"
+ok.meta().uf();   // "SP"
+ok.meta().type(); // "mobile"
+
+var bad = Telefone.validate("(20) 98765-4321");
+bad.valid();  // false
+bad.reason(); // ReasonCode.UNKNOWN_UF
+```
+
 :::
 
 ### Os tipos (`meta.type`)
@@ -138,8 +198,8 @@ Na ordem em que são conferidos (as listas vêm antes):
 | na `denyList`       | `denied`         | Bloqueado por quem chamou.                            |
 
 Esses casos (menos o último) estão em
-[`telefone.json`](https://github.com/capibr/br/blob/main/spec/telefone.json), com 227 casos ao
-todo, e as duas linguagens precisam dar exatamente essas respostas.
+[`telefone.json`](https://github.com/capibr/br/blob/main/spec/telefone.json), com 227 casos ao todo,
+e as quatro linguagens (TypeScript, PHP, Python e Java) precisam dar exatamente essas respostas.
 
 ## Tipo, DDD e estado com `info()`
 
@@ -168,6 +228,26 @@ $info->uf;   // 'DF'
 
 Telefone::infoValue('0800 123 4567')->type; // 'toll_free'
 Telefone::infoValue('(20) 98765-4321');     // null
+```
+
+```python [Python]
+from capibr import telefone
+
+telefone.info("(61) 3333-4444")   # TelefoneInfo(type='landline', ddd='61', uf='DF')
+telefone.info("(85) 70012-3456")  # TelefoneInfo(type='satellite', ddd='85', uf='CE')
+telefone.info("0800 123 4567")    # TelefoneInfo(type='toll_free', ddd=None, uf=None)
+telefone.info("190")              # TelefoneInfo(type='emergency', ddd=None, uf=None)
+telefone.info("(20) 98765-4321")  # None
+```
+
+```java [Java]
+import io.github.capibr.telefone.Telefone;
+
+Telefone.info("(61) 3333-4444");  // Optional[TelefoneInfo[type=landline, ddd=61, uf=DF]]
+Telefone.info("(85) 70012-3456"); // Optional[TelefoneInfo[type=satellite, ddd=85, uf=CE]]
+Telefone.info("0800 123 4567");   // Optional[TelefoneInfo[type=toll_free, ddd=null, uf=null]]
+Telefone.info("190");             // Optional[TelefoneInfo[type=emergency, ddd=null, uf=null]]
+Telefone.info("(20) 98765-4321"); // Optional.empty
 ```
 
 :::
@@ -205,6 +285,36 @@ Telefone::formatE164Value('(11) 98765-4321'); // '+5511987654321'
 Telefone::stripValue('+55 (11) 98765-4321');  // '11987654321'
 ```
 
+```python [Python]
+from capibr import telefone
+
+telefone.format("11987654321")  # '(11) 98765-4321'
+telefone.format("1123456789")   # '(11) 2345-6789'
+telefone.format("08001234567")  # '0800 123 4567'
+telefone.format("190")          # '190'
+
+telefone.format_e164("(11) 98765-4321")  # '+5511987654321'
+telefone.format_e164("0800 123 4567")    # '08001234567'
+
+telefone.strip("+55 (11) 98765-4321")  # '11987654321'
+telefone.strip("0 21 11 98765-4321")   # '11987654321'
+```
+
+```java [Java]
+import io.github.capibr.telefone.Telefone;
+
+Telefone.format("11987654321"); // "(11) 98765-4321"
+Telefone.format("1123456789");  // "(11) 2345-6789"
+Telefone.format("08001234567"); // "0800 123 4567"
+Telefone.format("190");         // "190"
+
+Telefone.formatE164("(11) 98765-4321"); // "+5511987654321"
+Telefone.formatE164("0800 123 4567");   // "08001234567"
+
+Telefone.strip("+55 (11) 98765-4321"); // "11987654321"
+Telefone.strip("0 21 11 98765-4321");  // "11987654321"
+```
+
 :::
 
 ## Gerar números para teste
@@ -212,7 +322,8 @@ Telefone::stripValue('+55 (11) 98765-4321');  // '11987654321'
 `generate()` cria um número válido do tipo pedido, celular por padrão, de um DDD sorteado entre
 os 67 em vigor. Passe o DDD para fixar a região (ele é ignorado nos tipos sem DDD) e `formatted`
 para a máscara. Um DDD que não está em vigor lança `ValidationException` (motivo `unknown_uf`) e
-um tipo desconhecido lança `RangeError` no TypeScript e `InvalidArgumentException` no PHP.
+um tipo desconhecido lança `RangeError` no TypeScript, `InvalidArgumentException` no PHP e
+`ValueError` no Python; no Java o tipo é o enum `TelefoneType`.
 
 ::: code-group
 
@@ -232,6 +343,27 @@ use Capibr\Telefone\Telefone;
 Telefone::generate();                         // por exemplo '12928652149'
 Telefone::generate('landline', '11');         // por exemplo '1128826920'
 Telefone::generate('toll_free', null, true);  // por exemplo '0800 867 3927'
+```
+
+```python [Python]
+from capibr import telefone
+
+telefone.generate()  # por exemplo '12928652149' (celular, DDD sorteado)
+telefone.generate("landline", "11")                   # por exemplo '1129053742'
+telefone.generate("toll_free", None, formatted=True)  # por exemplo '0800 532 7961'
+telefone.generate("emergency")                        # por exemplo '194'
+telefone.generate("mobile", "52")                     # ValidationError: telefone: unknown_uf
+```
+
+```java [Java]
+import io.github.capibr.telefone.Telefone;
+import io.github.capibr.telefone.TelefoneType;
+
+Telefone.generate(); // por exemplo "12928652149" (celular, DDD sorteado)
+Telefone.generate(TelefoneType.LANDLINE, "11", false); // por exemplo "1129053742"
+Telefone.generate(TelefoneType.TOLL_FREE, true);       // por exemplo "0800 532 7961"
+Telefone.generate(TelefoneType.EMERGENCY);             // por exemplo "194"
+Telefone.generate(TelefoneType.MOBILE, "52", false);   // ValidationException: telefone: unknown_uf
 ```
 
 :::
@@ -262,6 +394,20 @@ use Capibr\Telefone\Telefone;
 (new Telefone('+55 11 98765-4321'))->denyList(['11987654321'])->validate()->reason;
 // ReasonCode::Denied
 (new Telefone('(20) 98765-4321'))->allowList(['20987654321'])->isValid(); // true
+```
+
+```python [Python]
+from capibr.telefone import Telefone
+
+Telefone("+55 11 98765-4321").deny_list(["11987654321"]).validate().reason  # ReasonCode.DENIED
+Telefone("(20) 98765-4321").allow_list(["20987654321"]).is_valid()          # True
+```
+
+```java [Java]
+import io.github.capibr.telefone.Telefone;
+
+new Telefone("+55 11 98765-4321").denyList("11987654321").validate().reason(); // ReasonCode.DENIED
+new Telefone("(20) 98765-4321").allowList("20987654321").isValid();            // true
 ```
 
 :::
@@ -298,11 +444,35 @@ try {
 }
 ```
 
+```python [Python]
+from capibr.telefone import Telefone, ValidationError
+
+try:
+    Telefone("(20) 98765-4321").validate_or_fail()
+except ValidationError as e:
+    e.reason  # ReasonCode.UNKNOWN_UF
+    str(e)    # 'telefone: unknown_uf'
+```
+
+```java [Java]
+import io.github.capibr.telefone.Telefone;
+import io.github.capibr.core.ValidationException;
+
+try {
+    new Telefone("(20) 98765-4321").validateOrFail();
+} catch (ValidationException e) {
+    e.reason();     // ReasonCode.UNKNOWN_UF
+    e.getMessage(); // "telefone: unknown_uf"
+}
+```
+
 :::
 
 No TypeScript, `@capibr/telefone` reexporta `ReasonCode`, `ValidationException` e os tipos
 `ValidationResult` e `DocumentMeta`, então um import basta. No PHP eles ficam no namespace
-`Capibr\Core`.
+`Capibr\Core`. No Python, `capibr.telefone` reexporta `ReasonCode`, `ValidationError` (também como
+`ValidationException`), `ValidationResult` e `DocumentMeta`. No Java eles ficam no pacote
+`io.github.capibr.core`, que o módulo `io.github.capibr.telefone` já traz.
 
 ## Fontes
 

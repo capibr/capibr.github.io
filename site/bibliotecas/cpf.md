@@ -1,8 +1,8 @@
 ---
-description: '@capibr/cpf, capibr/cpf e capibr-cpf: validação, formatação e geração de CPF em TypeScript, PHP e Python, com a região fiscal.'
+description: '@capibr/cpf, capibr/cpf e capibr-cpf: validação, formatação e geração de CPF em TypeScript, PHP, Python e Java, com a região fiscal.'
 ---
 
-# cpf <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
+# cpf <Badge type="warning" text="Pré-lançamento" />
 
 <LibHeader name="cpf" />
 
@@ -10,16 +10,16 @@ Validação, formatação e geração de CPF (Cadastro de Pessoas Físicas). Fun
 o tamanho, as sequências reservadas (`111.111.111-11`) e os dois dígitos verificadores (módulo
 11), e informa a região fiscal pelo nono dígito.
 
-| Linguagem               | Pacote                                                     | Requisito   | Código-fonte                                                                      |
-| ----------------------- | ---------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------- |
-| JavaScript / TypeScript | [`@capibr/cpf`](https://www.npmjs.com/package/@capibr/cpf) | Node.js 22  | [packages/js/cpf](https://github.com/capibr/br/tree/main/packages/js/cpf)         |
-| PHP                     | [`capibr/cpf`](https://packagist.org/packages/capibr/cpf)  | PHP 8.3     | [packages/php/cpf](https://github.com/capibr/br/tree/main/packages/php/cpf)       |
-| Python                  | [`capibr-cpf`](https://pypi.org/project/capibr-cpf/)       | Python 3.10 | [packages/python/cpf](https://github.com/capibr/br/tree/main/packages/python/cpf) |
+| Linguagem               | Pacote                                                                                             | Requisito   | Código-fonte                                                                      |
+| ----------------------- | -------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/cpf`](https://www.npmjs.com/package/@capibr/cpf)                                         | Node.js 22  | [packages/js/cpf](https://github.com/capibr/br/tree/main/packages/js/cpf)         |
+| PHP                     | [`capibr/cpf`](https://packagist.org/packages/capibr/cpf)                                          | PHP 8.3     | [packages/php/cpf](https://github.com/capibr/br/tree/main/packages/php/cpf)       |
+| Python                  | [`capibr-cpf`](https://pypi.org/project/capibr-cpf/)                                               | Python 3.10 | [packages/python/cpf](https://github.com/capibr/br/tree/main/packages/python/cpf) |
+| Java                    | [`io.github.capibr:capibr-cpf`](https://central.sonatype.com/artifact/io.github.capibr/capibr-cpf) | Java 17     | [packages/java/cpf](https://github.com/capibr/br/tree/main/packages/java/cpf)     |
 
-Os links do npm, do Packagist e do PyPI passam a funcionar quando a primeira versão for
-publicada. O pacote Python, `capibr-cpf`, também está em pré-lançamento, com a mesma API em
-`snake_case` e os mesmos casos do spec. Para testar agora, use o
-[validador e o gerador online](/ferramentas/), que rodam este mesmo código.
+Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
+versão for publicada. Para testar agora, use o [validador e o gerador
+online](/ferramentas/), que rodam este mesmo código.
 
 ## Instalação
 
@@ -37,18 +37,30 @@ composer require capibr/cpf
 pip install capibr-cpf
 ```
 
+```xml [Maven]
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-cpf</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+```kotlin [Gradle]
+implementation("io.github.capibr:capibr-cpf:0.1.0")
+```
+
 :::
 
 ## API em um relance
 
-| O que                  | TypeScript             | PHP                         | Devolve                                                                                          |
-| ---------------------- | ---------------------- | --------------------------- | ------------------------------------------------------------------------------------------------ |
-| Validar com detalhes   | `validate(v)`          | `Cpf::validateValue($v)`    | `ValidationResult`                                                                               |
-| Validar com sim ou não | `isValid(v)`           | `Cpf::isValidValue($v)`     | `boolean`                                                                                        |
-| Aplicar a máscara      | `format(v)`            | `Cpf::formatValue($v)`      | `'000.000.000-00'`                                                                               |
-| Tirar a máscara        | `strip(v)`             | `Cpf::stripValue($v)`       | só os dígitos                                                                                    |
-| Gerar um CPF válido    | `generate(formatted?)` | `Cpf::generate($formatted)` | 11 dígitos, com máscara se pedido                                                                |
-| Listas e exceção       | `new Cpf(v)`           | `new Cpf($v)`               | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
+| O que                  | TypeScript             | PHP                         | Python                      | Java                      | Devolve                                                                                          |
+| ---------------------- | ---------------------- | --------------------------- | --------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------ |
+| Validar com detalhes   | `validate(v)`          | `Cpf::validateValue($v)`    | `cpf.validate(v)`           | `Cpf.validate(v)`         | `ValidationResult`                                                                               |
+| Validar com sim ou não | `isValid(v)`           | `Cpf::isValidValue($v)`     | `cpf.is_valid(v)`           | `Cpf.isValid(v)`          | `boolean`                                                                                        |
+| Aplicar a máscara      | `format(v)`            | `Cpf::formatValue($v)`      | `cpf.format(v)`             | `Cpf.format(v)`           | `'000.000.000-00'`                                                                               |
+| Tirar a máscara        | `strip(v)`             | `Cpf::stripValue($v)`       | `cpf.strip(v)`              | `Cpf.strip(v)`            | só os dígitos                                                                                    |
+| Gerar um CPF válido    | `generate(formatted?)` | `Cpf::generate($formatted)` | `cpf.generate(formatted=f)` | `Cpf.generate(formatted)` | 11 dígitos, com máscara se pedido                                                                |
+| Listas e exceção       | `new Cpf(v)`           | `new Cpf($v)`               | `Cpf(v)`                    | `new Cpf(v)`              | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
 
 ## Validar
 
@@ -108,22 +120,38 @@ bad.valid   # False
 bad.reason  # ReasonCode.BAD_CHECK_DIGIT (igual a 'bad_check_digit')
 ```
 
+```java [Java]
+import io.github.capibr.cpf.Cpf;
+
+Cpf.isValid("529.982.247-25"); // true
+Cpf.isValid("52998224725");    // true
+
+var ok = Cpf.validate("529.982.247-25");
+ok.valid();      // true
+ok.normalized(); // "52998224725"
+ok.meta().uf();  // "ES-RJ"
+
+var bad = Cpf.validate("529.982.247-24");
+bad.valid();  // false
+bad.reason(); // ReasonCode.BAD_CHECK_DIGIT
+```
+
 :::
 
 ### Motivos de um CPF inválido
 
-| Entrada                  | `reason`          | Por quê                                   |
-| ------------------------ | ----------------- | ----------------------------------------- |
-| `'5299822472'`           | `wrong_length`    | Tem 10 dígitos; o CPF tem 11.             |
-| `'111.111.111-11'`       | `known_invalid`   | Todos os dígitos iguais: nunca é emitido. |
-| `'000.000.000-00'`       | `known_invalid`   | Idem.                                     |
-| `'529.982.247-24'`       | `bad_check_digit` | O último dígito deveria ser 5.            |
-| na `denyList`            | `denied`          | Bloqueado por quem chamou.                |
-| `null`, número ou objeto | `invalid_format`  | Só no JavaScript sem tipos: não é texto.  |
+| Entrada                  | `reason`          | Por quê                                                               |
+| ------------------------ | ----------------- | --------------------------------------------------------------------- |
+| `'5299822472'`           | `wrong_length`    | Tem 10 dígitos; o CPF tem 11.                                         |
+| `'111.111.111-11'`       | `known_invalid`   | Todos os dígitos iguais: nunca é emitido.                             |
+| `'000.000.000-00'`       | `known_invalid`   | Idem.                                                                 |
+| `'529.982.247-24'`       | `bad_check_digit` | O último dígito deveria ser 5.                                        |
+| na `denyList`            | `denied`          | Bloqueado por quem chamou.                                            |
+| `null`, número ou objeto | `invalid_format`  | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java). |
 
 Esses casos (menos os dois últimos) estão em
-[`cpf.json`](https://github.com/capibr/br/blob/main/spec/cpf.json) e as três linguagens
-(TypeScript, PHP e Python) precisam dar exatamente essas respostas.
+[`cpf.json`](https://github.com/capibr/br/blob/main/spec/cpf.json) e as quatro linguagens
+(TypeScript, PHP, Python e Java) precisam dar exatamente essas respostas.
 
 ## Região fiscal (`meta.uf`)
 
@@ -182,6 +210,16 @@ cpf.format("123")             # '123' (não cabe na máscara)
 cpf.strip("529.982.247-25")   # '52998224725'
 ```
 
+```java [Java]
+import io.github.capibr.cpf.Cpf;
+
+Cpf.format("52998224725");    // "529.982.247-25"
+Cpf.format("529 982 247 25"); // "529.982.247-25"
+Cpf.format("123");            // "123" (não cabe na máscara)
+
+Cpf.strip("529.982.247-25"); // "52998224725"
+```
+
 :::
 
 ## Gerar CPFs para teste
@@ -210,6 +248,13 @@ from capibr import cpf
 
 cpf.generate()                # por exemplo '71428793860'
 cpf.generate(formatted=True)  # por exemplo '714.287.938-60'
+```
+
+```java [Java]
+import io.github.capibr.cpf.Cpf;
+
+Cpf.generate();     // por exemplo "71428793860"
+Cpf.generate(true); // por exemplo "714.287.938-60"
 ```
 
 :::
@@ -242,6 +287,22 @@ use Capibr\Cpf\Cpf;
 // ReasonCode::Denied
 
 (new Cpf('111.111.111-11'))->allowList(['111.111.111-11'])->isValid(); // true
+```
+
+```python [Python]
+from capibr.cpf import Cpf
+
+Cpf("529.982.247-25").deny_list(["52998224725"]).validate().reason  # ReasonCode.DENIED
+
+Cpf("111.111.111-11").allow_list(["111.111.111-11"]).is_valid()  # True
+```
+
+```java [Java]
+import io.github.capibr.cpf.Cpf;
+
+new Cpf("529.982.247-25").denyList("52998224725").validate().reason(); // ReasonCode.DENIED
+
+new Cpf("111.111.111-11").allowList("111.111.111-11").isValid(); // true
 ```
 
 :::
@@ -278,13 +339,36 @@ try {
 }
 ```
 
+```python [Python]
+from capibr.cpf import Cpf, ValidationError
+
+try:
+    Cpf("111.111.111-11").validate_or_fail()
+except ValidationError as e:
+    e.reason  # ReasonCode.KNOWN_INVALID
+    str(e)    # 'cpf: known_invalid'
+```
+
+```java [Java]
+import io.github.capibr.cpf.Cpf;
+import io.github.capibr.core.ValidationException;
+
+try {
+    new Cpf("111.111.111-11").validateOrFail();
+} catch (ValidationException e) {
+    e.reason();     // ReasonCode.KNOWN_INVALID
+    e.getMessage(); // "cpf: known_invalid"
+}
+```
+
 :::
 
 No TypeScript, `@capibr/cpf` reexporta `ReasonCode`, `ValidationException` e os tipos
 `ValidationResult` e `DocumentMeta`, então um import basta. No PHP eles ficam no namespace
 `Capibr\Core`. No Python, `capibr.cpf` reexporta `ReasonCode`, `ValidationError` (também como
 `ValidationException`), `ValidationResult` e `DocumentMeta`, e a classe `Cpf` tem `allow_list()`,
-`deny_list()` e `validate_or_fail()`.
+`deny_list()` e `validate_or_fail()`. No Java
+eles ficam no pacote `io.github.capibr.core`, que o módulo `io.github.capibr.cpf` já traz.
 
 ## Como o dígito verificador é calculado
 

@@ -1,8 +1,8 @@
 ---
-description: '@capibr/core, capibr/core e capibr-core: a base comum dos pacotes Capibr em TypeScript, PHP e Python, com códigos de motivo, formato do resultado, classe base e aleatórios.'
+description: '@capibr/core, capibr/core, capibr-core e io.github.capibr:capibr-core: a base comum dos pacotes Capibr em TypeScript, PHP, Python e Java, com códigos de motivo, formato do resultado, classe base e aleatórios.'
 ---
 
-# core <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
+# core <Badge type="warning" text="Pré-lançamento" />
 
 <LibHeader name="core" />
 
@@ -15,15 +15,15 @@ documento (como o [cpf](/bibliotecas/cpf)) já o trazem como dependência, e o p
 de cada documento reexporta o que você usa no dia a dia (`ReasonCode`, `ValidationException` e
 os tipos).
 
-| Linguagem               | Pacote                                                       | Requisito   | Código-fonte                                                                        |
-| ----------------------- | ------------------------------------------------------------ | ----------- | ----------------------------------------------------------------------------------- |
-| JavaScript / TypeScript | [`@capibr/core`](https://www.npmjs.com/package/@capibr/core) | Node.js 22  | [packages/js/core](https://github.com/capibr/br/tree/main/packages/js/core)         |
-| PHP                     | [`capibr/core`](https://packagist.org/packages/capibr/core)  | PHP 8.3     | [packages/php/core](https://github.com/capibr/br/tree/main/packages/php/core)       |
-| Python                  | [`capibr-core`](https://pypi.org/project/capibr-core/)       | Python 3.10 | [packages/python/core](https://github.com/capibr/br/tree/main/packages/python/core) |
+| Linguagem               | Pacote                                                                                               | Requisito   | Código-fonte                                                                        |
+| ----------------------- | ---------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/core`](https://www.npmjs.com/package/@capibr/core)                                         | Node.js 22  | [packages/js/core](https://github.com/capibr/br/tree/main/packages/js/core)         |
+| PHP                     | [`capibr/core`](https://packagist.org/packages/capibr/core)                                          | PHP 8.3     | [packages/php/core](https://github.com/capibr/br/tree/main/packages/php/core)       |
+| Python                  | [`capibr-core`](https://pypi.org/project/capibr-core/)                                               | Python 3.10 | [packages/python/core](https://github.com/capibr/br/tree/main/packages/python/core) |
+| Java                    | [`io.github.capibr:capibr-core`](https://central.sonatype.com/artifact/io.github.capibr/capibr-core) | Java 17     | [packages/java/core](https://github.com/capibr/br/tree/main/packages/java/core)     |
 
-Os links do npm, do Packagist e do PyPI passam a funcionar quando a primeira versão for
-publicada. O pacote Python está em pré-lançamento como os outros, por enquanto junto só do
-[cpf](/bibliotecas/cpf) e do [cnpj](/bibliotecas/cnpj).
+Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
+versão for publicada.
 
 ## Instalação
 
@@ -41,10 +41,23 @@ composer require capibr/core
 pip install capibr-core
 ```
 
+```xml [Maven]
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-core</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+```kotlin [Gradle]
+implementation("io.github.capibr:capibr-core:0.1.0")
+```
+
 :::
 
 Sem dependências. O pacote JavaScript é só ESM; o Python fica no pacote `capibr.core` e traz
-tipos (`py.typed`).
+tipos (`py.typed`); o Java é o módulo `io.github.capibr.core`, que cada pacote de documento traz
+com `requires transitive`.
 
 ## Códigos de motivo
 
@@ -52,17 +65,17 @@ Quando uma validação falha, `reason` diz por quê, com um código estável em 
 códigos são os mesmos em todas as linguagens e nunca são traduzidos: use-os como chave das suas
 mensagens. Quando mais de um motivo se aplica, vale o primeiro desta tabela.
 
-| Ordem | Código            | TypeScript                 | PHP                         | Python                       | Quando acontece                                                      |
-| :---: | ----------------- | -------------------------- | --------------------------- | ---------------------------- | -------------------------------------------------------------------- |
-|   1   | `invalid_format`  | `ReasonCode.InvalidFormat` | `ReasonCode::InvalidFormat` | `ReasonCode.INVALID_FORMAT`  | Caracteres ou formato errados, ou uma entrada que não é texto.       |
-|   2   | `wrong_length`    | `ReasonCode.WrongLength`   | `ReasonCode::WrongLength`   | `ReasonCode.WRONG_LENGTH`    | O tipo de caractere está certo, a quantidade não.                    |
-|   3   | `bad_check_digit` | `ReasonCode.BadCheckDigit` | `ReasonCode::BadCheckDigit` | `ReasonCode.BAD_CHECK_DIGIT` | Formato e tamanho certos, mas os dígitos verificadores não conferem. |
-|   4   | `unknown_uf`      | `ReasonCode.UnknownUf`     | `ReasonCode::UnknownUf`     | `ReasonCode.UNKNOWN_UF`      | O estado (UF) a que o documento se refere não existe.                |
-|   5   | `known_invalid`   | `ReasonCode.KnownInvalid`  | `ReasonCode::KnownInvalid`  | `ReasonCode.KNOWN_INVALID`   | Sequência reservada que nunca é emitida, como `111.111.111-11`.      |
-|   6   | `denied`          | `ReasonCode.Denied`        | `ReasonCode::Denied`        | `ReasonCode.DENIED`          | O valor está numa lista de bloqueio passada por quem chamou.         |
+| Ordem | Código            | TypeScript                 | PHP                         | Python                       | Java                         | Quando acontece                                                      |
+| :---: | ----------------- | -------------------------- | --------------------------- | ---------------------------- | ---------------------------- | -------------------------------------------------------------------- |
+|   1   | `invalid_format`  | `ReasonCode.InvalidFormat` | `ReasonCode::InvalidFormat` | `ReasonCode.INVALID_FORMAT`  | `ReasonCode.INVALID_FORMAT`  | Caracteres ou formato errados, ou uma entrada que não é texto.       |
+|   2   | `wrong_length`    | `ReasonCode.WrongLength`   | `ReasonCode::WrongLength`   | `ReasonCode.WRONG_LENGTH`    | `ReasonCode.WRONG_LENGTH`    | O tipo de caractere está certo, a quantidade não.                    |
+|   3   | `bad_check_digit` | `ReasonCode.BadCheckDigit` | `ReasonCode::BadCheckDigit` | `ReasonCode.BAD_CHECK_DIGIT` | `ReasonCode.BAD_CHECK_DIGIT` | Formato e tamanho certos, mas os dígitos verificadores não conferem. |
+|   4   | `unknown_uf`      | `ReasonCode.UnknownUf`     | `ReasonCode::UnknownUf`     | `ReasonCode.UNKNOWN_UF`      | `ReasonCode.UNKNOWN_UF`      | O estado (UF) a que o documento se refere não existe.                |
+|   5   | `known_invalid`   | `ReasonCode.KnownInvalid`  | `ReasonCode::KnownInvalid`  | `ReasonCode.KNOWN_INVALID`   | `ReasonCode.KNOWN_INVALID`   | Sequência reservada que nunca é emitida, como `111.111.111-11`.      |
+|   6   | `denied`          | `ReasonCode.Denied`        | `ReasonCode::Denied`        | `ReasonCode.DENIED`          | `ReasonCode.DENIED`          | O valor está numa lista de bloqueio passada por quem chamou.         |
 
 No Python, `ReasonCode` é um enum de `str`: `ReasonCode.BAD_CHECK_DIGIT == 'bad_check_digit'` é
-`True`.
+`True`. No Java, `ReasonCode.BAD_CHECK_DIGIT.code()` (e o `toString()`) devolve `'bad_check_digit'`.
 
 A lista oficial, com a ordem, fica em
 [`spec/schema/reasons.json`](https://github.com/capibr/spec/blob/main/schema/reasons.json) e é
@@ -100,10 +113,21 @@ class ValidationResult:
     meta: DocumentMeta | None   # só em valores válidos
 ```
 
+```java [Java]
+public record ValidationResult(
+        boolean valid,
+        ReasonCode reason,   // null quando valid é true
+        String normalized,   // o valor sem máscara, válido ou não
+        DocumentMeta meta) { // só em valores válidos
+}
+```
+
 :::
 
 No Python, `to_dict()` devolve o resultado no mesmo formato do objeto do TypeScript, e os campos
-de `DocumentMeta` usam `snake_case` (`key_type`, `is_matriz`, `is_alphanumeric`).
+de `DocumentMeta` usam `snake_case` (`key_type`, `is_matriz`, `is_alphanumeric`). No Java,
+`ValidationResult` e `DocumentMeta` são records (`result.reason()`, `result.meta().keyType()`), e
+`toMap()` devolve o mesmo formato do objeto do TypeScript.
 
 ## Metadados (`DocumentMeta`)
 
@@ -198,17 +222,45 @@ Placa("ABC-1234").validate()
 #                  normalized='1234', meta=None)
 ```
 
+```java [Java]
+import io.github.capibr.core.AbstractValidatableDocument;
+import io.github.capibr.core.ReasonCode;
+import java.util.Optional;
+
+final class Placa extends AbstractValidatableDocument {
+    Placa(String value) {
+        super(value);
+    }
+
+    @Override
+    protected String documentName() {
+        return "placa";
+    }
+
+    @Override
+    protected Optional<ReasonCode> doValidate() {
+        return strip().length() == 7 ? Optional.empty() : Optional.of(ReasonCode.WRONG_LENGTH);
+    }
+}
+
+new Placa("ABC-1234").validate();
+// ValidationResult[valid=false, reason=wrong_length, normalized=1234, meta=null]
+```
+
 :::
 
 No Python os métodos que a subclasse implementa começam com `_` (`_document_name()`,
 `_do_validate()`, `_sanitize()`, `_mask()` e `_extract_meta()`), e os públicos usam
-`snake_case`: `is_valid()`, `validate_or_fail()`, `allow_list()` e `deny_list()`.
+`snake_case`: `is_valid()`, `validate_or_fail()`, `allow_list()` e `deny_list()`. No Java,
+`doValidate()` devolve um `Optional<ReasonCode>` (vazio quando o valor é válido), e as listas
+aceitam vários valores (`allowList("a", "b")`) ou qualquer `Iterable<String>`.
 
 O `normalized` acima é `'1234'` porque o `sanitize()` padrão mantém só os dígitos. Um documento
 com letras (placa, CNPJ alfanumérico) sobrescreve `sanitize()`.
 
 No TypeScript, uma entrada que não é texto (`null`, número, objeto), vinda de código JavaScript
-sem tipos, nunca lança erro: o resultado é `invalid_format`.
+sem tipos, nunca lança erro: o resultado é `invalid_format`. O mesmo vale para um valor que não é
+`str` no Python e para `null` no Java.
 
 ## Exceção (`ValidationException`)
 
@@ -254,19 +306,34 @@ except ValidationError as e:
     e.normalized  # '11111111111'
 ```
 
+```java [Java]
+import io.github.capibr.core.ValidationException;
+
+try {
+    doc.validateOrFail();
+} catch (ValidationException e) {
+    e.document();   // "cpf"
+    e.reason();     // ReasonCode.KNOWN_INVALID
+    e.normalized(); // "11111111111"
+}
+```
+
 :::
 
-No Python a exceção se chama `ValidationError` e também é exportada como `ValidationException`.
+No Python a exceção se chama `ValidationError` e também é exportada como `ValidationException`. No
+Java, `ValidationException` é uma exceção não checada, com `document()`, `reason()` e
+`normalized()`.
 
 ## Aleatórios
 
 Usados pelos geradores de documentos de teste. Não servem para criptografia.
 
-| TypeScript                          | PHP                                           | Python                             | O que faz                                                   |
-| ----------------------------------- | --------------------------------------------- | ---------------------------------- | ----------------------------------------------------------- |
-| `randomInt(min, max)`               | `Random::randomInt($min, $max)`               | `random_int(minimum, maximum)`     | Inteiro aleatório entre `min` e `max`, incluindo os dois.   |
-| `randomDigits(length, prefix = '')` | `Random::randomDigits($length, $prefix = '')` | `random_digits(length, prefix="")` | Texto com `length` dígitos aleatórios, mantendo um prefixo. |
+| TypeScript                          | PHP                                           | Python                             | Java                                        | O que faz                                                   |
+| ----------------------------------- | --------------------------------------------- | ---------------------------------- | ------------------------------------------- | ----------------------------------------------------------- |
+| `randomInt(min, max)`               | `Random::randomInt($min, $max)`               | `random_int(minimum, maximum)`     | `RandomSource.randomInt(min, max)`          | Inteiro aleatório entre `min` e `max`, incluindo os dois.   |
+| `randomDigits(length, prefix = '')` | `Random::randomDigits($length, $prefix = '')` | `random_digits(length, prefix="")` | `RandomSource.randomDigits(length, prefix)` | Texto com `length` dígitos aleatórios, mantendo um prefixo. |
 
 No PHP a classe fica em `Capibr\Core\Support\Random`. No Python, `use_source()` troca a fonte dos
 números: `use_source(random.Random(42).randint)` deixa a geração repetível, e `use_source(None)`
-volta ao padrão.
+volta ao padrão. No Java, `RandomSource.useSource(...)` faz o mesmo, e
+`RandomSource.fromUnitInterval(new java.util.Random(42)::nextDouble)` dá uma fonte com semente.

@@ -1,22 +1,37 @@
-// What the home page and the library headers show about each package. The
-// catalog page (bibliotecas/index.md) is still the full list; keep both in step
-// when a package changes status.
+// O que a home e os cabeçalhos das bibliotecas mostram de cada pacote. A página do
+// catálogo (bibliotecas/index.md) continua sendo a lista completa; mantenha as duas
+// iguais quando um pacote mudar de status.
 
 export type Status = 'prerelease' | 'published' | 'soon';
 
+/** As linguagens em que um pacote existe. */
+export type Language = 'ts' | 'php' | 'python' | 'java';
+
 export interface Library {
-    /** Package name, as in @capibr/<name> and capibr/<name>. */
+    /** Nome do pacote, como em @capibr/<nome> e capibr/<nome>. */
     name: string;
-    /** Short label for the document chips, e.g. 'CPF'. */
+    /** Rótulo curto para os chips de documentos, como 'CPF'. */
     label: string;
-    /** One line on what it does. */
+    /** Uma linha sobre o que o pacote faz. */
     summary: string;
     status: Status;
-    /** Page on this site, when there is one. */
+    /** Página neste site, quando existe. */
     link?: string;
-    /** True when the package also has a Python version (capibr-<name> on PyPI). */
-    python?: boolean;
+    /** As linguagens do pacote; sem o campo, as quatro. */
+    languages?: Language[];
+    /** True para as ferramentas (CLI e Faker), que não são um documento. */
+    tool?: boolean;
 }
+
+/** As quatro linguagens, na ordem em que o site as mostra. */
+export const allLanguages: Language[] = ['ts', 'php', 'python', 'java'];
+
+export const languageLabel: Record<Language, string> = {
+    ts: 'TypeScript',
+    php: 'PHP',
+    python: 'Python',
+    java: 'Java',
+};
 
 export const libraries: Library[] = [
     {
@@ -25,7 +40,6 @@ export const libraries: Library[] = [
         summary: 'Valida, formata e gera CPF, com a região fiscal.',
         status: 'prerelease',
         link: '/bibliotecas/cpf',
-        python: true,
     },
     {
         name: 'cnpj',
@@ -33,7 +47,6 @@ export const libraries: Library[] = [
         summary: 'CNPJ numérico e alfanumérico, com matriz ou filial.',
         status: 'prerelease',
         link: '/bibliotecas/cnpj',
-        python: true,
     },
     {
         name: 'ie',
@@ -190,16 +203,33 @@ export const libraries: Library[] = [
         link: '/bibliotecas/gerador',
     },
     {
+        name: 'faker',
+        label: 'Faker',
+        summary: 'Plugin do Faker com os documentos daqui, reproduzível pela semente do Faker.',
+        status: 'prerelease',
+        link: '/bibliotecas/faker',
+        languages: ['ts', 'php'],
+        tool: true,
+    },
+    {
+        name: 'cli',
+        label: 'CLI',
+        summary: 'A linha de comando capibr: valida, formata e gera documentos, offline.',
+        status: 'prerelease',
+        link: '/bibliotecas/cli',
+        languages: ['ts'],
+        tool: true,
+    },
+    {
         name: 'core',
         label: 'core',
         summary: 'A base comum: códigos de motivo, resultado e classe base.',
         status: 'prerelease',
         link: '/bibliotecas/core',
-        python: true,
     },
 ];
 
-/** Documents on the roadmap, in the order of the catalog page. */
+/** Documentos do roteiro, na ordem da página do catálogo. */
 export const upcoming: string[] = ['Bancos', 'NCM', 'CFOP'];
 
 export const statusLabel: Record<Status, string> = {
@@ -208,10 +238,15 @@ export const statusLabel: Record<Status, string> = {
     soon: 'Em breve',
 };
 
-/** Requirements shown in the library headers. */
-export const requirements = { node: 'Node.js 22+', php: 'PHP 8.3+', python: 'Python 3.10+' };
+/** Requisitos mostrados nos cabeçalhos das bibliotecas. */
+export const requirements: Record<Language, string> = {
+    ts: 'Node.js 22+',
+    php: 'PHP 8.3+',
+    python: 'Python 3.10+',
+    java: 'Java 17+',
+};
 
-/** Whether the package `name` also has a Python version. */
-export function hasPython(name: string): boolean {
-    return libraries.some((lib) => lib.name === name && lib.python === true);
+/** As linguagens do pacote `name` (as quatro, quando ele não está no catálogo). */
+export function languagesOf(name: string): Language[] {
+    return libraries.find((lib) => lib.name === name)?.languages ?? allLanguages;
 }

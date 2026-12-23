@@ -1,8 +1,8 @@
 ---
-description: '@capibr/gerador e capibr/gerador: dados de teste coerentes do Brasil (pessoa, empresa, veículo e cartão), com documentos válidos, UF consistente e o mesmo resultado por semente em TypeScript e PHP.'
+description: '@capibr/gerador, capibr/gerador, capibr-gerador e io.github.capibr:capibr-gerador: dados de teste coerentes do Brasil (pessoa, empresa, veículo e cartão), com documentos válidos, UF consistente e o mesmo resultado por semente em TypeScript, PHP, Python e Java.'
 ---
 
-# gerador <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
+# gerador <Badge type="warning" text="Pré-lançamento" />
 
 <LibHeader name="gerador" />
 
@@ -17,13 +17,16 @@ número gerado pode coincidir com o de uma pessoa ou empresa real: não use os d
 reais nem para se passar por ninguém.
 :::
 
-| Linguagem               | Pacote                                                             | Requisito  | Código-fonte                                                                        |
-| ----------------------- | ------------------------------------------------------------------ | ---------- | ----------------------------------------------------------------------------------- |
-| JavaScript / TypeScript | [`@capibr/gerador`](https://www.npmjs.com/package/@capibr/gerador) | Node.js 22 | [packages/js/gerador](https://github.com/capibr/br/tree/main/packages/js/gerador)   |
-| PHP                     | [`capibr/gerador`](https://packagist.org/packages/capibr/gerador)  | PHP 8.3    | [packages/php/gerador](https://github.com/capibr/br/tree/main/packages/php/gerador) |
+| Linguagem               | Pacote                                                                                                     | Requisito   | Código-fonte                                                                              |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/gerador`](https://www.npmjs.com/package/@capibr/gerador)                                         | Node.js 22  | [packages/js/gerador](https://github.com/capibr/br/tree/main/packages/js/gerador)         |
+| PHP                     | [`capibr/gerador`](https://packagist.org/packages/capibr/gerador)                                          | PHP 8.3     | [packages/php/gerador](https://github.com/capibr/br/tree/main/packages/php/gerador)       |
+| Python                  | [`capibr-gerador`](https://pypi.org/project/capibr-gerador/)                                               | Python 3.10 | [packages/python/gerador](https://github.com/capibr/br/tree/main/packages/python/gerador) |
+| Java                    | [`io.github.capibr:capibr-gerador`](https://central.sonatype.com/artifact/io.github.capibr/capibr-gerador) | Java 17     | [packages/java/gerador](https://github.com/capibr/br/tree/main/packages/java/gerador)     |
 
-Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada. Para
-testar agora, use o [gerador online](/ferramentas/#gerador), que roda este mesmo código.
+Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
+versão for publicada. Para testar agora, use o [gerador online](/ferramentas/#gerador), que roda
+este mesmo código.
 
 ## Instalação
 
@@ -35,6 +38,22 @@ npm install @capibr/gerador
 
 ```sh [composer]
 composer require capibr/gerador
+```
+
+```sh [pip]
+pip install capibr-gerador
+```
+
+```xml [Maven]
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-gerador</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+```kotlin [Gradle]
+implementation("io.github.capibr:capibr-gerador:0.1.0")
 ```
 
 :::
@@ -49,17 +68,20 @@ fora do Capibr.
 
 ## API em um relance
 
-| O que                           | TypeScript           | PHP                             | Devolve                                                     |
-| ------------------------------- | -------------------- | ------------------------------- | ----------------------------------------------------------- |
-| Uma pessoa                      | `pessoa(options)`    | `Gerador::pessoa(...)`          | nome, nascimento, CPF, RG, CNH, título, PIS, CNS e contatos |
-| Uma empresa                     | `empresa(options)`   | `Gerador::empresa(...)`         | razão social, nome fantasia, CNPJ, IE, abertura e contatos  |
-| Um veículo                      | `veiculo(options)`   | `Gerador::veiculo(...)`         | placa, RENAVAM e ano do modelo                              |
-| Um cartão de teste              | `cartao(options)`    | `Gerador::cartao(...)`          | número de uma bandeira e validade                           |
-| Vários registros de uma semente | `withSeed(seed, fn)` | `Gerador::withSeed($seed, $fn)` | o que `fn` devolver                                         |
+| O que                           | TypeScript           | PHP                             | Python                             | Java                              | Devolve                                                     |
+| ------------------------------- | -------------------- | ------------------------------- | ---------------------------------- | --------------------------------- | ----------------------------------------------------------- |
+| Uma pessoa                      | `pessoa(options)`    | `Gerador::pessoa(...)`          | `gerador.pessoa(seed=, uf=, ...)`  | `Gerador.pessoa(PessoaOptions)`   | nome, nascimento, CPF, RG, CNH, título, PIS, CNS e contatos |
+| Uma empresa                     | `empresa(options)`   | `Gerador::empresa(...)`         | `gerador.empresa(seed=, uf=, ...)` | `Gerador.empresa(EmpresaOptions)` | razão social, nome fantasia, CNPJ, IE, abertura e contatos  |
+| Um veículo                      | `veiculo(options)`   | `Gerador::veiculo(...)`         | `gerador.veiculo(seed=, uf=, ...)` | `Gerador.veiculo(VeiculoOptions)` | placa, RENAVAM e ano do modelo                              |
+| Um cartão de teste              | `cartao(options)`    | `Gerador::cartao(...)`          | `gerador.cartao(seed=, uf=, ...)`  | `Gerador.cartao(CartaoOptions)`   | número de uma bandeira e validade                           |
+| Vários registros de uma semente | `withSeed(seed, fn)` | `Gerador::withSeed($seed, $fn)` | `gerador.with_seed(seed, fn)`      | `Gerador.withSeed(seed, fn)`      | o que `fn` devolver                                         |
 
-No TypeScript as opções vão num objeto; no PHP, como argumentos nomeados. Os registros do
-TypeScript são objetos simples; os do PHP são objetos somente leitura com propriedades públicas e
-um `toArray()`, que devolve os mesmos campos, na mesma ordem, do objeto TypeScript.
+No TypeScript as opções vão num objeto; no PHP e no Python, como argumentos nomeados (no Python em
+`snake_case`: `reference_date`, `min_age`, `old_plate`); no Java, num record de opções
+(`PessoaOptions.defaults().withSeed(42)`). Os registros do TypeScript são objetos simples; os do
+PHP são objetos somente leitura com propriedades públicas e um `toArray()`, os do Python são
+`dataclass` com `to_dict()` e os do Java são records com `toMap()`, e esses três devolvem os
+mesmos campos, na mesma ordem, do objeto TypeScript.
 
 ## Pessoa
 
@@ -108,6 +130,45 @@ $pessoa->pix?->key;     // 'rodrigo.marques40@example.com'
 $pessoa->toArray();     // os mesmos campos do objeto TypeScript
 ```
 
+```python [Python]
+from capibr import gerador
+
+p = gerador.pessoa(seed=42, uf="MT", pix="email", formatted=True, reference_date="2026-12-23")
+p.name            # 'Rodrigo Teixeira Marques'
+p.sex             # 'M'
+p.birth_date      # datetime.date(1997, 7, 4)
+p.age             # 29
+p.cpf             # '268.428.731-77'
+p.titulo_eleitor  # '481722521813' (18, o código de MT, nas posições 9 e 10)
+p.cep             # '78801-452' (dentro da faixa de CEP de MT)
+p.mobile          # '(65) 99176-2416'
+p.pix.key         # 'rodrigo.marques40@example.com'
+
+p.to_dict()  # o mesmo objeto do TypeScript, com as mesmas chaves e os mesmos valores
+```
+
+```java [Java]
+import io.github.capibr.gerador.Gerador;
+import io.github.capibr.gerador.Pessoa;
+import io.github.capibr.gerador.PessoaOptions;
+import io.github.capibr.gerador.PessoaPixType;
+
+Pessoa p = Gerador.pessoa(PessoaOptions.defaults()
+        .withSeed(42).withUf("MT").withPix(PessoaPixType.EMAIL)
+        .withFormatted(true).withReferenceDate("2026-12-23"));
+p.name();          // "Rodrigo Teixeira Marques"
+p.sex();           // Sex.M
+p.birthDate();     // 1997-07-04 (LocalDate)
+p.age();           // 29
+p.cpf();           // "268.428.731-77"
+p.tituloEleitor(); // "481722521813" (18, o código de MT, nas posições 9 e 10)
+p.cep();           // "78801-452" (dentro da faixa de CEP de MT)
+p.mobile();        // "(65) 99176-2416"
+p.pix().key();     // "rodrigo.marques40@example.com"
+
+p.toMap(); // o mesmo objeto do TypeScript, com as mesmas chaves e os mesmos valores
+```
+
 :::
 
 ## Empresa
@@ -148,6 +209,38 @@ Gerador::empresa(uf: 'SP', seed: 42, alphanumeric: true, referenceDate: '2026-12
 // 'O6I9MVH8VQB791'
 ```
 
+```python [Python]
+from capibr import gerador
+
+e = gerador.empresa(seed=42, uf="SP", formatted=True, reference_date="2026-12-23")
+e.legal_name  # 'Moreira Comércio de Calçados Ltda EPP'
+e.trade_name  # 'Calçados Moreira'
+e.cnpj        # '61.526.842/8731-70'
+e.ie          # '416326837318' (IE válida para SP)
+e.email       # 'contato@calcados-moreira.example.com'
+
+gerador.empresa(seed=42, uf="SP", alphanumeric=True, reference_date="2026-12-23").cnpj
+# 'O6I9MVH8VQB791', um CNPJ alfanumérico
+```
+
+```java [Java]
+import io.github.capibr.gerador.Empresa;
+import io.github.capibr.gerador.EmpresaOptions;
+import io.github.capibr.gerador.Gerador;
+
+Empresa e = Gerador.empresa(EmpresaOptions.defaults()
+        .withSeed(42).withUf("SP").withFormatted(true).withReferenceDate("2026-12-23"));
+e.legalName(); // "Moreira Comércio de Calçados Ltda EPP"
+e.tradeName(); // "Calçados Moreira"
+e.cnpj();      // "61.526.842/8731-70"
+e.ie();        // "416326837318" (IE válida para SP)
+e.email();     // "contato@calcados-moreira.example.com"
+
+Gerador.empresa(EmpresaOptions.defaults()
+        .withSeed(42).withUf("SP").withAlphanumeric(true).withReferenceDate("2026-12-23")).cnpj();
+// "O6I9MVH8VQB791", um CNPJ alfanumérico
+```
+
 :::
 
 ## Veículo e cartão
@@ -177,6 +270,37 @@ Gerador::veiculo(seed: 42, referenceDate: '2026-12-23')->placa; // 'PLW6E52'
 
 Gerador::cartao(brand: 'mastercard', seed: 42, formatted: true, referenceDate: '2026-12-23')->number;
 // '5348 6152 6842 8732'
+```
+
+```python [Python]
+from capibr import gerador
+
+gerador.veiculo(seed=42, reference_date="2026-12-23")
+# Veiculo(placa='PLW6E52', renavam='68428731561', model_year=2019)
+
+gerador.veiculo(seed=42, old_plate=True, formatted=True, reference_date="2026-12-23").placa
+# 'PLW-6152', no padrão antigo
+
+gerador.cartao(seed=42, brand="mastercard", formatted=True, reference_date="2026-12-23")
+# CartaoTeste(number='5348 6152 6842 8732', brand='mastercard', expiry='03/31')
+```
+
+```java [Java]
+import io.github.capibr.cartao.CardBrand;
+import io.github.capibr.gerador.CartaoOptions;
+import io.github.capibr.gerador.Gerador;
+import io.github.capibr.gerador.VeiculoOptions;
+
+Gerador.veiculo(VeiculoOptions.defaults().withSeed(42).withReferenceDate("2026-12-23"));
+// Veiculo[placa=PLW6E52, renavam=68428731561, modelYear=2019]
+
+Gerador.veiculo(VeiculoOptions.defaults()
+        .withSeed(42).withOldPlate(true).withFormatted(true).withReferenceDate("2026-12-23")).placa();
+// "PLW-6152", no padrão antigo
+
+Gerador.cartao(CartaoOptions.defaults()
+        .withSeed(42).withBrand(CardBrand.MASTERCARD).withFormatted(true).withReferenceDate("2026-12-23"));
+// CartaoTeste[number=5348 6152 6842 8732, brand=mastercard, expiry=03/31]
 ```
 
 :::
@@ -224,14 +348,45 @@ $outroCliente->name;    // 'Gabriela Lima Gonçalves'
 $fornecedor->legalName; // 'Ribeiro Serviços Médicos S.A.'
 ```
 
+```python [Python]
+from capibr import gerador
+
+cliente, outro_cliente, fornecedor = gerador.with_seed(7, lambda: (
+    gerador.pessoa(reference_date="2026-12-23"),
+    gerador.pessoa(reference_date="2026-12-23"),
+    gerador.empresa(reference_date="2026-12-23"),
+))
+cliente.name           # 'Viviane Machado Rocha'
+outro_cliente.name     # 'Gabriela Lima Gonçalves'
+fornecedor.legal_name  # 'Ribeiro Serviços Médicos S.A.'
+```
+
+```java [Java]
+import io.github.capibr.gerador.Empresa;
+import io.github.capibr.gerador.EmpresaOptions;
+import io.github.capibr.gerador.Gerador;
+import io.github.capibr.gerador.Pessoa;
+import io.github.capibr.gerador.PessoaOptions;
+import java.util.List;
+
+List<Object> dados = Gerador.withSeed(7, () -> List.of(
+        Gerador.pessoa(PessoaOptions.defaults().withReferenceDate("2026-12-23")),
+        Gerador.pessoa(PessoaOptions.defaults().withReferenceDate("2026-12-23")),
+        Gerador.empresa(EmpresaOptions.defaults().withReferenceDate("2026-12-23"))));
+((Pessoa) dados.get(0)).name();       // "Viviane Machado Rocha"
+((Pessoa) dados.get(1)).name();       // "Gabriela Lima Gonçalves"
+((Empresa) dados.get(2)).legalName(); // "Ribeiro Serviços Médicos S.A."
+```
+
 :::
 
 Dentro de `withSeed()` todo sorteio dos geradores Capibr segue a sequência da semente, inclusive o
 `generate()` dos outros pacotes: `withSeed(1, () => generate())`, com o `generate` do
-[cpf](/bibliotecas/cpf), dá sempre `'60599267461'`, nas duas linguagens. No TypeScript isso
+[cpf](/bibliotecas/cpf), dá sempre `'60599267461'`, nas quatro linguagens. No TypeScript isso
 funciona trocando `Math.random` enquanto a função roda (ela precisa ser síncrona); no PHP,
-trocando a fonte de números de `Capibr\Core\Support\Random`. Nos dois casos a original volta no
-fim, mesmo se a função lançar exceção.
+trocando a fonte de números de `Capibr\Core\Support\Random`; no Python, a de `capibr.core`
+(`use_source()`); no Java, a de `RandomSource`. Em todos os casos a original volta no fim, mesmo
+se a função lançar exceção.
 
 A sequência é a Mulberry32, que não é criptográfica: serve para dados de teste, não para segredos.
 
@@ -258,7 +413,7 @@ Todas são opcionais.
 
 | Opção           | Geradores           | Padrão       | O que faz                                                                                    |
 | --------------- | ------------------- | ------------ | -------------------------------------------------------------------------------------------- |
-| `seed`          | todos               | sorteio novo | Inteiro de -(2^53 - 1) a 2^53 - 1: mesma semente, mesmos dados, em TS e PHP                  |
+| `seed`          | todos               | sorteio novo | Inteiro de -(2^53 - 1) a 2^53 - 1: mesma semente, mesmos dados, nas quatro linguagens        |
 | `formatted`     | todos               | `false`      | Documentos com máscara saem mascarados (CPF, CNPJ, PIS, CNS, CEP, telefones, placa e cartão) |
 | `referenceDate` | todos               | hoje (UTC)   | Dia (`YYYY-MM-DD`, de 1900 em diante) de onde contam idade, abertura, ano e validade         |
 | `uf`            | `pessoa`, `empresa` | sorteada     | Sigla da UF, maiúsculas ou minúsculas                                                        |
@@ -271,7 +426,8 @@ Todas são opcionais.
 | `brand`         | `cartao`            | `'visa'`     | `'visa'`, `'mastercard'`, `'amex'`, `'elo'` ou `'hipercard'`                                 |
 
 Uma UF que não existe lança `ValidationException` com o motivo `unknown_uf`. As outras opções fora
-do intervalo lançam `RangeError` no TypeScript e `InvalidArgumentException` no PHP.
+do intervalo lançam `RangeError` no TypeScript, `InvalidArgumentException` no PHP, `ValueError` no
+Python e `IllegalArgumentException` no Java.
 
 O RG, a CNH, o título de eleitor, o RENAVAM e a IE não têm máscara oficial e saem sempre só com
 dígitos. A data de nascimento e a de abertura saem sempre em `YYYY-MM-DD`; a validade do cartão, em
@@ -281,8 +437,8 @@ anos depois.
 
 Os casos de [`gerador.json`](https://github.com/capibr/br/blob/main/spec/gerador.json) fixam as
 listas, os primeiros números da sequência, 110 registros gerados com semente, as sequências de
-`withSeed()` e as opções recusadas, e as duas linguagens precisam dar exatamente essas respostas,
-byte a byte.
+`withSeed()` e as opções recusadas, e as quatro linguagens (TypeScript, PHP, Python e Java)
+precisam dar exatamente essas respostas, byte a byte.
 
 ## Fontes
 

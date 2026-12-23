@@ -1,8 +1,8 @@
 ---
-description: '@capibr/placa e capibr/placa: validação e geração de placas de veículo no padrão Mercosul e no antigo, em TypeScript e PHP, com o padrão detectado.'
+description: '@capibr/placa, capibr/placa, capibr-placa e io.github.capibr:capibr-placa: validação e geração de placas de veículo no padrão Mercosul e no antigo, em TypeScript, PHP, Python e Java, com o padrão detectado.'
 ---
 
-# placa <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
+# placa <Badge type="warning" text="Pré-lançamento" />
 
 <LibHeader name="placa" />
 
@@ -10,14 +10,16 @@ Validação e geração de placas de veículo nos dois padrões em uso no Brasil
 (`BRA1A23`) e o antigo, da placa cinza (`ABC-1234`). Funciona offline: confere o tamanho e a
 posição das letras e dos números, e devolve o padrão em `meta.pattern`.
 
-| Linguagem               | Pacote                                                         | Requisito  | Código-fonte                                                                    |
-| ----------------------- | -------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------- |
-| JavaScript / TypeScript | [`@capibr/placa`](https://www.npmjs.com/package/@capibr/placa) | Node.js 22 | [packages/js/placa](https://github.com/capibr/br/tree/main/packages/js/placa)   |
-| PHP                     | [`capibr/placa`](https://packagist.org/packages/capibr/placa)  | PHP 8.3    | [packages/php/placa](https://github.com/capibr/br/tree/main/packages/php/placa) |
+| Linguagem               | Pacote                                                                                                 | Requisito   | Código-fonte                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/placa`](https://www.npmjs.com/package/@capibr/placa)                                         | Node.js 22  | [packages/js/placa](https://github.com/capibr/br/tree/main/packages/js/placa)         |
+| PHP                     | [`capibr/placa`](https://packagist.org/packages/capibr/placa)                                          | PHP 8.3     | [packages/php/placa](https://github.com/capibr/br/tree/main/packages/php/placa)       |
+| Python                  | [`capibr-placa`](https://pypi.org/project/capibr-placa/)                                               | Python 3.10 | [packages/python/placa](https://github.com/capibr/br/tree/main/packages/python/placa) |
+| Java                    | [`io.github.capibr:capibr-placa`](https://central.sonatype.com/artifact/io.github.capibr/capibr-placa) | Java 17     | [packages/java/placa](https://github.com/capibr/br/tree/main/packages/java/placa)     |
 
-Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada. Para
-testar agora, use o [validador e o gerador online](/ferramentas/#placa), que rodam este mesmo
-código.
+Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
+versão for publicada. Para testar agora, use o [validador e o gerador online](/ferramentas/#placa),
+que rodam este mesmo código.
 
 ::: info Só a forma
 A placa não tem dígito verificador: a validação confere só a forma, não se a placa está
@@ -36,18 +38,34 @@ npm install @capibr/placa
 composer require capibr/placa
 ```
 
+```sh [pip]
+pip install capibr-placa
+```
+
+```xml [Maven]
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-placa</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+```kotlin [Gradle]
+implementation("io.github.capibr:capibr-placa:0.1.0")
+```
+
 :::
 
 ## API em um relance
 
-| O que                  | TypeScript                 | PHP                                 | Devolve                                                                                          |
-| ---------------------- | -------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Validar com detalhes   | `validate(v)`              | `Placa::validateValue($v)`          | `ValidationResult`, com o padrão em `meta.pattern`                                               |
-| Validar com sim ou não | `isValid(v)`               | `Placa::isValidValue($v)`           | `boolean`                                                                                        |
-| Formatar               | `format(v)`                | `Placa::formatValue($v)`            | `'ABC-1234'` na antiga; a Mercosul volta sem separador                                           |
-| Normalizar             | `strip(v)`                 | `Placa::stripValue($v)`             | letras maiúsculas e números, sem separadores                                                     |
-| Gerar uma placa        | `generate(formatted, old)` | `Placa::generate($formatted, $old)` | Mercosul por padrão; antiga com `old`, e com hífen se `formatted`                                |
-| Listas e exceção       | `new Placa(v)`             | `new Placa($v)`                     | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
+| O que                  | TypeScript                 | PHP                                 | Python                               | Java                                               | Devolve                                                                                          |
+| ---------------------- | -------------------------- | ----------------------------------- | ------------------------------------ | -------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Validar com detalhes   | `validate(v)`              | `Placa::validateValue($v)`          | `placa.validate(v)`                  | `Placa.validate(v)`                                | `ValidationResult`, com o padrão em `meta.pattern`                                               |
+| Validar com sim ou não | `isValid(v)`               | `Placa::isValidValue($v)`           | `placa.is_valid(v)`                  | `Placa.isValid(v)`                                 | `boolean`                                                                                        |
+| Formatar               | `format(v)`                | `Placa::formatValue($v)`            | `placa.format(v)`                    | `Placa.format(v)`                                  | `'ABC-1234'` na antiga; a Mercosul volta sem separador                                           |
+| Normalizar             | `strip(v)`                 | `Placa::stripValue($v)`             | `placa.strip(v)`                     | `Placa.strip(v)`                                   | letras maiúsculas e números, sem separadores                                                     |
+| Gerar uma placa        | `generate(formatted, old)` | `Placa::generate($formatted, $old)` | `placa.generate(formatted=f, old=o)` | `Placa.generate()`, `Placa.generateOld(formatted)` | Mercosul por padrão; antiga com `old`, e com hífen se `formatted`                                |
+| Listas e exceção       | `new Placa(v)`             | `new Placa($v)`                     | `Placa(v)`                           | `new Placa(v)`                                     | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
 
 ## Validar e descobrir o padrão
 
@@ -97,6 +115,46 @@ $bad->valid;          // false
 $bad->reason?->value; // 'invalid_format'
 ```
 
+```python [Python]
+from capibr import placa
+
+placa.is_valid("BRA1A23")   # True (Mercosul)
+placa.is_valid("bra-1a23")  # True
+placa.is_valid("ABC-1234")  # True (padrão antigo)
+placa.is_valid("BRA1AA3")   # False
+
+ok = placa.validate("bra-1a23")
+ok.valid         # True
+ok.normalized    # 'BRA1A23'
+ok.meta.pattern  # 'mercosul'
+
+placa.validate("ABC-1234").meta.pattern  # 'old'
+
+bad = placa.validate("BRA1AA3")
+bad.valid   # False
+bad.reason  # ReasonCode.INVALID_FORMAT
+```
+
+```java [Java]
+import io.github.capibr.placa.Placa;
+
+Placa.isValid("BRA1A23");  // true (Mercosul)
+Placa.isValid("bra-1a23"); // true
+Placa.isValid("ABC-1234"); // true (padrão antigo)
+Placa.isValid("BRA1AA3");  // false
+
+var ok = Placa.validate("bra-1a23");
+ok.valid();          // true
+ok.normalized();     // "BRA1A23"
+ok.meta().pattern(); // "mercosul"
+
+Placa.validate("ABC-1234").meta().pattern(); // "old"
+
+var bad = Placa.validate("BRA1AA3");
+bad.valid();  // false
+bad.reason(); // ReasonCode.INVALID_FORMAT
+```
+
 :::
 
 ## Os dois padrões (`meta.pattern`)
@@ -121,19 +179,19 @@ duas formas, mas não faz essa conversão: ela é uma regra de emplacamento, nã
 
 ### Motivos de uma placa inválida
 
-| Entrada                  | `reason`         | Por quê                                     |
-| ------------------------ | ---------------- | ------------------------------------------- |
-| `'BRA1A2'`               | `wrong_length`   | Sobram 6 letras e números; a placa tem 7.   |
-| `'ABC-12345'`            | `wrong_length`   | Sobram 8.                                   |
-| `'ÁBC-1234'`             | `wrong_length`   | A letra com acento é descartada e sobram 6. |
-| `'BRA1AA3'`              | `invalid_format` | Uma letra onde o padrão pede número.        |
-| `'ABCD123'`              | `invalid_format` | Quatro letras no começo.                    |
-| `'1234567'`              | `invalid_format` | Só números.                                 |
-| na `denyList`            | `denied`         | Bloqueado por quem chamou.                  |
-| `null`, número ou objeto | `invalid_format` | Só no JavaScript sem tipos: não é texto.    |
+| Entrada                  | `reason`         | Por quê                                                               |
+| ------------------------ | ---------------- | --------------------------------------------------------------------- |
+| `'BRA1A2'`               | `wrong_length`   | Sobram 6 letras e números; a placa tem 7.                             |
+| `'ABC-12345'`            | `wrong_length`   | Sobram 8.                                                             |
+| `'ÁBC-1234'`             | `wrong_length`   | A letra com acento é descartada e sobram 6.                           |
+| `'BRA1AA3'`              | `invalid_format` | Uma letra onde o padrão pede número.                                  |
+| `'ABCD123'`              | `invalid_format` | Quatro letras no começo.                                              |
+| `'1234567'`              | `invalid_format` | Só números.                                                           |
+| na `denyList`            | `denied`         | Bloqueado por quem chamou.                                            |
+| `null`, número ou objeto | `invalid_format` | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java). |
 
 Esses casos (menos os dois últimos) estão em
-[`placa.json`](https://github.com/capibr/br/blob/main/spec/placa.json) e as duas linguagens
+[`placa.json`](https://github.com/capibr/br/blob/main/spec/placa.json) e as quatro linguagens
 precisam dar exatamente essas respostas.
 
 ## Formatar e normalizar
@@ -163,6 +221,24 @@ Placa::formatValue('bra-1a23'); // 'BRA1A23' (a Mercosul não tem separador)
 Placa::formatValue('BRA1A2');   // 'BRA1A2' (não cabe em nenhum padrão)
 ```
 
+```python [Python]
+from capibr import placa
+
+placa.strip("abc-1234")   # 'ABC1234'
+placa.format("abc1234")   # 'ABC-1234' (a placa antiga leva hífen)
+placa.format("bra-1a23")  # 'BRA1A23' (a Mercosul não tem separador)
+placa.format("BRA1A2")    # 'BRA1A2' (não cabe em nenhum padrão)
+```
+
+```java [Java]
+import io.github.capibr.placa.Placa;
+
+Placa.strip("abc-1234");  // "ABC1234"
+Placa.format("abc1234");  // "ABC-1234" (a placa antiga leva hífen)
+Placa.format("bra-1a23"); // "BRA1A23" (a Mercosul não tem separador)
+Placa.format("BRA1A2");   // "BRA1A2" (não cabe em nenhum padrão)
+```
+
 :::
 
 ## Gerar placas para teste
@@ -186,6 +262,22 @@ use Capibr\Placa\Placa;
 Placa::generate();            // por exemplo 'RRQ3K62'
 Placa::generate(false, true); // por exemplo 'RQU4654'
 Placa::generate(true, true);  // por exemplo 'YAF-2265'
+```
+
+```python [Python]
+from capibr import placa
+
+placa.generate()                           # por exemplo 'RRQ3K62'
+placa.generate(formatted=False, old=True)  # por exemplo 'RQU4654'
+placa.generate(formatted=True, old=True)   # por exemplo 'YAF-2265'
+```
+
+```java [Java]
+import io.github.capibr.placa.Placa;
+
+Placa.generate();        // por exemplo "RRQ3K62"
+Placa.generateOld();     // por exemplo "RQU4654"
+Placa.generateOld(true); // por exemplo "YAF-2265"
 ```
 
 :::
@@ -218,6 +310,22 @@ use Capibr\Placa\Placa;
 // ReasonCode::Denied
 
 (new Placa('BRA1AA3'))->allowList(['BRA1AA3'])->isValid(); // true
+```
+
+```python [Python]
+from capibr.placa import Placa
+
+Placa("BRA1A23").deny_list(["bra-1a23"]).validate().reason  # ReasonCode.DENIED
+
+Placa("BRA1AA3").allow_list(["BRA1AA3"]).is_valid()  # True
+```
+
+```java [Java]
+import io.github.capibr.placa.Placa;
+
+new Placa("BRA1A23").denyList("bra-1a23").validate().reason(); // ReasonCode.DENIED
+
+new Placa("BRA1AA3").allowList("BRA1AA3").isValid(); // true
 ```
 
 :::
@@ -254,8 +362,32 @@ try {
 }
 ```
 
+```python [Python]
+from capibr.placa import Placa, ValidationError
+
+try:
+    Placa("BRA1AA3").validate_or_fail()
+except ValidationError as e:
+    e.reason  # ReasonCode.INVALID_FORMAT
+    str(e)    # 'placa: invalid_format'
+```
+
+```java [Java]
+import io.github.capibr.placa.Placa;
+import io.github.capibr.core.ValidationException;
+
+try {
+    new Placa("BRA1AA3").validateOrFail();
+} catch (ValidationException e) {
+    e.reason();     // ReasonCode.INVALID_FORMAT
+    e.getMessage(); // "placa: invalid_format"
+}
+```
+
 :::
 
 No TypeScript, `@capibr/placa` reexporta `ReasonCode`, `ValidationException` e os tipos
 `ValidationResult` e `DocumentMeta`, então um import basta. No PHP eles ficam no namespace
-`Capibr\Core`.
+`Capibr\Core`. No Python, `capibr.placa` reexporta `ReasonCode`, `ValidationError` (também como
+`ValidationException`), `ValidationResult` e `DocumentMeta`. No Java eles ficam no pacote
+`io.github.capibr.core`, que o módulo `io.github.capibr.placa` já traz.

@@ -4,10 +4,10 @@ description: O que é o Capibr, quem é a Capi, o roteiro em fases, a licença e
 
 # Sobre o Capibr
 
-O Capibr é uma organização de código aberto com **ferramentas para o que só existe no Brasil**:
-CPF, CNPJ, Inscrição Estadual, PIX, boleto, agência e conta, CEP, telefone, feriados, dias úteis, valores por extenso, dados de teste e outras coisas
-que toda empresa brasileira precisa tratar e que todo projeto acaba reescrevendo do zero, cada
-um de um jeito.
+O Capibr é uma organização de código aberto com **ferramentas para o que só existe no Brasil**: CPF,
+CNPJ, Inscrição Estadual, PIX, boleto, agência e conta, CEP, telefone, feriados, dias úteis, valores
+por extenso, dados de teste e outras coisas que toda empresa brasileira precisa tratar e que todo
+projeto acaba reescrevendo do zero, cada um de um jeito.
 
 A ideia é simples: uma biblioteca pequena por assunto, sem dependências, com a mesma API em
 várias linguagens e testada a ponto de você não precisar pensar nela.
@@ -39,17 +39,18 @@ se o documento está certo, e o nome junta **capi**vara com **br**.
 
 Toda biblioteca do Capibr segue as mesmas regras, conferidas no CI a cada pull request:
 
-- **Mesmo comportamento em todas as linguagens.** Uma mudança no TypeScript vai para o PHP no
-  mesmo pull request, e as duas passam pelos casos do [spec](/spec).
-- **100% de cobertura** de linhas, branches, funções e statements. Nenhum limite é baixado e
+- **Mesmo comportamento em todas as linguagens.** Uma mudança no TypeScript vai para o PHP, o
+  Python e o Java, e as quatro passam pelos casos do [spec](/spec).
+- **100% de cobertura** de linhas e branches nas quatro linguagens. Nenhum limite é baixado e
   nenhum arquivo é excluído para o CI ficar verde.
-- **Teste de mutação.** O Stryker (TypeScript) e o Infection (PHP) alteram o código de propósito
-  e conferem se algum teste falha. No PHP o mínimo é 100%; no TypeScript, todos os pacotes estão
-  em 100% hoje.
+- **Teste de mutação.** O Stryker (TypeScript), o Infection (PHP), o mutmut (Python) e o PIT
+  (Java) alteram o código de propósito e conferem se algum teste falha. No PHP, no Python e no
+  Java todo mutante precisa ser pego; no TypeScript, o CI barra abaixo de 90%.
 - **Tipos e análise estática.** TypeScript `strict` com `exactOptionalPropertyTypes`, PHPStan
-  nível 9.
+  nível 9, mypy `strict` com Ruff no Python e Error Prone com todo aviso como erro no Java.
 - **Zero dependências de produção.** Ferramentas de desenvolvimento ficam em
-  `devDependencies` e `require-dev`.
+  `devDependencies`, `require-dev`, nos extras de desenvolvimento do Python e no escopo de teste do
+  Maven.
 - **Versionamento semântico.** Uma regra do governo que só passa a aceitar mais entradas é uma
   versão menor; uma que recusa entradas aceitas antes é uma versão maior.
 
@@ -58,13 +59,13 @@ Toda biblioteca do Capibr segue as mesmas regras, conferidas no CI a cada pull r
 O roteiro é por fases, e cada fase só termina quando os pacotes estão publicados nas linguagens
 da fase, com a documentação neste site.
 
-| Fase | O que entra                                                                                                                                                                 | Situação                                                              |
-| :--: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-|  1   | A base: organização, [spec](/spec), este site, `core` e `cpf` em TypeScript e PHP.                                                                                          | Em andamento                                                          |
-|  2   | Os documentos da identum, um pacote por documento: `cnpj` (com o alfanumérico), `ie`, `cnh`, `renavam`, `placa`, `titulo-eleitor`, `pis`, `cns`, `certidao`, e mais o `rg`. | Em andamento: todos com código pronto                                 |
-|  3   | Pagamentos e fiscal: `pix`, `pix-copia-e-cola`, `cartao`, `boleto`, `conta-bancaria`, `bancos`, `chave-nfe`, `ncm`, `cfop`.                                                 | Em andamento: todos com código pronto, menos `bancos`, `ncm` e `cfop` |
-|  4   | Endereço, contato, datas e utilidades: `cep`, `telefone`, `ddd`, `feriados`, `dias-uteis`, `extenso` e o `gerador` de pessoas, empresas, veículos e cartões coerentes.      | Em andamento: todos com código pronto                                 |
-|  5   | Novas linguagens: Python e depois Java, com os mesmos nomes e os mesmos casos do spec.                                                                                      | Em andamento: `core`, `cpf` e `cnpj` em Python com código pronto      |
+| Fase | O que entra                                                                                                                                                                 | Situação                                                                                     |
+| :--: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+|  1   | A base: organização, [spec](/spec), este site, `core` e `cpf` em TypeScript e PHP.                                                                                          | Em andamento: código pronto, primeira versão ainda não publicada                             |
+|  2   | Os documentos da identum, um pacote por documento: `cnpj` (com o alfanumérico), `ie`, `cnh`, `renavam`, `placa`, `titulo-eleitor`, `pis`, `cns`, `certidao`, e mais o `rg`. | Em andamento: todos com código pronto                                                        |
+|  3   | Pagamentos e fiscal: `pix`, `pix-copia-e-cola`, `cartao`, `boleto`, `conta-bancaria`, `bancos`, `chave-nfe`, `ncm`, `cfop`.                                                 | Em andamento: todos com código pronto, menos `bancos`, `ncm` e `cfop`                        |
+|  4   | Endereço, contato, datas e utilidades: `cep`, `telefone`, `ddd`, `feriados`, `dias-uteis`, `extenso` e o `gerador` de pessoas, empresas, veículos e cartões coerentes.      | Em andamento: todos com código pronto                                                        |
+|  5   | Novas linguagens e ferramentas: Python e Java, com os mesmos nomes e os mesmos casos do spec, a linha de comando `capibr` e o plugin do Faker.                              | Em andamento: os 25 pacotes com código pronto em Python e em Java, e a CLI e o Faker prontos |
 
 O que já existe e o que vem por aí, biblioteca por biblioteca, está no
 [catálogo](/bibliotecas/).
@@ -93,18 +94,18 @@ biblioteca erra.
 
 Os repositórios:
 
-| Repositório                                                               | O que tem                                                                                           |
-| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [capibr/br](https://github.com/capibr/br)                                 | Os 14 pacotes (`core`, `cpf`, `cnpj`, `ie`, `pix`, os documentos da identum e o `cep`) em TS e PHP. |
-| [capibr/spec](https://github.com/capibr/spec)                             | Os casos de teste compartilhados.                                                                   |
-| [capibr/safeaccess-identum](https://github.com/capibr/safeaccess-identum) | A identum, com 13 documentos.                                                                       |
-| [capibr/capibr.github.io](https://github.com/capibr/capibr.github.io)     | Este site.                                                                                          |
+| Repositório                                                               | O que tem                                                                                                             |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [capibr/br](https://github.com/capibr/br)                                 | Os 25 pacotes (o `core`, os documentos e as utilidades) em TypeScript, PHP, Python e Java, a CLI e o plugin do Faker. |
+| [capibr/spec](https://github.com/capibr/spec)                             | Os casos de teste compartilhados.                                                                                     |
+| [capibr/safeaccess-identum](https://github.com/capibr/safeaccess-identum) | A identum, com 13 documentos.                                                                                         |
+| [capibr/capibr.github.io](https://github.com/capibr/capibr.github.io)     | Este site.                                                                                                            |
 
 ## Segurança
 
 Achou uma vulnerabilidade? **Não abra uma issue pública.** Use o reporte privado do GitHub no
-repositório afetado e siga a [política de segurança](https://github.com/capibr/br/blob/main/SECURITY.md).
-Respondemos em até 48 horas.
+repositório afetado e siga a [política de
+segurança](https://github.com/capibr/br/blob/main/SECURITY.md). Respondemos em até 48 horas.
 
 ## Licença
 

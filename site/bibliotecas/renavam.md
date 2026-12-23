@@ -1,8 +1,8 @@
 ---
-description: '@capibr/renavam e capibr/renavam: validação e geração do RENAVAM (Registro Nacional de Veículos Automotores) em TypeScript e PHP.'
+description: '@capibr/renavam, capibr/renavam, capibr-renavam e io.github.capibr:capibr-renavam: validação e geração do RENAVAM (Registro Nacional de Veículos Automotores) em TypeScript, PHP, Python e Java.'
 ---
 
-# renavam <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
+# renavam <Badge type="warning" text="Pré-lançamento" />
 
 <LibHeader name="renavam" />
 
@@ -10,14 +10,16 @@ Validação e geração do RENAVAM (Registro Nacional de Veículos Automotores),
 dígitos do documento do veículo (CRV e CRLV). Funciona offline: confere o tamanho, as sequências
 reservadas (`11111111111`) e o dígito verificador (módulo 11).
 
-| Linguagem               | Pacote                                                             | Requisito  | Código-fonte                                                                        |
-| ----------------------- | ------------------------------------------------------------------ | ---------- | ----------------------------------------------------------------------------------- |
-| JavaScript / TypeScript | [`@capibr/renavam`](https://www.npmjs.com/package/@capibr/renavam) | Node.js 22 | [packages/js/renavam](https://github.com/capibr/br/tree/main/packages/js/renavam)   |
-| PHP                     | [`capibr/renavam`](https://packagist.org/packages/capibr/renavam)  | PHP 8.3    | [packages/php/renavam](https://github.com/capibr/br/tree/main/packages/php/renavam) |
+| Linguagem               | Pacote                                                                                                     | Requisito   | Código-fonte                                                                              |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/renavam`](https://www.npmjs.com/package/@capibr/renavam)                                         | Node.js 22  | [packages/js/renavam](https://github.com/capibr/br/tree/main/packages/js/renavam)         |
+| PHP                     | [`capibr/renavam`](https://packagist.org/packages/capibr/renavam)                                          | PHP 8.3     | [packages/php/renavam](https://github.com/capibr/br/tree/main/packages/php/renavam)       |
+| Python                  | [`capibr-renavam`](https://pypi.org/project/capibr-renavam/)                                               | Python 3.10 | [packages/python/renavam](https://github.com/capibr/br/tree/main/packages/python/renavam) |
+| Java                    | [`io.github.capibr:capibr-renavam`](https://central.sonatype.com/artifact/io.github.capibr/capibr-renavam) | Java 17     | [packages/java/renavam](https://github.com/capibr/br/tree/main/packages/java/renavam)     |
 
-Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada. Para
-testar agora, use o [validador e o gerador online](/ferramentas/#renavam), que rodam este mesmo
-código.
+Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
+versão for publicada. Para testar agora, use o [validador e o gerador
+online](/ferramentas/#renavam), que rodam este mesmo código.
 
 ::: info Só o número
 A validação confere a forma e o dígito verificador, não se o veículo existe nem a situação dele:
@@ -36,18 +38,34 @@ npm install @capibr/renavam
 composer require capibr/renavam
 ```
 
+```sh [pip]
+pip install capibr-renavam
+```
+
+```xml [Maven]
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-renavam</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+```kotlin [Gradle]
+implementation("io.github.capibr:capibr-renavam:0.1.0")
+```
+
 :::
 
 ## API em um relance
 
-| O que                  | TypeScript             | PHP                          | Devolve                                                                                          |
-| ---------------------- | ---------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------ |
-| Validar com detalhes   | `validate(v)`          | `Renavam::validateValue($v)` | `ValidationResult`, sempre com `meta: null`                                                      |
-| Validar com sim ou não | `isValid(v)`           | `Renavam::isValidValue($v)`  | `boolean`                                                                                        |
-| Formatar               | `format(v)`            | `Renavam::formatValue($v)`   | só os dígitos: o RENAVAM não tem máscara                                                         |
-| Tirar a máscara        | `strip(v)`             | `Renavam::stripValue($v)`    | só os dígitos                                                                                    |
-| Gerar um RENAVAM       | `generate(formatted?)` | `Renavam::generate()`        | 11 dígitos (o argumento existe pela assinatura comum e não muda nada)                            |
-| Listas e exceção       | `new Renavam(v)`       | `new Renavam($v)`            | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
+| O que                  | TypeScript             | PHP                          | Python                | Java                  | Devolve                                                                                          |
+| ---------------------- | ---------------------- | ---------------------------- | --------------------- | --------------------- | ------------------------------------------------------------------------------------------------ |
+| Validar com detalhes   | `validate(v)`          | `Renavam::validateValue($v)` | `renavam.validate(v)` | `Renavam.validate(v)` | `ValidationResult`, sempre com `meta: null`                                                      |
+| Validar com sim ou não | `isValid(v)`           | `Renavam::isValidValue($v)`  | `renavam.is_valid(v)` | `Renavam.isValid(v)`  | `boolean`                                                                                        |
+| Formatar               | `format(v)`            | `Renavam::formatValue($v)`   | `renavam.format(v)`   | `Renavam.format(v)`   | só os dígitos: o RENAVAM não tem máscara                                                         |
+| Tirar a máscara        | `strip(v)`             | `Renavam::stripValue($v)`    | `renavam.strip(v)`    | `Renavam.strip(v)`    | só os dígitos                                                                                    |
+| Gerar um RENAVAM       | `generate(formatted?)` | `Renavam::generate()`        | `renavam.generate()`  | `Renavam.generate()`  | 11 dígitos (no TypeScript o argumento existe pela assinatura comum e não muda nada)              |
+| Listas e exceção       | `new Renavam(v)`       | `new Renavam($v)`            | `Renavam(v)`          | `new Renavam(v)`      | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
 
 ## Validar
 
@@ -84,23 +102,55 @@ $bad->valid;          // false
 $bad->reason?->value; // 'bad_check_digit'
 ```
 
+```python [Python]
+from capibr import renavam
+
+renavam.is_valid("60390908553")   # True
+renavam.is_valid("6039090855-3")  # True
+
+ok = renavam.validate("6039090855-3")
+ok.valid       # True
+ok.normalized  # '60390908553'
+ok.meta        # None
+
+bad = renavam.validate("60390908550")
+bad.valid   # False
+bad.reason  # ReasonCode.BAD_CHECK_DIGIT
+```
+
+```java [Java]
+import io.github.capibr.renavam.Renavam;
+
+Renavam.isValid("60390908553");  // true
+Renavam.isValid("6039090855-3"); // true
+
+var ok = Renavam.validate("6039090855-3");
+ok.valid();      // true
+ok.normalized(); // "60390908553"
+ok.meta();       // null
+
+var bad = Renavam.validate("60390908550");
+bad.valid();  // false
+bad.reason(); // ReasonCode.BAD_CHECK_DIGIT
+```
+
 :::
 
 O RENAVAM não traz `meta`: o resultado sempre tem `meta: null`.
 
 ### Motivos de um RENAVAM inválido
 
-| Entrada                  | `reason`          | Por quê                                                    |
-| ------------------------ | ----------------- | ---------------------------------------------------------- |
-| `'6039090855'`           | `wrong_length`    | Tem 10 dígitos; o RENAVAM tem 11.                          |
-| `'390908553'`            | `wrong_length`    | RENAVAM antigo, de 9 dígitos, sem os dois zeros na frente. |
-| `'11111111111'`          | `known_invalid`   | Todos os dígitos iguais: nunca é atribuído.                |
-| `'60390908550'`          | `bad_check_digit` | O último dígito deveria ser 3.                             |
-| na `denyList`            | `denied`          | Bloqueado por quem chamou.                                 |
-| `null`, número ou objeto | `invalid_format`  | Só no JavaScript sem tipos: não é texto.                   |
+| Entrada                  | `reason`          | Por quê                                                               |
+| ------------------------ | ----------------- | --------------------------------------------------------------------- |
+| `'6039090855'`           | `wrong_length`    | Tem 10 dígitos; o RENAVAM tem 11.                                     |
+| `'390908553'`            | `wrong_length`    | RENAVAM antigo, de 9 dígitos, sem os dois zeros na frente.            |
+| `'11111111111'`          | `known_invalid`   | Todos os dígitos iguais: nunca é atribuído.                           |
+| `'60390908550'`          | `bad_check_digit` | O último dígito deveria ser 3.                                        |
+| na `denyList`            | `denied`          | Bloqueado por quem chamou.                                            |
+| `null`, número ou objeto | `invalid_format`  | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java). |
 
 Esses casos (menos os dois últimos) estão em
-[`renavam.json`](https://github.com/capibr/br/blob/main/spec/renavam.json) e as duas linguagens
+[`renavam.json`](https://github.com/capibr/br/blob/main/spec/renavam.json) e as quatro linguagens
 precisam dar exatamente essas respostas.
 
 ## O RENAVAM antigo, de 9 dígitos
@@ -127,6 +177,22 @@ Renavam::isValidValue('00123456789');                         // true
 Renavam::isValidValue(str_pad('123456789', 11, '0', STR_PAD_LEFT)); // true
 ```
 
+```python [Python]
+from capibr import renavam
+
+renavam.validate("123456789").reason     # ReasonCode.WRONG_LENGTH
+renavam.is_valid("00123456789")          # True
+renavam.is_valid("123456789".zfill(11))  # True
+```
+
+```java [Java]
+import io.github.capibr.renavam.Renavam;
+
+Renavam.validate("123456789").reason();       // ReasonCode.WRONG_LENGTH
+Renavam.isValid("00123456789");               // true
+Renavam.isValid("0".repeat(2) + "123456789"); // true
+```
+
 :::
 
 ## Formatar e tirar a máscara
@@ -149,6 +215,20 @@ Renavam::formatValue('6039090855-3');       // '60390908553'
 Renavam::stripValue('RENAVAM 60390908553'); // '60390908553'
 ```
 
+```python [Python]
+from capibr import renavam
+
+renavam.format("6039090855-3")        # '60390908553'
+renavam.strip("RENAVAM 60390908553")  # '60390908553'
+```
+
+```java [Java]
+import io.github.capibr.renavam.Renavam;
+
+Renavam.format("6039090855-3");       // "60390908553"
+Renavam.strip("RENAVAM 60390908553"); // "60390908553"
+```
+
 :::
 
 ## Gerar RENAVAMs para teste
@@ -169,6 +249,18 @@ generate(); // por exemplo '82376297373'
 use Capibr\Renavam\Renavam;
 
 Renavam::generate(); // por exemplo '82376297373'
+```
+
+```python [Python]
+from capibr import renavam
+
+renavam.generate()  # por exemplo '82376297373'
+```
+
+```java [Java]
+import io.github.capibr.renavam.Renavam;
+
+Renavam.generate(); // por exemplo "82376297373"
 ```
 
 :::
@@ -201,6 +293,22 @@ use Capibr\Renavam\Renavam;
 // ReasonCode::Denied
 
 (new Renavam('11111111111'))->allowList(['11111111111'])->isValid(); // true
+```
+
+```python [Python]
+from capibr.renavam import Renavam
+
+Renavam("60390908553").deny_list(["6039090855-3"]).validate().reason  # ReasonCode.DENIED
+
+Renavam("11111111111").allow_list(["11111111111"]).is_valid()  # True
+```
+
+```java [Java]
+import io.github.capibr.renavam.Renavam;
+
+new Renavam("60390908553").denyList("6039090855-3").validate().reason(); // ReasonCode.DENIED
+
+new Renavam("11111111111").allowList("11111111111").isValid(); // true
 ```
 
 :::
@@ -237,11 +345,35 @@ try {
 }
 ```
 
+```python [Python]
+from capibr.renavam import Renavam, ValidationError
+
+try:
+    Renavam("11111111111").validate_or_fail()
+except ValidationError as e:
+    e.reason  # ReasonCode.KNOWN_INVALID
+    str(e)    # 'renavam: known_invalid'
+```
+
+```java [Java]
+import io.github.capibr.renavam.Renavam;
+import io.github.capibr.core.ValidationException;
+
+try {
+    new Renavam("11111111111").validateOrFail();
+} catch (ValidationException e) {
+    e.reason();     // ReasonCode.KNOWN_INVALID
+    e.getMessage(); // "renavam: known_invalid"
+}
+```
+
 :::
 
 No TypeScript, `@capibr/renavam` reexporta `ReasonCode`, `ValidationException` e os tipos
 `ValidationResult` e `DocumentMeta`, então um import basta. No PHP eles ficam no namespace
-`Capibr\Core`.
+`Capibr\Core`. No Python, `capibr.renavam` reexporta `ReasonCode`, `ValidationError` (também como
+`ValidationException`), `ValidationResult` e `DocumentMeta`. No Java eles ficam no pacote
+`io.github.capibr.core`, que o módulo `io.github.capibr.renavam` já traz.
 
 ## Como o dígito verificador é calculado
 

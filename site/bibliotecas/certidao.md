@@ -1,8 +1,8 @@
 ---
-description: '@capibr/certidao e capibr/certidao: validação e geração da matrícula de 32 dígitos das certidões de nascimento, casamento e óbito em TypeScript e PHP, com o tipo de certidão.'
+description: '@capibr/certidao, capibr/certidao, capibr-certidao e io.github.capibr:capibr-certidao: validação e geração da matrícula de 32 dígitos das certidões de nascimento, casamento e óbito em TypeScript, PHP, Python e Java, com o tipo de certidão.'
 ---
 
-# certidao <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
+# certidao <Badge type="warning" text="Pré-lançamento" />
 
 <LibHeader name="certidao" />
 
@@ -11,14 +11,16 @@ o número nacional de 32 dígitos criado pelo Provimento CNJ nº 63/2017 e conso
 Provimento nº 149/2023. Funciona offline: confere o tamanho e os dois dígitos verificadores
 (módulo 11), e devolve o tipo de certidão em `meta.type`, pelo tipo de livro.
 
-| Linguagem               | Pacote                                                               | Requisito  | Código-fonte                                                                          |
-| ----------------------- | -------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------- |
-| JavaScript / TypeScript | [`@capibr/certidao`](https://www.npmjs.com/package/@capibr/certidao) | Node.js 22 | [packages/js/certidao](https://github.com/capibr/br/tree/main/packages/js/certidao)   |
-| PHP                     | [`capibr/certidao`](https://packagist.org/packages/capibr/certidao)  | PHP 8.3    | [packages/php/certidao](https://github.com/capibr/br/tree/main/packages/php/certidao) |
+| Linguagem               | Pacote                                                                                                       | Requisito   | Código-fonte                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/certidao`](https://www.npmjs.com/package/@capibr/certidao)                                         | Node.js 22  | [packages/js/certidao](https://github.com/capibr/br/tree/main/packages/js/certidao)         |
+| PHP                     | [`capibr/certidao`](https://packagist.org/packages/capibr/certidao)                                          | PHP 8.3     | [packages/php/certidao](https://github.com/capibr/br/tree/main/packages/php/certidao)       |
+| Python                  | [`capibr-certidao`](https://pypi.org/project/capibr-certidao/)                                               | Python 3.10 | [packages/python/certidao](https://github.com/capibr/br/tree/main/packages/python/certidao) |
+| Java                    | [`io.github.capibr:capibr-certidao`](https://central.sonatype.com/artifact/io.github.capibr/capibr-certidao) | Java 17     | [packages/java/certidao](https://github.com/capibr/br/tree/main/packages/java/certidao)     |
 
-Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada. Para
-testar agora, use o [validador e o gerador online](/ferramentas/#certidao), que rodam este mesmo
-código.
+Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
+versão for publicada. Para testar agora, use o [validador e o gerador
+online](/ferramentas/#certidao), que rodam este mesmo código.
 
 ::: info Só a matrícula
 A validação confere a forma e os dígitos verificadores, não consulta a CRC Nacional. Ela não diz
@@ -37,18 +39,34 @@ npm install @capibr/certidao
 composer require capibr/certidao
 ```
 
+```sh [pip]
+pip install capibr-certidao
+```
+
+```xml [Maven]
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-certidao</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+```kotlin [Gradle]
+implementation("io.github.capibr:capibr-certidao:0.1.0")
+```
+
 :::
 
 ## API em um relance
 
-| O que                  | TypeScript        | PHP                           | Devolve                                                                                          |
-| ---------------------- | ----------------- | ----------------------------- | ------------------------------------------------------------------------------------------------ |
-| Validar com detalhes   | `validate(v)`     | `Certidao::validateValue($v)` | `ValidationResult`, com o tipo de certidão em `meta.type`                                        |
-| Validar com sim ou não | `isValid(v)`      | `Certidao::isValidValue($v)`  | `boolean`                                                                                        |
-| Formatar               | `format(v)`       | `Certidao::formatValue($v)`   | só os dígitos: o pacote não aplica máscara                                                       |
-| Tirar a máscara        | `strip(v)`        | `Certidao::stripValue($v)`    | só os dígitos                                                                                    |
-| Gerar uma matrícula    | `generate()`      | `Certidao::generate()`        | 32 dígitos                                                                                       |
-| Listas e exceção       | `new Certidao(v)` | `new Certidao($v)`            | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
+| O que                  | TypeScript        | PHP                           | Python                 | Java                   | Devolve                                                                                          |
+| ---------------------- | ----------------- | ----------------------------- | ---------------------- | ---------------------- | ------------------------------------------------------------------------------------------------ |
+| Validar com detalhes   | `validate(v)`     | `Certidao::validateValue($v)` | `certidao.validate(v)` | `Certidao.validate(v)` | `ValidationResult`, com o tipo de certidão em `meta.type`                                        |
+| Validar com sim ou não | `isValid(v)`      | `Certidao::isValidValue($v)`  | `certidao.is_valid(v)` | `Certidao.isValid(v)`  | `boolean`                                                                                        |
+| Formatar               | `format(v)`       | `Certidao::formatValue($v)`   | `certidao.format(v)`   | `Certidao.format(v)`   | só os dígitos: o pacote não aplica máscara                                                       |
+| Tirar a máscara        | `strip(v)`        | `Certidao::stripValue($v)`    | `certidao.strip(v)`    | `Certidao.strip(v)`    | só os dígitos                                                                                    |
+| Gerar uma matrícula    | `generate()`      | `Certidao::generate()`        | `certidao.generate()`  | `Certidao.generate()`  | 32 dígitos                                                                                       |
+| Listas e exceção       | `new Certidao(v)` | `new Certidao($v)`            | `Certidao(v)`          | `new Certidao(v)`      | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
 
 ## Validar e descobrir o tipo
 
@@ -95,6 +113,42 @@ $bad->valid;          // false
 $bad->reason?->value; // 'bad_check_digit'
 ```
 
+```python [Python]
+from capibr import certidao
+
+certidao.is_valid("001883 01 55 1987 1 00018 050 0000566 65")  # True
+certidao.is_valid("00188301551987100018050000056665")          # True
+
+ok = certidao.validate("001883 01 55 1987 1 00018 050 0000566 65")
+ok.valid       # True
+ok.normalized  # '00188301551987100018050000056665'
+ok.meta.type   # 'birth'
+
+certidao.validate("00188301551987400018050000056615").meta.type  # 'death'
+
+bad = certidao.validate("00188301551987100018050000056600")
+bad.valid   # False
+bad.reason  # ReasonCode.BAD_CHECK_DIGIT
+```
+
+```java [Java]
+import io.github.capibr.certidao.Certidao;
+
+Certidao.isValid("001883 01 55 1987 1 00018 050 0000566 65"); // true
+Certidao.isValid("00188301551987100018050000056665");         // true
+
+var ok = Certidao.validate("001883 01 55 1987 1 00018 050 0000566 65");
+ok.valid();       // true
+ok.normalized();  // "00188301551987100018050000056665"
+ok.meta().type(); // "birth"
+
+Certidao.validate("00188301551987400018050000056615").meta().type(); // "death"
+
+var bad = Certidao.validate("00188301551987100018050000056600");
+bad.valid();  // false
+bad.reason(); // ReasonCode.BAD_CHECK_DIGIT
+```
+
 :::
 
 ## Os campos da matrícula
@@ -136,19 +190,19 @@ volta com `meta.type` igual a `null`. Uma matrícula aceita pela lista de permis
 
 ### Motivos de uma matrícula inválida
 
-| Entrada                                      | `reason`          | Por quê                                     |
-| -------------------------------------------- | ----------------- | ------------------------------------------- |
-| `'123'`                                      | `wrong_length`    | Tem 3 dígitos; a matrícula tem 32.          |
-| `'0018830155198710001805000005666'`          | `wrong_length`    | Tem 31.                                     |
-| `'00188301551987100018050000056600'`         | `bad_check_digit` | Os dígitos verificadores deveriam ser `65`. |
-| `'001883 01 55 1987 1 00018 050 0000566 66'` | `bad_check_digit` | Só o segundo dígito está errado.            |
-| `'11111111111111111111111111111111'`         | `bad_check_digit` | Repetição não é reservada, mas não confere. |
-| na `denyList`                                | `denied`          | Bloqueado por quem chamou.                  |
-| `null`, número ou objeto                     | `invalid_format`  | Só no JavaScript sem tipos: não é texto.    |
+| Entrada                                      | `reason`          | Por quê                                                               |
+| -------------------------------------------- | ----------------- | --------------------------------------------------------------------- |
+| `'123'`                                      | `wrong_length`    | Tem 3 dígitos; a matrícula tem 32.                                    |
+| `'0018830155198710001805000005666'`          | `wrong_length`    | Tem 31.                                                               |
+| `'00188301551987100018050000056600'`         | `bad_check_digit` | Os dígitos verificadores deveriam ser `65`.                           |
+| `'001883 01 55 1987 1 00018 050 0000566 66'` | `bad_check_digit` | Só o segundo dígito está errado.                                      |
+| `'11111111111111111111111111111111'`         | `bad_check_digit` | Repetição não é reservada, mas não confere.                           |
+| na `denyList`                                | `denied`          | Bloqueado por quem chamou.                                            |
+| `null`, número ou objeto                     | `invalid_format`  | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java). |
 
 Não existe sequência reservada: `00000000000000000000000000000000` passa, porque os dígitos
 verificadores de uma base de zeros são zero. Esses casos (menos os dois últimos) estão em
-[`certidao.json`](https://github.com/capibr/br/blob/main/spec/certidao.json) e as duas linguagens
+[`certidao.json`](https://github.com/capibr/br/blob/main/spec/certidao.json) e as quatro linguagens
 precisam dar exatamente essas respostas.
 
 ## Formatar e tirar a máscara
@@ -174,6 +228,20 @@ Certidao::stripValue('Matrícula: 00188301551987100018050000056665');
 // '00188301551987100018050000056665'
 ```
 
+```python [Python]
+from capibr import certidao
+
+certidao.format("001883 01 55 1987 1 00018 050 0000566 65")    # '00188301551987100018050000056665'
+certidao.strip("Matrícula: 00188301551987100018050000056665")  # '00188301551987100018050000056665'
+```
+
+```java [Java]
+import io.github.capibr.certidao.Certidao;
+
+Certidao.format("001883 01 55 1987 1 00018 050 0000566 65");   // "00188301551987100018050000056665"
+Certidao.strip("Matrícula: 00188301551987100018050000056665"); // "00188301551987100018050000056665"
+```
+
 :::
 
 ## Gerar matrículas para teste
@@ -195,6 +263,21 @@ validate(generate()).meta?.type; // 'birth', 'marriage', 'death', 'stillbirth' o
 use Capibr\Certidao\Certidao;
 
 Certidao::generate(); // por exemplo '38003601552003722092376821325715'
+```
+
+```python [Python]
+from capibr import certidao
+
+certidao.generate()                               # por exemplo '38003601552003722092376821325715'
+certidao.validate(certidao.generate()).meta.type  # 'birth', 'marriage', 'death', 'stillbirth' ou 'other'
+```
+
+```java [Java]
+import io.github.capibr.certidao.Certidao;
+
+Certidao.generate(); // por exemplo "38003601552003722092376821325715"
+Certidao.validate(Certidao.generate()).meta().type();
+// "birth", "marriage", "death", "stillbirth" ou "other"
 ```
 
 :::
@@ -233,6 +316,22 @@ use Capibr\Certidao\Certidao;
 (new Certidao('123'))->allowList(['123'])->isValid(); // true
 ```
 
+```python [Python]
+from capibr.certidao import Certidao
+
+Certidao("00188301551987100018050000056665").deny_list(["001883 01 55 1987 1 00018 050 0000566 65"]).validate().reason  # ReasonCode.DENIED
+
+Certidao("123").allow_list(["123"]).is_valid()  # True
+```
+
+```java [Java]
+import io.github.capibr.certidao.Certidao;
+
+new Certidao("00188301551987100018050000056665").denyList("001883 01 55 1987 1 00018 050 0000566 65").validate().reason(); // ReasonCode.DENIED
+
+new Certidao("123").allowList("123").isValid(); // true
+```
+
 :::
 
 ## Validar ou lançar exceção
@@ -267,11 +366,35 @@ try {
 }
 ```
 
+```python [Python]
+from capibr.certidao import Certidao, ValidationError
+
+try:
+    Certidao("123").validate_or_fail()
+except ValidationError as e:
+    e.reason  # ReasonCode.WRONG_LENGTH
+    str(e)    # 'certidao: wrong_length'
+```
+
+```java [Java]
+import io.github.capibr.certidao.Certidao;
+import io.github.capibr.core.ValidationException;
+
+try {
+    new Certidao("123").validateOrFail();
+} catch (ValidationException e) {
+    e.reason();     // ReasonCode.WRONG_LENGTH
+    e.getMessage(); // "certidao: wrong_length"
+}
+```
+
 :::
 
 No TypeScript, `@capibr/certidao` reexporta `ReasonCode`, `ValidationException` e os tipos
 `ValidationResult` e `DocumentMeta`, então um import basta. No PHP eles ficam no namespace
-`Capibr\Core`.
+`Capibr\Core`. No Python, `capibr.certidao` reexporta `ReasonCode`, `ValidationError` (também como
+`ValidationException`), `ValidationResult` e `DocumentMeta`. No Java eles ficam no pacote
+`io.github.capibr.core`, que o módulo `io.github.capibr.certidao` já traz.
 
 ## Como os dígitos verificadores são calculados
 

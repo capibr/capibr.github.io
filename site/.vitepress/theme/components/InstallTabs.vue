@@ -2,9 +2,9 @@
 import { computed, ref, useId } from 'vue';
 import CopyButton from './CopyButton.vue';
 
-// Install command for one package, with a tab per package manager. The tabs
-// follow the WAI-ARIA tabs pattern (arrow keys move between them). Pass a
-// list with 'pip' for the packages that have a Python version.
+// O comando de instalação de um pacote, com uma aba por gerenciador. As abas seguem o
+// padrão de abas do WAI-ARIA (as setas passam de uma para outra). Passe na lista só os
+// gerenciadores das linguagens em que o pacote existe.
 const props = withDefaults(defineProps<{ pkg: string; managers?: string[] }>(), {
     managers: () => ['npm', 'pnpm', 'yarn', 'bun', 'composer'],
 });
@@ -16,11 +16,15 @@ const commands: Record<string, (name: string) => string> = {
     bun: (name) => `bun add @capibr/${name}`,
     composer: (name) => `composer require capibr/${name}`,
     pip: (name) => `pip install capibr-${name}`,
+    gradle: (name) => `implementation("io.github.capibr:capibr-${name}:0.1.0")`,
 };
+
+// O Gradle não é um comando de terminal: a linha vai no build.gradle.kts, sem o prompt.
+const withoutPrompt = new Set(['gradle']);
 
 const active = ref(props.managers[0]);
 const command = computed(() => commands[active.value](props.pkg));
-// useId gives the same id on the server and in the browser.
+// O useId dá o mesmo id no servidor e no navegador.
 const uid = `install-${props.pkg}-${useId()}`;
 const tabs = ref<HTMLButtonElement[]>([]);
 
@@ -59,7 +63,9 @@ function onKey(event: KeyboardEvent, index: number): void {
             role="tabpanel"
             :aria-labelledby="`${uid}-tab-${active}`"
         >
-            <span class="capi-install-prompt" aria-hidden="true">$</span>
+            <span v-if="!withoutPrompt.has(active)" class="capi-install-prompt" aria-hidden="true"
+                >$</span
+            >
             <code>{{ command }}</code>
             <CopyButton :text="command" compact label="Copiar o comando" />
         </div>

@@ -3,8 +3,8 @@ import { defineAsyncComponent } from 'vue';
 import { withBase } from 'vitepress';
 import InstallTabs from '../InstallTabs.vue';
 
-// Async, so the libraries behind the demo are not in the bundle of every page.
-// The server still renders it, and the browser hydrates it when it arrives.
+// Assíncrono, para as bibliotecas da demonstração não irem no pacote de toda página.
+// O servidor ainda o renderiza, e o navegador o hidrata quando ele chega.
 const DocDemo = defineAsyncComponent(() => import('./DocDemo.vue'));
 </script>
 
@@ -22,12 +22,12 @@ const DocDemo = defineAsyncComponent(() => import('./DocDemo.vue'));
                 </h1>
                 <p class="capi-hero-lede">
                     Bibliotecas abertas e sem dependências para CPF, CNPJ, IE, PIX e o que mais só
-                    existe no Brasil. A mesma API em TypeScript e PHP, com Python já no CPF e no
-                    CNPJ e Java a caminho.
+                    existe no Brasil. A mesma API em TypeScript, PHP, Python e Java, com os mesmos
+                    casos de teste nas quatro.
                 </p>
                 <InstallTabs
                     pkg="cpf"
-                    :managers="['npm', 'pnpm', 'yarn', 'bun', 'composer', 'pip']"
+                    :managers="['npm', 'pnpm', 'yarn', 'bun', 'composer', 'pip', 'gradle']"
                 />
                 <div class="capi-hero-actions">
                     <a class="capi-btn is-brand" :href="withBase('/guia/comecar')">Começar</a>

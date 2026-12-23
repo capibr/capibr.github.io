@@ -1,8 +1,8 @@
 ---
-description: '@capibr/pix-copia-e-cola e capibr/pix-copia-e-cola: leitura, validação e geração do Pix copia e cola (BR Code) em TypeScript e PHP, com a chave, o valor, o recebedor e o CRC conferidos.'
+description: '@capibr/pix-copia-e-cola, capibr/pix-copia-e-cola, capibr-pix-copia-e-cola e io.github.capibr:capibr-pix-copia-e-cola: leitura, validação e geração do Pix copia e cola (BR Code) em TypeScript, PHP, Python e Java, com a chave, o valor, o recebedor e o CRC conferidos.'
 ---
 
-# pix-copia-e-cola <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
+# pix-copia-e-cola <Badge type="warning" text="Pré-lançamento" />
 
 <LibHeader name="pix-copia-e-cola" />
 
@@ -13,14 +13,16 @@ o tamanho e o conteúdo de cada campo conhecido, a chave Pix (pelo [`pix`](/bibl
 CRC, e devolve os campos já separados. Também monta um BR Code estático a partir da chave, do
 nome, da cidade, do valor e do txid.
 
-| Linguagem               | Pacote                                                                               | Requisito  | Código-fonte                                                                                          |
-| ----------------------- | ------------------------------------------------------------------------------------ | ---------- | ----------------------------------------------------------------------------------------------------- |
-| JavaScript / TypeScript | [`@capibr/pix-copia-e-cola`](https://www.npmjs.com/package/@capibr/pix-copia-e-cola) | Node.js 22 | [packages/js/pix-copia-e-cola](https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola)   |
-| PHP                     | [`capibr/pix-copia-e-cola`](https://packagist.org/packages/capibr/pix-copia-e-cola)  | PHP 8.3    | [packages/php/pix-copia-e-cola](https://github.com/capibr/br/tree/main/packages/php/pix-copia-e-cola) |
+| Linguagem               | Pacote                                                                                                                       | Requisito   | Código-fonte                                                                                                |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/pix-copia-e-cola`](https://www.npmjs.com/package/@capibr/pix-copia-e-cola)                                         | Node.js 22  | [packages/js/pix-copia-e-cola](https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola)         |
+| PHP                     | [`capibr/pix-copia-e-cola`](https://packagist.org/packages/capibr/pix-copia-e-cola)                                          | PHP 8.3     | [packages/php/pix-copia-e-cola](https://github.com/capibr/br/tree/main/packages/php/pix-copia-e-cola)       |
+| Python                  | [`capibr-pix-copia-e-cola`](https://pypi.org/project/capibr-pix-copia-e-cola/)                                               | Python 3.10 | [packages/python/pix-copia-e-cola](https://github.com/capibr/br/tree/main/packages/python/pix-copia-e-cola) |
+| Java                    | [`io.github.capibr:capibr-pix-copia-e-cola`](https://central.sonatype.com/artifact/io.github.capibr/capibr-pix-copia-e-cola) | Java 17     | [packages/java/pix-copia-e-cola](https://github.com/capibr/br/tree/main/packages/java/pix-copia-e-cola)     |
 
-Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada. Para
-testar agora, use o [validador e o montador online](/ferramentas/#pix-copia-e-cola), que rodam
-este mesmo código.
+Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
+versão for publicada. Para testar agora, use o [validador e o montador
+online](/ferramentas/#pix-copia-e-cola), que rodam este mesmo código.
 
 ::: info Só o código, sem consulta
 A validação confere o que está escrito no código. Ela não busca o payload de um código dinâmico
@@ -40,20 +42,36 @@ npm install @capibr/pix-copia-e-cola
 composer require capibr/pix-copia-e-cola
 ```
 
+```sh [pip]
+pip install capibr-pix-copia-e-cola
+```
+
+```xml [Maven]
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-pix-copia-e-cola</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+```kotlin [Gradle]
+implementation("io.github.capibr:capibr-pix-copia-e-cola:0.1.0")
+```
+
 :::
 
 ## API em um relance
 
-| O que                  | TypeScript             | PHP                                 | Devolve                                                                                          |
-| ---------------------- | ---------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Validar com detalhes   | `validate(v)`          | `PixCopiaECola::validateValue($v)`  | `ValidationResult`, com `meta.type` (`static` ou `dynamic`) e `meta.keyType`                     |
-| Validar com sim ou não | `isValid(v)`           | `PixCopiaECola::isValidValue($v)`   | `boolean`                                                                                        |
-| Ler os campos          | `parse(v)`             | `PixCopiaECola::parseValue($v)`     | chave, recebedor, cidade, valor, txid e o resto; `null` quando o código não é válido             |
-| Montar um código       | `build(options)`       | `PixCopiaECola::build(...)`         | um BR Code estático; lança exceção se um campo não cabe                                          |
-| Formatar               | `format(v)`            | `PixCopiaECola::formatValue($v)`    | o código sem os espaços em volta (o BR Code não tem máscara)                                     |
-| Normalizar             | `strip(v)`             | `PixCopiaECola::stripValue($v)`     | o mesmo que `format()`                                                                           |
-| Gerar para teste       | `generate(keyType)`    | `PixCopiaECola::generate($keyType)` | um BR Code estático válido e aleatório, com chave aleatória (EVP) por padrão                     |
-| Listas e exceção       | `new PixCopiaECola(v)` | `new PixCopiaECola($v)`             | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
+| O que                  | TypeScript             | PHP                                 | Python                                         | Java                                        | Devolve                                                                                          |
+| ---------------------- | ---------------------- | ----------------------------------- | ---------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Validar com detalhes   | `validate(v)`          | `PixCopiaECola::validateValue($v)`  | `pix_copia_e_cola.validate(v)`                 | `PixCopiaECola.validate(v)`                 | `ValidationResult`, com `meta.type` (`static` ou `dynamic`) e `meta.keyType`                     |
+| Validar com sim ou não | `isValid(v)`           | `PixCopiaECola::isValidValue($v)`   | `pix_copia_e_cola.is_valid(v)`                 | `PixCopiaECola.isValid(v)`                  | `boolean`                                                                                        |
+| Ler os campos          | `parse(v)`             | `PixCopiaECola::parseValue($v)`     | `pix_copia_e_cola.parse(v)`                    | `PixCopiaECola.parse(v)`                    | chave, recebedor, cidade, valor, txid e o resto; `null` quando o código não é válido             |
+| Montar um código       | `build(options)`       | `PixCopiaECola::build(...)`         | `pix_copia_e_cola.build(key, name, city, ...)` | `PixCopiaECola.build(PixCopiaEColaOptions)` | um BR Code estático; lança exceção se um campo não cabe                                          |
+| Formatar               | `format(v)`            | `PixCopiaECola::formatValue($v)`    | `pix_copia_e_cola.format(v)`                   | `PixCopiaECola.format(v)`                   | o código sem os espaços em volta (o BR Code não tem máscara)                                     |
+| Normalizar             | `strip(v)`             | `PixCopiaECola::stripValue($v)`     | `pix_copia_e_cola.strip(v)`                    | `PixCopiaECola.strip(v)`                    | o mesmo que `format()`                                                                           |
+| Gerar para teste       | `generate(keyType)`    | `PixCopiaECola::generate($keyType)` | `pix_copia_e_cola.generate(key_type)`          | `PixCopiaECola.generate(PixKeyType)`        | um BR Code estático válido e aleatório, com chave aleatória (EVP) por padrão                     |
+| Listas e exceção       | `new PixCopiaECola(v)` | `new PixCopiaECola($v)`             | `PixCopiaECola(v)`                             | `new PixCopiaECola(v)`                      | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
 
 ## Validar
 
@@ -100,6 +118,43 @@ $bad->valid;          // false
 $bad->reason?->value; // 'bad_check_digit'
 ```
 
+```python [Python]
+from capibr import pix_copia_e_cola
+
+codigo = (
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000"
+    "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D"
+)
+
+pix_copia_e_cola.is_valid(codigo)             # True
+pix_copia_e_cola.is_valid(codigo[:-1] + "E")  # False (CRC errado)
+
+ok = pix_copia_e_cola.validate(codigo)
+ok.valid          # True
+ok.meta.type      # 'static'
+ok.meta.key_type  # 'evp'
+
+pix_copia_e_cola.validate(codigo[:-1] + "E").reason  # ReasonCode.BAD_CHECK_DIGIT
+```
+
+```java [Java]
+import io.github.capibr.pixcopiaecola.PixCopiaECola;
+
+String codigo = "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000"
+        + "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D";
+
+PixCopiaECola.isValid(codigo);                                         // true
+PixCopiaECola.isValid(codigo.substring(0, codigo.length() - 1) + "E"); // false (CRC errado)
+
+var ok = PixCopiaECola.validate(codigo);
+ok.valid();          // true
+ok.meta().type();    // "static"
+ok.meta().keyType(); // "evp"
+
+PixCopiaECola.validate(codigo.substring(0, codigo.length() - 1) + "E").reason();
+// ReasonCode.BAD_CHECK_DIGIT
+```
+
 :::
 
 ### O que é conferido
@@ -136,8 +191,10 @@ Na ordem em que são conferidos (as listas vêm antes):
 | `bad_check_digit` | A chave é um CPF ou CNPJ com dígito verificador errado, ou o CRC não bate                                                                                               |
 | `denied`          | O valor está na lista de bloqueio de quem chamou                                                                                                                        |
 
-Os 81 casos de [`pix-copia-e-cola.json`](https://github.com/capibr/br/blob/main/spec/pix-copia-e-cola.json)
-cobrem cada uma dessas regras, e as duas linguagens precisam dar exatamente essas respostas.
+Os 81 casos de
+[`pix-copia-e-cola.json`](https://github.com/capibr/br/blob/main/spec/pix-copia-e-cola.json) cobrem
+cada uma dessas regras, e as quatro linguagens (TypeScript, PHP, Python e Java) precisam dar
+exatamente essas respostas.
 
 ## Ler os campos com `parse()`
 
@@ -184,6 +241,55 @@ $info->txid;         // 'PEDIDO123'
 $info->toArray();    // os mesmos campos do TypeScript, num array
 ```
 
+```python [Python]
+from capibr import pix_copia_e_cola
+
+info = pix_copia_e_cola.parse(
+    "00020126360014br.gov.bcb.pix01148477327400010352040000530398654071234.565802BR"
+    "5904Loja6009SAO PAULO62130509PEDIDO12363040563"
+)
+info.type           # 'static'
+info.key            # '84773274000103'
+info.key_type       # 'cnpj'
+info.amount         # '1234.56'
+info.merchant_name  # 'Loja'
+info.merchant_city  # 'SAO PAULO'
+info.txid           # 'PEDIDO123'
+info.crc            # '0563'
+
+dinamico = pix_copia_e_cola.parse(
+    "00020101021226700014br.gov.bcb.pix2548pix.example.com/8b3da2f39a4140d1a91abd93113bd441"
+    "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630464E4"
+)
+dinamico.type  # 'dynamic'
+dinamico.url   # 'pix.example.com/8b3da2f39a4140d1a91abd93113bd441'
+dinamico.key   # None
+```
+
+```java [Java]
+import io.github.capibr.pixcopiaecola.PixCopiaECola;
+import io.github.capibr.pixcopiaecola.PixCopiaEColaInfo;
+
+PixCopiaEColaInfo info = PixCopiaECola.parse(
+        "00020126360014br.gov.bcb.pix01148477327400010352040000530398654071234.565802BR"
+                + "5904Loja6009SAO PAULO62130509PEDIDO12363040563").orElseThrow();
+info.type();         // BrCodeType.STATIC
+info.key();          // "84773274000103"
+info.keyType();      // PixKeyType.CNPJ
+info.amount();       // "1234.56"
+info.merchantName(); // "Loja"
+info.merchantCity(); // "SAO PAULO"
+info.txid();         // "PEDIDO123"
+info.crc();          // "0563"
+
+PixCopiaEColaInfo dinamico = PixCopiaECola.parse(
+        "00020101021226700014br.gov.bcb.pix2548pix.example.com/8b3da2f39a4140d1a91abd93113bd441"
+                + "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630464E4").orElseThrow();
+dinamico.type(); // BrCodeType.DYNAMIC
+dinamico.url();  // "pix.example.com/8b3da2f39a4140d1a91abd93113bd441"
+dinamico.key();  // null
+```
+
 :::
 
 | Campo                     | Campo do BR Code | O que é                                                              |
@@ -206,10 +312,11 @@ $info->toArray();    // os mesmos campos do TypeScript, num array
 
 ## Montar um código com `build()`
 
-`build()` monta um BR Code estático. Sem `amountInCents`, quem paga digita o valor no aplicativo.
-Se um campo não cabe (nome com mais de 25 caracteres, chave inválida, valor que não é um inteiro
-positivo de centavos), ele lança `RangeError` no TypeScript e `InvalidArgumentException` no PHP,
-em vez de devolver um código que não valida.
+`build()` monta um BR Code estático. Sem `amountInCents`, quem paga digita o valor no aplicativo. Se
+um campo não cabe (nome com mais de 25 caracteres, chave inválida, valor que não é um inteiro
+positivo de centavos), ele lança `RangeError` no TypeScript, `InvalidArgumentException` no PHP,
+`ValueError` no Python e `IllegalArgumentException` no Java, em vez de devolver um código que não
+valida.
 
 ::: code-group
 
@@ -242,6 +349,32 @@ PixCopiaECola::build(
 // '00020126360014br.gov.bcb.pix0114pix@bcb.gov.br5204000053039865406100.505802BR5913Fulano de Tal6008BRASILIA62100506abc1236304B0CF'
 ```
 
+```python [Python]
+from capibr import pix_copia_e_cola
+
+pix_copia_e_cola.build(
+    "pix@bcb.gov.br", "Fulano de Tal", "BRASILIA", amount_in_cents=10050, txid="abc123"
+)
+# '00020126360014br.gov.bcb.pix0114pix@bcb.gov.br5204000053039865406100.505802BR5913Fulano de Tal6008BRASILIA62100506abc1236304B0CF'
+
+pix_copia_e_cola.build("pix@bcb.gov.br", "A" * 26, "BRASILIA")
+# ValueError: Invalid BR Code: wrong_length
+```
+
+```java [Java]
+import io.github.capibr.pixcopiaecola.PixCopiaECola;
+import io.github.capibr.pixcopiaecola.PixCopiaEColaOptions;
+
+PixCopiaECola.build(
+        PixCopiaEColaOptions.of("pix@bcb.gov.br", "Fulano de Tal", "BRASILIA")
+                .withAmountInCents(10050L)
+                .withTxid("abc123"));
+// "00020126360014br.gov.bcb.pix0114pix@bcb.gov.br5204000053039865406100.505802BR5913Fulano de Tal6008BRASILIA62100506abc1236304B0CF"
+
+PixCopiaECola.build(PixCopiaEColaOptions.of("pix@bcb.gov.br", "A".repeat(26), "BRASILIA"));
+// IllegalArgumentException: Invalid BR Code: wrong_length
+```
+
 :::
 
 | Opção                  | Obrigatória | O que é                                                                   |
@@ -256,7 +389,11 @@ PixCopiaECola::build(
 | `merchantCategoryCode` | não         | O MCC, 4 dígitos; `0000` por padrão                                       |
 | `unique`               | não         | `true` escreve o campo `01` como `12`: o código paga uma vez só           |
 
-No PHP as opções são argumentos nomeados de `PixCopiaECola::build()`, com os mesmos nomes.
+No PHP as opções são argumentos nomeados de `PixCopiaECola::build()`, com os mesmos nomes. No
+Python, `build()` recebe a chave, o nome e a cidade e, por nome, os outros campos em `snake_case`
+(`amount_in_cents`, `txid`, `info_adicional`, `postal_code`, `merchant_category_code`, `unique`).
+No Java, `build()` recebe um `PixCopiaEColaOptions`: `of(key, merchantName, merchantCity)` com os
+obrigatórios e `withAmountInCents()`, `withTxid()` e os outros `with...()` para o resto.
 
 ## Gerar códigos para teste
 
@@ -280,6 +417,23 @@ use Capibr\PixCopiaECola\PixCopiaECola;
 PixCopiaECola::generate();        // um BR Code com chave aleatória (EVP)
 PixCopiaECola::generate('cpf');   // o mesmo, com uma chave CPF
 PixCopiaECola::generate('email'); // com uma chave e-mail
+```
+
+```python [Python]
+from capibr import pix_copia_e_cola
+
+pix_copia_e_cola.generate()         # um BR Code com chave aleatória (EVP)
+pix_copia_e_cola.generate("cpf")    # o mesmo, com uma chave CPF
+pix_copia_e_cola.generate("email")  # com uma chave e-mail
+```
+
+```java [Java]
+import io.github.capibr.pix.PixKeyType;
+import io.github.capibr.pixcopiaecola.PixCopiaECola;
+
+PixCopiaECola.generate();                 // um BR Code com chave aleatória (EVP)
+PixCopiaECola.generate(PixKeyType.CPF);   // o mesmo, com uma chave CPF
+PixCopiaECola.generate(PixKeyType.EMAIL); // com uma chave e-mail
 ```
 
 :::
@@ -316,6 +470,28 @@ $codigo = '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005
 (new PixCopiaECola('pix'))->allowList(['pix'])->isValid(); // true
 ```
 
+```python [Python]
+from capibr.pix_copia_e_cola import PixCopiaECola
+
+codigo = (
+    "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000"
+    "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D"
+)
+
+PixCopiaECola(codigo).deny_list([codigo]).validate().reason  # ReasonCode.DENIED
+PixCopiaECola("pix").allow_list(["pix"]).is_valid()          # True
+```
+
+```java [Java]
+import io.github.capibr.pixcopiaecola.PixCopiaECola;
+
+String codigo = "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000"
+        + "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D";
+
+new PixCopiaECola(codigo).denyList(codigo).validate().reason(); // ReasonCode.DENIED
+new PixCopiaECola("pix").allowList("pix").isValid();            // true
+```
+
 :::
 
 ## Validar ou lançar exceção
@@ -350,11 +526,35 @@ try {
 }
 ```
 
+```python [Python]
+from capibr.pix_copia_e_cola import PixCopiaECola, ValidationError
+
+try:
+    PixCopiaECola("pix").validate_or_fail()
+except ValidationError as e:
+    e.reason  # ReasonCode.INVALID_FORMAT
+    str(e)    # 'pix-copia-e-cola: invalid_format'
+```
+
+```java [Java]
+import io.github.capibr.pixcopiaecola.PixCopiaECola;
+import io.github.capibr.core.ValidationException;
+
+try {
+    new PixCopiaECola("pix").validateOrFail();
+} catch (ValidationException e) {
+    e.reason();     // ReasonCode.INVALID_FORMAT
+    e.getMessage(); // "pix-copia-e-cola: invalid_format"
+}
+```
+
 :::
 
-No TypeScript, `@capibr/pix-copia-e-cola` reexporta `ReasonCode`, `ValidationException` e os
-tipos `ValidationResult` e `DocumentMeta`, então um import basta. No PHP eles ficam no namespace
-`Capibr\Core`.
+No TypeScript, `@capibr/pix-copia-e-cola` reexporta `ReasonCode`, `ValidationException` e os tipos
+`ValidationResult` e `DocumentMeta`, então um import basta. No PHP eles ficam no namespace
+`Capibr\Core`. No Python, `capibr.pix_copia_e_cola` reexporta `ReasonCode`, `ValidationError`
+(também como `ValidationException`), `ValidationResult` e `DocumentMeta`. No Java eles ficam no
+pacote `io.github.capibr.core`, que o módulo `io.github.capibr.pixcopiaecola` já traz.
 
 ## Fontes
 

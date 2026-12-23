@@ -1,8 +1,8 @@
 ---
-description: '@capibr/ie e capibr/ie: validação e geração de Inscrição Estadual (IE) dos 27 estados em TypeScript e PHP, com a regra de cada UF.'
+description: '@capibr/ie, capibr/ie, capibr-ie e io.github.capibr:capibr-ie: validação e geração de Inscrição Estadual (IE) dos 27 estados em TypeScript, PHP, Python e Java, com a regra de cada UF.'
 ---
 
-# ie <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
+# ie <Badge type="warning" text="Pré-lançamento" />
 
 <LibHeader name="ie" />
 
@@ -11,14 +11,16 @@ escreve a IE de um jeito: a quantidade de dígitos, os dígitos iniciais fixos e
 dígito verificador mudam de estado para estado, então toda chamada recebe **o número e o
 estado**. Funciona offline.
 
-| Linguagem               | Pacote                                                   | Requisito  | Código-fonte                                                              |
-| ----------------------- | -------------------------------------------------------- | ---------- | ------------------------------------------------------------------------- |
-| JavaScript / TypeScript | [`@capibr/ie`](https://www.npmjs.com/package/@capibr/ie) | Node.js 22 | [packages/js/ie](https://github.com/capibr/br/tree/main/packages/js/ie)   |
-| PHP                     | [`capibr/ie`](https://packagist.org/packages/capibr/ie)  | PHP 8.3    | [packages/php/ie](https://github.com/capibr/br/tree/main/packages/php/ie) |
+| Linguagem               | Pacote                                                                                           | Requisito   | Código-fonte                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------ | ----------- | ------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/ie`](https://www.npmjs.com/package/@capibr/ie)                                         | Node.js 22  | [packages/js/ie](https://github.com/capibr/br/tree/main/packages/js/ie)         |
+| PHP                     | [`capibr/ie`](https://packagist.org/packages/capibr/ie)                                          | PHP 8.3     | [packages/php/ie](https://github.com/capibr/br/tree/main/packages/php/ie)       |
+| Python                  | [`capibr-ie`](https://pypi.org/project/capibr-ie/)                                               | Python 3.10 | [packages/python/ie](https://github.com/capibr/br/tree/main/packages/python/ie) |
+| Java                    | [`io.github.capibr:capibr-ie`](https://central.sonatype.com/artifact/io.github.capibr/capibr-ie) | Java 17     | [packages/java/ie](https://github.com/capibr/br/tree/main/packages/java/ie)     |
 
-Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada. Para
-testar agora, use o [validador e o gerador online](/ferramentas/#validador-de-ie), que rodam este
-mesmo código.
+Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
+versão for publicada. Para testar agora, use o [validador e o gerador
+online](/ferramentas/#validador-de-ie), que rodam este mesmo código.
 
 ::: info Só a forma do número
 A validação confere a forma do número, não se a inscrição existe ou está ativa: para isso, só a
@@ -37,20 +39,36 @@ npm install @capibr/ie
 composer require capibr/ie
 ```
 
+```sh [pip]
+pip install capibr-ie
+```
+
+```xml [Maven]
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-ie</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+```kotlin [Gradle]
+implementation("io.github.capibr:capibr-ie:0.1.0")
+```
+
 :::
 
 ## API em um relance
 
-| O que                  | TypeScript                  | PHP                          | Devolve                                                                                          |
-| ---------------------- | --------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------ |
-| Validar com detalhes   | `validate(v, uf)`           | `Ie::validateValue($v, $uf)` | `ValidationResult`, com a UF em `meta.uf`                                                        |
-| Validar com sim ou não | `isValid(v, uf)`            | `Ie::isValidValue($v, $uf)`  | `boolean`                                                                                        |
-| Formatar               | `format(v, uf)`             | `Ie::formatValue($v, $uf)`   | só os dígitos: a IE ainda não tem máscara                                                        |
-| Tirar a máscara        | `strip(v)`                  | `Ie::stripValue($v)`         | só os dígitos (o estado não entra)                                                               |
-| Gerar uma IE válida    | `generate(uf)`              | `Ie::generate($uf)`          | os dígitos de uma IE do estado, sem máscara                                                      |
-| Listas e exceção       | `new Ie(v, uf)`             | `new Ie($v, $uf)`            | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
-| Os estados             | `StateEnum`                 | `StateEnum` (enum)           | as 27 UFs com o código do IBGE (`StateEnum.SP` vale 35)                                          |
-| Estado desconhecido    | `InvalidStateRuleException` | `InvalidStateRuleException`  | lançada quando o estado não é uma UF, com o motivo `unknown_uf`                                  |
+| O que                  | TypeScript                  | PHP                          | Python                  | Java                         | Devolve                                                                                          |
+| ---------------------- | --------------------------- | ---------------------------- | ----------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Validar com detalhes   | `validate(v, uf)`           | `Ie::validateValue($v, $uf)` | `ie.validate(v, uf)`    | `Ie.validate(v, uf)`         | `ValidationResult`, com a UF em `meta.uf`                                                        |
+| Validar com sim ou não | `isValid(v, uf)`            | `Ie::isValidValue($v, $uf)`  | `ie.is_valid(v, uf)`    | `Ie.isValid(v, uf)`          | `boolean`                                                                                        |
+| Formatar               | `format(v, uf)`             | `Ie::formatValue($v, $uf)`   | `ie.format(v, uf)`      | `Ie.format(v, uf)`           | só os dígitos: a IE ainda não tem máscara                                                        |
+| Tirar a máscara        | `strip(v)`                  | `Ie::stripValue($v)`         | `ie.strip(v)`           | `Ie.strip(v)`                | só os dígitos (o estado não entra)                                                               |
+| Gerar uma IE válida    | `generate(uf)`              | `Ie::generate($uf)`          | `ie.generate(uf)`       | `Ie.generate(uf)`            | os dígitos de uma IE do estado, sem máscara                                                      |
+| Listas e exceção       | `new Ie(v, uf)`             | `new Ie($v, $uf)`            | `Ie(v, uf)`             | `new Ie(v, uf)`              | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
+| Os estados             | `StateEnum`                 | `StateEnum` (enum)           | `StateEnum` (`IntEnum`) | `StateEnum` (enum, `code()`) | as 27 UFs com o código do IBGE (`StateEnum.SP` vale 35)                                          |
+| Estado desconhecido    | `InvalidStateRuleException` | `InvalidStateRuleException`  | `InvalidStateRuleError` | `InvalidStateRuleException`  | lançada quando o estado não é uma UF, com o motivo `unknown_uf`                                  |
 
 ## Validar
 
@@ -98,6 +116,42 @@ $bad->valid;          // false
 $bad->reason?->value; // 'bad_check_digit'
 ```
 
+```python [Python]
+from capibr import ie
+
+ie.is_valid("343.173.196.450", "SP")   # True
+ie.is_valid("343.173.196.451", "SP")   # False
+ie.is_valid("P-01100424.3/002", "SP")  # True (produtor rural de SP)
+ie.is_valid("0013000001-9", "MT")      # True
+
+ok = ie.validate("343.173.196.450", "SP")
+ok.valid       # True
+ok.normalized  # '343173196450'
+ok.meta.uf     # 'SP'
+
+bad = ie.validate("343.173.196.451", "SP")
+bad.valid   # False
+bad.reason  # ReasonCode.BAD_CHECK_DIGIT
+```
+
+```java [Java]
+import io.github.capibr.ie.Ie;
+
+Ie.isValid("343.173.196.450", "SP");  // true
+Ie.isValid("343.173.196.451", "SP");  // false
+Ie.isValid("P-01100424.3/002", "SP"); // true (produtor rural de SP)
+Ie.isValid("0013000001-9", "MT");     // true
+
+var ok = Ie.validate("343.173.196.450", "SP");
+ok.valid();      // true
+ok.normalized(); // "343173196450"
+ok.meta().uf();  // "SP"
+
+var bad = Ie.validate("343.173.196.451", "SP");
+bad.valid();  // false
+bad.reason(); // ReasonCode.BAD_CHECK_DIGIT
+```
+
 :::
 
 ## O argumento do estado
@@ -105,11 +159,11 @@ $bad->reason?->value; // 'bad_check_digit'
 O estado escolhe a regra, então ele é obrigatório em `validate()`, `isValid()`, `format()`,
 `generate()` e no construtor. Ele pode vir de três jeitos:
 
-| Forma          | Exemplos                        | Observação                                         |
-| -------------- | ------------------------------- | -------------------------------------------------- |
-| Sigla da UF    | `'SP'`, `'sp'`, `' Sp '`        | Qualquer caixa; os espaços em volta são ignorados. |
-| Código do IBGE | `35`, `'35'`, `'035'`           | Em número ou em texto só com dígitos.              |
-| `StateEnum`    | `StateEnum.SP`, `StateEnum::SP` | O objeto no TypeScript, o enum no PHP.             |
+| Forma          | Exemplos                        | Observação                                                              |
+| -------------- | ------------------------------- | ----------------------------------------------------------------------- |
+| Sigla da UF    | `'SP'`, `'sp'`, `' Sp '`        | Qualquer caixa; os espaços em volta são ignorados.                      |
+| Código do IBGE | `35`, `'35'`, `'035'`           | Em número ou em texto só com dígitos.                                   |
+| `StateEnum`    | `StateEnum.SP`, `StateEnum::SP` | O objeto no TypeScript, o enum no PHP e no Java, o `IntEnum` no Python. |
 
 `meta.uf` sempre devolve a sigla em maiúsculas, seja qual for a forma usada.
 
@@ -134,6 +188,28 @@ Ie::validateValue('062.307.904/0081', 31)->meta?->uf;            // 'MG' (códig
 Ie::validateValue('062.307.904/0081', '031')->meta?->uf;         // 'MG'
 Ie::validateValue('062.307.904/0081', StateEnum::MG)->meta?->uf; // 'MG'
 StateEnum::MT->value;                                            // 51
+```
+
+```python [Python]
+from capibr import ie
+from capibr.ie import StateEnum
+
+ie.validate("062.307.904/0081", "MG").meta.uf          # 'MG'
+ie.validate("062.307.904/0081", 31).meta.uf            # 'MG' (código do IBGE)
+ie.validate("062.307.904/0081", "031").meta.uf         # 'MG'
+ie.validate("062.307.904/0081", StateEnum.MG).meta.uf  # 'MG'
+StateEnum.MT == 51                                      # True (um IntEnum)
+```
+
+```java [Java]
+import io.github.capibr.ie.Ie;
+import io.github.capibr.ie.StateEnum;
+
+Ie.validate("062.307.904/0081", "MG").meta().uf();         // "MG"
+Ie.validate("062.307.904/0081", 31).meta().uf();           // "MG" (código do IBGE)
+Ie.validate("062.307.904/0081", "031").meta().uf();        // "MG"
+Ie.validate("062.307.904/0081", StateEnum.MG).meta().uf(); // "MG"
+StateEnum.MT.code();                                       // 51
 ```
 
 :::
@@ -172,6 +248,29 @@ try {
 }
 ```
 
+```python [Python]
+from capibr import ie
+from capibr.ie import InvalidStateRuleError
+
+try:
+    ie.validate("343.173.196.450", "XX")
+except InvalidStateRuleError as e:
+    e.reason  # ReasonCode.UNKNOWN_UF
+    str(e)    # 'ie: unknown_uf'
+```
+
+```java [Java]
+import io.github.capibr.ie.Ie;
+import io.github.capibr.ie.InvalidStateRuleException;
+
+try {
+    Ie.validate("343.173.196.450", "XX");
+} catch (InvalidStateRuleException e) {
+    e.reason();     // ReasonCode.UNKNOWN_UF
+    e.getMessage(); // "ie: unknown_uf"
+}
+```
+
 :::
 
 ## Motivos de uma IE inválida
@@ -180,19 +279,20 @@ A IE tem um motivo só para número errado: `bad_check_digit` cobre a quantidade
 dígitos iniciais fixos, os dígitos todos iguais e o dígito verificador, porque cada estado
 combina essas regras de um jeito.
 
-| Entrada                  | Estado | `reason`          | Por quê                                         |
-| ------------------------ | ------ | ----------------- | ----------------------------------------------- |
-| `'343.173.196.451'`      | SP     | `bad_check_digit` | O último dígito deveria ser 0.                  |
-| `'34317319645'`          | SP     | `bad_check_digit` | Tem 11 dígitos; a IE de SP tem 12.              |
-| `'000000000000'`         | SP     | `bad_check_digit` | Todos os dígitos iguais.                        |
-| `'051162765'`            | AM     | `bad_check_digit` | A IE do Amazonas começa com `04`.               |
-| `'49602225161'`          | MT     | `bad_check_digit` | O dígito verificador deveria ser 0.             |
-| na `denyList`            | SP     | `denied`          | Bloqueado por quem chamou.                      |
-| qualquer                 | `'XX'` | `unknown_uf`      | Lançado na exceção `InvalidStateRuleException`. |
-| `null`, número ou objeto | SP     | `invalid_format`  | Só no JavaScript sem tipos: não é texto.        |
+| Entrada                  | Estado | `reason`          | Por quê                                                               |
+| ------------------------ | ------ | ----------------- | --------------------------------------------------------------------- |
+| `'343.173.196.451'`      | SP     | `bad_check_digit` | O último dígito deveria ser 0.                                        |
+| `'34317319645'`          | SP     | `bad_check_digit` | Tem 11 dígitos; a IE de SP tem 12.                                    |
+| `'000000000000'`         | SP     | `bad_check_digit` | Todos os dígitos iguais.                                              |
+| `'051162765'`            | AM     | `bad_check_digit` | A IE do Amazonas começa com `04`.                                     |
+| `'49602225161'`          | MT     | `bad_check_digit` | O dígito verificador deveria ser 0.                                   |
+| na `denyList`            | SP     | `denied`          | Bloqueado por quem chamou.                                            |
+| qualquer                 | `'XX'` | `unknown_uf`      | Lançado na exceção `InvalidStateRuleException`.                       |
+| `null`, número ou objeto | SP     | `invalid_format`  | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java). |
 
 Os 398 casos de [`ie.json`](https://github.com/capibr/br/blob/main/spec/ie.json) cobrem os 27
-estados, e as duas linguagens precisam dar exatamente essas respostas.
+estados, e as quatro linguagens (TypeScript, PHP, Python e Java) precisam dar exatamente essas
+respostas.
 
 ## Os 27 estados
 
@@ -268,6 +368,22 @@ Ie::stripValue('P-01100424.3/002');        // '011004243002'
 Ie::formatValue('062.307.904/0081', 'MG'); // '0623079040081'
 ```
 
+```python [Python]
+from capibr import ie
+
+ie.strip("062.307.904/0081")         # '0623079040081'
+ie.strip("P-01100424.3/002")         # '011004243002'
+ie.format("062.307.904/0081", "MG")  # '0623079040081'
+```
+
+```java [Java]
+import io.github.capibr.ie.Ie;
+
+Ie.strip("062.307.904/0081");        // "0623079040081"
+Ie.strip("P-01100424.3/002");        // "011004243002"
+Ie.format("062.307.904/0081", "MG"); // "0623079040081"
+```
+
 :::
 
 ## Gerar IEs para teste
@@ -295,6 +411,26 @@ Ie::generate('BA');          // por exemplo '15950794'
 Ie::generate('MT');          // por exemplo '17187834290'
 Ie::generate(StateEnum::SP); // por exemplo '857145983000'
 Ie::generate('XX');          // lança InvalidStateRuleException
+```
+
+```python [Python]
+from capibr import ie
+from capibr.ie import StateEnum
+
+ie.generate("BA")          # por exemplo '15950794'
+ie.generate("MT")          # por exemplo '17187834290'
+ie.generate(StateEnum.SP)  # por exemplo '857145983000'
+ie.generate("XX")          # lança InvalidStateRuleError
+```
+
+```java [Java]
+import io.github.capibr.ie.Ie;
+import io.github.capibr.ie.StateEnum;
+
+Ie.generate("BA");         // por exemplo "15950794"
+Ie.generate("MT");         // por exemplo "17187834290"
+Ie.generate(StateEnum.SP); // por exemplo "857145983000"
+Ie.generate("XX");         // lança InvalidStateRuleException
 ```
 
 :::
@@ -328,6 +464,25 @@ use Capibr\Ie\StateEnum;
 // ReasonCode::Denied
 
 (new Ie('000.000.000', 'CE'))->allowList(['000000000'])->isValid(); // true
+```
+
+```python [Python]
+from capibr.ie import Ie, StateEnum
+
+Ie("343.173.196.450", StateEnum.SP).deny_list(["343173196450"]).validate().reason
+# ReasonCode.DENIED
+
+Ie("000.000.000", "CE").allow_list(["000000000"]).is_valid()  # True
+```
+
+```java [Java]
+import io.github.capibr.ie.Ie;
+import io.github.capibr.ie.StateEnum;
+
+new Ie("343.173.196.450", StateEnum.SP).denyList("343173196450").validate().reason();
+// ReasonCode.DENIED
+
+new Ie("000.000.000", "CE").allowList("000000000").isValid(); // true
 ```
 
 :::
@@ -364,9 +519,36 @@ try {
 }
 ```
 
+```python [Python]
+from capibr.ie import Ie, ValidationError
+
+try:
+    Ie("343.173.196.451", "SP").validate_or_fail()
+except ValidationError as e:
+    e.reason  # ReasonCode.BAD_CHECK_DIGIT
+    str(e)    # 'ie: bad_check_digit'
+```
+
+```java [Java]
+import io.github.capibr.core.ValidationException;
+import io.github.capibr.ie.Ie;
+
+try {
+    new Ie("343.173.196.451", "SP").validateOrFail();
+} catch (ValidationException e) {
+    e.reason();     // ReasonCode.BAD_CHECK_DIGIT
+    e.getMessage(); // "ie: bad_check_digit"
+}
+```
+
 :::
 
 No TypeScript, `@capibr/ie` reexporta `ReasonCode`, `ValidationException` e os tipos
 `ValidationResult` e `DocumentMeta`, e exporta os tipos `StateUf` (`'SP'`), `StateCode` (`35`) e
 `StateInput` (qualquer forma aceita). No PHP, `ReasonCode` e `ValidationException` ficam no
-namespace `Capibr\Core`, e `StateEnum` e `InvalidStateRuleException` em `Capibr\Ie`.
+namespace `Capibr\Core`, e `StateEnum` e `InvalidStateRuleException` em `Capibr\Ie`. No Python,
+`capibr.ie` reexporta `ReasonCode`, `ValidationError` (também como `ValidationException`),
+`ValidationResult` e `DocumentMeta`, e exporta `StateEnum` e `InvalidStateRuleError` (também como
+`InvalidStateRuleException`). No Java, `ReasonCode` e `ValidationException` ficam no pacote
+`io.github.capibr.core`, que o módulo `io.github.capibr.ie` já traz, e `StateEnum` e
+`InvalidStateRuleException` em `io.github.capibr.ie`.

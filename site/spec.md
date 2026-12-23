@@ -14,8 +14,8 @@ mostra qual antes de qualquer versão sair.
 ## Como é um caso
 
 Cada documento tem um arquivo, com o nome do pacote. Cada caso tem a entrada exatamente como uma
-pessoa digitaria, se ela é válida e, para as inválidas, o [código de motivo](/bibliotecas/core#codigos-de-motivo)
-esperado.
+pessoa digitaria, se ela é válida e, para as inválidas, o [código de
+motivo](/bibliotecas/core#codigos-de-motivo) esperado.
 
 ```json
 {
@@ -49,8 +49,9 @@ esperado.
   sequência de cada semente, os registros que cada chamada com semente precisa devolver, byte a
   byte, as sequências de `withSeed()` e as opções que precisam ser recusadas.
 
-O formato dos arquivos segue um [JSON Schema](https://github.com/capibr/spec/blob/main/schema/document.schema.json),
-e a lista de códigos de motivo, com a ordem em que são verificados, fica em
+O formato dos arquivos segue um [JSON
+Schema](https://github.com/capibr/spec/blob/main/schema/document.schema.json), e a lista de códigos
+de motivo, com a ordem em que são verificados, fica em
 [`schema/reasons.json`](https://github.com/capibr/spec/blob/main/schema/reasons.json).
 
 ## As regras
@@ -65,16 +66,19 @@ e a lista de códigos de motivo, com a ordem em que são verificados, fica em
 
 ## Como as linguagens usam
 
-| Linguagem  | Onde o teste de paridade lê os casos                                                    |
-| ---------- | --------------------------------------------------------------------------------------- |
-| TypeScript | `packages/js/<nome>/tests/parity.test.ts`                                               |
-| PHP        | `packages/php/<nome>/tests/Unit/ParityTest.php`                                         |
-| Python     | `packages/python/<nome>/tests/test_parity.py` (hoje `cpf` e `cnpj`; os outros em breve) |
-| Java       | Em breve, com os mesmos arquivos                                                        |
+| Linguagem  | Onde o teste de paridade lê os casos                                         |
+| ---------- | ---------------------------------------------------------------------------- |
+| TypeScript | `packages/js/<nome>/tests/parity.test.ts`                                    |
+| PHP        | `packages/php/<nome>/tests/Unit/ParityTest.php`                              |
+| Python     | `packages/python/<nome>/tests/test_parity.py`                                |
+| Java       | `packages/java/<nome>/src/test/java/io/github/capibr/<nome>/ParityTest.java` |
 
-Hoje o repositório [br](https://github.com/capibr/br) leva uma cópia dos casos dos pacotes dele
-em `spec/`, dos 24 pacotes com casos (o `core` não tem); o spec central reúne os 13 documentos
-herdados da identum e passa a ser a fonte única conforme cada pacote migra.
+Os 25 pacotes de documentos e utilidades têm um teste de paridade em cada uma das quatro
+linguagens, e todos leem os mesmos arquivos. Hoje o repositório [br](https://github.com/capibr/br)
+leva uma cópia dos casos dos pacotes dele em `spec/`: os 24 pacotes com casos (o `core` não tem) e
+o `faker.json`, que confere que o plugin do Faker em JavaScript e em PHP gera documentos válidos
+para cada semente. O spec central reúne os 13 documentos herdados da identum e passa a ser a fonte
+única conforme cada pacote migra.
 
 ## Contribuir com um caso
 

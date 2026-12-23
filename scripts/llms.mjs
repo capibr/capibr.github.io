@@ -1,6 +1,6 @@
-// Writes llms.txt and llms-full.txt (https://llmstxt.org) into the built site,
-// next to a plain Markdown copy of every page, so language models can read the
-// docs without parsing HTML. Runs after `vitepress build site`.
+// Escreve o llms.txt e o llms-full.txt (https://llmstxt.org) no site construído, ao lado
+// de uma cópia em Markdown puro de cada página, para os modelos de linguagem lerem a
+// documentação sem interpretar HTML. Roda depois do `vitepress build site`.
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, posix, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,8 +10,8 @@ const siteDir = join(root, 'site');
 const distDir = join(siteDir, '.vitepress', 'dist');
 const siteUrl = 'https://capibr.github.io';
 
-// Pages in reading order, grouped as in the sidebar. The home page and the
-// tools page are interactive, so they are left out.
+// As páginas na ordem de leitura, agrupadas como na barra lateral. A home e a página das
+// ferramentas são interativas, então ficam de fora.
 const sections = [
     ['Guia', ['guia/comecar.md']],
     [
@@ -45,18 +45,19 @@ const sections = [
             'bibliotecas/gerador.md',
         ],
     ],
+    ['CLI e Faker', ['bibliotecas/cli.md', 'bibliotecas/faker.md']],
     ['Projeto', ['spec.md', 'sobre.md']],
 ];
 const skipped = new Set(['index.md', 'ferramentas/index.md']);
 
 const summary =
-    'Capibr: bibliotecas abertas e sem dependências para o que só existe no Brasil (CPF, CNPJ, IE, PIX, boleto, agência e conta, chave de NF-e, CNH, placa, CEP, telefone, feriados, dias úteis, valores por extenso, dados de teste e mais), com a mesma API em TypeScript (@capibr/<nome> no npm, Node.js 22+) e PHP (capibr/<nome> no Packagist, PHP 8.3+), e em Python (capibr-<nome> no PyPI, Python 3.10+) para core, cpf e cnpj, e casos de teste compartilhados no repositório capibr/spec. Hoje: @capibr/core, @capibr/cpf, @capibr/cnpj (com o CNPJ alfanumérico), @capibr/ie (27 estados), @capibr/pix, @capibr/pix-copia-e-cola, @capibr/boleto, @capibr/chave-nfe, @capibr/cnh, @capibr/renavam, @capibr/placa, @capibr/titulo-eleitor, @capibr/rg, @capibr/certidao, @capibr/pis, @capibr/cns, @capibr/cartao, @capibr/cep, @capibr/telefone, @capibr/ddd, @capibr/feriados, @capibr/dias-uteis, @capibr/extenso, @capibr/conta-bancaria (BB, Santander, Bradesco e Itaú) e @capibr/gerador em pré-lançamento, e capibr-core, capibr-cpf e capibr-cnpj em Python também em pré-lançamento; @safeaccess/identum publicada com 13 documentos.';
+    'Capibr: bibliotecas abertas e sem dependências para o que só existe no Brasil (CPF, CNPJ, IE, PIX, boleto, agência e conta, chave de NF-e, CNH, placa, CEP, telefone, feriados, dias úteis, valores por extenso, dados de teste e mais), com a mesma API em TypeScript (@capibr/<nome> no npm, Node.js 22+), PHP (capibr/<nome> no Packagist, PHP 8.3+), Python (capibr-<nome> no PyPI, Python 3.10+) e Java (io.github.capibr:capibr-<nome> no Maven Central, Java 17+), e casos de teste compartilhados que as quatro linguagens passam. São 25 pacotes: core, cpf, cnpj (com o CNPJ alfanumérico), ie (27 estados), pix, pix-copia-e-cola, boleto, chave-nfe, cnh, renavam, placa, titulo-eleitor, rg, certidao, pis, cns, cartao, cep, telefone, ddd, feriados, dias-uteis, extenso, conta-bancaria (BB, Santander, Bradesco e Itaú) e gerador, mais a linha de comando @capibr/cli e o plugin do Faker (@capibr/faker e capibr/faker-provider). Tudo em pré-lançamento: o código está pronto e testado, mas a primeira versão ainda não foi publicada nos registros. A @safeaccess/identum, com 13 documentos, está publicada.';
 
 function stripFrontmatter(markdown) {
     return markdown.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
 }
 
-// Turns the VitePress-only syntax into plain Markdown.
+// Troca a sintaxe que só o VitePress entende por Markdown puro.
 function plain(markdown) {
     return markdown
         .replace(/<style>[\s\S]*?<\/style>\s*/g, '')
@@ -90,7 +91,7 @@ function firstParagraph(markdown) {
         : '';
 }
 
-// Make site-relative links absolute so they work outside the site.
+// Deixa absolutos os links relativos ao site, para funcionarem fora dele.
 function absolutize(markdown, file) {
     return markdown.replace(/\]\((?!https?:|#)([^)]+)\)/g, (_, target) => {
         const [path, hash = ''] = target.split('#');
@@ -116,7 +117,7 @@ async function listMarkdown(dir) {
 const listed = new Set(sections.flatMap(([, files]) => files));
 const unlisted = (await listMarkdown(siteDir)).filter((f) => !listed.has(f) && !skipped.has(f));
 if (unlisted.length > 0) {
-    throw new Error(`llms.mjs: add these pages to a section: ${unlisted.join(', ')}`);
+    throw new Error(`llms.mjs: coloque estas páginas numa seção: ${unlisted.join(', ')}`);
 }
 
 const index = ['# Capibr', '', `> ${summary}`, ''];
@@ -143,12 +144,12 @@ index.push(
     '',
     '- [Ferramentas online](https://capibr.github.io/ferramentas/): validadores e geradores de CPF, CNPJ, chave PIX, Pix copia e cola (com o montador), boleto, chave de NF-e, IE, CNH, RENAVAM, placa, título de eleitor, RG, certidão, PIS, CNS, cartão (números de teste), CEP, telefone e agência e conta, consulta de DDD, feriados do ano, calculadora de dias úteis, valores por extenso e o gerador de pessoas, empresas, veículos e cartões falsos para teste, no navegador',
     '- [Organização no GitHub](https://github.com/capibr): código, issues e discussões',
-    '- [Repositório br](https://github.com/capibr/br): os 25 pacotes @capibr (core, cpf, cnpj, ie, pix, pix-copia-e-cola, boleto, conta-bancaria, chave-nfe, cnh, renavam, placa, titulo-eleitor, rg, certidao, pis, cns, cartao, cep, telefone, ddd, feriados, dias-uteis, extenso e gerador) em TypeScript e PHP, e core, cpf e cnpj em Python',
-    '- [Spec](https://github.com/capibr/spec): os casos de teste compartilhados',
+    '- [Repositório br](https://github.com/capibr/br): os 25 pacotes (core, cpf, cnpj, ie, pix, pix-copia-e-cola, boleto, conta-bancaria, chave-nfe, cnh, renavam, placa, titulo-eleitor, rg, certidao, pis, cns, cartao, cep, telefone, ddd, feriados, dias-uteis, extenso e gerador) em TypeScript, PHP, Python e Java, a CLI e o plugin do Faker',
+    '- [Spec](https://capibr.github.io/spec): como funcionam os casos de teste compartilhados',
     '- [Safe Access Identum](https://capibr.github.io/safeaccess-identum/llms.txt): llms.txt da identum, com 13 documentos',
     '',
 );
 
 await writeFile(join(distDir, 'llms.txt'), index.join('\n'));
 await writeFile(join(distDir, 'llms-full.txt'), `${full.join('\n').trim()}\n`);
-console.log(`llms.txt and llms-full.txt written with ${listed.size} pages.`);
+console.log(`llms.txt e llms-full.txt escritos com ${listed.size} páginas.`);

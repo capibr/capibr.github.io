@@ -2,7 +2,8 @@
 import { withBase } from 'vitepress';
 import { libraries, upcoming } from '../../data/catalog';
 
-const ready = libraries.filter((lib) => lib.label !== 'core');
+// Só os documentos: o core, a CLI e o Faker ficam de fora da faixa.
+const ready = libraries.filter((lib) => lib.name !== 'core' && !lib.tool);
 </script>
 
 <template>

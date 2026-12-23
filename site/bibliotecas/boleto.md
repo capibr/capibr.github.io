@@ -1,8 +1,8 @@
 ---
-description: '@capibr/boleto e capibr/boleto: validação, conversão, leitura e geração de boletos bancários e de arrecadação (linha digitável e código de barras) em TypeScript e PHP, com banco, vencimento e valor.'
+description: '@capibr/boleto, capibr/boleto, capibr-boleto e io.github.capibr:capibr-boleto: validação, conversão, leitura e geração de boletos bancários e de arrecadação (linha digitável e código de barras) em TypeScript, PHP, Python e Java, com banco, vencimento e valor.'
 ---
 
-# boleto <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
+# boleto <Badge type="warning" text="Pré-lançamento" />
 
 <LibHeader name="boleto" />
 
@@ -13,14 +13,16 @@ Funciona offline: confere o tamanho, o dígito verificador de cada campo e o dí
 geral, converte a linha digitável em código de barras e vice-versa e informa banco, vencimento,
 valor e segmento.
 
-| Linguagem               | Pacote                                                           | Requisito  | Código-fonte                                                                      |
-| ----------------------- | ---------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------- |
-| JavaScript / TypeScript | [`@capibr/boleto`](https://www.npmjs.com/package/@capibr/boleto) | Node.js 22 | [packages/js/boleto](https://github.com/capibr/br/tree/main/packages/js/boleto)   |
-| PHP                     | [`capibr/boleto`](https://packagist.org/packages/capibr/boleto)  | PHP 8.3    | [packages/php/boleto](https://github.com/capibr/br/tree/main/packages/php/boleto) |
+| Linguagem               | Pacote                                                                                                   | Requisito   | Código-fonte                                                                            |
+| ----------------------- | -------------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/boleto`](https://www.npmjs.com/package/@capibr/boleto)                                         | Node.js 22  | [packages/js/boleto](https://github.com/capibr/br/tree/main/packages/js/boleto)         |
+| PHP                     | [`capibr/boleto`](https://packagist.org/packages/capibr/boleto)                                          | PHP 8.3     | [packages/php/boleto](https://github.com/capibr/br/tree/main/packages/php/boleto)       |
+| Python                  | [`capibr-boleto`](https://pypi.org/project/capibr-boleto/)                                               | Python 3.10 | [packages/python/boleto](https://github.com/capibr/br/tree/main/packages/python/boleto) |
+| Java                    | [`io.github.capibr:capibr-boleto`](https://central.sonatype.com/artifact/io.github.capibr/capibr-boleto) | Java 17     | [packages/java/boleto](https://github.com/capibr/br/tree/main/packages/java/boleto)     |
 
-Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada. Para
-testar agora, use o [validador e o gerador online](/ferramentas/#boleto), que rodam este mesmo
-código.
+Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
+versão for publicada. Para testar agora, use o [validador e o gerador online](/ferramentas/#boleto),
+que rodam este mesmo código.
 
 ::: info Validar não é consultar
 A validação prova que os números do boleto fecham, não que a cobrança existe, está em aberto ou
@@ -41,21 +43,37 @@ npm install @capibr/boleto
 composer require capibr/boleto
 ```
 
+```sh [pip]
+pip install capibr-boleto
+```
+
+```xml [Maven]
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-boleto</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+```kotlin [Gradle]
+implementation("io.github.capibr:capibr-boleto:0.1.0")
+```
+
 :::
 
 ## API em um relance
 
-| O que                  | TypeScript                  | PHP                                   | Devolve                                                                                          |
-| ---------------------- | --------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Validar com detalhes   | `validate(v)`               | `Boleto::validateValue($v)`           | `ValidationResult`, com `meta.type` igual a `bancario` ou `arrecadacao`                          |
-| Validar com sim ou não | `isValid(v)`                | `Boleto::isValidValue($v)`            | `boolean`                                                                                        |
-| Ler os dados           | `parse(v)`                  | `Boleto::parseValue($v)`              | banco, vencimento, valor, segmento e o resto; `null` quando o boleto não é válido                |
-| Linha para código      | `toBarcode(v)`              | `Boleto::toBarcodeValue($v)`          | o código de barras de 44 dígitos, ou `null`                                                      |
-| Código para linha      | `toLinhaDigitavel(v)`       | `Boleto::toLinhaDigitavelValue($v)`   | a linha digitável só com os dígitos, ou `null`                                                   |
-| Formatar               | `format(v)`                 | `Boleto::formatValue($v)`             | a máscara da linha digitável (47 ou 48 dígitos); o resto volta só com os dígitos                 |
-| Tirar a máscara        | `strip(v)`                  | `Boleto::stripValue($v)`              | só os dígitos                                                                                    |
-| Gerar um boleto        | `generate(type, formatted)` | `Boleto::generate($type, $formatted)` | uma linha digitável válida, bancária por padrão                                                  |
-| Listas e exceção       | `new Boleto(v)`             | `new Boleto($v)`                      | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
+| O que                  | TypeScript                  | PHP                                   | Python                              | Java                                     | Devolve                                                                                          |
+| ---------------------- | --------------------------- | ------------------------------------- | ----------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Validar com detalhes   | `validate(v)`               | `Boleto::validateValue($v)`           | `boleto.validate(v)`                | `Boleto.validate(v)`                     | `ValidationResult`, com `meta.type` igual a `bancario` ou `arrecadacao`                          |
+| Validar com sim ou não | `isValid(v)`                | `Boleto::isValidValue($v)`            | `boleto.is_valid(v)`                | `Boleto.isValid(v)`                      | `boolean`                                                                                        |
+| Ler os dados           | `parse(v)`                  | `Boleto::parseValue($v)`              | `boleto.parse(v)`                   | `Boleto.parse(v)`                        | banco, vencimento, valor, segmento e o resto; `null` quando o boleto não é válido                |
+| Linha para código      | `toBarcode(v)`              | `Boleto::toBarcodeValue($v)`          | `boleto.to_barcode(v)`              | `Boleto.toBarcode(v)`                    | o código de barras de 44 dígitos, ou `null`                                                      |
+| Código para linha      | `toLinhaDigitavel(v)`       | `Boleto::toLinhaDigitavelValue($v)`   | `boleto.to_linha_digitavel(v)`      | `Boleto.toLinhaDigitavel(v)`             | a linha digitável só com os dígitos, ou `null`                                                   |
+| Formatar               | `format(v)`                 | `Boleto::formatValue($v)`             | `boleto.format(v)`                  | `Boleto.format(v)`                       | a máscara da linha digitável (47 ou 48 dígitos); o resto volta só com os dígitos                 |
+| Tirar a máscara        | `strip(v)`                  | `Boleto::stripValue($v)`              | `boleto.strip(v)`                   | `Boleto.strip(v)`                        | só os dígitos                                                                                    |
+| Gerar um boleto        | `generate(type, formatted)` | `Boleto::generate($type, $formatted)` | `boleto.generate(type, formatted=)` | `Boleto.generate(BoletoType, formatted)` | uma linha digitável válida, bancária por padrão                                                  |
+| Listas e exceção       | `new Boleto(v)`             | `new Boleto($v)`                      | `Boleto(v)`                         | `new Boleto(v)`                          | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
 
 ## Validar
 
@@ -102,24 +120,60 @@ $bad->valid;          // false
 $bad->reason?->value; // 'bad_check_digit'
 ```
 
+```python [Python]
+from capibr import boleto
+
+boleto.is_valid("03399.02827 03356.661243 57800.201014 8 20460000027371")   # True (linha digitável)
+boleto.is_valid("03398204600000273719028203356661245780020101")  # True (código de barras)
+boleto.is_valid("83690000000-8 42500010987-5 65432109876-0 54321098765-6")  # True (arrecadação)
+boleto.is_valid("03399.02828 03356.661243 57800.201014 8 20460000027371")   # False
+
+ok = boleto.validate("03399.02827 03356.661243 57800.201014 8 20460000027371")
+ok.valid       # True
+ok.normalized  # '03399028270335666124357800201014820460000027371'
+ok.meta.type   # 'bancario'
+
+bad = boleto.validate("03399.02828 03356.661243 57800.201014 8 20460000027371")
+bad.valid   # False
+bad.reason  # ReasonCode.BAD_CHECK_DIGIT
+```
+
+```java [Java]
+import io.github.capibr.boleto.Boleto;
+
+Boleto.isValid("03399.02827 03356.661243 57800.201014 8 20460000027371");  // true (linha digitável)
+Boleto.isValid("03398204600000273719028203356661245780020101"); // true (código de barras)
+Boleto.isValid("83690000000-8 42500010987-5 65432109876-0 54321098765-6"); // true (arrecadação)
+Boleto.isValid("03399.02828 03356.661243 57800.201014 8 20460000027371");  // false
+
+var ok = Boleto.validate("03399.02827 03356.661243 57800.201014 8 20460000027371");
+ok.valid();       // true
+ok.normalized();  // "03399028270335666124357800201014820460000027371"
+ok.meta().type(); // "bancario"
+
+var bad = Boleto.validate("03399.02828 03356.661243 57800.201014 8 20460000027371");
+bad.valid();  // false
+bad.reason(); // ReasonCode.BAD_CHECK_DIGIT
+```
+
 :::
 
 ### Motivos de um boleto inválido
 
 Na ordem em que são conferidos (as listas vêm antes do cálculo):
 
-| Entrada                                              | `reason`          | Por quê                                                     |
-| ---------------------------------------------------- | ----------------- | ----------------------------------------------------------- |
-| `'0339902827033566612435780020101482046000002737'`   | `wrong_length`    | Sobram 46 dígitos; o boleto tem 44, 47 ou 48.               |
-| `'766200001232456700010006000000000000000000000000'` | `invalid_format`  | Linha de 48 dígitos que não começa com 8.                   |
-| `'80620000123456700010000000000000000000000000'`     | `invalid_format`  | Arrecadação com segmento `0`, que não existe.               |
-| `'03399028280335666124357800201014820460000027371'`  | `bad_check_digit` | O dígito verificador do primeiro campo não confere.         |
-| `'03399204600000273719028203356661245780020101'`     | `bad_check_digit` | O dígito verificador geral do código de barras não confere. |
-| na `denyList`                                        | `denied`          | Bloqueado por quem chamou.                                  |
-| `null`, número ou objeto                             | `invalid_format`  | Só no JavaScript sem tipos: não é texto.                    |
+| Entrada                                              | `reason`          | Por quê                                                               |
+| ---------------------------------------------------- | ----------------- | --------------------------------------------------------------------- |
+| `'0339902827033566612435780020101482046000002737'`   | `wrong_length`    | Sobram 46 dígitos; o boleto tem 44, 47 ou 48.                         |
+| `'766200001232456700010006000000000000000000000000'` | `invalid_format`  | Linha de 48 dígitos que não começa com 8.                             |
+| `'80620000123456700010000000000000000000000000'`     | `invalid_format`  | Arrecadação com segmento `0`, que não existe.                         |
+| `'03399028280335666124357800201014820460000027371'`  | `bad_check_digit` | O dígito verificador do primeiro campo não confere.                   |
+| `'03399204600000273719028203356661245780020101'`     | `bad_check_digit` | O dígito verificador geral do código de barras não confere.           |
+| na `denyList`                                        | `denied`          | Bloqueado por quem chamou.                                            |
+| `null`, número ou objeto                             | `invalid_format`  | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java). |
 
 Esses casos (menos os dois últimos) estão em
-[`boleto.json`](https://github.com/capibr/br/blob/main/spec/boleto.json) e as duas linguagens
+[`boleto.json`](https://github.com/capibr/br/blob/main/spec/boleto.json) e as quatro linguagens
 precisam dar exatamente essas respostas.
 
 ## Ler os dados com `parse()`
@@ -172,6 +226,51 @@ $conta->amountInCents; // 4250
 Boleto::parseValue('123'); // null
 ```
 
+```python [Python]
+from capibr import boleto
+
+info = boleto.parse("03399.02827 03356.661243 57800.201014 8 20460000027371")
+info.type             # 'bancario'
+info.barcode          # '03398204600000273719028203356661245780020101'
+info.bank_code        # '033'
+info.due_factor       # 2046
+info.due_date         # datetime.date(2028, 1, 4)
+info.amount_in_cents  # 27371
+info.free_field       # '9028203356661245780020101'
+
+conta = boleto.parse("83690000000-8 42500010987-5 65432109876-0 54321098765-6")
+conta.type             # 'arrecadacao'
+conta.amount_in_cents  # 4250
+conta.segment          # 3
+conta.segment_name     # 'Energia Elétrica e Gás'
+conta.due_date         # None
+
+boleto.parse("123")  # None
+```
+
+```java [Java]
+import io.github.capibr.boleto.Boleto;
+import io.github.capibr.boleto.BoletoInfo;
+
+BoletoInfo info = Boleto.parse("03399.02827 03356.661243 57800.201014 8 20460000027371").orElseThrow();
+info.type();          // BoletoType.BANCARIO
+info.barcode();       // "03398204600000273719028203356661245780020101"
+info.bankCode();      // "033"
+info.dueFactor();     // 2046
+info.dueDate();       // 2028-01-04 (LocalDate)
+info.amountInCents(); // 27371
+info.freeField();     // "9028203356661245780020101"
+
+BoletoInfo conta = Boleto.parse("83690000000-8 42500010987-5 65432109876-0 54321098765-6").orElseThrow();
+conta.type();          // BoletoType.ARRECADACAO
+conta.amountInCents(); // 4250
+conta.segment();       // 3
+conta.segmentName();   // "Energia Elétrica e Gás"
+conta.dueDate();       // null
+
+Boleto.parse("123"); // Optional.empty
+```
+
 :::
 
 | Campo             | Bancário                                  | Arrecadação                                                  |
@@ -211,6 +310,22 @@ use Capibr\Boleto\Boleto;
 
 Boleto::parseValue('23790.03102 40031.772003 28009.527905 7 10010000000000')?->dueDate; // '2025-02-23'
 Boleto::parseValue('10490.00001 00000.000000 00000.000018 4 00000000000000')?->dueDate; // null
+```
+
+```python [Python]
+from capibr import boleto
+
+boleto.parse("23790.03102 40031.772003 28009.527905 7 10010000000000").due_date  # datetime.date(2025, 2, 23)
+boleto.parse("10490.00001 00000.000000 00000.000018 4 00000000000000").due_date  # None (fator 0000)
+```
+
+```java [Java]
+import io.github.capibr.boleto.Boleto;
+
+Boleto.parse("23790.03102 40031.772003 28009.527905 7 10010000000000").orElseThrow().dueDate();
+// 2025-02-23
+Boleto.parse("10490.00001 00000.000000 00000.000018 4 00000000000000").orElseThrow().dueDate();
+// null (fator 0000)
 ```
 
 :::
@@ -288,6 +403,42 @@ Boleto::stripValue('03399.02827 03356.661243 57800.201014 8 20460000027371');
 // '03399028270335666124357800201014820460000027371'
 ```
 
+```python [Python]
+from capibr import boleto
+
+boleto.to_barcode("03399.02827 03356.661243 57800.201014 8 20460000027371")
+# '03398204600000273719028203356661245780020101'
+boleto.to_linha_digitavel("03398204600000273719028203356661245780020101")
+# '03399028270335666124357800201014820460000027371'
+boleto.to_barcode("123")  # None
+
+boleto.format("03399028270335666124357800201014820460000027371")
+# '03399.02827 03356.661243 57800.201014 8 20460000027371'
+boleto.format("836900000008425000109875654321098760543210987656")
+# '83690000000-8 42500010987-5 65432109876-0 54321098765-6'
+
+boleto.strip("03399.02827 03356.661243 57800.201014 8 20460000027371")
+# '03399028270335666124357800201014820460000027371'
+```
+
+```java [Java]
+import io.github.capibr.boleto.Boleto;
+
+Boleto.toBarcode("03399.02827 03356.661243 57800.201014 8 20460000027371");
+// Optional[03398204600000273719028203356661245780020101]
+Boleto.toLinhaDigitavel("03398204600000273719028203356661245780020101");
+// Optional[03399028270335666124357800201014820460000027371]
+Boleto.toBarcode("123"); // Optional.empty
+
+Boleto.format("03399028270335666124357800201014820460000027371");
+// "03399.02827 03356.661243 57800.201014 8 20460000027371"
+Boleto.format("836900000008425000109875654321098760543210987656");
+// "83690000000-8 42500010987-5 65432109876-0 54321098765-6"
+
+Boleto.strip("03399.02827 03356.661243 57800.201014 8 20460000027371");
+// "03399028270335666124357800201014820460000027371"
+```
+
 :::
 
 `parse()`, `toBarcode()` e `toLinhaDigitavel()` leem o número em si e não consultam as listas de
@@ -314,6 +465,27 @@ use Capibr\Boleto\Boleto;
 Boleto::generate();                    // por exemplo '73395719732471633111182471507069975843924086192'
 Boleto::generate('bancario', true);    // por exemplo '33793.49388 42247.582952 97240.173001 1 81134609390305'
 Boleto::generate('arrecadacao', true); // por exemplo '86758699002-2 73746562661-9 75885936341-1 94153006155-0'
+```
+
+```python [Python]
+from capibr import boleto
+
+boleto.generate()  # por exemplo '73395719732471633111182471507069975843924086192'
+boleto.generate("bancario", formatted=True)
+# por exemplo '33793.49388 42247.582952 97240.173001 1 81134609390305'
+boleto.generate("arrecadacao", formatted=True)
+# por exemplo '81639981115-6 69760729293-8 69305564055-3 11516929832-6'
+```
+
+```java [Java]
+import io.github.capibr.boleto.Boleto;
+import io.github.capibr.boleto.BoletoType;
+
+Boleto.generate(); // por exemplo "73395719732471633111182471507069975843924086192"
+Boleto.generate(BoletoType.BANCARIO, true);
+// por exemplo "33793.49388 42247.582952 97240.173001 1 81134609390305"
+Boleto.generate(BoletoType.ARRECADACAO, true);
+// por exemplo "81639981115-6 69760729293-8 69305564055-3 11516929832-6"
 ```
 
 :::
@@ -347,6 +519,24 @@ $linha = '03399.02827 03356.661243 57800.201014 8 20460000027371';
 (new Boleto($linha))->denyList([$linha])->validate()->reason; // ReasonCode::Denied
 
 (new Boleto('123'))->allowList(['123'])->isValid(); // true
+```
+
+```python [Python]
+from capibr.boleto import Boleto
+
+linha = "03399.02827 03356.661243 57800.201014 8 20460000027371"
+Boleto(linha).deny_list([linha]).validate().reason  # ReasonCode.DENIED
+
+Boleto("123").allow_list(["123"]).is_valid()  # True
+```
+
+```java [Java]
+import io.github.capibr.boleto.Boleto;
+
+String linha = "03399.02827 03356.661243 57800.201014 8 20460000027371";
+new Boleto(linha).denyList(linha).validate().reason(); // ReasonCode.DENIED
+
+new Boleto("123").allowList("123").isValid(); // true
 ```
 
 :::
@@ -383,11 +573,35 @@ try {
 }
 ```
 
+```python [Python]
+from capibr.boleto import Boleto, ValidationError
+
+try:
+    Boleto("123").validate_or_fail()
+except ValidationError as e:
+    e.reason  # ReasonCode.WRONG_LENGTH
+    str(e)    # 'boleto: wrong_length'
+```
+
+```java [Java]
+import io.github.capibr.boleto.Boleto;
+import io.github.capibr.core.ValidationException;
+
+try {
+    new Boleto("123").validateOrFail();
+} catch (ValidationException e) {
+    e.reason();     // ReasonCode.WRONG_LENGTH
+    e.getMessage(); // "boleto: wrong_length"
+}
+```
+
 :::
 
 No TypeScript, `@capibr/boleto` reexporta `ReasonCode`, `ValidationException` e os tipos
 `ValidationResult` e `DocumentMeta`, então um import basta. No PHP eles ficam no namespace
-`Capibr\Core`.
+`Capibr\Core`. No Python, `capibr.boleto` reexporta `ReasonCode`, `ValidationError` (também como
+`ValidationException`), `ValidationResult` e `DocumentMeta`. No Java eles ficam no pacote
+`io.github.capibr.core`, que o módulo `io.github.capibr.boleto` já traz.
 
 ## Fontes
 

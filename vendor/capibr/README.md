@@ -4,7 +4,7 @@ Cópias do código-fonte TypeScript dos pacotes Capibr usados pelas ferramentas 
 (`/ferramentas`). **Não edite estes arquivos à mão:** eles vêm de
 [capibr/br](https://github.com/capibr/br) pelo script `scripts/sync-libs.mjs`.
 
-Origem: commit `7211c9a5cc43c58c6ba7cca95f928da5a6d09a76` (branch `main`) de capibr/br.
+Origem: commit `e60c37015099c5504584f1b870fbd4ccaf61446d` (branch `integration/batch-2027-01`) de capibr/br.
 
 | Pacote | Versão | Pasta de origem |
 | ------ | ------ | --------------- |

@@ -833,8 +833,26 @@
     color: #4f5394;
 }
 
+.capi-code-lang.is-py {
+    background: rgba(48, 105, 152, 0.14);
+    color: #285a85;
+}
+
+.capi-code-lang.is-java {
+    background: rgba(176, 114, 25, 0.14);
+    color: #8a4f0c;
+}
+
 .dark .capi-code-lang.is-ts {
     color: #8ab8ec;
+}
+
+.dark .capi-code-lang.is-py {
+    color: #93c1e8;
+}
+
+.dark .capi-code-lang.is-java {
+    color: #f0b778;
 }
 
 .dark .capi-code-lang.is-php {
@@ -940,12 +958,6 @@
     font-size: 12px;
     font-weight: 650;
     line-height: 20px;
-}
-
-.capi-lib-langs span.is-new {
-    border-color: color-mix(in srgb, var(--capi-accent) 45%, transparent);
-    background: var(--capi-accent-soft);
-    color: var(--capi-accent);
 }
 
 /* Quality */

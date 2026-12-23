@@ -1,8 +1,8 @@
 ---
-description: '@capibr/feriados e capibr/feriados: feriados nacionais e estaduais do Brasil e pontos facultativos federais, de 1950 a 9999, com a base legal de cada data, em TypeScript e PHP.'
+description: '@capibr/feriados, capibr/feriados, capibr-feriados e io.github.capibr:capibr-feriados: feriados nacionais e estaduais do Brasil e pontos facultativos federais, de 1950 a 9999, com a base legal de cada data, em TypeScript, PHP, Python e Java.'
 ---
 
-# feriados <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
+# feriados <Badge type="warning" text="Pré-lançamento" />
 
 <LibHeader name="feriados" />
 
@@ -12,14 +12,16 @@ Sexta-feira Santa, Corpus Christi) são contadas a partir da Páscoa. Cada data 
 e a base legal. Para somar e contar dias úteis em cima destes feriados, use o
 [`dias-uteis`](/bibliotecas/dias-uteis).
 
-| Linguagem               | Pacote                                                               | Requisito  | Código-fonte                                                                          |
-| ----------------------- | -------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------- |
-| JavaScript / TypeScript | [`@capibr/feriados`](https://www.npmjs.com/package/@capibr/feriados) | Node.js 22 | [packages/js/feriados](https://github.com/capibr/br/tree/main/packages/js/feriados)   |
-| PHP                     | [`capibr/feriados`](https://packagist.org/packages/capibr/feriados)  | PHP 8.3    | [packages/php/feriados](https://github.com/capibr/br/tree/main/packages/php/feriados) |
+| Linguagem               | Pacote                                                                                                       | Requisito   | Código-fonte                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/feriados`](https://www.npmjs.com/package/@capibr/feriados)                                         | Node.js 22  | [packages/js/feriados](https://github.com/capibr/br/tree/main/packages/js/feriados)         |
+| PHP                     | [`capibr/feriados`](https://packagist.org/packages/capibr/feriados)                                          | PHP 8.3     | [packages/php/feriados](https://github.com/capibr/br/tree/main/packages/php/feriados)       |
+| Python                  | [`capibr-feriados`](https://pypi.org/project/capibr-feriados/)                                               | Python 3.10 | [packages/python/feriados](https://github.com/capibr/br/tree/main/packages/python/feriados) |
+| Java                    | [`io.github.capibr:capibr-feriados`](https://central.sonatype.com/artifact/io.github.capibr/capibr-feriados) | Java 17     | [packages/java/feriados](https://github.com/capibr/br/tree/main/packages/java/feriados)     |
 
-Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada. Para
-testar agora, use a [lista de feriados online](/ferramentas/#feriados), que roda este mesmo
-código. O pacote não tem dependências, nem mesmo o `core`.
+Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
+versão for publicada. Para testar agora, use a [lista de feriados online](/ferramentas/#feriados),
+que roda este mesmo código. O pacote não tem dependências, nem mesmo o `core`.
 
 ::: info Feriados municipais não entram
 O pacote traz os feriados nacionais, os estaduais que uma fonte oficial confirma e os pontos
@@ -39,22 +41,42 @@ npm install @capibr/feriados
 composer require capibr/feriados
 ```
 
+```sh [pip]
+pip install capibr-feriados
+```
+
+```xml [Maven]
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-feriados</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+```kotlin [Gradle]
+implementation("io.github.capibr:capibr-feriados:0.1.0")
+```
+
 :::
 
 ## API em um relance
 
-| O que              | TypeScript                   | PHP                                            | Devolve                                                                             |
-| ------------------ | ---------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Os feriados do ano | `holidays(year, { uf })`     | `Feriados::holidays($year, $uf)`               | as datas do ano em ordem, com os pontos facultativos; com `uf`, as do estado também |
-| É feriado?         | `isHoliday(date, options)`   | `Feriados::isHoliday($date, $uf, $optional)`   | `true` em feriado nacional ou do estado; ponto facultativo só com `optional`        |
-| O próximo feriado  | `nextHoliday(date, options)` | `Feriados::nextHoliday($date, $uf, $optional)` | o primeiro feriado depois de `date` (a própria data não conta)                      |
-| A Páscoa           | `easter(year)`               | `Feriados::easter($year)`                      | o domingo de Páscoa, `yyyy-mm-dd`                                                   |
-| As 27 UFs          | `UFS`                        | `Feriados::UFS`                                | as siglas, em ordem alfabética                                                      |
+| O que              | TypeScript                   | PHP                                            | Python                                        | Java                                         | Devolve                                                                             |
+| ------------------ | ---------------------------- | ---------------------------------------------- | --------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Os feriados do ano | `holidays(year, { uf })`     | `Feriados::holidays($year, $uf)`               | `feriados.holidays(year, uf=)`                | `Feriados.holidays(year, uf)`                | as datas do ano em ordem, com os pontos facultativos; com `uf`, as do estado também |
+| É feriado?         | `isHoliday(date, options)`   | `Feriados::isHoliday($date, $uf, $optional)`   | `feriados.is_holiday(date, uf=, optional=)`   | `Feriados.isHoliday(date, HolidayOptions)`   | `true` em feriado nacional ou do estado; ponto facultativo só com `optional`        |
+| O próximo feriado  | `nextHoliday(date, options)` | `Feriados::nextHoliday($date, $uf, $optional)` | `feriados.next_holiday(date, uf=, optional=)` | `Feriados.nextHoliday(date, HolidayOptions)` | o primeiro feriado depois de `date` (a própria data não conta)                      |
+| A Páscoa           | `easter(year)`               | `Feriados::easter($year)`                      | `feriados.easter(year)`                       | `Feriados.easter(year)`                      | o domingo de Páscoa, `yyyy-mm-dd`                                                   |
+| As 27 UFs          | `UFS`                        | `Feriados::UFS`                                | `feriados.UFS`                                | `Feriados.UFS`                               | as siglas, em ordem alfabética                                                      |
 
-`date` é um texto `yyyy-mm-dd` ou um `Date` (no PHP, um `DateTimeInterface`), lido pelo dia do
-calendário. `uf` ignora maiúsculas e espaços em volta (`' sp '` vale `'SP'`). No TypeScript as
-opções vêm num objeto (`{ uf, optional }`); no PHP são argumentos, e dá para passar só uma delas
-pelo nome: `Feriados::isHoliday('2026-02-17', optional: true)`.
+`date` é um texto `yyyy-mm-dd` ou uma data (`Date` no TypeScript, `DateTimeInterface` no PHP,
+`datetime.date` no Python e `LocalDate` no Java), lido pelo dia do calendário. `uf` ignora
+maiúsculas e espaços em volta (`' sp '` vale `'SP'`). No TypeScript as opções vêm num objeto (`{ uf,
+optional }`); no PHP são argumentos, e dá para passar só uma delas pelo nome:
+`Feriados::isHoliday('2026-02-17', optional: true)`. No Python são argumentos nomeados (`uf="SP"`,
+`optional=True`); no Java, um `HolidayOptions` (`HolidayOptions.defaults().withOptional(true)`). As
+datas devolvidas são textos `yyyy-mm-dd` no TypeScript e no PHP, `datetime.date` no Python e
+`LocalDate` no Java.
 
 ## É feriado?
 
@@ -82,6 +104,35 @@ Feriados::isHoliday('2026-04-21');                  // true
 Feriados::isHoliday('2026-02-17', optional: true);  // true
 Feriados::isHoliday('2026-07-09', 'SP');            // true
 Feriados::isHoliday(new DateTimeImmutable('2026-12-25')); // true
+```
+
+```python [Python]
+import datetime
+
+from capibr import feriados
+
+feriados.is_holiday("2026-04-21")                 # True (Tiradentes)
+feriados.is_holiday("2026-02-17")                 # False (Carnaval é ponto facultativo)
+feriados.is_holiday("2026-02-17", optional=True)  # True
+feriados.is_holiday("2026-07-09", uf="SP")        # True (Revolução Constitucionalista)
+feriados.is_holiday("2026-11-20")                 # True (Consciência Negra, nacional desde 2024)
+feriados.is_holiday("2023-11-20")                 # False
+feriados.is_holiday(datetime.date(2026, 12, 25))  # True (também aceita um date)
+```
+
+```java [Java]
+import io.github.capibr.feriados.Feriados;
+import io.github.capibr.feriados.HolidayOptions;
+import java.time.LocalDate;
+
+Feriados.isHoliday("2026-04-21");                                               // true (Tiradentes)
+Feriados.isHoliday("2026-02-17"); // false (Carnaval é ponto facultativo)
+Feriados.isHoliday("2026-02-17", HolidayOptions.defaults().withOptional(true)); // true
+Feriados.isHoliday("2026-07-09", HolidayOptions.defaults().withUf("SP"));
+// true (Revolução Constitucionalista)
+Feriados.isHoliday("2026-11-20");               // true (Consciência Negra, nacional desde 2024)
+Feriados.isHoliday("2023-11-20");               // false
+Feriados.isHoliday(LocalDate.of(2026, 12, 25)); // true (também aceita um LocalDate)
 ```
 
 :::
@@ -134,10 +185,55 @@ $natal->dateTime(); // DateTimeImmutable do dia, à meia-noite
 Feriados::easter(2026); // '2026-04-05'
 ```
 
+```python [Python]
+from capibr import feriados
+
+[f"{h.date} {h.type} {h.name}" for h in feriados.holidays(2026, uf="ES")][:6]
+# ['2026-01-01 national Confraternização Universal',
+#  '2026-02-16 optional Carnaval (segunda-feira)',
+#  '2026-02-17 optional Carnaval (terça-feira)',
+#  '2026-04-03 national Paixão de Cristo (Sexta-feira Santa)',
+#  '2026-04-13 state Nossa Senhora da Penha',
+#  '2026-04-21 national Tiradentes']
+
+natal = feriados.next_holiday("2026-12-23")
+natal.date  # datetime.date(2026, 12, 25)
+natal.name  # 'Natal'
+natal.type  # 'national'
+natal.law   # 'Lei nº 662/1949, art. 1º (redação da Lei nº 10.607/2002)'
+
+feriados.next_holiday("2026-02-01", optional=True).name  # 'Carnaval (segunda-feira)'
+feriados.easter(2026)                                    # datetime.date(2026, 4, 5)
+```
+
+```java [Java]
+import io.github.capibr.feriados.Feriados;
+import io.github.capibr.feriados.Holiday;
+import io.github.capibr.feriados.HolidayOptions;
+
+for (Holiday h : Feriados.holidays(2026, "ES").subList(0, 6)) {
+    System.out.println(h.date() + " " + h.type() + " " + h.name());
+}
+// 2026-01-01 national Confraternização Universal
+// 2026-02-16 optional Carnaval (segunda-feira)
+// ...
+
+Holiday natal = Feriados.nextHoliday("2026-12-23");
+natal.date(); // 2026-12-25 (LocalDate)
+natal.name(); // "Natal"
+natal.type(); // HolidayType.NATIONAL
+natal.law();  // "Lei nº 662/1949, art. 1º (redação da Lei nº 10.607/2002)"
+
+Feriados.nextHoliday("2026-02-01", HolidayOptions.defaults().withOptional(true)).name();
+// "Carnaval (segunda-feira)"
+Feriados.easter(2026); // 2026-04-05 (LocalDate)
+```
+
 :::
 
 No PHP, `type` é o enum `HolidayType` (`National`, `State` e `Optional`, com os valores
-`'national'`, `'state'` e `'optional'`).
+`'national'`, `'state'` e `'optional'`); no Java, o enum `HolidayType` (`NATIONAL`, `STATE` e
+`OPTIONAL`). No Python, `type` é o próprio texto.
 
 ## Datas e erros
 
@@ -146,9 +242,10 @@ Todas as datas são do calendário gregoriano, sem hora e sem fuso horário: `'2
 muda o dia.
 
 Data fora do formato, data que não existe (`'2026-02-30'`), ano fora de 1950 a 9999 e UF
-desconhecida lançam `RangeError` no TypeScript e `InvalidArgumentException` no PHP; tipo errado
-lança `TypeError`. `nextHoliday()` sem feriado até 9999 lança `RangeError` no TypeScript e
-`OutOfRangeException` no PHP.
+desconhecida lançam `RangeError` no TypeScript, `InvalidArgumentException` no PHP, `ValueError` no
+Python e `IllegalArgumentException` no Java; tipo errado lança `TypeError`. `nextHoliday()` sem
+feriado até 9999 lança `RangeError` no TypeScript, `OutOfRangeException` no PHP, `ValueError` no
+Python e `IllegalArgumentException` no Java.
 
 ::: code-group
 
@@ -165,6 +262,22 @@ use Capibr\Feriados\Feriados;
 
 Feriados::isHoliday('2026-02-30'); // InvalidArgumentException
 Feriados::holidays(1949);          // InvalidArgumentException
+```
+
+```python [Python]
+from capibr import feriados
+
+feriados.is_holiday("2026-02-30")  # ValueError: 2026-02-30 is not a calendar date.
+feriados.holidays(1949)            # ValueError: The year must be between 1950 and 9999, got 1949.
+feriados.holidays(2026, uf="XX")   # ValueError: Unknown UF 'XX'.
+```
+
+```java [Java]
+import io.github.capibr.feriados.Feriados;
+
+Feriados.isHoliday("2026-02-30"); // IllegalArgumentException: 2026-02-30 is not a calendar date.
+Feriados.holidays(1949); // IllegalArgumentException: The year must be between 1950 and 9999, got 1949.
+Feriados.holidays(2026, "XX");    // IllegalArgumentException: Unknown UF "XX".
 ```
 
 :::
@@ -261,9 +374,10 @@ Ficaram de fora, por falta de confirmação numa fonte oficial:
 
 Feriados municipais não entram.
 
-Os casos de [`feriados.json`](https://github.com/capibr/br/blob/main/spec/feriados.json) conferem
-os feriados de anos inteiros (com e sem estado), as datas que entram e saem por lei, os anos
-limite e os erros, e as duas linguagens precisam dar exatamente essas respostas.
+Os casos de [`feriados.json`](https://github.com/capibr/br/blob/main/spec/feriados.json) conferem os
+feriados de anos inteiros (com e sem estado), as datas que entram e saem por lei, os anos limite e
+os erros, e as quatro linguagens (TypeScript, PHP, Python e Java) precisam dar exatamente essas
+respostas.
 
 ## Fontes
 

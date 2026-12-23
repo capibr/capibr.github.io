@@ -15,8 +15,8 @@ const max = Math.max(...specCases.map((item) => item.cases));
                     </h2>
                     <p class="capi-section-lede">
                         Validação de documento errada vira cadastro barrado, nota recusada e cliente
-                        bravo. Por isso cada pull request passa por estas barreiras no CI, nas duas
-                        linguagens.
+                        bravo. Por isso cada pull request passa por estas barreiras no CI, nas
+                        quatro linguagens.
                     </p>
                 </header>
                 <dl class="capi-gates">
@@ -34,7 +34,8 @@ const max = Math.max(...specCases.map((item) => item.cases));
                 <figcaption>
                     <span class="capi-spec-card-title">Casos no spec, por documento</span>
                     <span class="capi-spec-card-note">
-                        {{ totalSpecCases }} casos que TypeScript e PHP precisam responder igual
+                        {{ totalSpecCases }} casos que TypeScript, PHP, Python e Java precisam
+                        responder igual
                     </span>
                 </figcaption>
                 <ul class="capi-bars">

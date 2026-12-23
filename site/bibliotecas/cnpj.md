@@ -1,8 +1,8 @@
 ---
-description: '@capibr/cnpj, capibr/cnpj e capibr-cnpj: validação, formatação e geração de CNPJ numérico e alfanumérico em TypeScript, PHP e Python, com matriz ou filial.'
+description: '@capibr/cnpj, capibr/cnpj e capibr-cnpj: validação, formatação e geração de CNPJ numérico e alfanumérico em TypeScript, PHP, Python e Java, com matriz ou filial.'
 ---
 
-# cnpj <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
+# cnpj <Badge type="warning" text="Pré-lançamento" />
 
 <LibHeader name="cnpj" />
 
@@ -12,17 +12,16 @@ Funciona offline: confere o tamanho, os caracteres, as sequências reservadas
 (`00.000.000/0000-00`) e os dois dígitos verificadores (módulo 11), e informa se é a matriz e se
 é alfanumérico.
 
-| Linguagem               | Pacote                                                       | Requisito   | Código-fonte                                                                        |
-| ----------------------- | ------------------------------------------------------------ | ----------- | ----------------------------------------------------------------------------------- |
-| JavaScript / TypeScript | [`@capibr/cnpj`](https://www.npmjs.com/package/@capibr/cnpj) | Node.js 22  | [packages/js/cnpj](https://github.com/capibr/br/tree/main/packages/js/cnpj)         |
-| PHP                     | [`capibr/cnpj`](https://packagist.org/packages/capibr/cnpj)  | PHP 8.3     | [packages/php/cnpj](https://github.com/capibr/br/tree/main/packages/php/cnpj)       |
-| Python                  | [`capibr-cnpj`](https://pypi.org/project/capibr-cnpj/)       | Python 3.10 | [packages/python/cnpj](https://github.com/capibr/br/tree/main/packages/python/cnpj) |
+| Linguagem               | Pacote                                                                                               | Requisito   | Código-fonte                                                                        |
+| ----------------------- | ---------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/cnpj`](https://www.npmjs.com/package/@capibr/cnpj)                                         | Node.js 22  | [packages/js/cnpj](https://github.com/capibr/br/tree/main/packages/js/cnpj)         |
+| PHP                     | [`capibr/cnpj`](https://packagist.org/packages/capibr/cnpj)                                          | PHP 8.3     | [packages/php/cnpj](https://github.com/capibr/br/tree/main/packages/php/cnpj)       |
+| Python                  | [`capibr-cnpj`](https://pypi.org/project/capibr-cnpj/)                                               | Python 3.10 | [packages/python/cnpj](https://github.com/capibr/br/tree/main/packages/python/cnpj) |
+| Java                    | [`io.github.capibr:capibr-cnpj`](https://central.sonatype.com/artifact/io.github.capibr/capibr-cnpj) | Java 17     | [packages/java/cnpj](https://github.com/capibr/br/tree/main/packages/java/cnpj)     |
 
-Os links do npm, do Packagist e do PyPI passam a funcionar quando a primeira versão for
-publicada. O pacote Python, `capibr-cnpj`, também está em pré-lançamento, com o alfanumérico, a
-mesma API em `snake_case` e os mesmos casos do spec. Para
-testar agora, use o [validador e o gerador online](/ferramentas/#validador-de-cnpj), que rodam
-este mesmo código.
+Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
+versão for publicada. Para testar agora, use o
+[validador e o gerador online](/ferramentas/#validador-de-cnpj), que rodam este mesmo código.
 
 ## Instalação
 
@@ -40,18 +39,30 @@ composer require capibr/cnpj
 pip install capibr-cnpj
 ```
 
+```xml [Maven]
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-cnpj</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+```kotlin [Gradle]
+implementation("io.github.capibr:capibr-cnpj:0.1.0")
+```
+
 :::
 
 ## API em um relance
 
-| O que                  | TypeScript                            | PHP                                         | Devolve                                                                                          |
-| ---------------------- | ------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Validar com detalhes   | `validate(v)`                         | `Cnpj::validateValue($v)`                   | `ValidationResult`                                                                               |
-| Validar com sim ou não | `isValid(v)`                          | `Cnpj::isValidValue($v)`                    | `boolean`                                                                                        |
-| Aplicar a máscara      | `format(v)`                           | `Cnpj::formatValue($v)`                     | `'00.000.000/0000-00'`                                                                           |
-| Tirar a máscara        | `strip(v)`                            | `Cnpj::stripValue($v)`                      | os 14 caracteres, letras em maiúsculas                                                           |
-| Gerar um CNPJ válido   | `generate(formatted?, alphanumeric?)` | `Cnpj::generate($formatted, $alphanumeric)` | 14 caracteres, com máscara e com letras se pedido                                                |
-| Listas e exceção       | `new Cnpj(v)`                         | `new Cnpj($v)`                              | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
+| O que                  | TypeScript                            | PHP                                         | Python                                       | Java                                                               | Devolve                                                                                          |
+| ---------------------- | ------------------------------------- | ------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| Validar com detalhes   | `validate(v)`                         | `Cnpj::validateValue($v)`                   | `cnpj.validate(v)`                           | `Cnpj.validate(v)`                                                 | `ValidationResult`                                                                               |
+| Validar com sim ou não | `isValid(v)`                          | `Cnpj::isValidValue($v)`                    | `cnpj.is_valid(v)`                           | `Cnpj.isValid(v)`                                                  | `boolean`                                                                                        |
+| Aplicar a máscara      | `format(v)`                           | `Cnpj::formatValue($v)`                     | `cnpj.format(v)`                             | `Cnpj.format(v)`                                                   | `'00.000.000/0000-00'`                                                                           |
+| Tirar a máscara        | `strip(v)`                            | `Cnpj::stripValue($v)`                      | `cnpj.strip(v)`                              | `Cnpj.strip(v)`                                                    | os 14 caracteres, letras em maiúsculas                                                           |
+| Gerar um CNPJ válido   | `generate(formatted?, alphanumeric?)` | `Cnpj::generate($formatted, $alphanumeric)` | `cnpj.generate(formatted=f, alphanumeric=a)` | `Cnpj.generate(formatted)`, `Cnpj.generateAlphanumeric(formatted)` | 14 caracteres, com máscara e com letras se pedido                                                |
+| Listas e exceção       | `new Cnpj(v)`                         | `new Cnpj($v)`                              | `Cnpj(v)`                                    | `new Cnpj(v)`                                                      | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
 
 ## Validar
 
@@ -119,6 +130,25 @@ bad.valid   # False
 bad.reason  # ReasonCode.BAD_CHECK_DIGIT (igual a 'bad_check_digit')
 ```
 
+```java [Java]
+import io.github.capibr.cnpj.Cnpj;
+
+Cnpj.isValid("84.773.274/0001-03"); // true
+Cnpj.isValid("84773274000103");     // true
+Cnpj.isValid("12.ABC.345/01DE-35"); // true (alfanumérico)
+Cnpj.isValid("12.abc.345/01de-35"); // true (minúsculas viram maiúsculas)
+
+var ok = Cnpj.validate("84.773.274/0001-03");
+ok.valid();                 // true
+ok.normalized();            // "84773274000103"
+ok.meta().isMatriz();       // true
+ok.meta().isAlphanumeric(); // false
+
+var bad = Cnpj.validate("84.773.274/0001-04");
+bad.valid();  // false
+bad.reason(); // ReasonCode.BAD_CHECK_DIGIT
+```
+
 :::
 
 ### Motivos de um CNPJ inválido
@@ -126,27 +156,27 @@ bad.reason  # ReasonCode.BAD_CHECK_DIGIT (igual a 'bad_check_digit')
 Os motivos são conferidos nesta ordem, e vale o primeiro que falhar: tamanho, caracteres,
 sequência reservada e dígitos verificadores.
 
-| Entrada                  | `reason`          | Por quê                                                  |
-| ------------------------ | ----------------- | -------------------------------------------------------- |
-| `'847732740001'`         | `wrong_length`    | Tem 12 caracteres; o CNPJ tem 14.                        |
-| `'A@0000000000032'`      | `wrong_length`    | Tem 15 caracteres: o tamanho é conferido antes do `@`.   |
-| `'A@000000000032'`       | `invalid_format`  | 14 caracteres, mas `@` não é `0-9` nem `A-Z`.            |
-| `'A00000000000AA'`       | `invalid_format`  | Letra nos dígitos verificadores, que são sempre números. |
-| `'00.000.000/0000-00'`   | `known_invalid`   | Os 14 dígitos iguais: nunca é emitido.                   |
-| `'11.111.111/1111-11'`   | `known_invalid`   | Idem.                                                    |
-| `'84.773.274/0001-04'`   | `bad_check_digit` | O último dígito deveria ser 3.                           |
-| `'12.ABC.345/01DE-53'`   | `bad_check_digit` | Os verificadores trocados: o certo é 35.                 |
-| na `denyList`            | `denied`          | Bloqueado por quem chamou.                               |
-| `null`, número ou objeto | `invalid_format`  | Só no JavaScript sem tipos: não é texto.                 |
+| Entrada                  | `reason`          | Por quê                                                               |
+| ------------------------ | ----------------- | --------------------------------------------------------------------- |
+| `'847732740001'`         | `wrong_length`    | Tem 12 caracteres; o CNPJ tem 14.                                     |
+| `'A@0000000000032'`      | `wrong_length`    | Tem 15 caracteres: o tamanho é conferido antes do `@`.                |
+| `'A@000000000032'`       | `invalid_format`  | 14 caracteres, mas `@` não é `0-9` nem `A-Z`.                         |
+| `'A00000000000AA'`       | `invalid_format`  | Letra nos dígitos verificadores, que são sempre números.              |
+| `'00.000.000/0000-00'`   | `known_invalid`   | Os 14 dígitos iguais: nunca é emitido.                                |
+| `'11.111.111/1111-11'`   | `known_invalid`   | Idem.                                                                 |
+| `'84.773.274/0001-04'`   | `bad_check_digit` | O último dígito deveria ser 3.                                        |
+| `'12.ABC.345/01DE-53'`   | `bad_check_digit` | Os verificadores trocados: o certo é 35.                              |
+| na `denyList`            | `denied`          | Bloqueado por quem chamou.                                            |
+| `null`, número ou objeto | `invalid_format`  | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java). |
 
 Só os separadores saem antes da contagem: espaços, `.`, `/` e `-`. Qualquer outro caractere
 fica e conta. Por isso `'84,773,274/0001-03'` é `wrong_length` (as vírgulas ficam e somam 16
-caracteres). O tamanho conta bytes UTF-8, como o `strlen()` do PHP, para que as três linguagens
+caracteres). O tamanho conta bytes UTF-8, como o `strlen()` do PHP, para que as quatro linguagens
 deem o mesmo motivo quando a entrada tem acento: `'é'` conta como 2.
 
 Esses casos (menos os dois últimos) estão em
-[`cnpj.json`](https://github.com/capibr/br/blob/main/spec/cnpj.json) e as três linguagens
-(TypeScript, PHP e Python) precisam dar exatamente essas respostas.
+[`cnpj.json`](https://github.com/capibr/br/blob/main/spec/cnpj.json) e as quatro linguagens
+(TypeScript, PHP, Python e Java) precisam dar exatamente essas respostas.
 
 ## O CNPJ alfanumérico
 
@@ -188,6 +218,24 @@ Cnpj::validateValue('12.ABC.345/01DE-35')->meta?->isAlphanumeric; // true
 Cnpj::validateValue('84.773.274/0001-03')->meta?->isAlphanumeric; // false
 
 Cnpj::stripValue('12.abc.345/01de-35'); // '12ABC34501DE35'
+```
+
+```python [Python]
+from capibr import cnpj
+
+cnpj.validate("12.ABC.345/01DE-35").meta.is_alphanumeric  # True
+cnpj.validate("84.773.274/0001-03").meta.is_alphanumeric  # False
+
+cnpj.strip("12.abc.345/01de-35")  # '12ABC34501DE35'
+```
+
+```java [Java]
+import io.github.capibr.cnpj.Cnpj;
+
+Cnpj.validate("12.ABC.345/01DE-35").meta().isAlphanumeric(); // true
+Cnpj.validate("84.773.274/0001-03").meta().isAlphanumeric(); // false
+
+Cnpj.strip("12.abc.345/01de-35"); // "12ABC34501DE35"
 ```
 
 :::
@@ -252,6 +300,17 @@ cnpj.strip("84.773.274/0001-03")  # '84773274000103'
 cnpj.strip("12.abc.345/01de-35")  # '12ABC34501DE35'
 ```
 
+```java [Java]
+import io.github.capibr.cnpj.Cnpj;
+
+Cnpj.format("84773274000103"); // "84.773.274/0001-03"
+Cnpj.format("12abc34501de35"); // "12.ABC.345/01DE-35"
+Cnpj.format("123");            // "123" (não cabe na máscara)
+
+Cnpj.strip("84.773.274/0001-03"); // "84773274000103"
+Cnpj.strip("12.abc.345/01de-35"); // "12ABC34501DE35"
+```
+
 :::
 
 ## Gerar CNPJs para teste
@@ -288,9 +347,19 @@ cnpj.generate(alphanumeric=True)                 # por exemplo '15LKDQP9JSD228'
 cnpj.generate(formatted=True, alphanumeric=True) # por exemplo 'W5.7H4.CZG/HRPS-53'
 ```
 
+```java [Java]
+import io.github.capibr.cnpj.Cnpj;
+
+Cnpj.generate();                 // por exemplo "28498803761766"
+Cnpj.generate(true);             // por exemplo "13.229.227/3019-45"
+Cnpj.generateAlphanumeric();     // por exemplo "15LKDQP9JSD228"
+Cnpj.generateAlphanumeric(true); // por exemplo "W5.7H4.CZG/HRPS-53"
+```
+
 :::
 
-No Python, `formatted` e `alphanumeric` são argumentos nomeados.
+No Python, `formatted` e `alphanumeric` são argumentos nomeados; no Java, o alfanumérico tem o
+seu próprio método, `generateAlphanumeric()`.
 
 ::: warning Só para testes
 Os números gerados são aleatórios e válidos, então podem coincidir com o CNPJ de uma empresa
@@ -320,6 +389,22 @@ use Capibr\Cnpj\Cnpj;
 // ReasonCode::Denied
 
 (new Cnpj('11.111.111/1111-11'))->allowList(['11111111111111'])->isValid(); // true
+```
+
+```python [Python]
+from capibr.cnpj import Cnpj
+
+Cnpj("84.773.274/0001-03").deny_list(["84773274000103"]).validate().reason  # ReasonCode.DENIED
+
+Cnpj("11.111.111/1111-11").allow_list(["11111111111111"]).is_valid()  # True
+```
+
+```java [Java]
+import io.github.capibr.cnpj.Cnpj;
+
+new Cnpj("84.773.274/0001-03").denyList("84773274000103").validate().reason(); // ReasonCode.DENIED
+
+new Cnpj("11.111.111/1111-11").allowList("11111111111111").isValid(); // true
 ```
 
 :::
@@ -356,11 +441,35 @@ try {
 }
 ```
 
+```python [Python]
+from capibr.cnpj import Cnpj, ValidationError
+
+try:
+    Cnpj("11.111.111/1111-11").validate_or_fail()
+except ValidationError as e:
+    e.reason  # ReasonCode.KNOWN_INVALID
+    str(e)    # 'cnpj: known_invalid'
+```
+
+```java [Java]
+import io.github.capibr.cnpj.Cnpj;
+import io.github.capibr.core.ValidationException;
+
+try {
+    new Cnpj("11.111.111/1111-11").validateOrFail();
+} catch (ValidationException e) {
+    e.reason();     // ReasonCode.KNOWN_INVALID
+    e.getMessage(); // "cnpj: known_invalid"
+}
+```
+
 :::
 
 No TypeScript, `@capibr/cnpj` reexporta `ReasonCode`, `ValidationException` e os tipos
 `ValidationResult` e `DocumentMeta`, então um import basta. No PHP eles ficam no namespace
-`Capibr\Core`.
+`Capibr\Core`. No Python, `capibr.cnpj` reexporta `ReasonCode`, `ValidationError` (também como
+`ValidationException`), `ValidationResult` e `DocumentMeta`. No Java eles ficam no pacote
+`io.github.capibr.core`, que o módulo `io.github.capibr.cnpj` já traz.
 
 ## Como o dígito verificador é calculado
 

@@ -1,8 +1,8 @@
 ---
-description: '@capibr/cartao e capibr/cartao: validação de número de cartão de pagamento (Luhn), com a bandeira (Visa, Mastercard, Amex, Elo e Hipercard), e geração de números de teste em TypeScript e PHP.'
+description: '@capibr/cartao, capibr/cartao, capibr-cartao e io.github.capibr:capibr-cartao: validação de número de cartão de pagamento (Luhn), com a bandeira (Visa, Mastercard, Amex, Elo e Hipercard), e geração de números de teste em TypeScript, PHP, Python e Java.'
 ---
 
-# cartao <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
+# cartao <Badge type="warning" text="Pré-lançamento" />
 
 <LibHeader name="cartao" />
 
@@ -11,14 +11,16 @@ números de teste. Funciona offline: confere o tamanho (de 8 a 19 dígitos, como
 recusa um dígito repetido e confere o dígito verificador pelo algoritmo de Luhn. A bandeira vem
 em `meta.brand`, com atenção às brasileiras Elo e Hipercard.
 
-| Linguagem               | Pacote                                                           | Requisito  | Código-fonte                                                                      |
-| ----------------------- | ---------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------- |
-| JavaScript / TypeScript | [`@capibr/cartao`](https://www.npmjs.com/package/@capibr/cartao) | Node.js 22 | [packages/js/cartao](https://github.com/capibr/br/tree/main/packages/js/cartao)   |
-| PHP                     | [`capibr/cartao`](https://packagist.org/packages/capibr/cartao)  | PHP 8.3    | [packages/php/cartao](https://github.com/capibr/br/tree/main/packages/php/cartao) |
+| Linguagem               | Pacote                                                                                                   | Requisito   | Código-fonte                                                                            |
+| ----------------------- | -------------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/cartao`](https://www.npmjs.com/package/@capibr/cartao)                                         | Node.js 22  | [packages/js/cartao](https://github.com/capibr/br/tree/main/packages/js/cartao)         |
+| PHP                     | [`capibr/cartao`](https://packagist.org/packages/capibr/cartao)                                          | PHP 8.3     | [packages/php/cartao](https://github.com/capibr/br/tree/main/packages/php/cartao)       |
+| Python                  | [`capibr-cartao`](https://pypi.org/project/capibr-cartao/)                                               | Python 3.10 | [packages/python/cartao](https://github.com/capibr/br/tree/main/packages/python/cartao) |
+| Java                    | [`io.github.capibr:capibr-cartao`](https://central.sonatype.com/artifact/io.github.capibr/capibr-cartao) | Java 17     | [packages/java/cartao](https://github.com/capibr/br/tree/main/packages/java/cartao)     |
 
-Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada. Para
-testar agora, use o [validador e o gerador online](/ferramentas/#cartao), que rodam este mesmo
-código.
+Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
+versão for publicada. Para testar agora, use o [validador e o gerador online](/ferramentas/#cartao),
+que rodam este mesmo código.
 
 ::: warning Validar não é autorizar
 A validação prova que o número está bem formado, não que o cartão existe, está ativo ou tem
@@ -39,18 +41,34 @@ npm install @capibr/cartao
 composer require capibr/cartao
 ```
 
+```sh [pip]
+pip install capibr-cartao
+```
+
+```xml [Maven]
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-cartao</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+```kotlin [Gradle]
+implementation("io.github.capibr:capibr-cartao:0.1.0")
+```
+
 :::
 
 ## API em um relance
 
-| O que                    | TypeScript                     | PHP                                    | Devolve                                                                                          |
-| ------------------------ | ------------------------------ | -------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Validar com detalhes     | `validate(v)`                  | `Cartao::validateValue($v)`            | `ValidationResult`, com a bandeira em `meta.brand`                                               |
-| Validar com sim ou não   | `isValid(v)`                   | `Cartao::isValidValue($v)`             | `boolean`                                                                                        |
-| Agrupar como no cartão   | `format(v)`                    | `Cartao::formatValue($v)`              | `'4111 1111 1111 1111'`, ou `4-6-5` no Amex                                                      |
-| Tirar a máscara          | `strip(v)`                     | `Cartao::stripValue($v)`               | só os dígitos                                                                                    |
-| Gerar um número de teste | `generate(brand?, formatted?)` | `Cartao::generate($brand, $formatted)` | um número da bandeira pedida (Visa por padrão)                                                   |
-| Listas e exceção         | `new Cartao(v)`                | `new Cartao($v)`                       | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
+| O que                    | TypeScript                     | PHP                                    | Python                                | Java                                    | Devolve                                                                                          |
+| ------------------------ | ------------------------------ | -------------------------------------- | ------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Validar com detalhes     | `validate(v)`                  | `Cartao::validateValue($v)`            | `cartao.validate(v)`                  | `Cartao.validate(v)`                    | `ValidationResult`, com a bandeira em `meta.brand`                                               |
+| Validar com sim ou não   | `isValid(v)`                   | `Cartao::isValidValue($v)`             | `cartao.is_valid(v)`                  | `Cartao.isValid(v)`                     | `boolean`                                                                                        |
+| Agrupar como no cartão   | `format(v)`                    | `Cartao::formatValue($v)`              | `cartao.format(v)`                    | `Cartao.format(v)`                      | `'4111 1111 1111 1111'`, ou `4-6-5` no Amex                                                      |
+| Tirar a máscara          | `strip(v)`                     | `Cartao::stripValue($v)`               | `cartao.strip(v)`                     | `Cartao.strip(v)`                       | só os dígitos                                                                                    |
+| Gerar um número de teste | `generate(brand?, formatted?)` | `Cartao::generate($brand, $formatted)` | `cartao.generate(brand, formatted=f)` | `Cartao.generate(CardBrand, formatted)` | um número da bandeira pedida (Visa por padrão)                                                   |
+| Listas e exceção         | `new Cartao(v)`                | `new Cartao($v)`                       | `Cartao(v)`                           | `new Cartao(v)`                         | objeto com a API completa do [core](/bibliotecas/core#a-classe-base-abstractvalidatabledocument) |
 
 O TypeScript também exporta o tipo `CardBrand`: `'visa' | 'mastercard' | 'amex' | 'elo' |
 'hipercard'`.
@@ -103,6 +121,46 @@ $bad->valid;          // false
 $bad->reason?->value; // 'bad_check_digit'
 ```
 
+```python [Python]
+from capibr import cartao
+
+cartao.is_valid("4111 1111 1111 1111")  # True
+cartao.is_valid("4111 1111 1111 1112")  # False
+
+ok = cartao.validate("4111 1111 1111 1111")
+ok.valid       # True
+ok.normalized  # '4111111111111111'
+ok.meta.brand  # 'visa'
+
+cartao.validate("6362970000457013").meta.brand  # 'elo'
+cartao.validate("6062825624254001").meta.brand  # 'hipercard'
+cartao.validate("6011111111111117").meta.brand  # None (Discover: válido, bandeira não identificada)
+
+bad = cartao.validate("4111 1111 1111 1112")
+bad.valid   # False
+bad.reason  # ReasonCode.BAD_CHECK_DIGIT
+```
+
+```java [Java]
+import io.github.capibr.cartao.Cartao;
+
+Cartao.isValid("4111 1111 1111 1111"); // true
+Cartao.isValid("4111 1111 1111 1112"); // false
+
+var ok = Cartao.validate("4111 1111 1111 1111");
+ok.valid();        // true
+ok.normalized();   // "4111111111111111"
+ok.meta().brand(); // "visa"
+
+Cartao.validate("6362970000457013").meta().brand(); // "elo"
+Cartao.validate("6062825624254001").meta().brand(); // "hipercard"
+Cartao.validate("6011111111111117").meta().brand(); // null (Discover: válido, bandeira não identificada)
+
+var bad = Cartao.validate("4111 1111 1111 1112");
+bad.valid();  // false
+bad.reason(); // ReasonCode.BAD_CHECK_DIGIT
+```
+
 :::
 
 ## Bandeiras detectadas (`meta.brand`)
@@ -123,18 +181,18 @@ Não use `meta.brand` para decidir uma cobrança: quem sabe a bandeira de verdad
 
 ### Motivos de um número inválido
 
-| Entrada                  | `reason`          | Por quê                                                  |
-| ------------------------ | ----------------- | -------------------------------------------------------- |
-| `'1234567'`              | `wrong_length`    | Tem 7 dígitos; o mínimo é 8.                             |
-| `'12345678901234567890'` | `wrong_length`    | Tem 20; o máximo é 19.                                   |
-| `'0000 0000 0000 0000'`  | `known_invalid`   | Um dígito repetido passa no Luhn, mas nunca é um cartão. |
-| `'4111 1111 1111 1112'`  | `bad_check_digit` | Não passa no Luhn: o último dígito deveria ser 1.        |
-| `'378282246310006'`      | `bad_check_digit` | Idem, num Amex.                                          |
-| na `denyList`            | `denied`          | Bloqueado por quem chamou.                               |
-| `null`, número ou objeto | `invalid_format`  | Só no JavaScript sem tipos: não é texto.                 |
+| Entrada                  | `reason`          | Por quê                                                               |
+| ------------------------ | ----------------- | --------------------------------------------------------------------- |
+| `'1234567'`              | `wrong_length`    | Tem 7 dígitos; o mínimo é 8.                                          |
+| `'12345678901234567890'` | `wrong_length`    | Tem 20; o máximo é 19.                                                |
+| `'0000 0000 0000 0000'`  | `known_invalid`   | Um dígito repetido passa no Luhn, mas nunca é um cartão.              |
+| `'4111 1111 1111 1112'`  | `bad_check_digit` | Não passa no Luhn: o último dígito deveria ser 1.                     |
+| `'378282246310006'`      | `bad_check_digit` | Idem, num Amex.                                                       |
+| na `denyList`            | `denied`          | Bloqueado por quem chamou.                                            |
+| `null`, número ou objeto | `invalid_format`  | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java). |
 
 Esses casos (menos os dois últimos) estão em
-[`cartao.json`](https://github.com/capibr/br/blob/main/spec/cartao.json) e as duas linguagens
+[`cartao.json`](https://github.com/capibr/br/blob/main/spec/cartao.json) e as quatro linguagens
 precisam dar exatamente essas respostas.
 
 ## Formatar e tirar a máscara
@@ -168,6 +226,28 @@ Cartao::formatValue('12345674');         // '12345674' (curto demais para agrupa
 Cartao::stripValue('4111-1111-1111-1111'); // '4111111111111111'
 ```
 
+```python [Python]
+from capibr import cartao
+
+cartao.format("4111111111111111")  # '4111 1111 1111 1111'
+cartao.format("378282246310005")   # '3782 822463 10005' (Amex)
+cartao.format("30569309025904")    # '3056 930902 5904' (Diners)
+cartao.format("12345674")          # '12345674' (curto demais para agrupar)
+
+cartao.strip("4111-1111-1111-1111")  # '4111111111111111'
+```
+
+```java [Java]
+import io.github.capibr.cartao.Cartao;
+
+Cartao.format("4111111111111111"); // "4111 1111 1111 1111"
+Cartao.format("378282246310005");  // "3782 822463 10005" (Amex)
+Cartao.format("30569309025904");   // "3056 930902 5904" (Diners)
+Cartao.format("12345674");         // "12345674" (curto demais para agrupar)
+
+Cartao.strip("4111-1111-1111-1111"); // "4111111111111111"
+```
+
 :::
 
 ## Gerar números de teste
@@ -175,7 +255,8 @@ Cartao::stripValue('4111-1111-1111-1111'); // '4111111111111111'
 `generate(brand, formatted)` cria um número da bandeira pedida (`visa`, `mastercard`, `amex`,
 `elo` ou `hipercard`; Visa por padrão) que passa no Luhn e é reconhecido como dessa bandeira. Com
 `formatted` igual a `true`, vem agrupado. Uma bandeira desconhecida lança `RangeError` no
-TypeScript e `InvalidArgumentException` no PHP.
+TypeScript, `InvalidArgumentException` no PHP e `ValueError` no Python; no Java a bandeira é o
+enum `CardBrand`.
 
 ::: code-group
 
@@ -195,6 +276,25 @@ Cartao::generate();             // por exemplo '4838969931749036' (Visa)
 Cartao::generate('elo');        // por exemplo '5041752002536692'
 Cartao::generate('amex', true); // por exemplo '3705 560414 57501'
 Cartao::generate('diners');     // InvalidArgumentException: Unknown card brand: diners
+```
+
+```python [Python]
+from capibr import cartao
+
+cartao.generate()                        # por exemplo '4838969931749036' (Visa)
+cartao.generate("elo")                   # por exemplo '5041752002536692'
+cartao.generate("amex", formatted=True)  # por exemplo '3705 560414 57501'
+cartao.generate("diners")                # ValueError: Unknown card brand: diners
+```
+
+```java [Java]
+import io.github.capibr.cartao.CardBrand;
+import io.github.capibr.cartao.Cartao;
+
+Cartao.generate();                     // por exemplo "4838969931749036" (Visa)
+Cartao.generate(CardBrand.ELO);        // por exemplo "5041752002536692"
+Cartao.generate(CardBrand.AMEX, true); // por exemplo "3705 560414 57501"
+// a bandeira é um enum, então uma bandeira que não existe nem compila
 ```
 
 :::
@@ -228,6 +328,22 @@ use Capibr\Cartao\Cartao;
 // ReasonCode::Denied
 
 (new Cartao('0000 0000 0000 0000'))->allowList(['0000000000000000'])->isValid(); // true
+```
+
+```python [Python]
+from capibr.cartao import Cartao
+
+Cartao("4111111111111111").deny_list(["4111 1111 1111 1111"]).validate().reason  # ReasonCode.DENIED
+
+Cartao("0000 0000 0000 0000").allow_list(["0000000000000000"]).is_valid()  # True
+```
+
+```java [Java]
+import io.github.capibr.cartao.Cartao;
+
+new Cartao("4111111111111111").denyList("4111 1111 1111 1111").validate().reason(); // ReasonCode.DENIED
+
+new Cartao("0000 0000 0000 0000").allowList("0000000000000000").isValid(); // true
 ```
 
 :::
@@ -264,11 +380,35 @@ try {
 }
 ```
 
+```python [Python]
+from capibr.cartao import Cartao, ValidationError
+
+try:
+    Cartao("0000 0000 0000 0000").validate_or_fail()
+except ValidationError as e:
+    e.reason  # ReasonCode.KNOWN_INVALID
+    str(e)    # 'cartao: known_invalid'
+```
+
+```java [Java]
+import io.github.capibr.cartao.Cartao;
+import io.github.capibr.core.ValidationException;
+
+try {
+    new Cartao("0000 0000 0000 0000").validateOrFail();
+} catch (ValidationException e) {
+    e.reason();     // ReasonCode.KNOWN_INVALID
+    e.getMessage(); // "cartao: known_invalid"
+}
+```
+
 :::
 
 No TypeScript, `@capibr/cartao` reexporta `ReasonCode`, `ValidationException` e os tipos
 `ValidationResult` e `DocumentMeta`, então um import basta. No PHP eles ficam no namespace
-`Capibr\Core`.
+`Capibr\Core`. No Python, `capibr.cartao` reexporta `ReasonCode`, `ValidationError` (também como
+`ValidationException`), `ValidationResult` e `DocumentMeta`. No Java eles ficam no pacote
+`io.github.capibr.core`, que o módulo `io.github.capibr.cartao` já traz.
 
 ## Como o Luhn funciona
 

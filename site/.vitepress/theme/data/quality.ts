@@ -1,13 +1,16 @@
-// Numbers for the quality section of the home page, taken from capibr/br on
-// 2026-12-23 (commit 7211c9a). Update them when the spec or the CI gates change.
-//   spec cases:  spec/*.json, entries in "cases" (plus "stateCases" for IE,
-//                "buildCases" for pix-copia-e-cola, "byUf" for DDD and
-//                "sequences" and "errors" for gerador)
-//   coverage:    vitest.config.ts thresholds in every JS package (100), and
-//                fail_under in pyproject.toml of every Python package (100)
-//   mutation:    infection.json5 minMsi in every PHP package (100), and
-//                scripts/mutation.sh of the Python packages (every mutant killed)
-//   third-party dependencies: none in "dependencies" or "require"
+// Números da seção de qualidade da home, tirados do capibr/br em 2026-12-23 (branch
+// integration/batch-2027-01, commit e60c370). Atualize quando o spec ou as barreiras do CI
+// mudarem.
+//   casos do spec: spec/*.json, itens em "cases" (mais "stateCases" na IE,
+//                  "buildCases" no pix-copia-e-cola, "byUf" no DDD e "sequences" e
+//                  "errors" no gerador)
+//   cobertura:     limites do vitest.config.ts em todo pacote JS (100), fail_under do
+//                  pyproject.toml em todo pacote Python (100) e o JaCoCo do pom.xml do
+//                  Java (100% de linhas, branches e métodos)
+//   mutação:       minMsi do infection.json5 em todo pacote PHP (100), o PIT do Java
+//                  (mutationThreshold 100) e o scripts/mutation.sh dos pacotes Python
+//                  (todo mutante morto)
+//   dependências de terceiros: nenhuma em "dependencies", "require" ou no pom.xml
 
 export interface SpecCount {
     doc: string;
@@ -54,17 +57,17 @@ export const gates: Gate[] = [
     {
         value: '100%',
         label: 'de cobertura',
-        detail: 'Linhas, branches, funções e statements, nos 53 pacotes (25 em TypeScript, 25 em PHP e 3 em Python). O CI falha abaixo disso.',
+        detail: 'Linhas e branches, nos 103 pacotes: 27 em TypeScript (os 25 documentos, a CLI e o Faker), 26 em PHP, 25 em Python e 25 em Java. O CI falha abaixo disso.',
     },
     {
         value: '100%',
         label: 'dos mutantes mortos',
-        detail: 'O Infection altera o código PHP de propósito e exige que todo mutante seja pego. O Stryker faz o mesmo no TypeScript, e o mutmut no Python.',
+        detail: 'O Infection altera o código PHP de propósito e exige que todo mutante seja pego. O PIT faz o mesmo no Java, o Stryker no TypeScript e o mutmut no Python.',
     },
     {
         value: String(totalSpecCases),
         label: 'casos no spec',
-        detail: 'Arquivos JSON que as linguagens leem e precisam passar, caso a caso.',
+        detail: 'Arquivos JSON que as quatro linguagens leem e precisam passar, caso a caso.',
     },
     {
         value: '0',

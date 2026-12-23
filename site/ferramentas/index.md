@@ -45,6 +45,18 @@ use Capibr\Cpf\Cpf;
 Cpf::validateValue('529.982.247-25');
 ```
 
+```python [Python]
+from capibr import cpf
+
+cpf.validate("529.982.247-25")
+```
+
+```java [Java]
+import io.github.capibr.cpf.Cpf;
+
+Cpf.validate("529.982.247-25");
+```
+
 :::
 
 ## Gerador de CPF
@@ -76,6 +88,18 @@ validate('12.ABC.345/01DE-35');
 use Capibr\Cnpj\Cnpj;
 
 Cnpj::validateValue('12.ABC.345/01DE-35');
+```
+
+```python [Python]
+from capibr import cnpj
+
+cnpj.validate("12.ABC.345/01DE-35")
+```
+
+```java [Java]
+import io.github.capibr.cnpj.Cnpj;
+
+Cnpj.validate("12.ABC.345/01DE-35");
 ```
 
 :::
@@ -113,6 +137,18 @@ use Capibr\Pix\Pix;
 Pix::validateValue('+5511987654321')->meta?->keyType; // 'phone'
 ```
 
+```python [Python]
+from capibr import pix
+
+pix.validate("+5511987654321").meta.key_type  # 'phone'
+```
+
+```java [Java]
+import io.github.capibr.pix.Pix;
+
+Pix.validate("+5511987654321").meta().keyType(); // "phone"
+```
+
 :::
 
 ## Validador de IE
@@ -136,6 +172,18 @@ validate('0013000001-9', 'MT');
 use Capibr\Ie\Ie;
 
 Ie::validateValue('0013000001-9', 'MT');
+```
+
+```python [Python]
+from capibr import ie
+
+ie.validate("0013000001-9", "MT")
+```
+
+```java [Java]
+import io.github.capibr.ie.Ie;
+
+Ie.validate("0013000001-9", "MT");
 ```
 
 :::
@@ -299,15 +347,30 @@ use Capibr\PixCopiaECola\PixCopiaECola;
 PixCopiaECola::build(key: 'pix@bcb.gov.br', merchantName: 'Fulano de Tal', merchantCity: 'BRASILIA', amountInCents: 10050);
 ```
 
+```python [Python]
+from capibr import pix_copia_e_cola
+
+pix_copia_e_cola.build("pix@bcb.gov.br", "Fulano de Tal", "BRASILIA", amount_in_cents=10050)
+```
+
+```java [Java]
+import io.github.capibr.pixcopiaecola.PixCopiaECola;
+import io.github.capibr.pixcopiaecola.PixCopiaEColaOptions;
+
+PixCopiaECola.build(
+        PixCopiaEColaOptions.of("pix@bcb.gov.br", "Fulano de Tal", "BRASILIA")
+                .withAmountInCents(10050L));
+```
+
 :::
 
 ### Agência e conta {#conta-bancaria}
 
-Escolha o banco e digite a agência e a conta, com o dígito verificador, com ou sem hífen. O
-pacote confere o Banco do Brasil (001), o Santander (033), o Bradesco (237) e o Itaú (341), pelas
-regras que os próprios bancos publicam; em "Outro banco", qualquer código responde
-`unsupported_bank`. O resultado mostra o que `validate()` e `format()` devolvem. A ferramenta
-confere os dígitos, não se a conta existe. Documentação: [conta-bancaria](/bibliotecas/conta-bancaria).
+Escolha o banco e digite a agência e a conta, com o dígito verificador, com ou sem hífen. O pacote
+confere o Banco do Brasil (001), o Santander (033), o Bradesco (237) e o Itaú (341), pelas regras
+que os próprios bancos publicam; em "Outro banco", qualquer código responde `unsupported_bank`. O
+resultado mostra o que `validate()` e `format()` devolvem. A ferramenta confere os dígitos, não se a
+conta existe. Documentação: [conta-bancaria](/bibliotecas/conta-bancaria).
 
 <ClientOnly>
     <ContaBancariaTool />
@@ -325,6 +388,18 @@ validate('001', '1234-3', '12345678-9');
 use Capibr\ContaBancaria\ContaBancaria;
 
 ContaBancaria::validate('001', '1234-3', '12345678-9');
+```
+
+```python [Python]
+from capibr import conta_bancaria
+
+conta_bancaria.validate("001", "1234-3", "12345678-9")
+```
+
+```java [Java]
+import io.github.capibr.contabancaria.ContaBancaria;
+
+ContaBancaria.validate("001", "1234-3", "12345678-9");
 ```
 
 :::
@@ -411,7 +486,7 @@ Documentação: [extenso](/bibliotecas/extenso).
 Gere uma pessoa, uma empresa, um veículo ou um cartão de teste, com documentos que passam na
 validação dos pacotes Capibr e combinam entre si: o título de eleitor, o CEP, o DDD e a IE são da
 UF escolhida. Com uma semente (e a data de referência), as mesmas opções dão sempre o mesmo
-registro, igual ao do pacote em TypeScript e em PHP. Copie o registro como JSON para usar num
+registro, igual ao do pacote nas quatro linguagens. Copie o registro como JSON para usar num
 teste. Documentação: [gerador](/bibliotecas/gerador).
 
 ::: danger Dados falsos
@@ -436,6 +511,20 @@ pessoa({ seed: 42, uf: 'MT', formatted: true, referenceDate: '2026-12-23' });
 use Capibr\Gerador\Gerador;
 
 Gerador::pessoa(uf: 'MT', seed: 42, formatted: true, referenceDate: '2026-12-23');
+```
+
+```python [Python]
+from capibr import gerador
+
+gerador.pessoa(seed=42, uf="MT", formatted=True, reference_date="2026-12-23")
+```
+
+```java [Java]
+import io.github.capibr.gerador.Gerador;
+import io.github.capibr.gerador.PessoaOptions;
+
+Gerador.pessoa(PessoaOptions.defaults()
+        .withSeed(42).withUf("MT").withFormatted(true).withReferenceDate("2026-12-23"));
 ```
 
 :::
