@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import CopyButton from './CopyButton.vue';
 
-// The output of a generator: one line per item with its own copy button, and
-// a button that copies them all when there is more than one.
+// A saída de um gerador: uma linha por item, cada uma com o seu botão de copiar, e um botão que
+// copia tudo quando há mais de um.
 const props = defineProps<{ items: string[]; hint: string }>();
 </script>
 

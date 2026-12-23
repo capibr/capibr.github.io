@@ -3,8 +3,8 @@ import { computed, ref } from 'vue';
 import CopyButton from './CopyButton.vue';
 import { buildPixCode, inspectDoc, type PixCodeInput } from '../tools/docs';
 
-// Builds a static Pix copia e cola from the key, the payee, the city, the
-// amount and the txid, with build() of the package, and reads it back.
+// Monta um Pix copia e cola estático a partir da chave, do recebedor, da cidade, do valor e do
+// txid, com o build() do pacote, e o lê de volta.
 const input = ref<PixCodeInput>({
     key: 'pix@bcb.gov.br',
     merchantName: 'Fulano de Tal',

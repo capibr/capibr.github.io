@@ -1,24 +1,24 @@
-// Logic behind the IE tools on /ferramentas, running @capibr/ie from the
-// vendored source (see tools/cpf.ts).
+// Lógica das ferramentas de IE de /ferramentas, rodando o @capibr/ie a partir do código copiado em
+// vendor (veja tools/cpf.ts).
 import { format, generate, InvalidStateRuleException, strip, validate } from '@capibr/ie';
 import { explainReason } from './reasons';
 import { compactMeta, many } from './shared';
 
 export interface IeState {
-    /** UF abbreviation, as the library returns it in meta.uf. */
+    /** Sigla da UF, como a biblioteca a devolve em meta.uf. */
     uf: string;
-    /** IBGE code. */
+    /** Código do IBGE. */
     code: number;
     name: string;
-    /** Accepted digit counts, as the rule says (the smoke test checks them). */
+    /** Quantidades de dígitos aceitas, como a regra diz (o teste rápido as confere). */
     lengths: readonly number[];
-    /** Fixed leading digits, empty when there are none. */
+    /** Dígitos iniciais fixos, vazio quando não há. */
     prefix: string;
-    /** A valid IE of the state, taken from spec/ie.json. */
+    /** Uma IE válida do estado, tirada do spec/ie.json. */
     example: string;
 }
 
-/** The 27 states in alphabetical order of the UF. */
+/** Os 27 estados em ordem alfabética da UF. */
 export const IE_STATES: readonly IeState[] = [
     { uf: 'AC', code: 12, name: 'Acre', lengths: [13], prefix: '01', example: '01.004.823/001-12' },
     { uf: 'AL', code: 27, name: 'Alagoas', lengths: [9], prefix: '24', example: '24000004-8' },
@@ -112,12 +112,12 @@ export const IE_STATES: readonly IeState[] = [
     },
 ];
 
-/** The state with this UF abbreviation, if any. */
+/** O estado com esta sigla, se houver. */
 export function ieState(uf: string): IeState | undefined {
     return IE_STATES.find((s) => s.uf === uf);
 }
 
-/** One line about the state's rule, e.g. '9 dígitos, começando com 28'. */
+/** Uma linha sobre a regra do estado, por exemplo '9 dígitos, começando com 28'. */
 export function describeRule(state: IeState): string {
     const lengths = state.lengths.join(' ou ');
     return state.prefix
@@ -132,15 +132,15 @@ export interface IeInspection {
     normalized: string;
     formatted: string;
     stripped: string;
-    /** meta.uf of a valid IE, null when invalid. */
+    /** meta.uf de uma IE válida, null quando inválida. */
     uf: string | null;
     meta: Record<string, unknown> | null;
 }
 
 /**
- * Validates `value` as an IE of `state`. A state that is not a UF does not
- * throw here: the library's InvalidStateRuleException becomes the reason
- * unknown_uf, so the page can show it like any other reason.
+ * Valida `value` como IE de `state`. Um estado que não é UF não lança exceção aqui: a
+ * InvalidStateRuleException da biblioteca vira o motivo unknown_uf, para a página mostrá-lo como
+ * qualquer outro motivo.
  */
 export function inspectIe(value: string, state: string | number): IeInspection {
     try {
@@ -170,7 +170,7 @@ export function inspectIe(value: string, state: string | number): IeInspection {
     }
 }
 
-/** Generates `count` valid IEs of `state` (clamped to 1..100), unmasked. */
+/** Gera `count` IEs válidas de `state` (entre 1 e 100), sem máscara. */
 export function generateIes(count: number, state: string | number): string[] {
     return many(count, () => generate(state));
 }

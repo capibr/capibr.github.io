@@ -1,6 +1,6 @@
-// Logic behind the CPF tools on /ferramentas. It runs the library from the
-// vendored source (vendor/capibr, aliased as @capibr/cpf in the VitePress
-// config), so the page shows exactly what the package returns.
+// Lógica das ferramentas de CPF de /ferramentas. Roda a biblioteca a partir do código copiado em
+// vendor (vendor/capibr, com o alias @capibr/cpf na configuração do VitePress), para a página
+// mostrar exatamente o que o pacote devolve.
 import { format, generate, strip, validate } from '@capibr/cpf';
 import { explainReason } from './reasons';
 import { compactMeta, many } from './shared';
@@ -12,9 +12,9 @@ export interface CpfInspection {
     normalized: string;
     formatted: string;
     stripped: string;
-    /** Fiscal region code as returned in meta.uf, e.g. 'ES-RJ'. */
+    /** Código da região fiscal como vem em meta.uf, por exemplo 'ES-RJ'. */
     region: string | null;
-    /** The states of that region, e.g. ['ES', 'RJ']. */
+    /** Os estados dessa região, por exemplo ['ES', 'RJ']. */
     regionStates: string[];
     meta: Record<string, unknown> | null;
 }
@@ -36,7 +36,7 @@ export function inspectCpf(value: string): CpfInspection {
     };
 }
 
-/** Generates `count` valid CPFs (clamped to 1..100), masked when `formatted` is true. */
+/** Gera `count` CPFs válidos (entre 1 e 100), com máscara quando `formatted` é true. */
 export function generateCpfs(count: number, formatted: boolean): string[] {
     return many(count, () => generate(formatted));
 }

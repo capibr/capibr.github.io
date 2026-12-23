@@ -1,5 +1,5 @@
-// Logic behind the CNPJ tools on /ferramentas, running @capibr/cnpj from the
-// vendored source (see tools/cpf.ts).
+// Lógica das ferramentas de CNPJ de /ferramentas, rodando o @capibr/cnpj a partir do código copiado
+// em vendor (veja tools/cpf.ts).
 import { format, generate, strip, validate } from '@capibr/cnpj';
 import { explainReason } from './reasons';
 import { compactMeta, many } from './shared';
@@ -11,9 +11,9 @@ export interface CnpjInspection {
     normalized: string;
     formatted: string;
     stripped: string;
-    /** meta.isMatriz: true for the headquarters (order 0001), null when invalid. */
+    /** meta.isMatriz: true para a matriz (ordem 0001), null quando inválido. */
     isMatriz: boolean | null;
-    /** meta.isAlphanumeric: true when the CNPJ has a letter, null when invalid. */
+    /** meta.isAlphanumeric: true quando o CNPJ tem letra, null quando inválido. */
     isAlphanumeric: boolean | null;
     meta: Record<string, unknown> | null;
 }
@@ -35,8 +35,8 @@ export function inspectCnpj(value: string): CnpjInspection {
 }
 
 /**
- * Generates `count` valid CNPJs (clamped to 1..100), masked when `formatted` is
- * true and with letters in the first 12 positions when `alphanumeric` is true.
+ * Gera `count` CNPJs válidos (entre 1 e 100), com máscara quando `formatted` é true e com letras
+ * nas 12 primeiras posições quando `alphanumeric` é true.
  */
 export function generateCnpjs(count: number, formatted: boolean, alphanumeric: boolean): string[] {
     return many(count, () => generate(formatted, alphanumeric));

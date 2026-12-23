@@ -1,7 +1,6 @@
-// Logic behind the bank account tool on /ferramentas. It runs
-// @capibr/conta-bancaria from the vendored source, so the tool shows what the
-// package returns: validate(), format() and generate() for the four banks whose
-// check-digit rule the bank itself publishes.
+// Lógica da ferramenta de agência e conta de /ferramentas. Roda o @capibr/conta-bancaria a partir
+// do código copiado em vendor, para a ferramenta mostrar o que o pacote devolve: validate(),
+// format() e generate() para os quatro bancos que publicam a própria regra de dígito verificador.
 import {
     format,
     generate,
@@ -18,18 +17,18 @@ import { clampCount } from './shared';
 export { format, generate, isSupported, isValid, strip, supportedBanks, validate };
 
 export interface BankInfo {
-    /** COMPE code, as supportedBanks() gives it. */
+    /** Código COMPE, como o supportedBanks() devolve. */
     code: string;
     name: string;
-    /** How the bank lays out the agency, for the hint under the fields. */
+    /** Como o banco escreve a agência, para a dica abaixo dos campos. */
     agencia: string;
-    /** How the bank lays out the account. */
+    /** Como o banco escreve a conta. */
     conta: string;
-    /** An agency and an account that pass, from spec/conta-bancaria.json. */
+    /** Uma agência e uma conta que passam, do spec/conta-bancaria.json. */
     example: AgenciaConta;
 }
 
-/** The supported banks, in the order of supportedBanks(), with their layouts. */
+/** Os bancos conferidos, na ordem do supportedBanks(), com os seus leiautes. */
 export const BANKS: readonly BankInfo[] = [
     {
         code: '001',
@@ -61,7 +60,7 @@ export const BANKS: readonly BankInfo[] = [
     },
 ];
 
-/** The bank of `code`, or undefined when the package does not support it. */
+/** O banco de `code`, ou undefined quando o pacote não o confere. */
 export function bankInfo(code: string): BankInfo | undefined {
     return BANKS.find((bank) => bank.code === code);
 }
@@ -72,8 +71,8 @@ const FIELD_NAMES: Record<string, string> = {
     conta: 'conta',
 };
 
-/** What each reason means, for the field it refers to. */
-export function explainContaReason(reason: string | null, field: string | null): string | null {
+/** O que cada motivo quer dizer, para o campo a que ele se refere. */
+export function explainAccountReason(reason: string | null, field: string | null): string | null {
     if (!reason) return null;
     const where = FIELD_NAMES[field ?? ''] ?? '';
     switch (reason) {
@@ -90,33 +89,33 @@ export function explainContaReason(reason: string | null, field: string | null):
     }
 }
 
-export interface ContaOutcome {
+export interface AccountOutcome {
     valid: boolean;
-    /** What validate() returns. */
+    /** O que o validate() devolve. */
     result: ContaBancariaResult;
-    /** What format() returns. */
+    /** O que o format() devolve. */
     formatted: AgenciaConta;
-    /** The reason in plain words, or null when valid. */
+    /** O motivo em palavras simples, ou null quando é válido. */
     reasonText: string | null;
 }
 
-/** What the package says about the agency and the account the visitor typed. */
-export function inspectConta(bank: string, agencia: string, conta: string): ContaOutcome {
+/** O que o pacote diz sobre a agência e a conta que a pessoa digitou. */
+export function inspectAccount(bank: string, agencia: string, conta: string): AccountOutcome {
     const result = validate(bank, agencia, conta);
     return {
         valid: result.valid,
         result,
         formatted: format(bank, agencia, conta),
-        reasonText: explainContaReason(result.reason, result.field),
+        reasonText: explainAccountReason(result.reason, result.field),
     };
 }
 
-/** `count` agencies and accounts of `bank` (clamped to 1..100), as generate() gives them. */
-export function generateContas(bank: string, count: number, formatted: boolean): AgenciaConta[] {
+/** `count` agências e contas de `bank` (entre 1 e 100), como o generate() as devolve. */
+export function generateAccounts(bank: string, count: number, formatted: boolean): AgenciaConta[] {
     return Array.from({ length: clampCount(count) }, () => generate(bank, formatted));
 }
 
-/** One line of the generated list: 'agência 1234-3, conta 00012345-5'. */
-export function contaLine(item: AgenciaConta): string {
+/** Uma linha da lista gerada: 'agência 1234-3, conta 00012345-5'. */
+export function accountLine(item: AgenciaConta): string {
     return `agência ${item.agencia}, conta ${item.conta}`;
 }

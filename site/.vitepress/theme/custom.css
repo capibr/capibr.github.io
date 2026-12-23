@@ -1,7 +1,7 @@
 /*
- * Tools (/ferramentas): each tool is a card with the input on top, the
- * examples as chips and the result below, marked by color and by an icon so
- * the verdict never depends on color alone.
+ * Ferramentas (/ferramentas): cada ferramenta é um cartão com o campo em cima, os exemplos como
+ * chips e o resultado embaixo, marcado por cor e por ícone, para o veredito nunca depender só da
+ * cor.
  */
 .capi-tool {
     display: grid;
@@ -232,7 +232,7 @@
     line-height: 1.35;
 }
 
-/* Tables inside the tools (holidays of a year). */
+/* Tabelas dentro das ferramentas (feriados de um ano). */
 .capi-table-wrap {
     max-height: 460px;
     overflow: auto;
@@ -352,7 +352,7 @@
     font-size: 14.5px;
 }
 
-/* The tools sit inside .vp-doc, whose list rules would win otherwise. */
+/* As ferramentas ficam dentro do .vp-doc, cujas regras de lista ganhariam se não fosse isto. */
 .vp-doc .capi-list-items {
     margin: 0;
     padding: 0;
@@ -363,7 +363,7 @@
     margin-top: 0;
 }
 
-/* The compact cards of the other documents: validator and generator in one. */
+/* Os cartões compactos dos outros documentos: validador e gerador num só. */
 .capi-tool.is-compact {
     gap: 14px;
     margin: 14px 0 24px;
@@ -410,7 +410,7 @@
 }
 
 .dark .capi-tool {
-    background: var(--capi-tronco-2);
+    background: var(--capi-mata-2);
 }
 
 .dark .capi-tool input[type='text'],
@@ -419,10 +419,10 @@
 .dark .capi-tool textarea,
 .dark .capi-tool select,
 .dark .capi-list-item {
-    background: var(--capi-tronco);
+    background: var(--capi-mata);
 }
 
-/* The Pix copia e cola builder: the fields in two columns on wide screens. */
+/* O montador do Pix copia e cola: os campos em duas colunas nas telas largas. */
 .capi-form-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

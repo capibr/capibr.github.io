@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { brDate, checkDate, listHolidays, longDate, todayIso } from '../tools/calendario';
+import { brDate, checkDate, listHolidays, longDate, todayIso } from '../tools/calendar';
 import { UF_OPTIONS } from '../tools/ufs';
 
-// The holidays of a year (national, and the state's when one is picked), and a
-// check of one date: holiday or not, business day or not, and the next holiday.
+// Os feriados de um ano (os nacionais e, quando um é escolhido, os do estado) e a consulta de uma
+// data: se é feriado, se é dia útil e qual é o próximo feriado.
 const today = todayIso();
 const year = ref(Number(today.slice(0, 4)));
 const uf = ref('');

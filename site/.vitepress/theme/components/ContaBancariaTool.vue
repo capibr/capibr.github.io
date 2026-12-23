@@ -2,13 +2,19 @@
 import { computed, ref } from 'vue';
 import CopyButton from './CopyButton.vue';
 import GeneratedList from './GeneratedList.vue';
-import { BANKS, bankInfo, contaLine, generateContas, inspectConta } from '../tools/conta-bancaria';
+import {
+    BANKS,
+    bankInfo,
+    accountLine,
+    generateAccounts,
+    inspectAccount,
+} from '../tools/conta-bancaria';
 import { literal } from '../tools/shared';
 
-// Validates, formats and generates the agency and the account of the banks
-// @capibr/conta-bancaria supports. "Outro banco" takes any COMPE code, to show
-// that the package answers unsupported_bank for it.
-// The props set the first values shown (the Banco do Brasil example by default).
+// Valida, formata e gera a agência e a conta dos bancos que o @capibr/conta-bancaria confere.
+// "Outro banco" aceita qualquer código COMPE, para mostrar que o pacote responde unsupported_bank
+// para ele. As props definem os primeiros valores mostrados (o exemplo do Banco do Brasil, por
+// padrão).
 const props = defineProps<{ bank?: string; agencia?: string; conta?: string }>();
 
 const OTHER = 'outro';
@@ -20,7 +26,7 @@ const conta = ref(props.conta ?? start?.example.conta ?? '');
 
 const bank = computed(() => (choice.value === OTHER ? otherCode.value : choice.value));
 const info = computed(() => bankInfo(choice.value));
-const outcome = computed(() => inspectConta(bank.value, agencia.value, conta.value));
+const outcome = computed(() => inspectAccount(bank.value, agencia.value, conta.value));
 const call = computed(
     () => `validate(${[bank.value, agencia.value, conta.value].map(literal).join(', ')})`,
 );
@@ -47,13 +53,13 @@ function useExample(code: string): void {
 
 function useGenerated(): void {
     if (!info.value) return;
-    const [item] = generateContas(info.value.code, 1, true);
+    const [item] = generateAccounts(info.value.code, 1, true);
     agencia.value = item!.agencia;
     conta.value = item!.conta;
 }
 
 function run(): void {
-    items.value = generateContas(genBank.value, count.value, formatted.value).map(contaLine);
+    items.value = generateAccounts(genBank.value, count.value, formatted.value).map(accountLine);
 }
 </script>
 

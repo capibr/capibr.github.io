@@ -2,8 +2,8 @@
 import { withBase } from 'vitepress';
 import { useMascot } from '../mascot';
 
-// Footer of the pages without a sidebar (home, tools, about, 404). The pages
-// with a sidebar keep the edit link and the previous and next page instead.
+// Rodapé das páginas sem barra lateral (home, ferramentas, sobre e 404). As páginas com barra
+// lateral mostram, no lugar dele, o link de edição e as páginas anterior e seguinte.
 const mascot = useMascot();
 
 const columns = [

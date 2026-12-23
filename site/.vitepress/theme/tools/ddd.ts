@@ -1,17 +1,17 @@
-// Logic behind the DDD lookup on /ferramentas. It runs @capibr/ddd from the
-// vendored source, so the tool shows what the package returns.
+// Lógica da consulta de DDD de /ferramentas. Roda o @capibr/ddd a partir do código copiado em
+// vendor, para a ferramenta mostrar o que o pacote devolve.
 import { all, byUf, info, isValid, type DddInfo } from '@capibr/ddd';
 import { UF_NAMES } from './ufs';
 
 export { all, byUf, info, isValid };
 
 export interface DddLookup {
-    /** The code as typed is a code in force. */
+    /** O código como foi digitado é um código em vigor. */
     valid: boolean;
     info: DddInfo | null;
 }
 
-/** What the package says about the code the visitor typed. */
+/** O que o pacote diz sobre o código que a pessoa digitou. */
 export function lookupDdd(value: string): DddLookup {
     const found = info(value);
     return { valid: found !== null, info: found };
@@ -20,11 +20,11 @@ export function lookupDdd(value: string): DddLookup {
 export interface DddGroup {
     uf: string;
     name: string;
-    /** The codes that belong to the state (DddInfo.uf), in ascending order. */
+    /** Os códigos do estado (DddInfo.uf), em ordem crescente. */
     codes: string[];
 }
 
-/** The 67 codes in force, grouped by the state each one belongs to, states in alphabetical order. */
+/** Os 67 códigos em vigor, agrupados pelo estado de cada um, com os estados em ordem alfabética. */
 export function dddGroups(): DddGroup[] {
     const groups = new Map<string, string[]>();
     for (const entry of all()) {

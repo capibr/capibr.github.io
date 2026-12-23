@@ -2,8 +2,8 @@ import { defineAsyncComponent } from 'vue';
 import DefaultTheme from 'vitepress/theme-without-fonts';
 import type { Theme } from 'vitepress';
 
-// Self-hosted fonts (SIL Open Font License), in place of the Inter that the
-// default theme would load. Only the subsets a page uses are downloaded.
+// Fontes servidas pelo próprio site (licença SIL Open Font), no lugar da Inter que o tema padrão
+// carregaria. Só os subconjuntos que a página usa são baixados.
 import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import '@fontsource-variable/figtree/wght.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
@@ -32,7 +32,7 @@ export default {
         app.component('HomeQuality', HomeQuality);
         app.component('LibHeader', LibHeader);
 
-        // Loaded on demand, so the libraries are only downloaded on the tools page.
+        // Carregados sob demanda, para as bibliotecas só serem baixadas na página das ferramentas.
         app.component(
             'CpfValidator',
             defineAsyncComponent(() => import('./components/CpfValidator.vue')),
@@ -61,7 +61,7 @@ export default {
             'IeGenerator',
             defineAsyncComponent(() => import('./components/IeGenerator.vue')),
         );
-        // One card (validator and generator) for each of the other documents.
+        // Um cartão (validador e gerador) para cada um dos outros documentos.
         app.component(
             'DocTool',
             defineAsyncComponent(() => import('./components/DocTool.vue')),
@@ -70,7 +70,7 @@ export default {
             'PixCodeBuilder',
             defineAsyncComponent(() => import('./components/PixCodeBuilder.vue')),
         );
-        // The tools that are not documents: holidays, business days, words and DDDs.
+        // As ferramentas que não são documentos: feriados, dias úteis, extenso e DDDs.
         app.component(
             'FeriadosTool',
             defineAsyncComponent(() => import('./components/FeriadosTool.vue')),
@@ -87,7 +87,7 @@ export default {
             'DddTool',
             defineAsyncComponent(() => import('./components/DddTool.vue')),
         );
-        // Bank agency and account, and the test data generator.
+        // Agência e conta bancária, e o gerador de dados de teste.
         app.component(
             'ContaBancariaTool',
             defineAsyncComponent(() => import('./components/ContaBancariaTool.vue')),

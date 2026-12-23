@@ -1,6 +1,6 @@
-// Logic behind the test data generator on /ferramentas. It runs @capibr/gerador
-// from the vendored source, so the tool shows what the package returns for the
-// same options (and, with a seed, the same record as in TypeScript and PHP).
+// Lógica do gerador de dados de teste de /ferramentas. Roda o @capibr/gerador a partir do código
+// copiado em vendor, para a ferramenta mostrar o que o pacote devolve com as mesmas opções (e, com
+// uma semente, o mesmo registro que nas quatro linguagens).
 import { cartao, empresa, pessoa, veiculo, withSeed } from '@capibr/gerador';
 import type {
     CartaoOptions,
@@ -47,14 +47,14 @@ export const GERADOR_BRANDS: readonly { value: CardBrand; label: string }[] = [
     { value: 'hipercard', label: 'Hipercard' },
 ];
 
-/** What the form of the tool holds. Empty strings mean "left out". */
+/** O que o formulário da ferramenta guarda. Textos vazios querem dizer "deixado de fora". */
 export interface GeradorForm {
     kind: GeradorKind;
-    /** State (pessoa and empresa), or '' to draw one. */
+    /** Estado (pessoa e empresa), ou '' para sortear um. */
     uf: string;
-    /** The seed as typed, or '' for fresh data. */
+    /** A semente como foi digitada, ou '' para dados novos. */
     seed: string;
-    /** The reference date as YYYY-MM-DD, or '' for today. */
+    /** A data de referência como YYYY-MM-DD, ou '' para hoje. */
     referenceDate: string;
     formatted: boolean;
     sex: '' | Sex;
@@ -79,7 +79,7 @@ export function defaultForm(): GeradorForm {
     };
 }
 
-/** The label of each field of the records, in pt-BR. */
+/** O rótulo de cada campo dos registros, em português. */
 export const FIELD_LABELS: Readonly<Record<string, string>> = {
     name: 'nome',
     sex: 'sexo',
@@ -115,7 +115,7 @@ export type GeradorRecord = Record<string, unknown>;
 export type GeradorOutcome =
     { ok: true; record: GeradorRecord; json: string; call: string } | { ok: false; error: string };
 
-/** The options the form gives to the generator of its kind, without the ones left out. */
+/** As opções que o formulário passa ao gerador do seu tipo, sem as deixadas de fora. */
 export function optionsOf(form: GeradorForm): Record<string, unknown> {
     const options: Record<string, unknown> = {};
     const seed = form.seed.trim();
@@ -135,7 +135,7 @@ export function optionsOf(form: GeradorForm): Record<string, unknown> {
     return options;
 }
 
-/** The record the package gives for the form, or why it could not make one. */
+/** O registro que o pacote devolve para o formulário, ou por que ele não conseguiu fazer um. */
 export function generateRecord(form: GeradorForm): GeradorOutcome {
     const seed = form.seed.trim();
     if (seed !== '' && !/^-?\d{1,16}$/.test(seed)) {
@@ -181,8 +181,8 @@ export function generateRecord(form: GeradorForm): GeradorOutcome {
     };
 }
 
-/** A field of a record as the tool shows it. */
-export function showField(key: string, value: unknown): string {
+/** Um campo de um registro, como a ferramenta o mostra. */
+function showField(key: string, value: unknown): string {
     if (value === null) return 'nenhuma';
     if (key === 'pix') {
         const pix = value as { type: string; key: string };
@@ -196,7 +196,7 @@ export function showField(key: string, value: unknown): string {
     return String(value);
 }
 
-/** The fields of a record in the order the package gives them, with their labels. */
+/** Os campos de um registro na ordem em que o pacote os devolve, com os seus rótulos. */
 export function recordFields(
     record: GeradorRecord,
 ): { key: string; label: string; value: string }[] {

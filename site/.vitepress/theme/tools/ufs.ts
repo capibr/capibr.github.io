@@ -1,5 +1,5 @@
-// The 26 states and the Federal District, with their names, for the selects and
-// the results of the tools. The libraries work with the abbreviations only.
+// Os 26 estados e o Distrito Federal, com os seus nomes, para os seletores e os resultados das
+// ferramentas. As bibliotecas trabalham só com as siglas.
 
 export interface UfOption {
     uf: string;
@@ -36,12 +36,12 @@ export const UF_NAMES: Readonly<Record<string, string>> = {
     TO: 'Tocantins',
 };
 
-/** The 27 options, in alphabetical order of the abbreviation. */
+/** As 27 opções, em ordem alfabética da sigla. */
 export const UF_OPTIONS: readonly UfOption[] = Object.keys(UF_NAMES)
     .sort()
     .map((uf) => ({ uf, name: UF_NAMES[uf] as string }));
 
-/** 'SP (São Paulo)', or the value as it came when it is not a state. */
+/** 'SP (São Paulo)', ou o valor como veio quando não é um estado. */
 export function describeUf(uf: string | null): string {
     if (!uf) return '';
     const name = UF_NAMES[uf];

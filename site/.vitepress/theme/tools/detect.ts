@@ -1,5 +1,5 @@
-// Logic behind the live demo on the home page: guesses whether the input is a
-// CPF or a CNPJ and runs the matching library from the vendored source.
+// Lógica da demonstração ao vivo da home: adivinha se a entrada é um CPF ou um CNPJ e roda a
+// biblioteca certa a partir do código copiado em vendor.
 import { inspectCnpj } from './cnpj';
 import { inspectCpf } from './cpf';
 
@@ -7,19 +7,19 @@ export type DetectedKind = 'cpf' | 'cnpj';
 
 export interface Detection {
     kind: DetectedKind;
-    /** Nothing typed yet (only spaces or punctuation). */
+    /** Nada digitado ainda (só espaços ou pontuação). */
     empty: boolean;
     valid: boolean;
     reason: string | null;
     reasonText: string | null;
     formatted: string;
-    /** Short facts to show under the verdict, e.g. the fiscal region. */
+    /** Fatos curtos para mostrar abaixo do veredito, como a região fiscal. */
     facts: { label: string; value: string }[];
 }
 
 /**
- * A CPF has 11 digits and no letters; anything with a letter or more than 11
- * characters is read as a CNPJ (numeric or alphanumeric).
+ * Um CPF tem 11 dígitos e nenhuma letra; qualquer coisa com letra ou com mais de 11 caracteres é
+ * lida como CNPJ (numérico ou alfanumérico).
  */
 export function detectKind(value: string): DetectedKind {
     const chars = value.toUpperCase().replace(/[^0-9A-Z]/g, '');

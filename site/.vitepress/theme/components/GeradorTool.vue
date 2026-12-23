@@ -14,11 +14,10 @@ import {
 } from '../tools/gerador';
 import { UF_OPTIONS } from '../tools/ufs';
 
-// Generates a fake person, company, vehicle or test card with @capibr/gerador,
-// with the options of each generator, shows the fields and copies the record
-// as JSON. With a seed, the same options give the same record every time.
-// The props set the first options shown: with a seed and a reference date, the
-// first record is always the same.
+// Gera uma pessoa, uma empresa, um veículo ou um cartão de teste falsos com o @capibr/gerador, com
+// as opções de cada gerador, mostra os campos e copia o registro como JSON. Com uma semente, as
+// mesmas opções dão sempre o mesmo registro. As props definem as primeiras opções mostradas: com
+// uma semente e uma data de referência, o primeiro registro é sempre o mesmo.
 const props = defineProps<{
     kind?: GeradorKind;
     uf?: string;

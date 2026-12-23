@@ -1,9 +1,9 @@
-// Copies the TypeScript source of the Capibr packages the site runs in the
-// browser (the tools under /ferramentas) and their spec cases (for npm test)
-// into vendor/capibr/, from a local clone of github.com/capibr/br. The copies are committed, so the site builds
-// in CI without that repository.
+// Copia o código-fonte TypeScript dos pacotes Capibr que o site roda no navegador (as ferramentas
+// de /ferramentas) e os casos do spec deles (para o npm test) para vendor/capibr/, a partir de um
+// clone local de github.com/capibr/br. As cópias ficam no repositório, para o site ser construído
+// no CI sem aquele repositório.
 //
-// Usage: CAPIBR_BR_PATH=/path/to/br node scripts/sync-libs.mjs
+// Uso: CAPIBR_BR_PATH=/caminho/para/br node scripts/sync-libs.mjs
 import { execFileSync } from 'node:child_process';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -13,11 +13,10 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const vendorDir = join(root, 'vendor', 'capibr');
 
-// Packages copied, in dependency order (pix uses cpf and cnpj; pix-copia-e-cola
-// uses pix; chave-nfe uses cpf and cnpj; rg uses cpf; dias-uteis uses feriados;
-// telefone uses ddd; feriados and extenso use nothing; gerador uses core and
-// fifteen document packages, so it comes last; every other package uses only
-// core). Each entry is packages/js/<name>/src.
+// Pacotes copiados, na ordem das dependências (pix usa cpf e cnpj; pix-copia-e-cola usa pix;
+// chave-nfe usa cpf e cnpj; rg usa cpf; dias-uteis usa feriados; telefone usa ddd; feriados e
+// extenso não usam nada; gerador usa o core e quinze pacotes de documento, então vem por último;
+// todo outro pacote usa só o core). Cada item é packages/js/<nome>/src.
 const packages = [
     'core',
     'cpf',
@@ -48,14 +47,14 @@ const packages = [
 
 const source = process.env.CAPIBR_BR_PATH;
 if (!source) {
-    console.error('Set CAPIBR_BR_PATH to a local clone of github.com/capibr/br.');
+    console.error('Defina CAPIBR_BR_PATH com o caminho de um clone local de github.com/capibr/br.');
     process.exit(1);
 }
 const brDir = resolve(source);
 
 for (const name of packages) {
     if (!existsSync(join(brDir, 'packages', 'js', name, 'src'))) {
-        console.error(`Not found: ${join(brDir, 'packages', 'js', name, 'src')}`);
+        console.error(`Não encontrado: ${join(brDir, 'packages', 'js', name, 'src')}`);
         process.exit(1);
     }
 }
@@ -81,8 +80,8 @@ for (const name of packages) {
     lines.push(`| \`${pkg.name}\` | ${pkg.version} | \`packages/js/${name}/src\` |`);
 }
 
-// The spec cases of every package that has them, so `npm test` can run the
-// tools against the same cases the packages pass (core has none).
+// Os casos do spec de cada pacote que os tem, para o `npm test` rodar as ferramentas contra os
+// mesmos casos que os pacotes passam (o core não tem).
 const specDir = join(vendorDir, 'spec');
 await rm(specDir, { recursive: true, force: true });
 await mkdir(specDir, { recursive: true });
@@ -119,5 +118,5 @@ CAPIBR_BR_PATH=../br npm run sync-libs
 `;
 await writeFile(join(vendorDir, 'README.md'), readme);
 console.log(
-    `Copied ${packages.join(', ')} and ${specs.length} spec files from ${brDir} into vendor/capibr.`,
+    `Copiados ${packages.join(', ')} e ${specs.length} arquivos do spec de ${brDir} para vendor/capibr.`,
 );

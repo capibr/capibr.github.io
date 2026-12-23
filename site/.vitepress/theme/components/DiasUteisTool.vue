@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import CopyButton from './CopyButton.vue';
-import { addDays, countDays, longDate, todayIso } from '../tools/calendario';
+import { addDays, countDays, longDate, todayIso } from '../tools/calendar';
 import { UF_OPTIONS } from '../tools/ufs';
 
-// Adds business days to a date and counts the business days between two dates,
-// with the national holidays, the state's when one is picked and, optionally,
-// the federal optional days off.
+// Soma dias úteis a uma data e conta os dias úteis entre duas datas, com os feriados nacionais, os
+// do estado quando um é escolhido e, se pedido, os pontos facultativos federais.
 const today = todayIso();
 const uf = ref('');
 const withOptional = ref(false);

@@ -13,9 +13,8 @@ import {
 } from '../tools/docs';
 import { UF_OPTIONS } from '../tools/ufs';
 
-// One compact card per document: the validator on top (input, examples and the
-// result as the package returns it) and the generator below, with the options
-// the package's generate() takes.
+// Um cartão compacto por documento: o validador em cima (campo, exemplos e o resultado como o
+// pacote devolve) e o gerador embaixo, com as opções que o generate() do pacote recebe.
 const props = defineProps<{ doc: DocId }>();
 
 const tool = DOC_TOOLS[props.doc];
@@ -46,7 +45,7 @@ function run(): void {
 
 function useGenerated(): void {
     value.value = generateDocs(props.doc, 1, options.value)[0];
-    // A generated CIN is read as a CIN, a generated RG as an RG.
+    // Uma CIN gerada é lida como CIN, e um RG gerado, como RG.
     if (tool.check) check.value = { ...check.value, cin: options.value.choice === 'cin' };
 }
 </script>

@@ -23,14 +23,18 @@ bibliotecas, a documentação de cada uma e as ferramentas online, publicado em
 
 ## O que tem no site
 
+Cada página de biblioteca mostra a instalação e os exemplos em TypeScript, PHP, Python e Java.
+Tudo está em pré-lançamento: o código está pronto no [capibr/br](https://github.com/capibr/br), mas a
+primeira versão ainda não foi publicada nos registros.
+
 | Página                                                                    | O que mostra                                                                                                             |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| [Início](https://capibr.github.io/)                                       | O que é o Capibr, o que as bibliotecas têm em comum, instalação.                                                         |
-| [Começar](https://capibr.github.io/guia/comecar)                          | Instalação com npm, composer e pip e o primeiro exemplo.                                                                 |
-| [Bibliotecas](https://capibr.github.io/bibliotecas/)                      | O catálogo, com o que está disponível e o que vem por aí.                                                                |
-| [core](https://capibr.github.io/bibliotecas/core)                         | A base comum: códigos de motivo, resultado, classe base, também em Python.                                               |
-| [cpf](https://capibr.github.io/bibliotecas/cpf)                           | A API completa do pacote de CPF, em TypeScript, PHP e Python.                                                            |
-| [cnpj](https://capibr.github.io/bibliotecas/cnpj)                         | CNPJ numérico e alfanumérico, com matriz ou filial, também em Python.                                                    |
+| [Início](https://capibr.github.io/)                                       | O que é o Capibr, o que as bibliotecas têm em comum, a mesma API nas quatro linguagens.                                  |
+| [Começar](https://capibr.github.io/guia/comecar)                          | Instalação com npm, composer, pip, Maven e Gradle e o primeiro exemplo.                                                  |
+| [Bibliotecas](https://capibr.github.io/bibliotecas/)                      | O catálogo, com o que está pronto e o que vem por aí.                                                                    |
+| [core](https://capibr.github.io/bibliotecas/core)                         | A base comum: códigos de motivo, resultado, classe base e aleatórios.                                                    |
+| [cpf](https://capibr.github.io/bibliotecas/cpf)                           | A API completa do pacote de CPF, com a região fiscal.                                                                    |
+| [cnpj](https://capibr.github.io/bibliotecas/cnpj)                         | CNPJ numérico e alfanumérico, com matriz ou filial.                                                                      |
 | [ie](https://capibr.github.io/bibliotecas/ie)                             | Inscrição Estadual dos 27 estados, com a regra de cada UF.                                                               |
 | [pix](https://capibr.github.io/bibliotecas/pix)                           | Chaves PIX dos cinco tipos, com o tipo detectado.                                                                        |
 | [cnh](https://capibr.github.io/bibliotecas/cnh)                           | Número de registro da CNH.                                                                                               |
@@ -53,6 +57,8 @@ bibliotecas, a documentação de cada uma e as ferramentas online, publicado em
 | [dias-uteis](https://capibr.github.io/bibliotecas/dias-uteis)             | Confere, soma e conta dias úteis.                                                                                        |
 | [extenso](https://capibr.github.io/bibliotecas/extenso)                   | Números, valores em reais e ordinais por extenso.                                                                        |
 | [gerador](https://capibr.github.io/bibliotecas/gerador)                   | Pessoa, empresa, veículo e cartão falsos e coerentes, para testes.                                                       |
+| [cli](https://capibr.github.io/bibliotecas/cli)                           | A linha de comando `capibr`.                                                                                             |
+| [faker](https://capibr.github.io/bibliotecas/faker)                       | O plugin do Faker, em JavaScript e PHP.                                                                                  |
 | [Ferramentas](https://capibr.github.io/ferramentas/)                      | Validadores e geradores de 19 documentos, DDD, feriados, dias úteis, extenso e o gerador de dados de teste no navegador. |
 | [Spec](https://capibr.github.io/spec)                                     | Os casos de teste que toda linguagem precisa passar.                                                                     |
 | [Sobre](https://capibr.github.io/sobre)                                   | A mascote, o roteiro em fases, como contribuir, segurança.                                                               |
@@ -91,15 +97,16 @@ O build falha se algum link interno estiver quebrado.
 
 ## Visual
 
-- **Cores** em `site/.vitepress/theme/styles/tokens.css`, tiradas da Capi: barro `#B0733F`,
-  folha `#1F9D55` e ipê `#FFCD2E`, com tons conferidos para contraste AA no tema claro e no
-  escuro.
+- **Cores** em `site/.vitepress/theme/styles/tokens.css`, tiradas da Capi e da marca: barro
+  `#B0733F`, folha `#1F9D55`, o verde mata quase preto `#0D1712` no fundo do tema escuro (da
+  família do `#15402A` dos favicons e do avatar) e o ipê `#FFCD2E`, o sinal de certo da folha,
+  só em destaques pequenos. Os tons foram conferidos para contraste AA no tema claro e no escuro.
 - **Fontes** servidas pelo próprio site (pacotes `@fontsource-variable`, licença SIL OFL):
   Bricolage Grotesque nos títulos, Figtree no texto e JetBrains Mono no código.
 - **Mascote**: toda imagem da Capi no site vem do `logo` do `config.mts`, que aponta para
   `site/public/logo.svg`. Para trocar a mascote, troque esse arquivo e os favicons.
 - **Números da qualidade** da home ficam em `site/.vitepress/theme/data/quality.ts`, e o
-  status dos pacotes em `data/catalog.ts`. Atualize os dois junto com o catálogo.
+  status e as linguagens dos pacotes em `data/catalog.ts`. Atualize os dois junto com o catálogo.
 
 ## As bibliotecas em `vendor/`
 
@@ -131,7 +138,8 @@ estar como **GitHub Actions**.
 Correções de texto e páginas novas são bem-vindas. Os títulos de pull request seguem
 [Conventional Commits](https://www.conventionalcommits.org/pt-br/) e o merge é squash. Formatação
 com Prettier (4 espaços, aspas simples, 100 colunas), sem travessão longo no texto: use vírgula,
-dois-pontos ou parênteses.
+dois-pontos ou parênteses. Todo texto do site é em português; no código, os nomes (variáveis,
+funções, tipos, arquivos) são em inglês e os comentários em português.
 
 Vulnerabilidades: siga a [política de segurança](https://github.com/capibr/br/blob/main/SECURITY.md),
 nunca uma issue pública.

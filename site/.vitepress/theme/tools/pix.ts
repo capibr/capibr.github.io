@@ -1,10 +1,10 @@
-// Logic behind the PIX key tool on /ferramentas, running @capibr/pix from the
-// vendored source (see tools/cpf.ts).
+// Lógica da ferramenta de chave PIX de /ferramentas, rodando o @capibr/pix a partir do código
+// copiado em vendor (veja tools/cpf.ts).
 import { generate, validate, type PixKeyType } from '@capibr/pix';
 import { explainReason } from './reasons';
 import { compactMeta } from './shared';
 
-/** The five key types, in the order the library detects them, with a pt-BR label. */
+/** Os cinco tipos de chave, na ordem em que a biblioteca os detecta, com um rótulo em português. */
 export const PIX_KEY_TYPES: readonly { type: PixKeyType; label: string }[] = [
     { type: 'phone', label: 'Telefone' },
     { type: 'email', label: 'E-mail' },
@@ -18,9 +18,9 @@ export interface PixInspection {
     reason: string | null;
     reasonText: string | null;
     normalized: string;
-    /** meta.keyType of a valid key, null when invalid. */
+    /** meta.keyType de uma chave válida, null quando inválida. */
     keyType: PixKeyType | null;
-    /** The pt-BR name of that type, null when invalid. */
+    /** O nome desse tipo em português, null quando inválida. */
     keyTypeLabel: string | null;
     meta: Record<string, unknown> | null;
 }
@@ -40,7 +40,7 @@ export function inspectPix(value: string): PixInspection {
     };
 }
 
-/** A valid PIX key of `type`, for test data (none is registered in the DICT). */
+/** Uma chave PIX válida de `type`, para dados de teste (nenhuma está registrada no DICT). */
 export function generatePixKey(type: PixKeyType): string {
     return generate(type);
 }

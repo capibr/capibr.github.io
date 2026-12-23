@@ -1,7 +1,7 @@
-// Logic behind the holiday and business day tools on /ferramentas. It runs
-// @capibr/feriados and @capibr/dias-uteis from the vendored source, so the
-// tools show what the packages return. Dates are yyyy-mm-dd strings, as the
-// packages take them and as <input type="date"> gives them.
+// Lógica das ferramentas de feriados e dias úteis de /ferramentas. Roda o @capibr/feriados e o
+// @capibr/dias-uteis a partir do código copiado em vendor, para as ferramentas mostrarem o que os
+// pacotes devolvem. As datas são textos yyyy-mm-dd, como os pacotes recebem e como o <input
+// type="date"> entrega.
 import { easter, holidays, isHoliday, nextHoliday, type Holiday } from '@capibr/feriados';
 import {
     addBusinessDays,
@@ -13,9 +13,9 @@ import {
 export { easter, holidays, isHoliday, nextHoliday };
 export { addBusinessDays, businessDaysBetween, isBusinessDay, nextBusinessDay };
 
-/** The years the packages accept. */
-export const MIN_YEAR = 1950;
-export const MAX_YEAR = 9999;
+/** Os anos que os pacotes aceitam. */
+const MIN_YEAR = 1950;
+const MAX_YEAR = 9999;
 
 const WEEKDAYS = [
     'domingo',
@@ -27,30 +27,30 @@ const WEEKDAYS = [
     'sábado',
 ];
 
-export const HOLIDAY_TYPE_LABELS: Readonly<Record<string, string>> = {
+const HOLIDAY_TYPE_LABELS: Readonly<Record<string, string>> = {
     national: 'Feriado nacional',
     state: 'Feriado estadual',
     optional: 'Ponto facultativo',
 };
 
-/** The weekday of a yyyy-mm-dd date, in Portuguese ('sexta-feira'). */
+/** O dia da semana de uma data yyyy-mm-dd, em português ('sexta-feira'). */
 export function weekdayOf(iso: string): string {
     const [year, month, day] = iso.split('-').map(Number);
     return WEEKDAYS[new Date(Date.UTC(year!, month! - 1, day!)).getUTCDay()] as string;
 }
 
-/** '2026-04-21' as '21/04/2026'. */
+/** '2026-04-21' como '21/04/2026'. */
 export function brDate(iso: string): string {
     const [year, month, day] = iso.split('-');
     return `${day}/${month}/${year}`;
 }
 
-/** '2026-04-21' as '21/04/2026, terça-feira'. */
+/** '2026-04-21' como '21/04/2026, terça-feira'. */
 export function longDate(iso: string): string {
     return `${brDate(iso)}, ${weekdayOf(iso)}`;
 }
 
-/** The options of the packages: no UF is null (an empty UF is unknown). */
+/** As opções dos pacotes: nenhuma UF é null (uma UF vazia é desconhecida). */
 function ufOption(uf: string): string | null {
     return uf === '' ? null : uf;
 }
@@ -85,8 +85,8 @@ export interface HolidayList {
 }
 
 /**
- * The holidays of `year` (national, and the state's with `uf`), with the federal optional days
- * off when `withOptional` is true.
+ * Os feriados de `year` (os nacionais e, com `uf`, os do estado), com os pontos facultativos
+ * federais quando `withOptional` é true.
  */
 export function listHolidays(
     year: number | string,
@@ -118,15 +118,15 @@ export function listHolidays(
 }
 
 export interface DayCheck {
-    /** isHoliday() with the same options. */
+    /** O isHoliday() com as mesmas opções. */
     holiday: boolean;
-    /** The holiday or optional day off on that date, if any (with optional or not). */
+    /** O feriado ou ponto facultativo da data, se houver (com ou sem os facultativos). */
     match: HolidayRow | null;
     business: boolean;
     next: Holiday;
 }
 
-/** What the packages say about one date: holiday, business day and the next holiday. */
+/** O que os pacotes dizem sobre uma data: feriado, dia útil e o próximo feriado. */
 export function checkDate(date: string, uf: string, withOptional: boolean): Outcome<DayCheck> {
     return attempt(() => {
         const options = { uf: ufOption(uf), optional: withOptional };
@@ -140,7 +140,7 @@ export function checkDate(date: string, uf: string, withOptional: boolean): Outc
     }, DATE_ERROR);
 }
 
-/** `amount` business days after `date` (before it when negative). */
+/** `amount` dias úteis depois de `date` (antes, quando é negativo). */
 export function addDays(
     date: string,
     amount: number | string,
@@ -157,7 +157,7 @@ export function addDays(
     );
 }
 
-/** The business days from `start` to `end` (start left out, end counted). */
+/** Os dias úteis de `start` a `end` (sem contar `start` e contando `end`). */
 export function countDays(
     start: string,
     end: string,
@@ -170,7 +170,7 @@ export function countDays(
     );
 }
 
-/** Today in the visitor's calendar, as yyyy-mm-dd. */
+/** Hoje no calendário de quem visita, como yyyy-mm-dd. */
 export function todayIso(now: Date = new Date()): string {
     const pad = (n: number): string => String(n).padStart(2, '0');
     return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;

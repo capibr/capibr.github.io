@@ -3,8 +3,8 @@ import { computed, ref } from 'vue';
 import { dddGroups, lookupDdd } from '../tools/ddd';
 import { describeUf } from '../tools/ufs';
 
-// Looks up a DDD (the state, the states it reaches and some municipalities)
-// and lists the 67 codes in force by state.
+// Consulta um DDD (o estado, os estados que ele alcança e alguns municípios) e lista os 67 códigos
+// em vigor por estado.
 const examples = ['11', '(61)', '065', '52'];
 const value = ref(examples[0]);
 const outcome = computed(() => lookupDdd(value.value));

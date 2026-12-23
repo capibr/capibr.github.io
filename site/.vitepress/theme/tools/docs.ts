@@ -1,8 +1,8 @@
-// Logic behind the compact validator and generator cards on /ferramentas, for
-// the packages that share the document shape (validate, format and generate):
-// cnh, renavam, placa, titulo-eleitor, certidao, pis, cns, cartao, cep, boleto,
-// pix-copia-e-cola, chave-nfe, telefone and rg. It runs each library from the
-// vendored source (see tools/cpf.ts), so the cards show what the packages return.
+// Lógica dos cartões compactos de validador e gerador de /ferramentas, para os pacotes que têm a
+// forma de documento (validate, format e generate): cnh, renavam, placa, titulo-eleitor, certidao,
+// pis, cns, cartao, cep, boleto, pix-copia-e-cola, chave-nfe, telefone e rg. Roda cada biblioteca a
+// partir do código copiado em vendor (veja tools/cpf.ts), para os cartões mostrarem o que os
+// pacotes devolvem.
 import * as boleto from '@capibr/boleto';
 import * as cartao from '@capibr/cartao';
 import * as cep from '@capibr/cep';
@@ -49,55 +49,57 @@ export interface DocOption {
     label: string;
 }
 
-/** What the generator of a card needs: a mask checkbox, a choice, both or neither. */
+/** O que o gerador de um cartão precisa: uma caixa de máscara, uma escolha, as duas ou nenhuma. */
 export interface GenerateOptions {
     formatted: boolean;
-    /** The value picked in the card's choice (plate layout, card brand), if it has one. */
+    /** O valor escolhido na escolha do cartão (padrão da placa, bandeira do cartão), se houver. */
     choice: string;
 }
 
-/** What the validator of a card passes to the package besides the value (only the RG takes any). */
+/** O que o validador de um cartão passa ao pacote além do valor (só o RG recebe alguma coisa). */
 export interface CheckOptions {
-    /** The issuing state, or '' for none. */
+    /** O estado emissor, ou '' para nenhum. */
     uf: string;
-    /** Reads the number as a Carteira de Identidade Nacional (the CPF). */
+    /** Lê o número como Carteira de Identidade Nacional (o CPF). */
     cin: boolean;
 }
 
-export const NO_CHECK: CheckOptions = { uf: '', cin: false };
+const NO_CHECK: CheckOptions = { uf: '', cin: false };
 
 export interface DocTool {
     id: DocId;
-    /** Short name, as in the verdict ('CNH válida'). */
+    /** Nome curto, como no veredito ('CNH válida'). */
     label: string;
-    /** Whether the verdict says 'válido' or 'válida'. */
+    /** Se o veredito diz 'válido' ou 'válida'. */
     feminine: boolean;
-    /** Label of the input field. */
+    /** Rótulo do campo. */
     field: string;
     placeholder: string;
-    /** True when the value is digits only, for the mobile keyboard. */
+    /** True quando o valor é só de dígitos, para o teclado do celular. */
     numeric: boolean;
-    /** Example inputs, taken from spec/<id>.json. */
+    /** Entradas de exemplo, tiradas do spec/<id>.json. */
     examples: readonly string[];
-    /** Short names for the example chips, when the inputs are too long to show. */
+    /** Nomes curtos para os chips de exemplo, quando as entradas são longas demais para mostrar. */
     exampleLabels?: readonly string[];
-    /** Shows a text area in place of the one-line field (the long BR Code). */
+    /** Mostra uma área de texto no lugar do campo de uma linha (o BR Code longo). */
     multiline?: boolean;
-    /** The options of the validator, when the package takes any (the RG). */
+    /** As opções do validador, quando o pacote recebe alguma (o RG). */
     check?: { ufLabel: string; cinLabel: string };
-    /** Label of the generator's mask checkbox; absent when the document has no mask. */
+    /** Rótulo da caixa de máscara do gerador; ausente quando o documento não tem máscara. */
     maskLabel?: string;
-    /** A choice the generator takes, with its first option as the default. */
+    /** Uma escolha que o gerador recebe, com a primeira opção como padrão. */
     choice?: { label: string; options: readonly DocOption[] };
-    /** Text of the generator button. */
+    /** Texto do botão do gerador. */
     generateLabel: string;
-    /** A line under the generator, when the generated values need one. */
+    /** Uma linha abaixo do gerador, quando os valores gerados precisam de uma. */
     generateNote?: string;
-    /** Shows that line as a warning (the card numbers, which must never pass for real ones). */
+    /**
+     * Mostra essa linha como aviso (os números de cartão, que nunca podem passar por verdadeiros).
+     */
     generateWarning?: boolean;
 }
 
-/** The groups of the tools page, in order, with the cards of each. */
+/** Os grupos da página das ferramentas, em ordem, com os cartões de cada um. */
 export const DOC_GROUPS: readonly { title: string; ids: readonly DocId[] }[] = [
     { title: 'Documentos pessoais', ids: ['titulo-eleitor', 'certidao', 'rg'] },
     { title: 'Veículos', ids: ['cnh', 'renavam', 'placa'] },
@@ -125,7 +127,7 @@ export const BOLETO_TYPES: readonly { value: BoletoType; label: string }[] = [
     { value: 'arrecadacao', label: 'Arrecadação (contas e tributos)' },
 ];
 
-/** The models of the generator; the value '55a' is the NF-e with an alphanumeric CNPJ. */
+/** Os modelos do gerador; o valor '55a' é a NF-e com CNPJ alfanumérico. */
 export const NFE_MODELS: readonly DocOption[] = [
     { value: '55', label: 'NF-e (55)' },
     { value: '55a', label: 'NF-e com CNPJ alfanumérico' },
@@ -168,8 +170,8 @@ export const RG_KINDS: readonly DocOption[] = [
 ];
 
 /**
- * Some bank codes (COMPE) of the bancário boleto, to name the bank in the card.
- * The package returns only the code; the full list comes with the planned bancos package.
+ * Alguns códigos de banco (COMPE) do boleto bancário, para dar o nome do banco no cartão. O pacote
+ * devolve só o código; a lista completa vem com o pacote bancos, planejado.
  */
 export const BANK_NAMES: Readonly<Record<string, string>> = {
     '001': 'Banco do Brasil',
@@ -424,7 +426,7 @@ interface Library {
     generate(options: GenerateOptions): string;
 }
 
-/** The RG options of the package: no UF is null (an empty UF is unknown_uf). */
+/** As opções de RG do pacote: nenhuma UF é null (uma UF vazia é unknown_uf). */
 function rgOptions(check: CheckOptions): { uf: string | null; cin: boolean } {
     return { uf: check.uf === '' ? null : check.uf, cin: check.cin };
 }
@@ -491,8 +493,8 @@ const LIBRARIES: Readonly<Record<DocId, Library>> = {
 };
 
 /**
- * The state codes of the título de eleitor (digits 9 and 10), from 01 to 28, as in
- * Resolução TSE nº 23.659/2021. The library only checks the range; the page names the state.
+ * Os códigos de estado do título de eleitor (dígitos 9 e 10), de 01 a 28, como na Resolução TSE nº
+ * 23.659/2021. A biblioteca confere só o intervalo; a página dá o nome do estado.
  */
 export const TITULO_STATES: readonly string[] = [
     'SP',
@@ -551,13 +553,13 @@ const PIX_KEY_NAMES: Readonly<Record<string, string>> = {
     evp: 'chave aleatória',
 };
 
-/** '2028-01-04' as '04/01/2028'. */
+/** '2028-01-04' como '04/01/2028'. */
 function brDate(iso: string): string {
     const [year, month, day] = iso.split('-');
     return `${day}/${month}/${year}`;
 }
 
-/** 27371 cents as 'R$ 273,71'. */
+/** 27371 centavos como 'R$ 273,71'. */
 export function brl(cents: number): string {
     const reais = Math.trunc(cents / 100)
         .toString()
@@ -594,7 +596,7 @@ function boletoFacts(value: string): Fact[] {
     return facts;
 }
 
-/** The amount of field 54 ('1234.56') in reais ('R$ 1.234,56'). */
+/** O valor do campo 54 ('1234.56') em reais ('R$ 1.234,56'). */
 function amountText(amount: string): string {
     const cents = reaisToCents(amount);
     return cents === null ? `R$ ${amount}` : brl(cents);
@@ -697,7 +699,7 @@ function rgFacts(value: string, check: CheckOptions): Fact[] {
     return facts;
 }
 
-/** Short facts about a valid value, read from meta or from the number itself. */
+/** Fatos curtos sobre um valor válido, lidos do meta ou do próprio número. */
 function factsOf(
     id: DocId,
     value: string,
@@ -783,13 +785,13 @@ export function inspectDoc(
     };
 }
 
-/** Generates `count` values of `id` (clamped to 1..100) with the card's options. */
+/** Gera `count` valores de `id` (entre 1 e 100) com as opções do cartão. */
 export function generateDocs(id: DocId, count: number, options: GenerateOptions): string[] {
     const lib = LIBRARIES[id];
     return many(count, () => lib.generate(options));
 }
 
-/** The options a card starts with: masked, and the first option of its choice. */
+/** As opções com que um cartão começa: com máscara e com a primeira opção da escolha. */
 export function defaultOptions(id: DocId): GenerateOptions {
     const tool = DOC_TOOLS[id];
     return { formatted: true, choice: tool.choice?.options[0]?.value ?? '' };
@@ -799,17 +801,20 @@ export interface PixCodeInput {
     key: string;
     merchantName: string;
     merchantCity: string;
-    /** The amount in reais as typed ('10,50'), or '' for an open amount. */
+    /** O valor em reais como foi digitado ('10,50'), ou '' para valor livre. */
     amount: string;
-    /** The transaction id, or '' for none (***). */
+    /** O identificador da transação, ou '' para nenhum (***). */
     txid: string;
-    /** The message for the payer (26-02), or ''. */
+    /** A mensagem para quem paga (26-02), ou ''. */
     infoAdicional: string;
 }
 
 export type PixCodeOutcome = { ok: true; code: string } | { ok: false; error: string };
 
-/** '10,50' or '10.5' as 1050 cents; null when it is not a positive amount with up to 2 decimals. */
+/**
+ * '10,50' ou '10.5' como 1050 centavos; null quando não é um valor positivo com até 2 casas
+ * decimais.
+ */
 export function reaisToCents(amount: string): number | null {
     const match = /^(\d{1,11})(?:[.,](\d{1,2}))?$/.exec(amount.trim());
     if (!match) return null;
@@ -817,7 +822,7 @@ export function reaisToCents(amount: string): number | null {
     return cents > 0 ? cents : null;
 }
 
-/** Builds a static BR Code with build() of @capibr/pix-copia-e-cola. */
+/** Monta um BR Code estático com o build() do @capibr/pix-copia-e-cola. */
 export function buildPixCode(input: PixCodeInput): PixCodeOutcome {
     const amount = input.amount.trim();
     const amountInCents = amount === '' ? undefined : reaisToCents(amount);

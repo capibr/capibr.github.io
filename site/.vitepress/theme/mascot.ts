@@ -1,9 +1,8 @@
 import { computed, type ComputedRef } from 'vue';
 import { useData, withBase } from 'vitepress';
 
-// The mascot is whatever the site logo is (themeConfig.logo, public/logo.svg),
-// so a new mascot only needs a new logo.svg and favicons: every place that
-// shows Capi reads it from here.
+// A mascote é o que for o logo do site (themeConfig.logo, public/logo.svg), então uma mascote nova
+// só precisa de um logo.svg e de favicons novos: todo lugar que mostra a Capi lê daqui.
 export function useMascot(): ComputedRef<{ src: string; alt: string }> {
     const { theme } = useData();
     return computed(() => {

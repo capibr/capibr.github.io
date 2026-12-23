@@ -1,7 +1,7 @@
-// Plain-language explanation (pt-BR) of each reason code. The codes themselves
-// are stable and never translated: they come from spec/schema/reasons.json.
+// Explicação em linguagem simples (em português) de cada código de motivo. Os códigos em si são
+// estáveis e nunca traduzidos: vêm do spec/schema/reasons.json.
 
-/** The documents that have a tool on /ferramentas. */
+/** Os documentos que têm ferramenta em /ferramentas. */
 export type ToolDocument =
     | 'cpf'
     | 'cnpj'
@@ -22,7 +22,7 @@ export type ToolDocument =
     | 'telefone'
     | 'rg';
 
-/** What each code means, for any document. */
+/** O que cada código quer dizer, para qualquer documento. */
 export const reasonText: Record<string, string> = {
     invalid_format: 'Caracteres ou formato errados.',
     wrong_length: 'Quantidade errada de caracteres.',
@@ -32,7 +32,7 @@ export const reasonText: Record<string, string> = {
     denied: 'O valor está numa lista de bloqueio passada por quem chamou.',
 };
 
-/** The same codes, said the way each document needs them. */
+/** Os mesmos códigos, ditos do jeito que cada documento precisa. */
 const byDocument: Record<ToolDocument, Partial<Record<string, string>>> = {
     cpf: {
         wrong_length: 'Quantidade errada de dígitos: o CPF tem 11.',
@@ -140,7 +140,7 @@ const byDocument: Record<ToolDocument, Partial<Record<string, string>>> = {
     },
 };
 
-/** The explanation of `code` for `document`, or null when there is no code. */
+/** A explicação de `code` para `document`, ou null quando não há código. */
 export function explainReason(document: ToolDocument, code: string | null): string | null {
     if (!code) return null;
     return byDocument[document][code] ?? reasonText[code] ?? null;

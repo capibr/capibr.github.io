@@ -32,7 +32,7 @@ const ufs = [
 ];
 const reasons = ['wrong_length', 'known_invalid', 'bad_check_digit', 'invalid_format'];
 const api = ['validate', 'isValid', 'format', 'strip', 'generate'];
-// The alphanumeric CNPJ from the spec, split so the letters can be marked.
+// O CNPJ alfanumérico do spec, dividido para as letras poderem ser destacadas.
 const cnpj = ['12.', 'ABC', '.345/01', 'DE', '-35'];
 </script>
 

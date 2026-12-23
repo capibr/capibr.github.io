@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import CopyButton from './CopyButton.vue';
 import { describeRule, generateIes, IE_STATES, ieState, inspectIe } from '../tools/ie';
 
-// Each example sets the state too.
+// Cada exemplo também escolhe o estado.
 const examples: { value: string; uf: string }[] = [
     { value: '343.173.196.450', uf: 'SP' },
     { value: '343.173.196.451', uf: 'SP' },

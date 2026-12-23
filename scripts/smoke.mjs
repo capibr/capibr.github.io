@@ -1,10 +1,9 @@
-// Smoke test for the browser tools: bundles the logic behind /ferramentas with
-// the vendored libraries (the same aliases the VitePress config uses) and runs
-// it in Node against known values, taken from the spec files of capibr/br
-// (spec/cpf.json, cnpj.json, pix.json and ie.json), and against every case of
-// the spec files of the other packages (documents, feriados, dias-uteis,
-// extenso, ddd, conta-bancaria and gerador), synced to vendor/capibr/spec. Run
-// with `npm test`.
+// Teste rápido das ferramentas do navegador: empacota a lógica de /ferramentas com as bibliotecas
+// copiadas em vendor (os mesmos aliases da configuração do VitePress) e a roda no Node contra
+// valores conhecidos, tirados dos arquivos do spec do capibr/br (spec/cpf.json, cnpj.json, pix.json
+// e ie.json), e contra todos os casos dos arquivos do spec dos outros pacotes (documentos,
+// feriados, dias-uteis, extenso, ddd, conta-bancaria e gerador), sincronizados em
+// vendor/capibr/spec. Rode com `npm test`.
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -27,7 +26,7 @@ await build({
             `export * from ${JSON.stringify(join(tools, 'reasons.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'detect.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'docs.ts'))};`,
-            `export * from ${JSON.stringify(join(tools, 'calendario.ts'))};`,
+            `export * from ${JSON.stringify(join(tools, 'calendar.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'extenso.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'ddd.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'ufs.ts'))};`,
@@ -144,10 +143,10 @@ const {
     BANKS,
     bankInfo,
     supportedBanks,
-    inspectConta,
-    generateContas,
-    contaLine,
-    explainContaReason,
+    inspectAccount,
+    generateAccounts,
+    accountLine,
+    explainAccountReason,
     pessoa,
     empresa,
     veiculo,
@@ -174,7 +173,7 @@ function check(name, fn) {
     console.log(`ok ${checks} - ${name}`);
 }
 
-check('529.982.247-25 is valid, region ES-RJ', () => {
+check('529.982.247-25 é válido, região ES-RJ', () => {
     const r = inspectCpf('529.982.247-25');
     assert.equal(r.valid, true);
     assert.equal(r.reason, null);
@@ -185,11 +184,11 @@ check('529.982.247-25 is valid, region ES-RJ', () => {
     assert.deepEqual(r.meta, { uf: 'ES-RJ' });
 });
 
-check('52998224725 is formatted', () => {
+check('52998224725 é formatado', () => {
     assert.equal(inspectCpf('52998224725').formatted, '529.982.247-25');
 });
 
-check('111.111.111-11 is known_invalid', () => {
+check('111.111.111-11 é known_invalid', () => {
     const r = inspectCpf('111.111.111-11');
     assert.equal(r.valid, false);
     assert.equal(r.reason, 'known_invalid');
@@ -197,19 +196,19 @@ check('111.111.111-11 is known_invalid', () => {
     assert.equal(r.meta, null);
 });
 
-check('529.982.247-24 is bad_check_digit', () => {
+check('529.982.247-24 é bad_check_digit', () => {
     assert.equal(inspectCpf('529.982.247-24').reason, 'bad_check_digit');
 });
 
-check('5299822472 is wrong_length', () => {
+check('5299822472 é wrong_length', () => {
     assert.equal(inspectCpf('5299822472').reason, 'wrong_length');
 });
 
-check('every reason code has a pt-BR explanation for every document', () => {
+check('todo código de motivo tem explicação em português para todo documento', () => {
     for (const code of Object.values(ReasonCode)) {
-        assert.ok(reasonText[code], `missing text for ${code}`);
+        assert.ok(reasonText[code], `falta o texto de ${code}`);
         for (const doc of ['cpf', 'cnpj', 'pix', 'ie']) {
-            assert.ok(explainReason(doc, code), `missing text for ${doc} ${code}`);
+            assert.ok(explainReason(doc, code), `falta o texto de ${doc} ${code}`);
         }
     }
     assert.equal(explainReason('cpf', null), null);
@@ -217,7 +216,7 @@ check('every reason code has a pt-BR explanation for every document', () => {
     assert.match(explainReason('cnpj', 'wrong_length'), /14/);
 });
 
-check('generated CPFs are valid, masked or not, and clamped to 1..100', () => {
+check('os CPFs gerados são válidos, com ou sem máscara, e entre 1 e 100', () => {
     const plain = generateCpfs(20, false);
     assert.equal(plain.length, 20);
     for (const cpf of plain) {
@@ -234,7 +233,7 @@ check('generated CPFs are valid, masked or not, and clamped to 1..100', () => {
 
 // CNPJ (spec/cnpj.json)
 
-check('CNPJ: valid numeric and alphanumeric, with matriz and format in meta', () => {
+check('CNPJ: numérico e alfanumérico válidos, com matriz e formato no meta', () => {
     const cases = [
         ['84.773.274/0001-03', '84773274000103', '84.773.274/0001-03', true, false],
         ['  84 773.274//0001-03 \n\t', '84773274000103', '84.773.274/0001-03', true, false],
@@ -256,7 +255,7 @@ check('CNPJ: valid numeric and alphanumeric, with matriz and format in meta', ()
     }
 });
 
-check('CNPJ: invalid ones give the spec reason', () => {
+check('CNPJ: os inválidos dão o motivo do spec', () => {
     const cases = [
         ['00000000000000', 'known_invalid'],
         ['11.111.111/1111-11', 'known_invalid'],
@@ -280,7 +279,7 @@ check('CNPJ: invalid ones give the spec reason', () => {
     }
 });
 
-check('CNPJ: generated ones are valid, numeric or alphanumeric, masked or not', () => {
+check('CNPJ: os gerados são válidos, numéricos ou alfanuméricos, com ou sem máscara', () => {
     for (const cnpj of generateCnpjs(20, false, false)) {
         assert.match(cnpj, /^\d{14}$/);
         assert.equal(inspectCnpj(cnpj).isAlphanumeric, false);
@@ -304,7 +303,7 @@ check('CNPJ: generated ones are valid, numeric or alphanumeric, masked or not', 
 
 // PIX (spec/pix.json)
 
-check('PIX: valid keys of the five types, with the type in meta', () => {
+check('PIX: chaves válidas dos cinco tipos, com o tipo no meta', () => {
     const cases = [
         ['52998224725', '52998224725', 'cpf'],
         [' 52998224725 ', '52998224725', 'cpf'],
@@ -327,7 +326,7 @@ check('PIX: valid keys of the five types, with the type in meta', () => {
     }
 });
 
-check('PIX: invalid keys give the spec reason', () => {
+check('PIX: as chaves inválidas dão o motivo do spec', () => {
     const cases = [
         ['52998224724', 'bad_check_digit'],
         ['11111111111', 'bad_check_digit'],
@@ -353,7 +352,7 @@ check('PIX: invalid keys give the spec reason', () => {
     }
 });
 
-check('PIX: a generated key of each type is valid and detected as that type', () => {
+check('PIX: uma chave gerada de cada tipo é válida e detectada como desse tipo', () => {
     assert.deepEqual(
         PIX_KEY_TYPES.map((k) => k.type),
         ['phone', 'email', 'evp', 'cpf', 'cnpj'],
@@ -370,7 +369,7 @@ check('PIX: a generated key of each type is valid and detected as that type', ()
 
 // IE (spec/ie.json)
 
-check('IE: the 27 states match the library, each with a valid example', () => {
+check('IE: os 27 estados batem com a biblioteca, cada um com um exemplo válido', () => {
     assert.equal(IE_STATES.length, 27);
     assert.deepEqual(IE_STATES.map((s) => [s.uf, s.code]).sort(), Object.entries(StateEnum).sort());
     for (const state of IE_STATES) {
@@ -382,7 +381,7 @@ check('IE: the 27 states match the library, each with a valid example', () => {
     }
 });
 
-check('IE: valid and invalid cases of the spec, BA, RS and 14-digit PE included', () => {
+check('IE: casos válidos e inválidos do spec, com BA, RS e PE de 14 dígitos', () => {
     const cases = [
         ['343.173.196.450', 'SP', true],
         ['343.173.196.450', ' Sp ', true],
@@ -413,7 +412,7 @@ check('IE: valid and invalid cases of the spec, BA, RS and 14-digit PE included'
     assert.equal(inspectIe('062.307.904/0081', 'MG').formatted, '0623079040081');
 });
 
-check('IE: a state that is not a UF is unknown_uf, not an exception', () => {
+check('IE: um estado que não é UF dá unknown_uf, não exceção', () => {
     for (const state of ['XX', '', 'S P', '99', 'sao paulo', 'constructor', '__proto__', 0, 99]) {
         const r = inspectIe('343173196450', state);
         assert.equal(r.valid, false, String(state));
@@ -423,7 +422,7 @@ check('IE: a state that is not a UF is unknown_uf, not an exception', () => {
     }
 });
 
-check('IE: generated ones are valid and follow the length and prefix of the state', () => {
+check('IE: as geradas são válidas e seguem o tamanho e o prefixo do estado', () => {
     for (const state of IE_STATES) {
         for (const ie of generateIes(10, state.uf)) {
             assert.match(ie, /^\d+$/, `${state.uf} ${ie}`);
@@ -437,9 +436,9 @@ check('IE: generated ones are valid and follow the length and prefix of the stat
     assert.equal(generateIes(500, 'SP').length, 100);
 });
 
-// Home page demo (tools/detect.ts) and quality numbers (data/quality.ts)
+// Demonstração da home (tools/detect.ts) e números de qualidade (data/quality.ts)
 
-check('home demo: reads 11 digits as CPF and letters or 14 characters as CNPJ', () => {
+check('demonstração da home: lê 11 dígitos como CPF e letras ou 14 caracteres como CNPJ', () => {
     assert.equal(detectKind('529.982.247-25'), 'cpf');
     assert.equal(detectKind('5299822472'), 'cpf');
     assert.equal(detectKind('84.773.274/0001-03'), 'cnpj');
@@ -447,7 +446,7 @@ check('home demo: reads 11 digits as CPF and letters or 14 characters as CNPJ', 
     assert.equal(detectKind(''), 'cpf');
 });
 
-check('home demo: verdicts, reasons and facts', () => {
+check('demonstração da home: vereditos, motivos e fatos', () => {
     const cpf = inspectDocument('529.982.247-25');
     assert.equal(cpf.valid, true);
     assert.equal(cpf.empty, false);
@@ -471,9 +470,9 @@ check('home demo: verdicts, reasons and facts', () => {
     assert.equal(inspectDocument(' .-/ ').empty, true);
 });
 
-// The other documents (tools/docs.ts), against every case of their spec files
+// Os outros documentos (tools/docs.ts), contra todos os casos dos seus arquivos do spec
 
-// The cards of capibr/br commit 12b110d, whose valid values always have facts.
+// Os cartões do commit 12b110d do capibr/br, cujos valores válidos sempre trazem fatos.
 const NEW_DOC_IDS = ['boleto', 'pix-copia-e-cola', 'chave-nfe', 'telefone', 'rg'];
 const DOC_IDS = [
     'cnh',
@@ -488,7 +487,7 @@ const DOC_IDS = [
     ...NEW_DOC_IDS,
 ];
 
-check('docs: fourteen cards, each in exactly one group of the tools page', () => {
+check('docs: catorze cartões, cada um em exatamente um grupo da página das ferramentas', () => {
     assert.equal(DOC_IDS.length, 14);
     assert.deepEqual(Object.keys(DOC_TOOLS).sort(), [...DOC_IDS].sort());
     const grouped = DOC_GROUPS.flatMap((g) => g.ids);
@@ -511,12 +510,12 @@ check('docs: fourteen cards, each in exactly one group of the tools page', () =>
     }
 });
 
-/** What the card passes to the package for a spec case (only the RG cases have options). */
+/** O que o cartão passa ao pacote num caso do spec (só os casos do RG têm opções). */
 function checkOf(c) {
     return { uf: c.uf ?? '', cin: c.cin ?? false };
 }
 
-/** The value of the fact with this label. */
+/** O valor do fato com este rótulo. */
 function fact(r, label) {
     return r.facts.find((f) => f.label === label)?.value;
 }
@@ -524,10 +523,10 @@ function fact(r, label) {
 for (const id of DOC_IDS) {
     const spec = await readSpec(id);
 
-    // The card has no empty UF (no UF is null), so the RG case with uf '' stays out.
+    // O cartão não tem UF vazia (nenhuma UF é null), então o caso do RG com uf '' fica de fora.
     const cases = spec.cases.filter((c) => c.uf !== '');
 
-    check(`${id}: every case of spec/${id}.json (${cases.length})`, () => {
+    check(`${id}: todos os casos do spec/${id}.json (${cases.length})`, () => {
         assert.equal(spec.document, id);
         for (const c of cases) {
             const label = `${id} ${JSON.stringify(c.input)} ${JSON.stringify(checkOf(c))}`;
@@ -547,7 +546,7 @@ for (const id of DOC_IDS) {
                 assert.deepEqual(r.facts, [], label);
             }
             if (!c.valid) continue;
-            // The facts of the card come from parse() and info(), as the spec has them.
+            // Os fatos do cartão vêm de parse() e info(), como o spec os traz.
             switch (id) {
                 case 'boleto':
                     assert.equal(fact(r, 'código de barras'), c.details.barcode, label);
@@ -586,16 +585,16 @@ for (const id of DOC_IDS) {
         }
     });
 
-    check(`${id}: the examples of the card come from the spec`, () => {
+    check(`${id}: os exemplos do cartão vêm do spec`, () => {
         const inputs = new Set(spec.cases.map((c) => c.input));
         const tool = DOC_TOOLS[id];
         for (const example of tool.examples) assert.ok(inputs.has(example), example);
         const verdicts = tool.examples.map((e) => inspectDoc(id, e).valid);
-        assert.equal(verdicts[0], true, 'the first example is valid');
-        assert.ok(verdicts.includes(false), 'at least one example is invalid');
+        assert.equal(verdicts[0], true, 'o primeiro exemplo é válido');
+        assert.ok(verdicts.includes(false), 'pelo menos um exemplo é inválido');
     });
 
-    check(`${id}: generated values are valid with every option, clamped to 1..100`, () => {
+    check(`${id}: os valores gerados são válidos com todas as opções, entre 1 e 100`, () => {
         const tool = DOC_TOOLS[id];
         const choices = tool.choice ? tool.choice.options.map((o) => o.value) : [''];
         for (const choice of choices) {
@@ -613,7 +612,7 @@ for (const id of DOC_IDS) {
     });
 }
 
-check('docs: facts of the cards', () => {
+check('docs: fatos dos cartões', () => {
     assert.deepEqual(inspectDoc('placa', 'bra-1a23').facts, [
         { label: 'padrão', value: 'Mercosul' },
     ]);
@@ -651,7 +650,7 @@ check('docs: facts of the cards', () => {
     assert.equal(new Set(TITULO_STATES).size, 28);
 });
 
-check('docs: the generators follow the choice (plate layout, card brand)', () => {
+check('docs: os geradores seguem a escolha (padrão da placa, bandeira do cartão)', () => {
     for (const plate of generateDocs('placa', 20, { formatted: true, choice: 'old' })) {
         assert.match(plate, /^[A-Z]{3}-\d{4}$/);
         assert.equal(inspectDoc('placa', plate).meta.pattern, 'old');
@@ -679,7 +678,7 @@ check('docs: the generators follow the choice (plate layout, card brand)', () =>
     assert.equal(DOC_TOOLS.cartao.generateWarning, true);
 });
 
-check('docs: every reason code has a pt-BR explanation for the new documents', () => {
+check('docs: todo código de motivo tem explicação em português para os documentos novos', () => {
     for (const code of Object.values(ReasonCode)) {
         for (const doc of DOC_IDS) assert.ok(explainReason(doc, code), `${doc} ${code}`);
     }
@@ -687,9 +686,9 @@ check('docs: every reason code has a pt-BR explanation for the new documents', (
     assert.match(explainReason('titulo-eleitor', 'unknown_uf'), /01 a 28/);
 });
 
-// The new cards: facts, choices and the Pix copia e cola builder
+// Os cartões novos: fatos, escolhas e o montador do Pix copia e cola
 
-check('docs: facts of the new cards', () => {
+check('docs: fatos dos cartões novos', () => {
     assert.deepEqual(
         inspectDoc('boleto', '03399.02827 03356.661243 57800.201014 8 20460000027371').facts,
         [
@@ -704,12 +703,12 @@ check('docs: facts of the new cards', () => {
             },
         ],
     );
-    const arrecadacao = inspectDoc(
+    const collectionSlip = inspectDoc(
         'boleto',
         '83690000000-8 42500010987-5 65432109876-0 54321098765-6',
     );
-    assert.equal(fact(arrecadacao, 'segmento'), '3 (Energia Elétrica e Gás)');
-    assert.equal(fact(arrecadacao, 'valor'), 'R$ 42,50');
+    assert.equal(fact(collectionSlip, 'segmento'), '3 (Energia Elétrica e Gás)');
+    assert.equal(fact(collectionSlip, 'valor'), 'R$ 42,50');
     assert.equal(
         fact(
             inspectDoc('boleto', '10490.00001 00000.000000 00000.000018 4 00000000000000'),
@@ -718,11 +717,11 @@ check('docs: facts of the new cards', () => {
         'sem data (fator 0000)',
     );
 
-    const chave = inspectDoc('chave-nfe', '35260712ABC34501DE35550010000000011123456784');
-    assert.equal(fact(chave, 'documento'), 'NF-e (modelo 55)');
-    assert.equal(fact(chave, 'UF'), 'SP (São Paulo), código 35');
-    assert.equal(fact(chave, 'emissão'), '07/2026');
-    assert.equal(fact(chave, 'emitente'), 'CNPJ 12.ABC.345/01DE-35');
+    const accessKey = inspectDoc('chave-nfe', '35260712ABC34501DE35550010000000011123456784');
+    assert.equal(fact(accessKey, 'documento'), 'NF-e (modelo 55)');
+    assert.equal(fact(accessKey, 'UF'), 'SP (São Paulo), código 35');
+    assert.equal(fact(accessKey, 'emissão'), '07/2026');
+    assert.equal(fact(accessKey, 'emitente'), 'CNPJ 12.ABC.345/01DE-35');
     assert.equal(
         fact(inspectDoc('chave-nfe', '51251200052998224725558900000000011000000010'), 'emitente'),
         'CPF 529.982.247-25',
@@ -759,7 +758,7 @@ check('docs: facts of the new cards', () => {
     assert.equal(BANK_NAMES['001'], 'Banco do Brasil');
 });
 
-check('docs: the generators of the new cards follow the choice', () => {
+check('docs: os geradores dos cartões novos seguem a escolha', () => {
     for (const { value } of BOLETO_TYPES) {
         for (const code of generateDocs('boleto', 10, { formatted: false, choice: value })) {
             assert.equal(inspectDoc('boleto', code).meta.type, value, code);
@@ -801,8 +800,8 @@ check('docs: the generators of the new cards follow the choice', () => {
 
 {
     const spec = await readSpec('pix-copia-e-cola');
-    // The builder takes the amount in reais, the txid and the message; the cases with other
-    // options (CEP, MCC, unique) are left to the package's own tests.
+    // O montador recebe o valor em reais, o txid e a mensagem; os casos com outras opções (CEP,
+    // MCC, unique) ficam para os testes do próprio pacote.
     const supported = new Set([
         'key',
         'merchantName',
@@ -814,7 +813,7 @@ check('docs: the generators of the new cards follow the choice', () => {
     const cases = spec.buildCases.filter((c) =>
         Object.keys(c.options).every((k) => supported.has(k)),
     );
-    check(`pix copia e cola: the builder against spec buildCases (${cases.length})`, () => {
+    check(`pix copia e cola: o montador contra os buildCases do spec (${cases.length})`, () => {
         assert.ok(cases.length >= 10);
         for (const c of cases) {
             const o = c.options;
@@ -850,14 +849,14 @@ check('docs: the generators of the new cards follow the choice', () => {
 
 // Feriados (spec/feriados.json)
 
-/** The fields of a holiday that the spec pins. */
+/** Os campos de um feriado que o spec fixa. */
 function pinned(h) {
     return { date: h.date, name: h.name, type: h.type, uf: h.uf };
 }
 
 {
     const spec = await readSpec('feriados');
-    check(`feriados: every case of spec/feriados.json (${spec.cases.length})`, () => {
+    check(`feriados: todos os casos do spec/feriados.json (${spec.cases.length})`, () => {
         assert.equal(spec.document, 'feriados');
         for (const c of spec.cases) {
             const a = c.args;
@@ -875,8 +874,8 @@ function pinned(h) {
             } else {
                 assert.deepEqual(run(), c.expected, label);
             }
-            // The tool: the list of the year, and the check of one date. The tool has no
-            // empty UF (no UF is null), so the case with uf '' stays out.
+            // A ferramenta: a lista do ano e a consulta de uma data. A ferramenta não tem UF vazia
+            // (nenhuma UF é null), então o caso com uf '' fica de fora.
             if (c.function === 'holidays' && a.uf !== '') {
                 const list = listHolidays(a.year, a.uf ?? '', true);
                 if (c.error) {
@@ -895,7 +894,7 @@ function pinned(h) {
     });
 }
 
-check('feriados: the tool lists, filters and checks', () => {
+check('feriados: a ferramenta lista, filtra e consulta', () => {
     const all = listHolidays(2026, 'SP', true).value.rows;
     const closed = listHolidays(2026, 'SP', false).value.rows;
     assert.ok(all.some((r) => r.type === 'optional'));
@@ -915,10 +914,10 @@ check('feriados: the tool lists, filters and checks', () => {
     );
     assert.equal(listHolidays(1949, '', true).ok, false);
     assert.equal(listHolidays('abc', '', true).ok, false);
-    const carnaval = checkDate('2026-02-17', '', false).value;
-    assert.equal(carnaval.holiday, false);
-    assert.equal(carnaval.match.name, 'Carnaval (terça-feira)');
-    assert.equal(carnaval.business, true);
+    const carnival = checkDate('2026-02-17', '', false).value;
+    assert.equal(carnival.holiday, false);
+    assert.equal(carnival.match.name, 'Carnaval (terça-feira)');
+    assert.equal(carnival.business, true);
     assert.equal(checkDate('2026-04-21', '', false).value.next.name, 'Dia Mundial do Trabalho');
     assert.equal(checkDate('', '', false).ok, false);
     assert.equal(weekdayOf('2026-12-25'), 'sexta-feira');
@@ -930,7 +929,7 @@ check('feriados: the tool lists, filters and checks', () => {
 
 {
     const spec = await readSpec('dias-uteis');
-    check(`dias-uteis: every case of spec/dias-uteis.json (${spec.cases.length})`, () => {
+    check(`dias-uteis: todos os casos do spec/dias-uteis.json (${spec.cases.length})`, () => {
         assert.equal(spec.document, 'dias-uteis');
         for (const c of spec.cases) {
             const a = c.args;
@@ -945,7 +944,7 @@ check('feriados: the tool lists, filters and checks', () => {
             assert.ok(run, label);
             if (c.error) assert.throws(run, label);
             else assert.deepEqual(run(), c.expected, label);
-            // The tool runs addBusinessDays() and businessDaysBetween().
+            // A ferramenta roda addBusinessDays() e businessDaysBetween().
             let tool = null;
             if (c.function === 'addBusinessDays') {
                 tool = addDays(a.date, a.amount, a.uf ?? '', a.optional ?? false);
@@ -961,7 +960,7 @@ check('feriados: the tool lists, filters and checks', () => {
     });
 }
 
-check('dias-uteis: the tool rejects what is not a date or a whole number', () => {
+check('dias-uteis: a ferramenta recusa o que não é data nem número inteiro', () => {
     assert.equal(addDays('2026-01-02', 1.5, '', false).ok, false);
     assert.equal(addDays('2026-01-02', '', '', false).value, '2026-01-02');
     assert.equal(addDays('', 1, '', false).ok, false);
@@ -973,7 +972,7 @@ check('dias-uteis: the tool rejects what is not a date or a whole number', () =>
 
 {
     const spec = await readSpec('extenso');
-    check(`extenso: every case of spec/extenso.json (${spec.cases.length})`, () => {
+    check(`extenso: todos os casos do spec/extenso.json (${spec.cases.length})`, () => {
         assert.equal(spec.document, 'extenso');
         const fns = { numero, moeda, ordinal };
         for (const c of spec.cases) {
@@ -982,7 +981,7 @@ check('dias-uteis: the tool rejects what is not a date or a whole number', () =>
             const run = () => fns[c.function](value, options);
             if (c.error) assert.throws(run, label);
             else assert.equal(run(), c.expected, label);
-            // The tool takes text: a string without surrounding spaces goes as it is.
+            // A ferramenta recebe texto: um texto sem espaços em volta vai como está.
             if (typeof value === 'string' && value.trim() === value) {
                 const r = spell(c.function, value, {
                     feminino: options.feminino ?? false,
@@ -995,7 +994,7 @@ check('dias-uteis: the tool rejects what is not a date or a whole number', () =>
     });
 }
 
-check('extenso: the modes, their examples and the tool', () => {
+check('extenso: os modos, os exemplos e a ferramenta', () => {
     assert.deepEqual(
         EXTENSO_MODES.map((m) => m.value),
         ['numero', 'moeda', 'ordinal'],
@@ -1049,27 +1048,30 @@ check('extenso: the modes, their examples and the tool', () => {
 
 {
     const spec = await readSpec('conta-bancaria');
-    check(`conta-bancaria: every case of spec/conta-bancaria.json (${spec.cases.length})`, () => {
-        assert.equal(spec.document, 'conta-bancaria');
-        for (const c of spec.cases) {
-            const label = JSON.stringify([c.bank, c.agencia, c.conta]);
-            const r = inspectConta(c.bank, c.agencia, c.conta);
-            assert.equal(r.valid, c.valid, label);
-            assert.equal(r.result.reason, c.reason ?? null, label);
-            assert.equal(r.result.field, c.field ?? null, label);
-            assert.deepEqual(
-                { bank: r.result.bank, agencia: r.result.agencia, conta: r.result.conta },
-                c.normalized,
-                label,
-            );
-            assert.deepEqual({ ...r.formatted }, c.formatted, label);
-            if (c.valid) assert.equal(r.reasonText, null, label);
-            else assert.ok(r.reasonText, label);
-        }
-    });
+    check(
+        `conta-bancaria: todos os casos do spec/conta-bancaria.json (${spec.cases.length})`,
+        () => {
+            assert.equal(spec.document, 'conta-bancaria');
+            for (const c of spec.cases) {
+                const label = JSON.stringify([c.bank, c.agencia, c.conta]);
+                const r = inspectAccount(c.bank, c.agencia, c.conta);
+                assert.equal(r.valid, c.valid, label);
+                assert.equal(r.result.reason, c.reason ?? null, label);
+                assert.equal(r.result.field, c.field ?? null, label);
+                assert.deepEqual(
+                    { bank: r.result.bank, agencia: r.result.agencia, conta: r.result.conta },
+                    c.normalized,
+                    label,
+                );
+                assert.deepEqual({ ...r.formatted }, c.formatted, label);
+                if (c.valid) assert.equal(r.reasonText, null, label);
+                else assert.ok(r.reasonText, label);
+            }
+        },
+    );
 }
 
-check('conta-bancaria: the banks of the tool, their examples and the generator', () => {
+check('conta-bancaria: os bancos da ferramenta, os exemplos e o gerador', () => {
     assert.deepEqual(
         BANKS.map((bank) => bank.code),
         supportedBanks(),
@@ -1077,35 +1079,35 @@ check('conta-bancaria: the banks of the tool, their examples and the generator',
     for (const bank of BANKS) {
         assert.equal(bankInfo(bank.code), bank);
         const { agencia, conta } = bank.example;
-        assert.equal(inspectConta(bank.code, agencia, conta).valid, true, bank.code);
+        assert.equal(inspectAccount(bank.code, agencia, conta).valid, true, bank.code);
         for (const formatted of [false, true]) {
-            const items = generateContas(bank.code, 20, formatted);
+            const items = generateAccounts(bank.code, 20, formatted);
             assert.equal(items.length, 20);
             for (const item of items) {
-                assert.equal(inspectConta(bank.code, item.agencia, item.conta).valid, true);
+                assert.equal(inspectAccount(bank.code, item.agencia, item.conta).valid, true);
                 if (formatted) assert.match(item.conta, /-[0-9XP]$/);
                 else assert.doesNotMatch(`${item.agencia}${item.conta}`, /-/);
             }
         }
     }
     assert.equal(bankInfo('104'), undefined);
-    assert.equal(generateContas('341', 0, false).length, 1);
-    assert.equal(generateContas('341', 500, false).length, 100);
+    assert.equal(generateAccounts('341', 0, false).length, 1);
+    assert.equal(generateAccounts('341', 500, false).length, 100);
     assert.equal(
-        contaLine({ agencia: '1234-3', conta: '00012345-5' }),
+        accountLine({ agencia: '1234-3', conta: '00012345-5' }),
         'agência 1234-3, conta 00012345-5',
     );
-    assert.equal(inspectConta('104', '1234', '1').result.reason, 'unsupported_bank');
+    assert.equal(inspectAccount('104', '1234', '1').result.reason, 'unsupported_bank');
     for (const reason of [
         'unsupported_bank',
         'invalid_format',
         'wrong_length',
         'bad_check_digit',
     ]) {
-        assert.ok(explainContaReason(reason, 'conta'), reason);
+        assert.ok(explainAccountReason(reason, 'conta'), reason);
     }
-    assert.match(explainContaReason('bad_check_digit', 'agencia'), /agência/);
-    assert.equal(explainContaReason(null, null), null);
+    assert.match(explainAccountReason('bad_check_digit', 'agencia'), /agência/);
+    assert.equal(explainAccountReason(null, null), null);
 });
 
 // Gerador (spec/gerador.json)
@@ -1113,8 +1115,8 @@ check('conta-bancaria: the banks of the tool, their examples and the generator',
 {
     const spec = await readSpec('gerador');
     const fns = { pessoa, empresa, veiculo, cartao };
-    // The tool's form for a case's options, or null when the form has no field for one of
-    // them (minAge and maxAge).
+    // O formulário da ferramenta para as opções de um caso, ou null quando o formulário não tem
+    // campo para alguma delas (minAge e maxAge).
     const formOf = (fn, options) => {
         const known = ['seed', 'referenceDate', 'formatted', 'uf', 'sex', 'pix'];
         known.push('alphanumeric', 'oldPlate', 'brand');
@@ -1167,7 +1169,7 @@ check('conta-bancaria: the banks of the tool, their examples and the generator',
     );
 }
 
-check('gerador: the tool, its options and its errors', () => {
+check('gerador: a ferramenta, as opções e os erros', () => {
     assert.deepEqual(
         GERADOR_KINDS.map((k) => k.value),
         ['pessoa', 'empresa', 'veiculo', 'cartao'],
@@ -1205,7 +1207,7 @@ check('gerador: the tool, its options and its errors', () => {
     );
     assert.equal(fields.find((f) => f.key === 'sex').value, 'M (masculino)');
 
-    // The options of one kind do not leak into another.
+    // As opções de um tipo não vazam para outro.
     assert.deepEqual(optionsOf({ ...form, kind: 'veiculo' }), {
         seed: 42,
         referenceDate: '2026-12-23',
@@ -1219,7 +1221,7 @@ check('gerador: the tool, its options and its errors', () => {
     });
     assert.equal(recordFields(card.record).find((f) => f.key === 'brand').value, 'Mastercard');
 
-    // Without a seed, fresh data every time; for every kind, a record comes out.
+    // Sem semente, dados novos a cada vez; em todo tipo, sai um registro.
     for (const kind of GERADOR_KINDS) {
         const out = generateRecord({ ...defaultForm(), kind: kind.value });
         assert.equal(out.ok, true, kind.value);
@@ -1235,7 +1237,7 @@ check('gerador: the tool, its options and its errors', () => {
     assert.equal(literal(true), 'true');
 });
 
-check('quality numbers add up and match the spec files', () => {
+check('os números de qualidade somam certo e batem com os arquivos do spec', () => {
     assert.equal(
         totalSpecCases,
         specCases.reduce((sum, item) => sum + item.cases, 0),
@@ -1266,10 +1268,10 @@ for (const name of [
         (spec.byUf?.length ?? 0) +
         (spec.sequences?.length ?? 0) +
         (spec.errors?.length ?? 0);
-    check(`quality: ${name} has ${count} spec cases on the home page`, () => {
+    check(`qualidade: ${name} tem ${count} casos do spec na home`, () => {
         assert.equal(byLink[`/bibliotecas/${name}`], count);
     });
 }
 
 await rm(out, { recursive: true, force: true });
-console.log(`\n${checks} checks passed.`);
+console.log(`\n${checks} verificações passaram.`);

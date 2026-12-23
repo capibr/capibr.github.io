@@ -2,8 +2,8 @@
 import { onBeforeUnmount, ref } from 'vue';
 import { copyText } from '../tools/clipboard';
 
-// A copy button that confirms in place: the icon turns into a check and the
-// label into "Copiado", announced to screen readers.
+// Um botão de copiar que confirma no lugar: o ícone vira um sinal de certo e o rótulo vira
+// "Copiado", anunciado aos leitores de tela.
 const props = withDefaults(
     defineProps<{ text: string; label?: string; done?: string; compact?: boolean }>(),
     { label: 'Copiar', done: 'Copiado', compact: false },

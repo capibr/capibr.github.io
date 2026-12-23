@@ -1,11 +1,10 @@
 /*
- * Site-wide look: typography, the parts of the default theme we restyle
- * (nav, buttons, badges, code blocks, tables, callouts) and the small shared
- * pieces (buttons, pills, status badges, copy button, install tabs, library
- * header).
+ * A cara do site inteiro: a tipografia, as partes do tema padrão que mudamos (navegação, botões,
+ * selos, blocos de código, tabelas e avisos) e as pecinhas compartilhadas (botões, pílulas, selos
+ * de status, botão de copiar, abas de instalação e cabeçalho das bibliotecas).
  */
 
-/* Typography */
+/* Tipografia */
 html {
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -68,7 +67,7 @@ html {
     color: inherit;
 }
 
-/* Nav */
+/* Navegação */
 .VPNavBarTitle .title {
     font-size: 19px;
     font-weight: 750;
@@ -89,14 +88,14 @@ html {
     font-weight: 550;
 }
 
-/* Default-theme buttons (used on the 404 page and by VPButton). */
+/* Botões do tema padrão (usados na página 404 e pelo VPButton). */
 .VPButton {
     font-family: var(--capi-font-display);
     font-weight: 650 !important;
     border-radius: 12px !important;
 }
 
-/* Badges: pills with a dot, in the palette. */
+/* Selos: pílulas com um ponto, nas cores da paleta. */
 .VPBadge {
     display: inline-flex;
     align-items: center;
@@ -123,7 +122,7 @@ html {
     transform: translateY(-4px);
 }
 
-/* Code: soft paper blocks with a hairline frame. */
+/* Código: blocos de papel suave com um contorno fino. */
 .vp-doc div[class*='language-'],
 .vp-code-group .tabs {
     border: 1px solid var(--capi-line);
@@ -159,7 +158,7 @@ html {
     font-size: 0.86em;
 }
 
-/* Tables: rounded frame, quieter header. */
+/* Tabelas: moldura arredondada e cabeçalho mais discreto. */
 .vp-doc table {
     border-collapse: separate;
     border-spacing: 0;
@@ -190,7 +189,7 @@ html {
     background: transparent;
 }
 
-/* Callouts */
+/* Avisos */
 .custom-block {
     border-radius: var(--capi-radius-m);
     border-left: 4px solid transparent;
@@ -213,13 +212,13 @@ html {
     font-weight: 700;
 }
 
-/* Sidebar */
+/* Barra lateral */
 .VPSidebarItem.level-0 > .item > .text {
     font-family: var(--capi-font-display);
     letter-spacing: -0.005em;
 }
 
-/* Shared pieces */
+/* Peças compartilhadas */
 .capi-sr {
     position: absolute;
     width: 1px;
@@ -411,7 +410,7 @@ html {
     justify-content: center;
 }
 
-/* Install command with package-manager tabs. */
+/* Comando de instalação com uma aba por gerenciador de pacotes. */
 .capi-install {
     max-width: 520px;
     border: 1px solid var(--capi-line);
@@ -476,7 +475,7 @@ html {
     font-family: inherit;
 }
 
-/* Inside .vp-doc the inline-code rule would add a pill around the command. */
+/* Dentro do .vp-doc, a regra de código em linha poria uma pílula em volta do comando. */
 .vp-doc .capi-install-line code {
     padding: 0;
     border-radius: 0;
@@ -490,7 +489,7 @@ html {
     user-select: none;
 }
 
-/* Library header (under the title of each library page). */
+/* Cabeçalho das bibliotecas (abaixo do título de cada página de biblioteca). */
 .capi-libhead {
     display: grid;
     gap: 16px;

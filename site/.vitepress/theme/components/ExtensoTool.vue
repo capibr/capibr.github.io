@@ -3,8 +3,8 @@ import { computed, ref } from 'vue';
 import CopyButton from './CopyButton.vue';
 import { EXTENSO_MODES, spell, type ExtensoMode } from '../tools/extenso';
 
-// Writes out a number, a value in reais or an ordinal, with the options each
-// function of @capibr/extenso takes.
+// Escreve por extenso um número, um valor em reais ou um ordinal, com as opções que cada função do
+// @capibr/extenso recebe.
 const mode = ref<ExtensoMode>('moeda');
 const value = ref('1458,46');
 const feminino = ref(false);

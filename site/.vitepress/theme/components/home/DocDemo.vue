@@ -3,9 +3,8 @@ import { computed, ref, useId } from 'vue';
 import { inspectDocument } from '../../tools/detect';
 import { useMascot } from '../../mascot';
 
-// The live demo of the hero: type a CPF or CNPJ and the vendored library
-// answers on every keystroke. The verdict lands like a rubber stamp, and Capi
-// hops when the document is valid.
+// A demonstração ao vivo do hero: digite um CPF ou um CNPJ e a biblioteca copiada em vendor
+// responde a cada tecla. O veredito cai como um carimbo, e a Capi pula quando o documento é válido.
 const examples = [
     { label: 'CPF válido', value: '529.982.247-25' },
     { label: 'CNPJ alfanumérico', value: '12.ABC.345/01DE-35' },
@@ -18,8 +17,7 @@ const result = computed(() => inspectDocument(value.value));
 const mascot = useMascot();
 const id = useId();
 
-// Changes only when the verdict changes, so the stamp animates once per change
-// and not on every keystroke.
+// Muda só quando o veredito muda, para o carimbo animar uma vez por mudança e não a cada tecla.
 const stampKey = computed(() =>
     result.value.empty ? 'empty' : `${result.value.kind}-${result.value.valid}`,
 );

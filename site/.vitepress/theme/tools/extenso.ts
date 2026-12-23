@@ -1,5 +1,5 @@
-// Logic behind the "por extenso" tool on /ferramentas. It runs @capibr/extenso
-// from the vendored source, so the tool shows what the package returns.
+// Lógica da ferramenta "por extenso" de /ferramentas. Roda o @capibr/extenso a partir do código
+// copiado em vendor, para a ferramenta mostrar o que o pacote devolve.
 import { moeda, numero, ordinal } from '@capibr/extenso';
 
 export { moeda, numero, ordinal };
@@ -9,13 +9,13 @@ export type ExtensoMode = 'numero' | 'moeda' | 'ordinal';
 export interface ExtensoModeInfo {
     value: ExtensoMode;
     label: string;
-    /** The call shown under the result. */
+    /** A chamada mostrada abaixo do resultado. */
     call: string;
-    /** What the field takes. */
+    /** O que o campo aceita. */
     hint: string;
     placeholder: string;
     examples: readonly string[];
-    /** Which options the function takes. */
+    /** Quais opções a função recebe. */
     feminino: boolean;
     quatorze: boolean;
 }
@@ -61,8 +61,8 @@ export interface ExtensoOptions {
 export type ExtensoOutcome = { ok: true; text: string } | { ok: false; error: string };
 
 /**
- * The value written out by the package, for the text the visitor typed (surrounding spaces
- * removed). In moeda(), a text is a value in reais, as the package reads it.
+ * O valor escrito por extenso pelo pacote, para o texto que a pessoa digitou (sem os espaços em
+ * volta). Em moeda(), um texto é um valor em reais, como o pacote o lê.
  */
 export function spell(mode: ExtensoMode, input: string, options: ExtensoOptions): ExtensoOutcome {
     const value = input.trim();
