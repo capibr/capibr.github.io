@@ -109,6 +109,69 @@ export const libraries: Library[] = [
         link: '/bibliotecas/cep',
     },
     {
+        name: 'rg',
+        label: 'RG',
+        summary: 'RG pelo formato e a CIN pelo CPF, com o estado emissor.',
+        status: 'prerelease',
+        link: '/bibliotecas/rg',
+    },
+    {
+        name: 'boleto',
+        label: 'Boleto',
+        summary: 'Linha digitável e código de barras, com banco, vencimento e valor.',
+        status: 'prerelease',
+        link: '/bibliotecas/boleto',
+    },
+    {
+        name: 'pix-copia-e-cola',
+        label: 'Pix copia e cola',
+        summary: 'Lê, valida e monta o BR Code do Pix, com o CRC conferido.',
+        status: 'prerelease',
+        link: '/bibliotecas/pix-copia-e-cola',
+    },
+    {
+        name: 'chave-nfe',
+        label: 'Chave NF-e',
+        summary: 'Chave de acesso de 44 posições de NF-e, NFC-e, CT-e, MDF-e e outros.',
+        status: 'prerelease',
+        link: '/bibliotecas/chave-nfe',
+    },
+    {
+        name: 'telefone',
+        label: 'Telefone',
+        summary: 'Fixo, celular, 0800 e códigos curtos, pelas regras da Anatel.',
+        status: 'prerelease',
+        link: '/bibliotecas/telefone',
+    },
+    {
+        name: 'ddd',
+        label: 'DDD',
+        summary: 'Os 67 DDDs em vigor, com o estado e municípios de cada um.',
+        status: 'prerelease',
+        link: '/bibliotecas/ddd',
+    },
+    {
+        name: 'feriados',
+        label: 'Feriados',
+        summary: 'Feriados nacionais e estaduais e pontos facultativos, de 1950 a 9999.',
+        status: 'prerelease',
+        link: '/bibliotecas/feriados',
+    },
+    {
+        name: 'dias-uteis',
+        label: 'Dias úteis',
+        summary: 'Soma e conta dias úteis, com os feriados do estado.',
+        status: 'prerelease',
+        link: '/bibliotecas/dias-uteis',
+    },
+    {
+        name: 'extenso',
+        label: 'Por extenso',
+        summary: 'Números, valores em reais e ordinais por extenso.',
+        status: 'prerelease',
+        link: '/bibliotecas/extenso',
+    },
+    {
         name: 'core',
         label: 'core',
         summary: 'A base comum: códigos de motivo, resultado e classe base.',
@@ -118,15 +181,7 @@ export const libraries: Library[] = [
 ];
 
 /** Documents on the roadmap, in the order of the catalog page. */
-export const upcoming: string[] = [
-    'Boleto',
-    'Bancos',
-    'Chave NF-e',
-    'NCM',
-    'CFOP',
-    'Feriados',
-    'Por extenso',
-];
+export const upcoming: string[] = ['Bancos', 'NCM', 'CFOP', 'Gerador'];
 
 export const statusLabel: Record<Status, string> = {
     prerelease: 'Pré-lançamento',

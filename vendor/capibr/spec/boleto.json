@@ -1,0 +1,1029 @@
+{
+    "$schema": "./schema/boleto.schema.json",
+    "document": "boleto",
+    "description": "Boletos: bancário (Carta-Circular 2.926, barcode of 44 digits or typeable line of 47) and arrecadação (FEBRABAN layout, barcode of 44 digits starting with 8 or typeable line of 48). details is what parse() returns (null when invalid); the barcode and the typeable line of a valid boleto are details.barcode and details.linhaDigitavel.",
+    "cases": [
+        {
+            "input": "033990282.7 0335666124.3 5780020101.4 8 20460000027371",
+            "valid": true,
+            "normalized": "03399028270335666124357800201014820460000027371",
+            "formatted": "03399.02827 03356.661243 57800.201014 8 20460000027371",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "03398204600000273719028203356661245780020101",
+                "linhaDigitavel": "03399028270335666124357800201014820460000027371",
+                "bankCode": "033",
+                "currencyCode": "9",
+                "dueFactor": 2046,
+                "dueDate": "2028-01-04",
+                "amountInCents": 27371,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "9028203356661245780020101"
+            }
+        },
+        {
+            "input": "03399028270335666124357800201014820460000027371",
+            "valid": true,
+            "normalized": "03399028270335666124357800201014820460000027371",
+            "formatted": "03399.02827 03356.661243 57800.201014 8 20460000027371",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "03398204600000273719028203356661245780020101",
+                "linhaDigitavel": "03399028270335666124357800201014820460000027371",
+                "bankCode": "033",
+                "currencyCode": "9",
+                "dueFactor": 2046,
+                "dueDate": "2028-01-04",
+                "amountInCents": 27371,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "9028203356661245780020101"
+            }
+        },
+        {
+            "input": "03398204600000273719028203356661245780020101",
+            "valid": true,
+            "normalized": "03398204600000273719028203356661245780020101",
+            "formatted": "03398204600000273719028203356661245780020101",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "03398204600000273719028203356661245780020101",
+                "linhaDigitavel": "03399028270335666124357800201014820460000027371",
+                "bankCode": "033",
+                "currencyCode": "9",
+                "dueFactor": 2046,
+                "dueDate": "2028-01-04",
+                "amountInCents": 27371,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "9028203356661245780020101"
+            }
+        },
+        {
+            "input": "23790.03102 40031.772003 28009.527905 7 10010000000000",
+            "valid": true,
+            "normalized": "23790031024003177200328009527905710010000000000",
+            "formatted": "23790.03102 40031.772003 28009.527905 7 10010000000000",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "23797100100000000000031040031772002800952790",
+                "linhaDigitavel": "23790031024003177200328009527905710010000000000",
+                "bankCode": "237",
+                "currencyCode": "9",
+                "dueFactor": 1001,
+                "dueDate": "2025-02-23",
+                "amountInCents": 0,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "0031040031772002800952790"
+            }
+        },
+        {
+            "input": "23797100100000000000031040031772002800952790",
+            "valid": true,
+            "normalized": "23797100100000000000031040031772002800952790",
+            "formatted": "23797100100000000000031040031772002800952790",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "23797100100000000000031040031772002800952790",
+                "linhaDigitavel": "23790031024003177200328009527905710010000000000",
+                "bankCode": "237",
+                "currencyCode": "9",
+                "dueFactor": 1001,
+                "dueDate": "2025-02-23",
+                "amountInCents": 0,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "0031040031772002800952790"
+            }
+        },
+        {
+            "input": "03399.02827 03356.661243 57800.201014 8 20460000027371",
+            "valid": true,
+            "normalized": "03399028270335666124357800201014820460000027371",
+            "formatted": "03399.02827 03356.661243 57800.201014 8 20460000027371",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "03398204600000273719028203356661245780020101",
+                "linhaDigitavel": "03399028270335666124357800201014820460000027371",
+                "bankCode": "033",
+                "currencyCode": "9",
+                "dueFactor": 2046,
+                "dueDate": "2028-01-04",
+                "amountInCents": 27371,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "9028203356661245780020101"
+            }
+        },
+        {
+            "input": "00191100000000100000000000000000000000000006",
+            "valid": true,
+            "normalized": "00191100000000100000000000000000000000000006",
+            "formatted": "00191100000000100000000000000000000000000006",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "00191100000000100000000000000000000000000006",
+                "linhaDigitavel": "00190000090000000000000000000067110000000010000",
+                "bankCode": "001",
+                "currencyCode": "9",
+                "dueFactor": 1000,
+                "dueDate": "2025-02-22",
+                "amountInCents": 10000,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "0000000000000000000000006"
+            }
+        },
+        {
+            "input": "00191100000000100000000000000000000000000001",
+            "valid": true,
+            "normalized": "00191100000000100000000000000000000000000001",
+            "formatted": "00191100000000100000000000000000000000000001",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "00191100000000100000000000000000000000000001",
+                "linhaDigitavel": "00190000090000000000000000000018110000000010000",
+                "bankCode": "001",
+                "currencyCode": "9",
+                "dueFactor": 1000,
+                "dueDate": "2025-02-22",
+                "amountInCents": 10000,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "0000000000000000000000001"
+            }
+        },
+        {
+            "input": "00191100000000100000000000000000000000000000",
+            "valid": true,
+            "normalized": "00191100000000100000000000000000000000000000",
+            "formatted": "00191100000000100000000000000000000000000000",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "00191100000000100000000000000000000000000000",
+                "linhaDigitavel": "00190000090000000000000000000000110000000010000",
+                "bankCode": "001",
+                "currencyCode": "9",
+                "dueFactor": 1000,
+                "dueDate": "2025-02-22",
+                "amountInCents": 10000,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "0000000000000000000000000"
+            }
+        },
+        {
+            "input": "34199150000000025000000000000000000000000001",
+            "valid": true,
+            "normalized": "34199150000000025000000000000000000000000001",
+            "formatted": "34199150000000025000000000000000000000000001",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "34199150000000025000000000000000000000000001",
+                "linhaDigitavel": "34190000090000000000000000000018915000000002500",
+                "bankCode": "341",
+                "currencyCode": "9",
+                "dueFactor": 1500,
+                "dueDate": "2026-07-07",
+                "amountInCents": 2500,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "0000000000000000000000001"
+            }
+        },
+        {
+            "input": "00190.00009 00000.000000 00000.000067 1 10000000010000",
+            "valid": true,
+            "normalized": "00190000090000000000000000000067110000000010000",
+            "formatted": "00190.00009 00000.000000 00000.000067 1 10000000010000",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "00191100000000100000000000000000000000000006",
+                "linhaDigitavel": "00190000090000000000000000000067110000000010000",
+                "bankCode": "001",
+                "currencyCode": "9",
+                "dueFactor": 1000,
+                "dueDate": "2025-02-22",
+                "amountInCents": 10000,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "0000000000000000000000006"
+            }
+        },
+        {
+            "input": "10494000000000000000000000000000000000000001",
+            "valid": true,
+            "normalized": "10494000000000000000000000000000000000000001",
+            "formatted": "10494000000000000000000000000000000000000001",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "10494000000000000000000000000000000000000001",
+                "linhaDigitavel": "10490000010000000000000000000018400000000000000",
+                "bankCode": "104",
+                "currencyCode": "9",
+                "dueFactor": 0,
+                "dueDate": null,
+                "amountInCents": 0,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "0000000000000000000000001"
+            }
+        },
+        {
+            "input": "10490.00001 00000.000000 00000.000018 4 00000000000000",
+            "valid": true,
+            "normalized": "10490000010000000000000000000018400000000000000",
+            "formatted": "10490.00001 00000.000000 00000.000018 4 00000000000000",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "10494000000000000000000000000000000000000001",
+                "linhaDigitavel": "10490000010000000000000000000018400000000000000",
+                "bankCode": "104",
+                "currencyCode": "9",
+                "dueFactor": 0,
+                "dueDate": null,
+                "amountInCents": 0,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "0000000000000000000000001"
+            }
+        },
+        {
+            "input": "34194999900001234561090000000000000000000000",
+            "valid": true,
+            "normalized": "34194999900001234561090000000000000000000000",
+            "formatted": "34194999900001234561090000000000000000000000",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "34194999900001234561090000000000000000000000",
+                "linhaDigitavel": "34191090080000000000000000000000499990000123456",
+                "bankCode": "341",
+                "currencyCode": "9",
+                "dueFactor": 9999,
+                "dueDate": "2049-10-13",
+                "amountInCents": 123456,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "1090000000000000000000000"
+            }
+        },
+        {
+            "input": "23791099900000050002222222222222222222222222",
+            "valid": true,
+            "normalized": "23791099900000050002222222222222222222222222",
+            "formatted": "23791099900000050002222222222222222222222222",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "23791099900000050002222222222222222222222222",
+                "linhaDigitavel": "23792222232222222222022222222220109990000005000",
+                "bankCode": "237",
+                "currencyCode": "9",
+                "dueFactor": 999,
+                "dueDate": null,
+                "amountInCents": 5000,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "2222222222222222222222222"
+            }
+        },
+        {
+            "input": "00190.00009 02798.456006 00000.000174 8 16690000015099",
+            "valid": true,
+            "normalized": "00190000090279845600600000000174816690000015099",
+            "formatted": "00190.00009 02798.456006 00000.000174 8 16690000015099",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "00198166900000150990000002798456000000000017",
+                "linhaDigitavel": "00190000090279845600600000000174816690000015099",
+                "bankCode": "001",
+                "currencyCode": "9",
+                "dueFactor": 1669,
+                "dueDate": "2026-12-23",
+                "amountInCents": 15099,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "0000002798456000000000017"
+            }
+        },
+        {
+            "input": "Linha digitável: 00190.00009 02798.456006 00000.000174 8 16690000015099.",
+            "valid": true,
+            "normalized": "00190000090279845600600000000174816690000015099",
+            "formatted": "00190.00009 02798.456006 00000.000174 8 16690000015099",
+            "meta": {
+                "type": "bancario"
+            },
+            "details": {
+                "type": "bancario",
+                "barcode": "00198166900000150990000002798456000000000017",
+                "linhaDigitavel": "00190000090279845600600000000174816690000015099",
+                "bankCode": "001",
+                "currencyCode": "9",
+                "dueFactor": 1669,
+                "dueDate": "2026-12-23",
+                "amountInCents": 15099,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "0000002798456000000000017"
+            }
+        },
+        {
+            "input": "86620000123456700010000000000000000000000000",
+            "valid": true,
+            "normalized": "86620000123456700010000000000000000000000000",
+            "formatted": "86620000123456700010000000000000000000000000",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "86620000123456700010000000000000000000000000",
+                "linhaDigitavel": "866200001232456700010006000000000000000000000000",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": 1234567,
+                "segment": 6,
+                "segmentName": "Carnes e Assemelhados ou demais",
+                "valueIdentifier": 6,
+                "freeField": null
+            }
+        },
+        {
+            "input": "866200001232456700010006000000000000000000000000",
+            "valid": true,
+            "normalized": "866200001232456700010006000000000000000000000000",
+            "formatted": "86620000123-2 45670001000-6 00000000000-0 00000000000-0",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "86620000123456700010000000000000000000000000",
+                "linhaDigitavel": "866200001232456700010006000000000000000000000000",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": 1234567,
+                "segment": 6,
+                "segmentName": "Carnes e Assemelhados ou demais",
+                "valueIdentifier": 6,
+                "freeField": null
+            }
+        },
+        {
+            "input": "86620000123-2 45670001000-6 00000000000-0 00000000000-0",
+            "valid": true,
+            "normalized": "866200001232456700010006000000000000000000000000",
+            "formatted": "86620000123-2 45670001000-6 00000000000-0 00000000000-0",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "86620000123456700010000000000000000000000000",
+                "linhaDigitavel": "866200001232456700010006000000000000000000000000",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": 1234567,
+                "segment": 6,
+                "segmentName": "Carnes e Assemelhados ou demais",
+                "valueIdentifier": 6,
+                "freeField": null
+            }
+        },
+        {
+            "input": "82820000009999901231234567890123456789012345",
+            "valid": true,
+            "normalized": "82820000009999901231234567890123456789012345",
+            "formatted": "82820000009999901231234567890123456789012345",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "82820000009999901231234567890123456789012345",
+                "linhaDigitavel": "828200000099999901231238456789012341567890123457",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": 99999,
+                "segment": 2,
+                "segmentName": "Saneamento",
+                "valueIdentifier": 8,
+                "freeField": null
+            }
+        },
+        {
+            "input": "82820000009-9 99990123123-8 45678901234-1 56789012345-7",
+            "valid": true,
+            "normalized": "828200000099999901231238456789012341567890123457",
+            "formatted": "82820000009-9 99990123123-8 45678901234-1 56789012345-7",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "82820000009999901231234567890123456789012345",
+                "linhaDigitavel": "828200000099999901231238456789012341567890123457",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": 99999,
+                "segment": 2,
+                "segmentName": "Saneamento",
+                "valueIdentifier": 8,
+                "freeField": null
+            }
+        },
+        {
+            "input": "85740000000000012345678901234567890123456789",
+            "valid": true,
+            "normalized": "85740000000000012345678901234567890123456789",
+            "formatted": "85740000000000012345678901234567890123456789",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "85740000000000012345678901234567890123456789",
+                "linhaDigitavel": "857400000009000012345674890123456786901234567898",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": null,
+                "segment": 5,
+                "segmentName": "Órgãos Governamentais",
+                "valueIdentifier": 7,
+                "freeField": null
+            }
+        },
+        {
+            "input": "85740000000-9 00001234567-4 89012345678-6 90123456789-8",
+            "valid": true,
+            "normalized": "857400000009000012345674890123456786901234567898",
+            "formatted": "85740000000-9 00001234567-4 89012345678-6 90123456789-8",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "85740000000000012345678901234567890123456789",
+                "linhaDigitavel": "857400000009000012345674890123456786901234567898",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": null,
+                "segment": 5,
+                "segmentName": "Órgãos Governamentais",
+                "valueIdentifier": 7,
+                "freeField": null
+            }
+        },
+        {
+            "input": "89980000000012303410000000000000000000000000",
+            "valid": true,
+            "normalized": "89980000000012303410000000000000000000000000",
+            "formatted": "89980000000012303410000000000000000000000000",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "89980000000012303410000000000000000000000000",
+                "linhaDigitavel": "899800000005012303410004000000000000000000000000",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": null,
+                "segment": 9,
+                "segmentName": "Uso exclusivo do banco",
+                "valueIdentifier": 9,
+                "freeField": null
+            }
+        },
+        {
+            "input": "89980000000-5 01230341000-4 00000000000-0 00000000000-0",
+            "valid": true,
+            "normalized": "899800000005012303410004000000000000000000000000",
+            "formatted": "89980000000-5 01230341000-4 00000000000-0 00000000000-0",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "89980000000012303410000000000000000000000000",
+                "linhaDigitavel": "899800000005012303410004000000000000000000000000",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": null,
+                "segment": 9,
+                "segmentName": "Uso exclusivo do banco",
+                "valueIdentifier": 9,
+                "freeField": null
+            }
+        },
+        {
+            "input": "81610000000425000109876543210987654321098765",
+            "valid": true,
+            "normalized": "81610000000425000109876543210987654321098765",
+            "formatted": "81610000000425000109876543210987654321098765",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "81610000000425000109876543210987654321098765",
+                "linhaDigitavel": "816100000008425000109875654321098760543210987656",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": 4250,
+                "segment": 1,
+                "segmentName": "Prefeituras",
+                "valueIdentifier": 6,
+                "freeField": null
+            }
+        },
+        {
+            "input": "83690000000-8 42500010987-5 65432109876-0 54321098765-6",
+            "valid": true,
+            "normalized": "836900000008425000109875654321098760543210987656",
+            "formatted": "83690000000-8 42500010987-5 65432109876-0 54321098765-6",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "83690000000425000109876543210987654321098765",
+                "linhaDigitavel": "836900000008425000109875654321098760543210987656",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": 4250,
+                "segment": 3,
+                "segmentName": "Energia Elétrica e Gás",
+                "valueIdentifier": 6,
+                "freeField": null
+            }
+        },
+        {
+            "input": "84680000000-8 42500010987-5 65432109876-0 54321098765-6",
+            "valid": true,
+            "normalized": "846800000008425000109875654321098760543210987656",
+            "formatted": "84680000000-8 42500010987-5 65432109876-0 54321098765-6",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "84680000000425000109876543210987654321098765",
+                "linhaDigitavel": "846800000008425000109875654321098760543210987656",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": 4250,
+                "segment": 4,
+                "segmentName": "Telecomunicações",
+                "valueIdentifier": 6,
+                "freeField": null
+            }
+        },
+        {
+            "input": "87650000000425000109876543210987654321098765",
+            "valid": true,
+            "normalized": "87650000000425000109876543210987654321098765",
+            "formatted": "87650000000425000109876543210987654321098765",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "87650000000425000109876543210987654321098765",
+                "linhaDigitavel": "876500000008425000109875654321098760543210987656",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": 4250,
+                "segment": 7,
+                "segmentName": "Multas de trânsito",
+                "valueIdentifier": 6,
+                "freeField": null
+            }
+        },
+        {
+            "input": "81620000000-7 01230067896-3 00000000000-0 00000000000-0",
+            "valid": true,
+            "normalized": "816200000007012300678963000000000000000000000000",
+            "formatted": "81620000000-7 01230067896-3 00000000000-0 00000000000-0",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "81620000000012300678960000000000000000000000",
+                "linhaDigitavel": "816200000007012300678963000000000000000000000000",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": 123,
+                "segment": 1,
+                "segmentName": "Prefeituras",
+                "valueIdentifier": 6,
+                "freeField": null
+            }
+        },
+        {
+            "input": "81800000000-4 01230067896-0 00000000000-0 00000000000-0",
+            "valid": true,
+            "normalized": "818000000004012300678960000000000000000000000000",
+            "formatted": "81800000000-4 01230067896-0 00000000000-0 00000000000-0",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "81800000000012300678960000000000000000000000",
+                "linhaDigitavel": "818000000004012300678960000000000000000000000000",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": 123,
+                "segment": 1,
+                "segmentName": "Prefeituras",
+                "valueIdentifier": 8,
+                "freeField": null
+            }
+        },
+        {
+            "input": "82800000000-1 00050000000-0 00000000000-0 00000000000-0",
+            "valid": true,
+            "normalized": "828000000001000500000000000000000000000000000000",
+            "formatted": "82800000000-1 00050000000-0 00000000000-0 00000000000-0",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "82800000000000500000000000000000000000000000",
+                "linhaDigitavel": "828000000001000500000000000000000000000000000000",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": 5,
+                "segment": 2,
+                "segmentName": "Saneamento",
+                "valueIdentifier": 8,
+                "freeField": null
+            }
+        },
+        {
+            "input": "82800000001-0 00030000000-6 00000000000-0 00000000000-0",
+            "valid": true,
+            "normalized": "828000000010000300000006000000000000000000000000",
+            "formatted": "82800000001-0 00030000000-6 00000000000-0 00000000000-0",
+            "meta": {
+                "type": "arrecadacao"
+            },
+            "details": {
+                "type": "arrecadacao",
+                "barcode": "82800000001000300000000000000000000000000000",
+                "linhaDigitavel": "828000000010000300000006000000000000000000000000",
+                "bankCode": null,
+                "currencyCode": null,
+                "dueFactor": null,
+                "dueDate": null,
+                "amountInCents": 10003,
+                "segment": 2,
+                "segmentName": "Saneamento",
+                "valueIdentifier": 8,
+                "freeField": null
+            }
+        },
+        {
+            "input": "",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": "",
+            "details": null
+        },
+        {
+            "input": "1",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "1",
+            "formatted": "1",
+            "details": null
+        },
+        {
+            "input": "0339902827033566612435780020101482046000002737",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "0339902827033566612435780020101482046000002737",
+            "formatted": "0339902827033566612435780020101482046000002737",
+            "details": null
+        },
+        {
+            "input": "033990282703356661243578002010148204600000273710",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "033990282703356661243578002010148204600000273710",
+            "formatted": "03399028270-3 35666124357-8 00201014820-4 60000027371-0",
+            "details": null
+        },
+        {
+            "input": "0339820460000027371902820335666124578002010",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "0339820460000027371902820335666124578002010",
+            "formatted": "0339820460000027371902820335666124578002010",
+            "details": null
+        },
+        {
+            "input": "033982046000002737190282033566612457800201011",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "033982046000002737190282033566612457800201011",
+            "formatted": "033982046000002737190282033566612457800201011",
+            "details": null
+        },
+        {
+            "input": "8662000012324567000100060000000000000000000000000",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "8662000012324567000100060000000000000000000000000",
+            "formatted": "8662000012324567000100060000000000000000000000000",
+            "details": null
+        },
+        {
+            "input": "٠٣٣٩٩",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": "",
+            "details": null
+        },
+        {
+            "input": "abc",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": "",
+            "details": null
+        },
+        {
+            "input": "033990282703356661243578002010148204600000273",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "033990282703356661243578002010148204600000273",
+            "formatted": "033990282703356661243578002010148204600000273",
+            "details": null
+        },
+        {
+            "input": "766200001232456700010006000000000000000000000000",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "766200001232456700010006000000000000000000000000",
+            "formatted": "76620000123-2 45670001000-6 00000000000-0 00000000000-0",
+            "details": null
+        },
+        {
+            "input": "80620000123456700010000000000000000000000000",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "80620000123456700010000000000000000000000000",
+            "formatted": "80620000123456700010000000000000000000000000",
+            "details": null
+        },
+        {
+            "input": "88520000123456700010000000000000000000000000",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "88520000123456700010000000000000000000000000",
+            "formatted": "88520000123456700010000000000000000000000000",
+            "details": null
+        },
+        {
+            "input": "88620000123456700010000000000000000000000000",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "88620000123456700010000000000000000000000000",
+            "formatted": "88620000123456700010000000000000000000000000",
+            "details": null
+        },
+        {
+            "input": "806200001232456700010006000000000000000000000000",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "806200001232456700010006000000000000000000000000",
+            "formatted": "80620000123-2 45670001000-6 00000000000-0 00000000000-0",
+            "details": null
+        },
+        {
+            "input": "81691111121111111111511111111115115000000002500",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "81691111121111111111511111111115115000000002500",
+            "formatted": "81691.11112 11111.111115 11111.111115 1 15000000002500",
+            "details": null
+        },
+        {
+            "input": "821200000099999901231238456789012341567890123457",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "821200000099999901231238456789012341567890123457",
+            "formatted": "82120000009-9 99990123123-8 45678901234-1 56789012345-7",
+            "details": null
+        },
+        {
+            "input": "03399028280335666124357800201014820460000027371",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "03399028280335666124357800201014820460000027371",
+            "formatted": "03399.02828 03356.661243 57800.201014 8 20460000027371",
+            "details": null
+        },
+        {
+            "input": "03399028270335666124457800201014820460000027371",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "03399028270335666124457800201014820460000027371",
+            "formatted": "03399.02827 03356.661244 57800.201014 8 20460000027371",
+            "details": null
+        },
+        {
+            "input": "03399028270335666124357800201015820460000027371",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "03399028270335666124357800201015820460000027371",
+            "formatted": "03399.02827 03356.661243 57800.201015 8 20460000027371",
+            "details": null
+        },
+        {
+            "input": "03399028270335666124357800201014920460000027371",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "03399028270335666124357800201014920460000027371",
+            "formatted": "03399.02827 03356.661243 57800.201014 9 20460000027371",
+            "details": null
+        },
+        {
+            "input": "03399028270335666124357800201014820460001027371",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "03399028270335666124357800201014820460001027371",
+            "formatted": "03399.02827 03356.661243 57800.201014 8 20460001027371",
+            "details": null
+        },
+        {
+            "input": "03399204600000273719028203356661245780020101",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "03399204600000273719028203356661245780020101",
+            "formatted": "03399204600000273719028203356661245780020101",
+            "details": null
+        },
+        {
+            "input": "03398204600000273719028203356671245780020101",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "03398204600000273719028203356671245780020101",
+            "formatted": "03398204600000273719028203356671245780020101",
+            "details": null
+        },
+        {
+            "input": "866200001233456700010006000000000000000000000000",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "866200001233456700010006000000000000000000000000",
+            "formatted": "86620000123-3 45670001000-6 00000000000-0 00000000000-0",
+            "details": null
+        },
+        {
+            "input": "866200001232456700010007000000000000000000000000",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "866200001232456700010007000000000000000000000000",
+            "formatted": "86620000123-2 45670001000-7 00000000000-0 00000000000-0",
+            "details": null
+        },
+        {
+            "input": "828200000099999901231238456789012342567890123457",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "828200000099999901231238456789012342567890123457",
+            "formatted": "82820000009-9 99990123123-8 45678901234-2 56789012345-7",
+            "details": null
+        },
+        {
+            "input": "828200000099999901231238456789012341567890123458",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "828200000099999901231238456789012341567890123458",
+            "formatted": "82820000009-9 99990123123-8 45678901234-1 56789012345-8",
+            "details": null
+        },
+        {
+            "input": "86630000123456700010000000000000000000000000",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "86630000123456700010000000000000000000000000",
+            "formatted": "86630000123456700010000000000000000000000000",
+            "details": null
+        },
+        {
+            "input": "82820000009999901231334567890123456789012345",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "82820000009999901231334567890123456789012345",
+            "formatted": "82820000009999901231334567890123456789012345",
+            "details": null
+        }
+    ]
+}

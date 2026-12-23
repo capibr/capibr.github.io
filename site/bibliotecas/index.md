@@ -29,6 +29,7 @@ publicada. <Badge type="info" text="Em breve" /> planejada, o nome do pacote é 
 | [renavam](/bibliotecas/renavam)                         | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Registro Nacional de Veículos Automotores.                                                                                                          |
 | [placa](/bibliotecas/placa)                             | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Placa de veículo no padrão Mercosul e no antigo, com o padrão detectado.                                                                            |
 | [titulo-eleitor](/bibliotecas/titulo-eleitor)           | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Título de eleitor, com o código do estado de emissão (01 a 28).                                                                                     |
+| [rg](/bibliotecas/rg)                                   | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | RG pelo formato (nenhum estado publica o dígito verificador) e a Carteira de Identidade Nacional pelo CPF.                                          |
 | [pis](/bibliotecas/pis)                                 | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | PIS, PASEP, NIS e NIT.                                                                                                                              |
 | [cns](/bibliotecas/cns)                                 | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Cartão Nacional de Saúde, definitivo ou provisório.                                                                                                 |
 | [certidao](/bibliotecas/certidao)                       | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Matrícula das certidões de nascimento, casamento e óbito, com o tipo de certidão.                                                                   |
@@ -41,34 +42,38 @@ o SINTEGRA em BA, RS e PE de 14 dígitos, onde a identum divergia.
 
 ## Pagamentos
 
-| Biblioteca                    | Status                                                                                | O que faz                                                                                                       |
-| ----------------------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| [pix](/bibliotecas/pix)       | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Chaves PIX (CPF, CNPJ, e-mail, telefone e aleatória), com o tipo da chave. O copia e cola (BR Code) vem depois. |
-| [cartao](/bibliotecas/cartao) | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Número de cartão de pagamento (Luhn), com a bandeira: Visa, Mastercard, Amex, Elo e Hipercard.                  |
-| boleto                        | <Badge type="info" text="Em breve" />                                                 | Linha digitável e código de barras de boletos bancários e de arrecadação, com vencimento.                       |
-| bancos                        | <Badge type="info" text="Em breve" />                                                 | Lista de bancos com código COMPE e ISPB, e validação de agência e conta.                                        |
+| Biblioteca                                        | Status                                                                                | O que faz                                                                                                  |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| [pix](/bibliotecas/pix)                           | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Chaves PIX (CPF, CNPJ, e-mail, telefone e aleatória), com o tipo da chave.                                 |
+| [pix-copia-e-cola](/bibliotecas/pix-copia-e-cola) | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Pix copia e cola (BR Code): lê os campos, confere a estrutura, a chave e o CRC, e monta o código estático. |
+| [cartao](/bibliotecas/cartao)                     | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Número de cartão de pagamento (Luhn), com a bandeira: Visa, Mastercard, Amex, Elo e Hipercard.             |
+| [boleto](/bibliotecas/boleto)                     | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Linha digitável e código de barras de boletos bancários e de arrecadação, com banco, vencimento e valor.   |
+| bancos                                            | <Badge type="info" text="Em breve" />                                                 | Lista de bancos com código COMPE e ISPB, e validação de agência e conta.                                   |
 
 ## Fiscal
 
-| Biblioteca | Status                                | O que faz                                                   |
-| ---------- | ------------------------------------- | ----------------------------------------------------------- |
-| chave-nfe  | <Badge type="info" text="Em breve" /> | Chave de acesso de 44 dígitos de NF-e, NFC-e, CT-e e MDF-e. |
-| ncm        | <Badge type="info" text="Em breve" /> | Códigos e descrições da Nomenclatura Comum do Mercosul.     |
-| cfop       | <Badge type="info" text="Em breve" /> | Código Fiscal de Operações e Prestações.                    |
+| Biblioteca                          | Status                                                                                | O que faz                                                                                                     |
+| ----------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [chave-nfe](/bibliotecas/chave-nfe) | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Chave de acesso de 44 posições de NF-e, NFC-e, CT-e, MDF-e e outros oito documentos, com o CNPJ alfanumérico. |
+| ncm                                 | <Badge type="info" text="Em breve" />                                                 | Códigos e descrições da Nomenclatura Comum do Mercosul.                                                       |
+| cfop                                | <Badge type="info" text="Em breve" />                                                 | Código Fiscal de Operações e Prestações.                                                                      |
 
-## Endereço e datas
+## Endereço, contato e datas
 
-| Biblioteca              | Status                                                                                | O que faz                                                          |
-| ----------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| [cep](/bibliotecas/cep) | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | CEP: formato, máscara e geração, sem consultar nenhum serviço.     |
-| feriados                | <Badge type="info" text="Em breve" />                                                 | Feriados nacionais (incluindo os móveis) e contagem de dias úteis. |
+| Biblioteca                            | Status                                                                                | O que faz                                                                                            |
+| ------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| [cep](/bibliotecas/cep)               | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | CEP: formato, máscara e geração, sem consultar nenhum serviço.                                       |
+| [telefone](/bibliotecas/telefone)     | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Telefone fixo, celular, satélite, 0800 e afins e códigos de emergência, pelas regras da Anatel.      |
+| [ddd](/bibliotecas/ddd)               | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Os 67 DDDs em vigor, com o estado e municípios de cada um, pela tabela da Anatel.                    |
+| [feriados](/bibliotecas/feriados)     | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Feriados nacionais (incluindo os móveis) e estaduais e pontos facultativos federais, de 1950 a 9999. |
+| [dias-uteis](/bibliotecas/dias-uteis) | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Confere, soma e conta dias úteis, com os feriados nacionais e os do estado.                          |
 
 ## Utilidades
 
-| Biblioteca | Status                                | O que faz                                                                                                      |
-| ---------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| extenso    | <Badge type="info" text="Em breve" /> | Números e valores em reais por extenso, como num cheque ou contrato.                                           |
-| gerador    | <Badge type="info" text="Em breve" /> | Pessoas, empresas, veículos e contas falsas e coerentes entre si, para testes, no estilo dos geradores online. |
+| Biblioteca                      | Status                                                                                | O que faz                                                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| [extenso](/bibliotecas/extenso) | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Números, valores em reais e ordinais por extenso, como num cheque ou contrato.                                 |
+| gerador                         | <Badge type="info" text="Em breve" />                                                 | Pessoas, empresas, veículos e contas falsas e coerentes entre si, para testes, no estilo dos geradores online. |
 
 ## Quer outra?
 

@@ -1,0 +1,1318 @@
+{
+    "$schema": "./schema/pix-copia-e-cola.schema.json",
+    "document": "pix-copia-e-cola",
+    "description": "PIX copia e cola (BR Code, EMV QRCPS Merchant-Presented Mode as the Banco Central adopts it for PIX). details is what parse() returns (null when invalid). buildCases pin build(): the options (TypeScript object, PHP named arguments) and the code it returns, or error when it throws.",
+    "cases": [
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D",
+            "valid": true,
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "1D3D"
+            }
+        },
+        {
+            "input": "00020101021226700014br.gov.bcb.pix2548pix.example.com/8b3da2f39a4140d1a91abd93113bd4415204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630464E4",
+            "valid": true,
+            "normalized": "00020101021226700014br.gov.bcb.pix2548pix.example.com/8b3da2f39a4140d1a91abd93113bd4415204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630464E4",
+            "formatted": "00020101021226700014br.gov.bcb.pix2548pix.example.com/8b3da2f39a4140d1a91abd93113bd4415204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630464E4",
+            "meta": {
+                "type": "dynamic"
+            },
+            "details": {
+                "type": "dynamic",
+                "pointOfInitiationMethod": "12",
+                "key": null,
+                "keyType": null,
+                "url": "pix.example.com/8b3da2f39a4140d1a91abd93113bd441",
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "64E4"
+            }
+        },
+        {
+            "input": "\n  00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D\t",
+            "valid": true,
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "1D3D"
+            }
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041d3d",
+            "valid": true,
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041d3d",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041d3d",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "1d3d"
+            }
+        },
+        {
+            "input": "00020126580014BR.GOV.BCB.PIX0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304F01B",
+            "valid": true,
+            "normalized": "00020126580014BR.GOV.BCB.PIX0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304F01B",
+            "formatted": "00020126580014BR.GOV.BCB.PIX0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304F01B",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "F01B"
+            }
+        },
+        {
+            "input": "00020126330014br.gov.bcb.pix01115299822472552040000530398654040.015802BR5913Fulano de Tal6008BRASILIA62070503***63044AD4",
+            "valid": true,
+            "normalized": "00020126330014br.gov.bcb.pix01115299822472552040000530398654040.015802BR5913Fulano de Tal6008BRASILIA62070503***63044AD4",
+            "formatted": "00020126330014br.gov.bcb.pix01115299822472552040000530398654040.015802BR5913Fulano de Tal6008BRASILIA62070503***63044AD4",
+            "meta": {
+                "type": "static",
+                "keyType": "cpf"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "52998224725",
+                "keyType": "cpf",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": "0.01",
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "4AD4"
+            }
+        },
+        {
+            "input": "00020126360014br.gov.bcb.pix01148477327400010352040000530398654071234.565802BR5904Loja6009SAO PAULO62130509PEDIDO12363040563",
+            "valid": true,
+            "normalized": "00020126360014br.gov.bcb.pix01148477327400010352040000530398654071234.565802BR5904Loja6009SAO PAULO62130509PEDIDO12363040563",
+            "formatted": "00020126360014br.gov.bcb.pix01148477327400010352040000530398654071234.565802BR5904Loja6009SAO PAULO62130509PEDIDO12363040563",
+            "meta": {
+                "type": "static",
+                "keyType": "cnpj"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "84773274000103",
+                "keyType": "cnpj",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": "1234.56",
+                "countryCode": "BR",
+                "merchantName": "Loja",
+                "merchantCity": "SAO PAULO",
+                "postalCode": null,
+                "txid": "PEDIDO123",
+                "crc": "0563"
+            }
+        },
+        {
+            "input": "00020126460014br.gov.bcb.pix0114pix@bcb.gov.br0206Doação5204000053039865802BR5913Fulano de Tal6008BRASILIA61087007490062070503***63040721",
+            "valid": true,
+            "normalized": "00020126460014br.gov.bcb.pix0114pix@bcb.gov.br0206Doação5204000053039865802BR5913Fulano de Tal6008BRASILIA61087007490062070503***63040721",
+            "formatted": "00020126460014br.gov.bcb.pix0114pix@bcb.gov.br0206Doação5204000053039865802BR5913Fulano de Tal6008BRASILIA61087007490062070503***63040721",
+            "meta": {
+                "type": "static",
+                "keyType": "email"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "pix@bcb.gov.br",
+                "keyType": "email",
+                "url": null,
+                "infoAdicional": "Doação",
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": "70074900",
+                "txid": null,
+                "crc": "0721"
+            }
+        },
+        {
+            "input": "00020101021226360014br.gov.bcb.pix0114+55619999999995204581253039865802BR5913Fulano de Tal6008BRASILIA62070503***6304678B",
+            "valid": true,
+            "normalized": "00020101021226360014br.gov.bcb.pix0114+55619999999995204581253039865802BR5913Fulano de Tal6008BRASILIA62070503***6304678B",
+            "formatted": "00020101021226360014br.gov.bcb.pix0114+55619999999995204581253039865802BR5913Fulano de Tal6008BRASILIA62070503***6304678B",
+            "meta": {
+                "type": "static",
+                "keyType": "phone"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": "12",
+                "key": "+5561999999999",
+                "keyType": "phone",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "5812",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "678B"
+            }
+        },
+        {
+            "input": "00020101021126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630448CD",
+            "valid": true,
+            "normalized": "00020101021126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630448CD",
+            "formatted": "00020101021126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630448CD",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": "11",
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "48CD"
+            }
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5917JOSÉ DA SILVA ÇÃO6009SÃO PAULO62070503***6304C0C7",
+            "valid": true,
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5917JOSÉ DA SILVA ÇÃO6009SÃO PAULO62070503***6304C0C7",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5917JOSÉ DA SILVA ÇÃO6009SÃO PAULO62070503***6304C0C7",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "JOSÉ DA SILVA ÇÃO",
+                "merchantCity": "SÃO PAULO",
+                "postalCode": null,
+                "txid": null,
+                "crc": "C0C7"
+            }
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000520400005303986541399999999999995802BR5925AAAAAAAAAAAAAAAAAAAAAAAAA6015BBBBBBBBBBBBBBB62070503***63040548",
+            "valid": true,
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000520400005303986541399999999999995802BR5925AAAAAAAAAAAAAAAAAAAAAAAAA6015BBBBBBBBBBBBBBB62070503***63040548",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000520400005303986541399999999999995802BR5925AAAAAAAAAAAAAAAAAAAAAAAAA6015BBBBBBBBBBBBBBB62070503***63040548",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": "9999999999999",
+                "countryCode": "BR",
+                "merchantName": "AAAAAAAAAAAAAAAAAAAAAAAAA",
+                "merchantCity": "BBBBBBBBBBBBBBB",
+                "postalCode": null,
+                "txid": null,
+                "crc": "0548"
+            }
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000520400005303986540398.5802BR5913Fulano de Tal6008BRASILIA62070503***6304E1E3",
+            "valid": true,
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000520400005303986540398.5802BR5913Fulano de Tal6008BRASILIA62070503***6304E1E3",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000520400005303986540398.5802BR5913Fulano de Tal6008BRASILIA62070503***6304E1E3",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": "98.",
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "E1E3"
+            }
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865402.55802BR5913Fulano de Tal6008BRASILIA62070503***6304BF8E",
+            "valid": true,
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865402.55802BR5913Fulano de Tal6008BRASILIA62070503***6304BF8E",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865402.55802BR5913Fulano de Tal6008BRASILIA62070503***6304BF8E",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": ".5",
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "BF8E"
+            }
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865403.255802BR5913Fulano de Tal6008BRASILIA62070503***6304D4A4",
+            "valid": true,
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865403.255802BR5913Fulano de Tal6008BRASILIA62070503***6304D4A4",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865403.255802BR5913Fulano de Tal6008BRASILIA62070503***6304D4A4",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": ".25",
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "D4A4"
+            }
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654040.015802BR5913Fulano de Tal6008BRASILIA62070503***63046022",
+            "valid": true,
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654040.015802BR5913Fulano de Tal6008BRASILIA62070503***63046022",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654040.015802BR5913Fulano de Tal6008BRASILIA62070503***63046022",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": "0.01",
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "6022"
+            }
+        },
+        {
+            "input": "00020151580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63044C3A",
+            "valid": true,
+            "normalized": "00020151580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63044C3A",
+            "formatted": "00020151580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63044C3A",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "4C3A"
+            }
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***27360014br.gov.bcb.pix0114pix@bcb.gov.br63044A1E",
+            "valid": true,
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***27360014br.gov.bcb.pix0114pix@bcb.gov.br63044A1E",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***27360014br.gov.bcb.pix0114pix@bcb.gov.br63044A1E",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "4A1E"
+            }
+        },
+        {
+            "input": "00020126660014br.gov.bcb.pix2544pix.example.com/redirect/https://example.com5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304D345",
+            "valid": true,
+            "normalized": "00020126660014br.gov.bcb.pix2544pix.example.com/redirect/https://example.com5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304D345",
+            "formatted": "00020126660014br.gov.bcb.pix2544pix.example.com/redirect/https://example.com5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304D345",
+            "meta": {
+                "type": "dynamic"
+            },
+            "details": {
+                "type": "dynamic",
+                "pointOfInitiationMethod": null,
+                "key": null,
+                "keyType": null,
+                "url": "pix.example.com/redirect/https://example.com",
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "D345"
+            }
+        },
+        {
+            "input": "00020126260015com.example.pay0103abc27580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63042A33",
+            "valid": true,
+            "normalized": "00020126260015com.example.pay0103abc27580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63042A33",
+            "formatted": "00020126260015com.example.pay0103abc27580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63042A33",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "2A33"
+            }
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***80430014br.gov.bcb.pix2521pix.example.com/rec/16304FD04",
+            "valid": true,
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***80430014br.gov.bcb.pix2521pix.example.com/rec/16304FD04",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***80430014br.gov.bcb.pix2521pix.example.com/rec/16304FD04",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "FD04"
+            }
+        },
+        {
+            "input": "00020126480014br.gov.bcb.pix0114pix@bcb.gov.br0308123456785204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63048AC7",
+            "valid": true,
+            "normalized": "00020126480014br.gov.bcb.pix0114pix@bcb.gov.br0308123456785204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63048AC7",
+            "formatted": "00020126480014br.gov.bcb.pix0114pix@bcb.gov.br0308123456785204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63048AC7",
+            "meta": {
+                "type": "static",
+                "keyType": "email"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "pix@bcb.gov.br",
+                "keyType": "email",
+                "url": null,
+                "infoAdicional": null,
+                "fss": "12345678",
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "8AC7"
+            }
+        },
+        {
+            "input": "00020101021226750014br.gov.bcb.pix0114pix@bcb.gov.br2535pix.example.com/qr/v2/cobv/9d36b84f5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63047251",
+            "valid": true,
+            "normalized": "00020101021226750014br.gov.bcb.pix0114pix@bcb.gov.br2535pix.example.com/qr/v2/cobv/9d36b84f5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63047251",
+            "formatted": "00020101021226750014br.gov.bcb.pix0114pix@bcb.gov.br2535pix.example.com/qr/v2/cobv/9d36b84f5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63047251",
+            "meta": {
+                "type": "dynamic",
+                "keyType": "email"
+            },
+            "details": {
+                "type": "dynamic",
+                "pointOfInitiationMethod": "12",
+                "key": "pix@bcb.gov.br",
+                "keyType": "email",
+                "url": "pix.example.com/qr/v2/cobv/9d36b84f",
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "7251"
+            }
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62290525AAAAAAAAAAAAAAAAAAAAAAAAA63042E45",
+            "valid": true,
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62290525AAAAAAAAAAAAAAAAAAAAAAAAA63042E45",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62290525AAAAAAAAAAAAAAAAAAAAAAAAA63042E45",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": "AAAAAAAAAAAAAAAAAAAAAAAAA",
+                "crc": "2E45"
+            }
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62310509abcXYZ01950140010br.example63047F00",
+            "valid": true,
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62310509abcXYZ01950140010br.example63047F00",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62310509abcXYZ01950140010br.example63047F00",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": "abcXYZ019",
+                "crc": "7F00"
+            }
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62090105INV-16304C1E6",
+            "valid": true,
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62090105INV-16304C1E6",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62090105INV-16304C1E6",
+            "meta": {
+                "type": "static",
+                "keyType": "evp"
+            },
+            "details": {
+                "type": "static",
+                "pointOfInitiationMethod": null,
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "keyType": "evp",
+                "url": null,
+                "infoAdicional": null,
+                "fss": null,
+                "merchantCategoryCode": "0000",
+                "transactionCurrency": "986",
+                "amount": null,
+                "countryCode": "BR",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "postalCode": null,
+                "txid": null,
+                "crc": "C1E6"
+            }
+        },
+        {
+            "input": "",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "",
+            "formatted": "",
+            "details": null
+        },
+        {
+            "input": "pix",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "pix",
+            "formatted": "pix",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3",
+            "details": null
+        },
+        {
+            "input": "0002010126",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "0002010126",
+            "formatted": "0002010126",
+            "details": null
+        },
+        {
+            "input": "AB020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "AB020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D",
+            "formatted": "AB020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5900Fulano de Tal6008BRASILIA62070503***63041D3D",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5900Fulano de Tal6008BRASILIA62070503***63041D3D",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5900Fulano de Tal6008BRASILIA62070503***63041D3D",
+            "details": null
+        },
+        {
+            "input": "00010126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00010126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D",
+            "formatted": "00010126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D",
+            "details": null
+        },
+        {
+            "input": "5204000000020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000053039865802BR5901F6001B62070503***6304673F",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "5204000000020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000053039865802BR5901F6001B62070503***6304673F",
+            "formatted": "5204000000020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000053039865802BR5901F6001B62070503***6304673F",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D0000",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D0000",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D0000",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***5905Outro63048C71",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***5905Outro63048C71",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***5905Outro63048C71",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D9901X",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D9901X",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D9901X",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***64006304D150",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***64006304D150",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***64006304D150",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***X101Z6304C0E1",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***X101Z6304C0E1",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***X101Z6304C0E1",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630405E3",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630405E3",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630405E3",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000520400005802BR5913Fulano de Tal6008BRASILIA62070503***6304795D",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000520400005802BR5913Fulano de Tal6008BRASILIA62070503***6304795D",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000520400005802BR5913Fulano de Tal6008BRASILIA62070503***6304795D",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865913Fulano de Tal6008BRASILIA62070503***630445B0",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865913Fulano de Tal6008BRASILIA62070503***630445B0",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865913Fulano de Tal6008BRASILIA62070503***630445B0",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR6008BRASILIA62070503***630452B8",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR6008BRASILIA62070503***630452B8",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR6008BRASILIA62070503***630452B8",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal62070503***63047718",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal62070503***63047718",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal62070503***63047718",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA6304740C",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA6304740C",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA6304740C",
+            "details": null
+        },
+        {
+            "input": "00020126590015com.example.pay0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304337E",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126590015com.example.pay0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304337E",
+            "formatted": "00020126590015com.example.pay0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304337E",
+            "details": null
+        },
+        {
+            "input": "00020126400136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63046552",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126400136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63046552",
+            "formatted": "00020126400136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63046552",
+            "details": null
+        },
+        {
+            "input": "00020126180014br.gov.bcb.pix5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304A335",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126180014br.gov.bcb.pix5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304A335",
+            "formatted": "00020126180014br.gov.bcb.pix5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304A335",
+            "details": null
+        },
+        {
+            "input": "0002012614not a template27580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63047484",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "0002012614not a template27580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63047484",
+            "formatted": "0002012614not a template27580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63047484",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA6202xx630431A2",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA6202xx630431A2",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA6202xx630431A2",
+            "details": null
+        },
+        {
+            "input": "000300126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304100D",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "000300126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304100D",
+            "formatted": "000300126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304100D",
+            "details": null
+        },
+        {
+            "input": "0002010101126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304B570",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "0002010101126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304B570",
+            "formatted": "0002010101126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304B570",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000520300053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304AB94",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000520300053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304AB94",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000520300053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304AB94",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530498605802BR5913Fulano de Tal6008BRASILIA62070503***6304A09F",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530498605802BR5913Fulano de Tal6008BRASILIA62070503***6304A09F",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530498605802BR5913Fulano de Tal6008BRASILIA62070503***6304A09F",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865803BRA5913Fulano de Tal6008BRASILIA62070503***6304CD54",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865803BRA5913Fulano de Tal6008BRASILIA62070503***6304CD54",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865803BRA5913Fulano de Tal6008BRASILIA62070503***6304CD54",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63051D3D0",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63051D3D0",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63051D3D0",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865414111111111111115802BR5913Fulano de Tal6008BRASILIA62070503***6304A0C5",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865414111111111111115802BR5913Fulano de Tal6008BRASILIA62070503***6304A0C5",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865414111111111111115802BR5913Fulano de Tal6008BRASILIA62070503***6304A0C5",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5926AAAAAAAAAAAAAAAAAAAAAAAAAA6008BRASILIA62070503***63047F19",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5926AAAAAAAAAAAAAAAAAAAAAAAAAA6008BRASILIA62070503***63047F19",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5926AAAAAAAAAAAAAAAAAAAAAAAAAA6008BRASILIA62070503***63047F19",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6016BBBBBBBBBBBBBBBB62070503***6304FAF4",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6016BBBBBBBBBBBBBBBB62070503***6304FAF4",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6016BBBBBBBBBBBBBBBB62070503***6304FAF4",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62300526AAAAAAAAAAAAAAAAAAAAAAAAAA6304601D",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62300526AAAAAAAAAAAAAAAAAAAAAAAAAA6304601D",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62300526AAAAAAAAAAAAAAAAAAAAAAAAAA6304601D",
+            "details": null
+        },
+        {
+            "input": "00020126690014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000030712345675204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304FB4D",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "00020126690014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000030712345675204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304FB4D",
+            "formatted": "00020126690014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000030712345675204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304FB4D",
+            "details": null
+        },
+        {
+            "input": "00020226580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304BAA3",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020226580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304BAA3",
+            "formatted": "00020226580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304BAA3",
+            "details": null
+        },
+        {
+            "input": "00020101021326580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63047DC6",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020101021326580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63047DC6",
+            "formatted": "00020101021326580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63047DC6",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204ABCD53039865802BR5913Fulano de Tal6008BRASILIA62070503***630498BA",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204ABCD53039865802BR5913Fulano de Tal6008BRASILIA62070503***630498BA",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204ABCD53039865802BR5913Fulano de Tal6008BRASILIA62070503***630498BA",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053038405802BR5913Fulano de Tal6008BRASILIA62070503***63040C88",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053038405802BR5913Fulano de Tal6008BRASILIA62070503***63040C88",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053038405802BR5913Fulano de Tal6008BRASILIA62070503***63040C88",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654041,005802BR5913Fulano de Tal6008BRASILIA62070503***6304B7EF",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654041,005802BR5913Fulano de Tal6008BRASILIA62070503***6304B7EF",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654041,005802BR5913Fulano de Tal6008BRASILIA62070503***6304B7EF",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654040.005802BR5913Fulano de Tal6008BRASILIA62070503***63042451",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654040.005802BR5913Fulano de Tal6008BRASILIA62070503***63042451",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654040.005802BR5913Fulano de Tal6008BRASILIA62070503***63042451",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654051.2.35802BR5913Fulano de Tal6008BRASILIA62070503***630412F5",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654051.2.35802BR5913Fulano de Tal6008BRASILIA62070503***630412F5",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000052040000530398654051.2.35802BR5913Fulano de Tal6008BRASILIA62070503***630412F5",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865401.5802BR5913Fulano de Tal6008BRASILIA62070503***63041C0C",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865401.5802BR5913Fulano de Tal6008BRASILIA62070503***63041C0C",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865401.5802BR5913Fulano de Tal6008BRASILIA62070503***63041C0C",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802US5913Fulano de Tal6008BRASILIA62070503***63048D48",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802US5913Fulano de Tal6008BRASILIA62070503***63048D48",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802US5913Fulano de Tal6008BRASILIA62070503***63048D48",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304XYZW",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304XYZW",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304XYZW",
+            "details": null
+        },
+        {
+            "input": "00020126500014br.gov.bcb.pix2528https://pix.example.com/qr/15204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63042643",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126500014br.gov.bcb.pix2528https://pix.example.com/qr/15204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63042643",
+            "formatted": "00020126500014br.gov.bcb.pix2528https://pix.example.com/qr/15204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63042643",
+            "details": null
+        },
+        {
+            "input": "00020126490014br.gov.bcb.pix2527HTTP://pix.example.com/qr/25204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304D8A5",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126490014br.gov.bcb.pix2527HTTP://pix.example.com/qr/25204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304D8A5",
+            "formatted": "00020126490014br.gov.bcb.pix2527HTTP://pix.example.com/qr/25204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304D8A5",
+            "details": null
+        },
+        {
+            "input": "00020126700014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000003081234567A5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63042471",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126700014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000003081234567A5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63042471",
+            "formatted": "00020126700014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-42665544000003081234567A5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63042471",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62080504ID-16304BAA9",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62080504ID-16304BAA9",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62080504ID-16304BAA9",
+            "details": null
+        },
+        {
+            "input": "00020126310014br.gov.bcb.pix0109not-a-key5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630451E3",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126310014br.gov.bcb.pix0109not-a-key5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630451E3",
+            "formatted": "00020126310014br.gov.bcb.pix0109not-a-key5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630451E3",
+            "details": null
+        },
+        {
+            "input": "00020126370014br.gov.bcb.pix0115 pix@bcb.gov.br5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304113B",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "00020126370014br.gov.bcb.pix0115 pix@bcb.gov.br5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304113B",
+            "formatted": "00020126370014br.gov.bcb.pix0115 pix@bcb.gov.br5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304113B",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3E",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3E",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3E",
+            "details": null
+        },
+        {
+            "input": "00020101021226700014br.gov.bcb.pix2548pix.example.com/8b3da2f39a4140d1a91abd93113bd4415204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63040000",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "00020101021226700014br.gov.bcb.pix2548pix.example.com/8b3da2f39a4140d1a91abd93113bd4415204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63040000",
+            "formatted": "00020101021226700014br.gov.bcb.pix2548pix.example.com/8b3da2f39a4140d1a91abd93113bd4415204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63040000",
+            "details": null
+        },
+        {
+            "input": "00020126330014br.gov.bcb.pix0111529982247265204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304C82F",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "00020126330014br.gov.bcb.pix0111529982247265204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304C82F",
+            "formatted": "00020126330014br.gov.bcb.pix0111529982247265204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***6304C82F",
+            "details": null
+        },
+        {
+            "input": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulana de Tal6008BRASILIA62070503***63041D3D",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulana de Tal6008BRASILIA62070503***63041D3D",
+            "formatted": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulana de Tal6008BRASILIA62070503***63041D3D",
+            "details": null
+        }
+    ],
+    "buildCases": [
+        {
+            "options": {
+                "key": "123e4567-e12b-12d1-a456-426655440000",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA"
+            },
+            "output": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D"
+        },
+        {
+            "options": {
+                "key": "pix@bcb.gov.br",
+                "merchantName": "Fulano de Tal",
+                "merchantCity": "BRASILIA",
+                "amountInCents": 10050,
+                "txid": "abc123"
+            },
+            "output": "00020126360014br.gov.bcb.pix0114pix@bcb.gov.br5204000053039865406100.505802BR5913Fulano de Tal6008BRASILIA62100506abc1236304B0CF"
+        },
+        {
+            "options": {
+                "key": "52998224725",
+                "merchantName": "José",
+                "merchantCity": "São Paulo",
+                "amountInCents": 1,
+                "infoAdicional": "Pedido 42",
+                "postalCode": "01001000",
+                "merchantCategoryCode": "5812",
+                "unique": true
+            },
+            "output": "00020101021226460014br.gov.bcb.pix0111529982247250209Pedido 4252045812530398654040.015802BR5904José6009São Paulo61080100100062070503***6304F314"
+        },
+        {
+            "options": {
+                "key": "+5561999999999",
+                "merchantName": "A",
+                "merchantCity": "B",
+                "amountInCents": 99
+            },
+            "output": "00020126360014br.gov.bcb.pix0114+556199999999952040000530398654040.995802BR5901A6001B62070503***63045A04"
+        },
+        {
+            "options": {
+                "key": "84773274000103",
+                "merchantName": "AAAAAAAAAAAAAAAAAAAAAAAAA",
+                "merchantCity": "BBBBBBBBBBBBBBB",
+                "amountInCents": 100000000
+            },
+            "output": "00020126360014br.gov.bcb.pix01148477327400010352040000530398654101000000.005802BR5925AAAAAAAAAAAAAAAAAAAAAAAAA6015BBBBBBBBBBBBBBB62070503***63045212"
+        },
+        {
+            "options": {
+                "key": "pix@bcb.gov.br",
+                "merchantName": "Fulano",
+                "merchantCity": "BRASILIA",
+                "amountInCents": 0
+            },
+            "error": true
+        },
+        {
+            "options": {
+                "key": "pix@bcb.gov.br",
+                "merchantName": "Fulano",
+                "merchantCity": "BRASILIA",
+                "amountInCents": -5
+            },
+            "error": true
+        },
+        {
+            "options": {
+                "key": "not-a-key",
+                "merchantName": "Fulano",
+                "merchantCity": "BRASILIA"
+            },
+            "error": true
+        },
+        {
+            "options": {
+                "key": "52998224726",
+                "merchantName": "Fulano",
+                "merchantCity": "BRASILIA"
+            },
+            "error": true
+        },
+        {
+            "options": {
+                "key": "pix@bcb.gov.br",
+                "merchantName": "AAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "merchantCity": "BRASILIA"
+            },
+            "error": true
+        },
+        {
+            "options": {
+                "key": "pix@bcb.gov.br",
+                "merchantName": "Fulano",
+                "merchantCity": "BBBBBBBBBBBBBBBB"
+            },
+            "error": true
+        },
+        {
+            "options": {
+                "key": "pix@bcb.gov.br",
+                "merchantName": "",
+                "merchantCity": "BRASILIA"
+            },
+            "error": true
+        },
+        {
+            "options": {
+                "key": "pix@bcb.gov.br",
+                "merchantName": "Fulano",
+                "merchantCity": "BRASILIA",
+                "txid": "ID-1"
+            },
+            "error": true
+        },
+        {
+            "options": {
+                "key": "pix@bcb.gov.br",
+                "merchantName": "Fulano",
+                "merchantCity": "BRASILIA",
+                "txid": "AAAAAAAAAAAAAAAAAAAAAAAAAA"
+            },
+            "error": true
+        },
+        {
+            "options": {
+                "key": "pix@bcb.gov.br",
+                "merchantName": "Fulano",
+                "merchantCity": "BRASILIA",
+                "infoAdicional": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            },
+            "error": true
+        },
+        {
+            "options": {
+                "key": "pix@bcb.gov.br",
+                "merchantName": "Fulano",
+                "merchantCity": "BRASILIA",
+                "merchantCategoryCode": "58"
+            },
+            "error": true
+        }
+    ]
+}

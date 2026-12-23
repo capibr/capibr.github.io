@@ -1,0 +1,1705 @@
+{
+    "$schema": "./schema/feriados.schema.json",
+    "document": "feriados",
+    "description": "Feriados nacionais e estaduais e pontos facultativos federais: holidays(), isHoliday(), nextHoliday() e easter(), com os argumentos nomeados de cada chamada. Um caso com error: true espera uma exceção (RangeError ou TypeError no TypeScript, InvalidArgumentException ou OutOfRangeException no PHP).",
+    "cases": [
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2026
+            },
+            "expected": [
+                {
+                    "date": "2026-01-01",
+                    "name": "Confraternização Universal",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-02-16",
+                    "name": "Carnaval (segunda-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2026-02-17",
+                    "name": "Carnaval (terça-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2026-04-03",
+                    "name": "Paixão de Cristo (Sexta-feira Santa)",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-04-21",
+                    "name": "Tiradentes",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-05-01",
+                    "name": "Dia Mundial do Trabalho",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-06-04",
+                    "name": "Corpus Christi",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2026-09-07",
+                    "name": "Independência do Brasil",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-10-12",
+                    "name": "Nossa Senhora Aparecida",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-11-02",
+                    "name": "Finados",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-11-15",
+                    "name": "Proclamação da República",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-11-20",
+                    "name": "Dia Nacional de Zumbi e da Consciência Negra",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-12-25",
+                    "name": "Natal",
+                    "type": "national",
+                    "uf": null
+                }
+            ],
+            "source": "Portaria MGI nº 11.460/2025, calendário federal de 2026: https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026"
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2026,
+                "uf": "AC"
+            },
+            "expected": [
+                {
+                    "date": "2026-01-01",
+                    "name": "Confraternização Universal",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-01-20",
+                    "name": "Dia do Católico",
+                    "type": "state",
+                    "uf": "AC"
+                },
+                {
+                    "date": "2026-01-23",
+                    "name": "Dia do Evangélico",
+                    "type": "state",
+                    "uf": "AC"
+                },
+                {
+                    "date": "2026-02-16",
+                    "name": "Carnaval (segunda-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2026-02-17",
+                    "name": "Carnaval (terça-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2026-03-08",
+                    "name": "Dia Internacional da Mulher",
+                    "type": "state",
+                    "uf": "AC"
+                },
+                {
+                    "date": "2026-04-03",
+                    "name": "Paixão de Cristo (Sexta-feira Santa)",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-04-21",
+                    "name": "Tiradentes",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-05-01",
+                    "name": "Dia Mundial do Trabalho",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-06-04",
+                    "name": "Corpus Christi",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2026-06-15",
+                    "name": "Aniversário do Estado do Acre",
+                    "type": "state",
+                    "uf": "AC"
+                },
+                {
+                    "date": "2026-09-05",
+                    "name": "Dia da Amazônia",
+                    "type": "state",
+                    "uf": "AC"
+                },
+                {
+                    "date": "2026-09-07",
+                    "name": "Independência do Brasil",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-10-12",
+                    "name": "Nossa Senhora Aparecida",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-11-02",
+                    "name": "Finados",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-11-15",
+                    "name": "Proclamação da República",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-11-17",
+                    "name": "Tratado de Petrópolis",
+                    "type": "state",
+                    "uf": "AC"
+                },
+                {
+                    "date": "2026-11-20",
+                    "name": "Dia Nacional de Zumbi e da Consciência Negra",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2026-12-25",
+                    "name": "Natal",
+                    "type": "national",
+                    "uf": null
+                }
+            ],
+            "source": "Decreto AC nº 11.809/2025 e Portaria TJAC 5792/2024: https://tjac.jus.br/wp-content/uploads/2024/12/Portaria_PRESI_TJAC_5792_2024.pdf"
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2025,
+                "uf": "TO"
+            },
+            "expected": [
+                {
+                    "date": "2025-01-01",
+                    "name": "Confraternização Universal",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2025-03-03",
+                    "name": "Carnaval (segunda-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2025-03-04",
+                    "name": "Carnaval (terça-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2025-04-18",
+                    "name": "Paixão de Cristo (Sexta-feira Santa)",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2025-04-21",
+                    "name": "Tiradentes",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2025-05-01",
+                    "name": "Dia Mundial do Trabalho",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2025-06-19",
+                    "name": "Corpus Christi",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2025-08-15",
+                    "name": "Dia do Senhor do Bonfim",
+                    "type": "state",
+                    "uf": "TO"
+                },
+                {
+                    "date": "2025-09-07",
+                    "name": "Independência do Brasil",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2025-09-08",
+                    "name": "Nossa Senhora da Natividade, Padroeira do Tocantins",
+                    "type": "state",
+                    "uf": "TO"
+                },
+                {
+                    "date": "2025-10-05",
+                    "name": "Criação do Estado do Tocantins",
+                    "type": "state",
+                    "uf": "TO"
+                },
+                {
+                    "date": "2025-10-12",
+                    "name": "Nossa Senhora Aparecida",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2025-11-02",
+                    "name": "Finados",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2025-11-15",
+                    "name": "Proclamação da República",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2025-11-20",
+                    "name": "Dia Nacional de Zumbi e da Consciência Negra",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2025-12-25",
+                    "name": "Natal",
+                    "type": "national",
+                    "uf": null
+                }
+            ],
+            "source": "Portaria SJTO-Diref 1/2025: https://trf1.jus.br/sjto/conteudo/impressos/1697-Portaria_SJTO_Diref_21993179.pdf"
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2027,
+                "uf": "ES"
+            },
+            "expected": [
+                {
+                    "date": "2027-01-01",
+                    "name": "Confraternização Universal",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2027-02-08",
+                    "name": "Carnaval (segunda-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2027-02-09",
+                    "name": "Carnaval (terça-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2027-03-26",
+                    "name": "Paixão de Cristo (Sexta-feira Santa)",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2027-04-05",
+                    "name": "Nossa Senhora da Penha",
+                    "type": "state",
+                    "uf": "ES"
+                },
+                {
+                    "date": "2027-04-21",
+                    "name": "Tiradentes",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2027-05-01",
+                    "name": "Dia Mundial do Trabalho",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2027-05-27",
+                    "name": "Corpus Christi",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2027-09-07",
+                    "name": "Independência do Brasil",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2027-10-12",
+                    "name": "Nossa Senhora Aparecida",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2027-11-02",
+                    "name": "Finados",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2027-11-15",
+                    "name": "Proclamação da República",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2027-11-20",
+                    "name": "Dia Nacional de Zumbi e da Consciência Negra",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2027-12-25",
+                    "name": "Natal",
+                    "type": "national",
+                    "uf": null
+                }
+            ],
+            "source": "Portaria PRES TRF2 nº 604 (feriados de 2027 na SJES): https://trf2.jus.br/sites/default/publico/2026-12/sei_2158850_portaria_pres_604_feriados-2027-na-sjes.pdf"
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2024,
+                "uf": " sp "
+            },
+            "expected": [
+                {
+                    "date": "2024-01-01",
+                    "name": "Confraternização Universal",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-02-12",
+                    "name": "Carnaval (segunda-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2024-02-13",
+                    "name": "Carnaval (terça-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2024-03-29",
+                    "name": "Paixão de Cristo (Sexta-feira Santa)",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-04-21",
+                    "name": "Tiradentes",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-05-01",
+                    "name": "Dia Mundial do Trabalho",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-05-30",
+                    "name": "Corpus Christi",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2024-07-09",
+                    "name": "Revolução Constitucionalista de 1932 (Data Magna do Estado)",
+                    "type": "state",
+                    "uf": "SP"
+                },
+                {
+                    "date": "2024-09-07",
+                    "name": "Independência do Brasil",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-10-12",
+                    "name": "Nossa Senhora Aparecida",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-11-02",
+                    "name": "Finados",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-11-15",
+                    "name": "Proclamação da República",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-11-20",
+                    "name": "Dia Nacional de Zumbi e da Consciência Negra",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-12-25",
+                    "name": "Natal",
+                    "type": "national",
+                    "uf": null
+                }
+            ],
+            "source": "Lei SP nº 9.497/1997 (Portaria TRE-SP nº 261/2025)"
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2023
+            },
+            "expected": [
+                {
+                    "date": "2023-01-01",
+                    "name": "Confraternização Universal",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2023-02-20",
+                    "name": "Carnaval (segunda-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2023-02-21",
+                    "name": "Carnaval (terça-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2023-04-07",
+                    "name": "Paixão de Cristo (Sexta-feira Santa)",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2023-04-21",
+                    "name": "Tiradentes",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2023-05-01",
+                    "name": "Dia Mundial do Trabalho",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2023-06-08",
+                    "name": "Corpus Christi",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2023-09-07",
+                    "name": "Independência do Brasil",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2023-10-12",
+                    "name": "Nossa Senhora Aparecida",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2023-11-02",
+                    "name": "Finados",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2023-11-15",
+                    "name": "Proclamação da República",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2023-12-25",
+                    "name": "Natal",
+                    "type": "national",
+                    "uf": null
+                }
+            ],
+            "source": "Lei nº 14.759/2023, DOU 22/12/2023: https://www2.camara.leg.br/legin/fed/lei/2023/lei-14759-21-dezembro-2023-795091-publicacaooriginal-170522-pl.html"
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2002
+            },
+            "expected": [
+                {
+                    "date": "2002-01-01",
+                    "name": "Confraternização Universal",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2002-02-11",
+                    "name": "Carnaval (segunda-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2002-02-12",
+                    "name": "Carnaval (terça-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2002-03-29",
+                    "name": "Paixão de Cristo (Sexta-feira Santa)",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2002-04-21",
+                    "name": "Tiradentes",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2002-05-01",
+                    "name": "Dia Mundial do Trabalho",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2002-05-30",
+                    "name": "Corpus Christi",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2002-09-07",
+                    "name": "Independência do Brasil",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2002-10-12",
+                    "name": "Nossa Senhora Aparecida",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2002-11-15",
+                    "name": "Proclamação da República",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2002-12-25",
+                    "name": "Natal",
+                    "type": "national",
+                    "uf": null
+                }
+            ],
+            "source": "Lei nº 662/1949 (DOU 13/4/1949) e Lei nº 10.607/2002 (DOU 20/12/2002): https://legis.senado.leg.br/norma/542212"
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 1979
+            },
+            "expected": [
+                {
+                    "date": "1979-01-01",
+                    "name": "Confraternização Universal",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1979-02-26",
+                    "name": "Carnaval (segunda-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "1979-02-27",
+                    "name": "Carnaval (terça-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "1979-04-13",
+                    "name": "Paixão de Cristo (Sexta-feira Santa)",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1979-04-21",
+                    "name": "Tiradentes",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1979-05-01",
+                    "name": "Dia Mundial do Trabalho",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1979-06-14",
+                    "name": "Corpus Christi",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "1979-09-07",
+                    "name": "Independência do Brasil",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1979-11-15",
+                    "name": "Proclamação da República",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1979-12-25",
+                    "name": "Natal",
+                    "type": "national",
+                    "uf": null
+                }
+            ],
+            "source": "Lei nº 6.802/1980, DOU 1/7/1980: https://www2.camara.leg.br/legin/fed/lei/1980-1987/lei-6802-30-junho-1980-357065-publicacaooriginal-1-pl.html"
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 1950
+            },
+            "expected": [
+                {
+                    "date": "1950-01-01",
+                    "name": "Confraternização Universal",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1950-02-20",
+                    "name": "Carnaval (segunda-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "1950-02-21",
+                    "name": "Carnaval (terça-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "1950-04-07",
+                    "name": "Paixão de Cristo (Sexta-feira Santa)",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1950-05-01",
+                    "name": "Dia Mundial do Trabalho",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1950-06-08",
+                    "name": "Corpus Christi",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "1950-09-07",
+                    "name": "Independência do Brasil",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1950-11-15",
+                    "name": "Proclamação da República",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1950-12-25",
+                    "name": "Natal",
+                    "type": "national",
+                    "uf": null
+                }
+            ],
+            "source": "Lei nº 1.266/1950, DOU 12/12/1950: https://www.planalto.gov.br/ccivil_03/leis/l1266impressao.htm"
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 1951
+            },
+            "expected": [
+                {
+                    "date": "1951-01-01",
+                    "name": "Confraternização Universal",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1951-02-05",
+                    "name": "Carnaval (segunda-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "1951-02-06",
+                    "name": "Carnaval (terça-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "1951-03-23",
+                    "name": "Paixão de Cristo (Sexta-feira Santa)",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1951-04-21",
+                    "name": "Tiradentes",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1951-05-01",
+                    "name": "Dia Mundial do Trabalho",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1951-05-24",
+                    "name": "Corpus Christi",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "1951-09-07",
+                    "name": "Independência do Brasil",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1951-11-15",
+                    "name": "Proclamação da República",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "1951-12-25",
+                    "name": "Natal",
+                    "type": "national",
+                    "uf": null
+                }
+            ],
+            "source": "Lei nº 1.266/1950, DOU 12/12/1950: https://www.planalto.gov.br/ccivil_03/leis/l1266impressao.htm"
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2000
+            },
+            "expected": [
+                {
+                    "date": "2000-01-01",
+                    "name": "Confraternização Universal",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2000-03-06",
+                    "name": "Carnaval (segunda-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2000-03-07",
+                    "name": "Carnaval (terça-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2000-04-21",
+                    "name": "Paixão de Cristo (Sexta-feira Santa)",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2000-05-01",
+                    "name": "Dia Mundial do Trabalho",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2000-06-22",
+                    "name": "Corpus Christi",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2000-09-07",
+                    "name": "Independência do Brasil",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2000-10-12",
+                    "name": "Nossa Senhora Aparecida",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2000-11-15",
+                    "name": "Proclamação da República",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2000-12-25",
+                    "name": "Natal",
+                    "type": "national",
+                    "uf": null
+                }
+            ],
+            "source": "Páscoa em 23/4/2000: Paixão de Cristo cai no dia de Tiradentes e fica uma entrada só"
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2011,
+                "uf": "ac"
+            },
+            "expected": [
+                {
+                    "date": "2011-01-01",
+                    "name": "Confraternização Universal",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2011-01-23",
+                    "name": "Dia do Evangélico",
+                    "type": "state",
+                    "uf": "AC"
+                },
+                {
+                    "date": "2011-03-07",
+                    "name": "Carnaval (segunda-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2011-03-08",
+                    "name": "Dia Internacional da Mulher",
+                    "type": "state",
+                    "uf": "AC"
+                },
+                {
+                    "date": "2011-04-21",
+                    "name": "Tiradentes",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2011-04-22",
+                    "name": "Paixão de Cristo (Sexta-feira Santa)",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2011-05-01",
+                    "name": "Dia Mundial do Trabalho",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2011-06-15",
+                    "name": "Aniversário do Estado do Acre",
+                    "type": "state",
+                    "uf": "AC"
+                },
+                {
+                    "date": "2011-06-23",
+                    "name": "Corpus Christi",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2011-09-05",
+                    "name": "Dia da Amazônia",
+                    "type": "state",
+                    "uf": "AC"
+                },
+                {
+                    "date": "2011-09-07",
+                    "name": "Independência do Brasil",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2011-10-12",
+                    "name": "Nossa Senhora Aparecida",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2011-11-02",
+                    "name": "Finados",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2011-11-15",
+                    "name": "Proclamação da República",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2011-11-17",
+                    "name": "Tratado de Petrópolis",
+                    "type": "state",
+                    "uf": "AC"
+                },
+                {
+                    "date": "2011-12-25",
+                    "name": "Natal",
+                    "type": "national",
+                    "uf": null
+                }
+            ],
+            "source": "Carnaval (terça) em 8/3/2011, Dia Internacional da Mulher no Acre: o feriado estadual vence o ponto facultativo"
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2038,
+                "uf": "AL"
+            },
+            "expected": [
+                {
+                    "date": "2038-01-01",
+                    "name": "Confraternização Universal",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2038-03-08",
+                    "name": "Carnaval (segunda-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2038-03-09",
+                    "name": "Carnaval (terça-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2038-04-21",
+                    "name": "Tiradentes",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2038-04-23",
+                    "name": "Paixão de Cristo (Sexta-feira Santa)",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2038-05-01",
+                    "name": "Dia Mundial do Trabalho",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2038-06-24",
+                    "name": "São João",
+                    "type": "state",
+                    "uf": "AL"
+                },
+                {
+                    "date": "2038-06-29",
+                    "name": "São Pedro",
+                    "type": "state",
+                    "uf": "AL"
+                },
+                {
+                    "date": "2038-09-07",
+                    "name": "Independência do Brasil",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2038-09-16",
+                    "name": "Emancipação Política de Alagoas",
+                    "type": "state",
+                    "uf": "AL"
+                },
+                {
+                    "date": "2038-10-12",
+                    "name": "Nossa Senhora Aparecida",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2038-11-02",
+                    "name": "Finados",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2038-11-15",
+                    "name": "Proclamação da República",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2038-11-20",
+                    "name": "Dia Nacional de Zumbi e da Consciência Negra",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2038-12-25",
+                    "name": "Natal",
+                    "type": "national",
+                    "uf": null
+                }
+            ],
+            "source": "Corpus Christi em 24/6/2038, São João em Alagoas: o feriado estadual vence o ponto facultativo"
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2023,
+                "uf": "MT"
+            },
+            "expected": [
+                {
+                    "date": "2023-01-01",
+                    "name": "Confraternização Universal",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2023-02-20",
+                    "name": "Carnaval (segunda-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2023-02-21",
+                    "name": "Carnaval (terça-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2023-04-07",
+                    "name": "Paixão de Cristo (Sexta-feira Santa)",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2023-04-21",
+                    "name": "Tiradentes",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2023-05-01",
+                    "name": "Dia Mundial do Trabalho",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2023-06-08",
+                    "name": "Corpus Christi",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2023-09-07",
+                    "name": "Independência do Brasil",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2023-10-12",
+                    "name": "Nossa Senhora Aparecida",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2023-11-02",
+                    "name": "Finados",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2023-11-15",
+                    "name": "Proclamação da República",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2023-11-20",
+                    "name": "Dia da Consciência Negra",
+                    "type": "state",
+                    "uf": "MT"
+                },
+                {
+                    "date": "2023-12-25",
+                    "name": "Natal",
+                    "type": "national",
+                    "uf": null
+                }
+            ],
+            "source": "Lei MT nº 7.879/2002 e Lei nº 14.759/2023"
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2024,
+                "uf": "MT"
+            },
+            "expected": [
+                {
+                    "date": "2024-01-01",
+                    "name": "Confraternização Universal",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-02-12",
+                    "name": "Carnaval (segunda-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2024-02-13",
+                    "name": "Carnaval (terça-feira)",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2024-03-29",
+                    "name": "Paixão de Cristo (Sexta-feira Santa)",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-04-21",
+                    "name": "Tiradentes",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-05-01",
+                    "name": "Dia Mundial do Trabalho",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-05-30",
+                    "name": "Corpus Christi",
+                    "type": "optional",
+                    "uf": null
+                },
+                {
+                    "date": "2024-09-07",
+                    "name": "Independência do Brasil",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-10-12",
+                    "name": "Nossa Senhora Aparecida",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-11-02",
+                    "name": "Finados",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-11-15",
+                    "name": "Proclamação da República",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-11-20",
+                    "name": "Dia Nacional de Zumbi e da Consciência Negra",
+                    "type": "national",
+                    "uf": null
+                },
+                {
+                    "date": "2024-12-25",
+                    "name": "Natal",
+                    "type": "national",
+                    "uf": null
+                }
+            ],
+            "source": "Lei MT nº 7.879/2002 e Lei nº 14.759/2023"
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 1949
+            },
+            "error": true
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 10000
+            },
+            "error": true
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2026,
+                "uf": "XX"
+            },
+            "error": true
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2026,
+                "uf": ""
+            },
+            "error": true
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2026,
+                "uf": "S P"
+            },
+            "error": true
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2026,
+                "uf": "ＳＰ"
+            },
+            "error": true
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-02-17"
+            },
+            "expected": false,
+            "source": "Portaria MGI nº 11.460/2025, calendário federal de 2026: https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026"
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-02-17",
+                "optional": true
+            },
+            "expected": true,
+            "source": "Portaria MGI nº 11.460/2025, calendário federal de 2026: https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026"
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-06-04",
+                "optional": true
+            },
+            "expected": true,
+            "source": "Portaria MGI nº 11.460/2025, calendário federal de 2026: https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026"
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-04-03"
+            },
+            "expected": true,
+            "source": "Portaria MGI nº 11.460/2025, calendário federal de 2026: https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026"
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-11-20"
+            },
+            "expected": true,
+            "source": "Lei nº 14.759/2023, DOU 22/12/2023: https://www2.camara.leg.br/legin/fed/lei/2023/lei-14759-21-dezembro-2023-795091-publicacaooriginal-170522-pl.html"
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2023-11-20"
+            },
+            "expected": false,
+            "source": "Lei nº 14.759/2023, DOU 22/12/2023: https://www2.camara.leg.br/legin/fed/lei/2023/lei-14759-21-dezembro-2023-795091-publicacaooriginal-170522-pl.html"
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "SP"
+            },
+            "expected": true,
+            "source": "Lei SP nº 9.497/1997 (Portaria TRE-SP nº 261/2025)"
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-07-09"
+            },
+            "expected": false,
+            "source": "Lei SP nº 9.497/1997 (Portaria TRE-SP nº 261/2025)"
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "RJ"
+            },
+            "expected": false,
+            "source": "Lei SP nº 9.497/1997 (Portaria TRE-SP nº 261/2025)"
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2024-02-29"
+            },
+            "expected": false,
+            "source": "Datas como yyyy-mm-dd do calendário gregoriano"
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2023-02-29"
+            },
+            "error": true
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-02-30"
+            },
+            "error": true
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-13-01"
+            },
+            "error": true
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-00-10"
+            },
+            "error": true
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-01-00"
+            },
+            "error": true
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-1-01"
+            },
+            "error": true
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "26-01-01"
+            },
+            "error": true
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-01-01T00:00"
+            },
+            "error": true
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": " 2026-01-01"
+            },
+            "error": true
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-01-01\n"
+            },
+            "error": true
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-01-0١"
+            },
+            "error": true
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "1949-12-25"
+            },
+            "error": true
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2100-02-29"
+            },
+            "error": true
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2000-02-29"
+            },
+            "expected": false,
+            "source": "Datas como yyyy-mm-dd do calendário gregoriano"
+        },
+        {
+            "function": "nextHoliday",
+            "args": {
+                "date": "2026-12-23"
+            },
+            "expected": {
+                "date": "2026-12-25",
+                "name": "Natal",
+                "type": "national",
+                "uf": null
+            },
+            "source": "Portaria MGI nº 11.460/2025, calendário federal de 2026: https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026"
+        },
+        {
+            "function": "nextHoliday",
+            "args": {
+                "date": "2026-12-25"
+            },
+            "expected": {
+                "date": "2027-01-01",
+                "name": "Confraternização Universal",
+                "type": "national",
+                "uf": null
+            },
+            "source": "Portaria MGI nº 11.460/2025, calendário federal de 2026: https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026"
+        },
+        {
+            "function": "nextHoliday",
+            "args": {
+                "date": "2026-02-01"
+            },
+            "expected": {
+                "date": "2026-04-03",
+                "name": "Paixão de Cristo (Sexta-feira Santa)",
+                "type": "national",
+                "uf": null
+            },
+            "source": "Portaria MGI nº 11.460/2025, calendário federal de 2026: https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026"
+        },
+        {
+            "function": "nextHoliday",
+            "args": {
+                "date": "2026-02-01",
+                "optional": true
+            },
+            "expected": {
+                "date": "2026-02-16",
+                "name": "Carnaval (segunda-feira)",
+                "type": "optional",
+                "uf": null
+            },
+            "source": "Portaria MGI nº 11.460/2025, calendário federal de 2026: https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026"
+        },
+        {
+            "function": "nextHoliday",
+            "args": {
+                "date": "2026-07-08",
+                "uf": "SP"
+            },
+            "expected": {
+                "date": "2026-07-09",
+                "name": "Revolução Constitucionalista de 1932 (Data Magna do Estado)",
+                "type": "state",
+                "uf": "SP"
+            },
+            "source": "Lei SP nº 9.497/1997 (Portaria TRE-SP nº 261/2025)"
+        },
+        {
+            "function": "nextHoliday",
+            "args": {
+                "date": "2026-01-21",
+                "uf": "AC"
+            },
+            "expected": {
+                "date": "2026-01-23",
+                "name": "Dia do Evangélico",
+                "type": "state",
+                "uf": "AC"
+            },
+            "source": "Decreto AC nº 11.809/2025 e Portaria TJAC 5792/2024: https://tjac.jus.br/wp-content/uploads/2024/12/Portaria_PRESI_TJAC_5792_2024.pdf"
+        },
+        {
+            "function": "nextHoliday",
+            "args": {
+                "date": "9999-12-24"
+            },
+            "expected": {
+                "date": "9999-12-25",
+                "name": "Natal",
+                "type": "national",
+                "uf": null
+            },
+            "source": "Lei nº 662/1949 (DOU 13/4/1949) e Lei nº 10.607/2002 (DOU 20/12/2002): https://legis.senado.leg.br/norma/542212"
+        },
+        {
+            "function": "nextHoliday",
+            "args": {
+                "date": "9999-12-25"
+            },
+            "error": true
+        },
+        {
+            "function": "easter",
+            "args": {
+                "year": 2026
+            },
+            "expected": "2026-04-05",
+            "source": "Algoritmo de Meeus, conferido com python-dateutil (dateutil.easter) para 1950 a 9999"
+        },
+        {
+            "function": "easter",
+            "args": {
+                "year": 2000
+            },
+            "expected": "2000-04-23",
+            "source": "Algoritmo de Meeus, conferido com python-dateutil (dateutil.easter) para 1950 a 9999"
+        },
+        {
+            "function": "easter",
+            "args": {
+                "year": 2038
+            },
+            "expected": "2038-04-25",
+            "source": "Algoritmo de Meeus, conferido com python-dateutil (dateutil.easter) para 1950 a 9999"
+        },
+        {
+            "function": "easter",
+            "args": {
+                "year": 2285
+            },
+            "expected": "2285-03-22",
+            "source": "Algoritmo de Meeus, conferido com python-dateutil (dateutil.easter) para 1950 a 9999"
+        },
+        {
+            "function": "easter",
+            "args": {
+                "year": 1950
+            },
+            "expected": "1950-04-09",
+            "source": "Algoritmo de Meeus, conferido com python-dateutil (dateutil.easter) para 1950 a 9999"
+        },
+        {
+            "function": "easter",
+            "args": {
+                "year": 9999
+            },
+            "expected": "9999-03-28",
+            "source": "Algoritmo de Meeus, conferido com python-dateutil (dateutil.easter) para 1950 a 9999"
+        },
+        {
+            "function": "easter",
+            "args": {
+                "year": 1949
+            },
+            "error": true
+        }
+    ]
+}

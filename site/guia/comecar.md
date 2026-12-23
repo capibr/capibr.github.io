@@ -13,8 +13,12 @@ primeira as outras ficam óbvias.
 [`pix`](/bibliotecas/pix), [`cnh`](/bibliotecas/cnh), [`renavam`](/bibliotecas/renavam),
 [`placa`](/bibliotecas/placa), [`titulo-eleitor`](/bibliotecas/titulo-eleitor),
 [`certidao`](/bibliotecas/certidao), [`pis`](/bibliotecas/pis), [`cns`](/bibliotecas/cns),
-[`cartao`](/bibliotecas/cartao) e [`cep`](/bibliotecas/cep) (e as versões PHP `capibr/<nome>`)
-já estão prontos no
+[`cartao`](/bibliotecas/cartao), [`cep`](/bibliotecas/cep), [`rg`](/bibliotecas/rg),
+[`boleto`](/bibliotecas/boleto), [`pix-copia-e-cola`](/bibliotecas/pix-copia-e-cola),
+[`chave-nfe`](/bibliotecas/chave-nfe), [`telefone`](/bibliotecas/telefone),
+[`ddd`](/bibliotecas/ddd), [`feriados`](/bibliotecas/feriados),
+[`dias-uteis`](/bibliotecas/dias-uteis) e [`extenso`](/bibliotecas/extenso) (e as versões PHP
+`capibr/<nome>`) já estão prontos no
 [repositório br](https://github.com/capibr/br), com 100% de cobertura e teste de mutação, mas a
 primeira versão ainda não foi publicada no npm nem no Packagist. Os comandos abaixo passam a
 funcionar quando ela sair. Precisa validar documentos hoje? Use a

@@ -15,7 +15,12 @@ export type ToolDocument =
     | 'pis'
     | 'cns'
     | 'cartao'
-    | 'cep';
+    | 'cep'
+    | 'boleto'
+    | 'pix-copia-e-cola'
+    | 'chave-nfe'
+    | 'telefone'
+    | 'rg';
 
 /** What each code means, for any document. */
 export const reasonText: Record<string, string> = {
@@ -93,6 +98,45 @@ const byDocument: Record<ToolDocument, Partial<Record<string, string>>> = {
     },
     cep: {
         wrong_length: 'Quantidade errada de dígitos: o CEP tem 8.',
+    },
+    boleto: {
+        invalid_format:
+            'Não tem a forma de um boleto: arrecadação com segmento ou identificação do valor fora da tabela, ou linha que não combina com o primeiro dígito (8 é sempre arrecadação).',
+        wrong_length:
+            'Quantidade errada de dígitos: o código de barras tem 44, a linha digitável tem 47 (bancário) ou 48 (arrecadação).',
+        bad_check_digit:
+            'Um dígito verificador de campo ou o dígito verificador geral não confere.',
+    },
+    'pix-copia-e-cola': {
+        invalid_format:
+            'A estrutura de campos não fecha, falta um campo obrigatório ou um valor está fora do permitido (como a chave Pix ou a moeda).',
+        wrong_length:
+            'Um campo tem tamanho fora do permitido, como o nome com mais de 25 caracteres.',
+        bad_check_digit:
+            'O CRC no fim do código não confere, ou a chave é um CPF ou CNPJ com dígito verificador errado.',
+    },
+    'chave-nfe': {
+        invalid_format:
+            'Letra fora das posições do CNPJ, caractere fora de 0-9 e A-Z, mês que não vai de 01 a 12 ou modelo fora da tabela.',
+        wrong_length: 'Quantidade errada de caracteres: a chave de acesso tem 44.',
+        bad_check_digit:
+            'O dígito verificador da chave não confere, ou o emitente não é um CNPJ nem um CPF válido.',
+        unknown_uf: 'Os dois primeiros dígitos não são o código IBGE de uma das 27 UFs.',
+    },
+    telefone: {
+        invalid_format:
+            'Caractere que não é dígito, primeiro dígito que não cabe no tipo (fixo de 2 a 6, celular de 7 a 9) ou código curto fora da lista da Anatel.',
+        wrong_length: 'O número não tem o tamanho de nenhum tipo de telefone.',
+        unknown_uf: 'O DDD não é um Código Nacional em vigor, como 20 ou 52.',
+    },
+    rg: {
+        invalid_format:
+            'Caractere que não é dígito, ou X fora do fim. Passe a UF no campo do estado.',
+        wrong_length:
+            'Quantidade errada: o RG tem de 5 a 14 caracteres, e a CIN tem os 11 dígitos do CPF.',
+        bad_check_digit: 'Os dois dígitos verificadores do CPF (CIN) não conferem.',
+        known_invalid: 'CIN com os 11 dígitos iguais: não é um CPF emitido.',
+        unknown_uf: 'O estado informado não é uma das 27 UFs.',
     },
 };
 

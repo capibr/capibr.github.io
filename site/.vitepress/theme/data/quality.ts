@@ -1,6 +1,7 @@
 // Numbers for the quality section of the home page, taken from capibr/br on
-// 2026-12-23 (commit 77967eb). Update them when the spec or the CI gates change.
-//   spec cases:  spec/*.json, entries in "cases" (plus "stateCases" for IE)
+// 2026-12-23 (commit 12b110d). Update them when the spec or the CI gates change.
+//   spec cases:  spec/*.json, entries in "cases" (plus "stateCases" for IE,
+//                "buildCases" for pix-copia-e-cola and "byUf" for DDD)
 //   coverage:    vitest.config.ts thresholds in every JS package (100)
 //   mutation:    infection.json5 minMsi in every PHP package (100)
 //   third-party dependencies: none in "dependencies" or "require"
@@ -13,11 +14,20 @@ export interface SpecCount {
 
 export const specCases: SpecCount[] = [
     { doc: 'IE', cases: 453, link: '/bibliotecas/ie' },
+    { doc: 'Telefone', cases: 227, link: '/bibliotecas/telefone' },
+    { doc: 'DDD', cases: 157, link: '/bibliotecas/ddd' },
+    { doc: 'Copia e cola', cases: 97, link: '/bibliotecas/pix-copia-e-cola' },
+    { doc: 'Extenso', cases: 79, link: '/bibliotecas/extenso' },
+    { doc: 'Boleto', cases: 64, link: '/bibliotecas/boleto' },
+    { doc: 'Feriados', cases: 60, link: '/bibliotecas/feriados' },
+    { doc: 'Dias úteis', cases: 57, link: '/bibliotecas/dias-uteis' },
     { doc: 'CNPJ', cases: 53, link: '/bibliotecas/cnpj' },
+    { doc: 'Chave NF-e', cases: 53, link: '/bibliotecas/chave-nfe' },
     { doc: 'PIX', cases: 52, link: '/bibliotecas/pix' },
     { doc: 'CNH', cases: 50, link: '/bibliotecas/cnh' },
     { doc: 'Título', cases: 48, link: '/bibliotecas/titulo-eleitor' },
     { doc: 'Placa', cases: 43, link: '/bibliotecas/placa' },
+    { doc: 'RG', cases: 43, link: '/bibliotecas/rg' },
     { doc: 'CPF', cases: 42, link: '/bibliotecas/cpf' },
     { doc: 'CNS', cases: 40, link: '/bibliotecas/cns' },
     { doc: 'CEP', cases: 37, link: '/bibliotecas/cep' },
@@ -39,7 +49,7 @@ export const gates: Gate[] = [
     {
         value: '100%',
         label: 'de cobertura',
-        detail: 'Linhas, branches, funções e statements, nos 28 pacotes (14 em cada linguagem). O CI falha abaixo disso.',
+        detail: 'Linhas, branches, funções e statements, nos 46 pacotes (23 em cada linguagem). O CI falha abaixo disso.',
     },
     {
         value: '100%',

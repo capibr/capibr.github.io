@@ -1,0 +1,1136 @@
+{
+    "$schema": "./schema/ddd.schema.json",
+    "document": "ddd",
+    "description": "Códigos Nacionais (DDD) of Anatel's numbering plan: the 67 codes in force, the state of each one and the states it reaches (61 also covers municipalities of Goiás), with municipalities read in Anatel's tables. A code is a number or two digits, with optional ASCII whitespace, parentheses and a leading national prefix 0.",
+    "count": 67,
+    "cases": [
+        {
+            "input": "11",
+            "valid": true,
+            "info": {
+                "ddd": "11",
+                "uf": "SP",
+                "ufs": ["SP"],
+                "cities": [
+                    "São Paulo",
+                    "Guarulhos",
+                    "Osasco",
+                    "Santo André",
+                    "São Bernardo do Campo"
+                ]
+            }
+        },
+        {
+            "input": "12",
+            "valid": true,
+            "info": {
+                "ddd": "12",
+                "uf": "SP",
+                "ufs": ["SP"],
+                "cities": ["São José dos Campos", "Taubaté", "Jacareí"]
+            }
+        },
+        {
+            "input": "13",
+            "valid": true,
+            "info": {
+                "ddd": "13",
+                "uf": "SP",
+                "ufs": ["SP"],
+                "cities": ["Santos", "São Vicente", "Guarujá"]
+            }
+        },
+        {
+            "input": "14",
+            "valid": true,
+            "info": {
+                "ddd": "14",
+                "uf": "SP",
+                "ufs": ["SP"],
+                "cities": ["Bauru", "Marília"]
+            }
+        },
+        {
+            "input": "15",
+            "valid": true,
+            "info": {
+                "ddd": "15",
+                "uf": "SP",
+                "ufs": ["SP"],
+                "cities": ["Sorocaba", "Votorantim", "Itapetininga"]
+            }
+        },
+        {
+            "input": "16",
+            "valid": true,
+            "info": {
+                "ddd": "16",
+                "uf": "SP",
+                "ufs": ["SP"],
+                "cities": ["Ribeirão Preto", "Sertãozinho", "Jaboticabal"]
+            }
+        },
+        {
+            "input": "17",
+            "valid": true,
+            "info": {
+                "ddd": "17",
+                "uf": "SP",
+                "ufs": ["SP"],
+                "cities": ["São José do Rio Preto"]
+            }
+        },
+        {
+            "input": "18",
+            "valid": true,
+            "info": {
+                "ddd": "18",
+                "uf": "SP",
+                "ufs": ["SP"],
+                "cities": ["Presidente Prudente", "Araçatuba"]
+            }
+        },
+        {
+            "input": "19",
+            "valid": true,
+            "info": {
+                "ddd": "19",
+                "uf": "SP",
+                "ufs": ["SP"],
+                "cities": ["Campinas", "Americana", "Sumaré"]
+            }
+        },
+        {
+            "input": "21",
+            "valid": true,
+            "info": {
+                "ddd": "21",
+                "uf": "RJ",
+                "ufs": ["RJ"],
+                "cities": [
+                    "Rio de Janeiro",
+                    "Niterói",
+                    "São Gonçalo",
+                    "Duque de Caxias",
+                    "Nova Iguaçu"
+                ]
+            }
+        },
+        {
+            "input": "22",
+            "valid": true,
+            "info": {
+                "ddd": "22",
+                "uf": "RJ",
+                "ufs": ["RJ"],
+                "cities": ["Campos dos Goytacazes"]
+            }
+        },
+        {
+            "input": "24",
+            "valid": true,
+            "info": {
+                "ddd": "24",
+                "uf": "RJ",
+                "ufs": ["RJ"],
+                "cities": ["Petrópolis", "Volta Redonda"]
+            }
+        },
+        {
+            "input": "27",
+            "valid": true,
+            "info": {
+                "ddd": "27",
+                "uf": "ES",
+                "ufs": ["ES"],
+                "cities": ["Vitória", "Cariacica"]
+            }
+        },
+        {
+            "input": "28",
+            "valid": true,
+            "info": {
+                "ddd": "28",
+                "uf": "ES",
+                "ufs": ["ES"],
+                "cities": ["Cachoeiro de Itapemirim"]
+            }
+        },
+        {
+            "input": "31",
+            "valid": true,
+            "info": {
+                "ddd": "31",
+                "uf": "MG",
+                "ufs": ["MG"],
+                "cities": ["Belo Horizonte", "Ipatinga", "Sete Lagoas"]
+            }
+        },
+        {
+            "input": "32",
+            "valid": true,
+            "info": {
+                "ddd": "32",
+                "uf": "MG",
+                "ufs": ["MG"],
+                "cities": ["Juiz de Fora"]
+            }
+        },
+        {
+            "input": "33",
+            "valid": true,
+            "info": {
+                "ddd": "33",
+                "uf": "MG",
+                "ufs": ["MG"],
+                "cities": ["Governador Valadares", "Caratinga"]
+            }
+        },
+        {
+            "input": "34",
+            "valid": true,
+            "info": {
+                "ddd": "34",
+                "uf": "MG",
+                "ufs": ["MG"],
+                "cities": ["Uberlândia", "Araguari"]
+            }
+        },
+        {
+            "input": "35",
+            "valid": true,
+            "info": {
+                "ddd": "35",
+                "uf": "MG",
+                "ufs": ["MG"],
+                "cities": ["Poços de Caldas", "Varginha"]
+            }
+        },
+        {
+            "input": "37",
+            "valid": true,
+            "info": {
+                "ddd": "37",
+                "uf": "MG",
+                "ufs": ["MG"],
+                "cities": ["Divinópolis", "Itaúna", "Pará de Minas"]
+            }
+        },
+        {
+            "input": "38",
+            "valid": true,
+            "info": {
+                "ddd": "38",
+                "uf": "MG",
+                "ufs": ["MG"],
+                "cities": ["Montes Claros", "Unaí"]
+            }
+        },
+        {
+            "input": "41",
+            "valid": true,
+            "info": {
+                "ddd": "41",
+                "uf": "PR",
+                "ufs": ["PR"],
+                "cities": ["Curitiba", "São José dos Pinhais", "Colombo"]
+            }
+        },
+        {
+            "input": "42",
+            "valid": true,
+            "info": {
+                "ddd": "42",
+                "uf": "PR",
+                "ufs": ["PR"],
+                "cities": ["Ponta Grossa", "Guarapuava"]
+            }
+        },
+        {
+            "input": "43",
+            "valid": true,
+            "info": {
+                "ddd": "43",
+                "uf": "PR",
+                "ufs": ["PR"],
+                "cities": ["Londrina", "Apucarana", "Arapongas"]
+            }
+        },
+        {
+            "input": "44",
+            "valid": true,
+            "info": {
+                "ddd": "44",
+                "uf": "PR",
+                "ufs": ["PR"],
+                "cities": ["Maringá", "Umuarama", "Campo Mourão"]
+            }
+        },
+        {
+            "input": "45",
+            "valid": true,
+            "info": {
+                "ddd": "45",
+                "uf": "PR",
+                "ufs": ["PR"],
+                "cities": ["Cascavel", "Toledo"]
+            }
+        },
+        {
+            "input": "46",
+            "valid": true,
+            "info": {
+                "ddd": "46",
+                "uf": "PR",
+                "ufs": ["PR"],
+                "cities": ["Pato Branco", "Francisco Beltrão"]
+            }
+        },
+        {
+            "input": "47",
+            "valid": true,
+            "info": {
+                "ddd": "47",
+                "uf": "SC",
+                "ufs": ["SC"],
+                "cities": ["Joinville", "Blumenau", "Itajaí"]
+            }
+        },
+        {
+            "input": "48",
+            "valid": true,
+            "info": {
+                "ddd": "48",
+                "uf": "SC",
+                "ufs": ["SC"],
+                "cities": ["Florianópolis", "São José", "Criciúma"]
+            }
+        },
+        {
+            "input": "49",
+            "valid": true,
+            "info": {
+                "ddd": "49",
+                "uf": "SC",
+                "ufs": ["SC"],
+                "cities": ["Chapecó", "Lages", "Joaçaba"]
+            }
+        },
+        {
+            "input": "51",
+            "valid": true,
+            "info": {
+                "ddd": "51",
+                "uf": "RS",
+                "ufs": ["RS"],
+                "cities": ["Porto Alegre", "Canoas", "Novo Hamburgo"]
+            }
+        },
+        {
+            "input": "53",
+            "valid": true,
+            "info": {
+                "ddd": "53",
+                "uf": "RS",
+                "ufs": ["RS"],
+                "cities": ["Pelotas"]
+            }
+        },
+        {
+            "input": "54",
+            "valid": true,
+            "info": {
+                "ddd": "54",
+                "uf": "RS",
+                "ufs": ["RS"],
+                "cities": ["Caxias do Sul", "Passo Fundo", "Bento Gonçalves"]
+            }
+        },
+        {
+            "input": "55",
+            "valid": true,
+            "info": {
+                "ddd": "55",
+                "uf": "RS",
+                "ufs": ["RS"],
+                "cities": ["Santa Maria", "Uruguaiana"]
+            }
+        },
+        {
+            "input": "61",
+            "valid": true,
+            "info": {
+                "ddd": "61",
+                "uf": "DF",
+                "ufs": ["DF", "GO"],
+                "cities": ["Brasília", "Luziânia", "Valparaíso de Goiás"]
+            }
+        },
+        {
+            "input": "62",
+            "valid": true,
+            "info": {
+                "ddd": "62",
+                "uf": "GO",
+                "ufs": ["GO"],
+                "cities": ["Goiânia", "Aparecida de Goiânia", "Anápolis"]
+            }
+        },
+        {
+            "input": "63",
+            "valid": true,
+            "info": {
+                "ddd": "63",
+                "uf": "TO",
+                "ufs": ["TO"],
+                "cities": ["Palmas", "Gurupi"]
+            }
+        },
+        {
+            "input": "64",
+            "valid": true,
+            "info": {
+                "ddd": "64",
+                "uf": "GO",
+                "ufs": ["GO"],
+                "cities": ["Rio Verde"]
+            }
+        },
+        {
+            "input": "65",
+            "valid": true,
+            "info": {
+                "ddd": "65",
+                "uf": "MT",
+                "ufs": ["MT"],
+                "cities": ["Cuiabá", "Várzea Grande"]
+            }
+        },
+        {
+            "input": "66",
+            "valid": true,
+            "info": {
+                "ddd": "66",
+                "uf": "MT",
+                "ufs": ["MT"],
+                "cities": ["Rondonópolis", "Sinop"]
+            }
+        },
+        {
+            "input": "67",
+            "valid": true,
+            "info": {
+                "ddd": "67",
+                "uf": "MS",
+                "ufs": ["MS"],
+                "cities": ["Campo Grande", "Dourados"]
+            }
+        },
+        {
+            "input": "68",
+            "valid": true,
+            "info": {
+                "ddd": "68",
+                "uf": "AC",
+                "ufs": ["AC"],
+                "cities": ["Rio Branco"]
+            }
+        },
+        {
+            "input": "69",
+            "valid": true,
+            "info": {
+                "ddd": "69",
+                "uf": "RO",
+                "ufs": ["RO"],
+                "cities": ["Porto Velho", "Ariquemes"]
+            }
+        },
+        {
+            "input": "71",
+            "valid": true,
+            "info": {
+                "ddd": "71",
+                "uf": "BA",
+                "ufs": ["BA"],
+                "cities": ["Salvador", "Camaçari"]
+            }
+        },
+        {
+            "input": "73",
+            "valid": true,
+            "info": {
+                "ddd": "73",
+                "uf": "BA",
+                "ufs": ["BA"],
+                "cities": ["Ilhéus"]
+            }
+        },
+        {
+            "input": "74",
+            "valid": true,
+            "info": {
+                "ddd": "74",
+                "uf": "BA",
+                "ufs": ["BA"],
+                "cities": ["Juazeiro"]
+            }
+        },
+        {
+            "input": "75",
+            "valid": true,
+            "info": {
+                "ddd": "75",
+                "uf": "BA",
+                "ufs": ["BA"],
+                "cities": ["Feira de Santana"]
+            }
+        },
+        {
+            "input": "77",
+            "valid": true,
+            "info": {
+                "ddd": "77",
+                "uf": "BA",
+                "ufs": ["BA"],
+                "cities": ["Vitória da Conquista", "Barreiras"]
+            }
+        },
+        {
+            "input": "79",
+            "valid": true,
+            "info": {
+                "ddd": "79",
+                "uf": "SE",
+                "ufs": ["SE"],
+                "cities": ["Aracaju"]
+            }
+        },
+        {
+            "input": "81",
+            "valid": true,
+            "info": {
+                "ddd": "81",
+                "uf": "PE",
+                "ufs": ["PE"],
+                "cities": ["Recife", "Caruaru"]
+            }
+        },
+        {
+            "input": "82",
+            "valid": true,
+            "info": {
+                "ddd": "82",
+                "uf": "AL",
+                "ufs": ["AL"],
+                "cities": ["Maceió", "Arapiraca"]
+            }
+        },
+        {
+            "input": "83",
+            "valid": true,
+            "info": {
+                "ddd": "83",
+                "uf": "PB",
+                "ufs": ["PB"],
+                "cities": ["João Pessoa", "Campina Grande", "Patos"]
+            }
+        },
+        {
+            "input": "84",
+            "valid": true,
+            "info": {
+                "ddd": "84",
+                "uf": "RN",
+                "ufs": ["RN"],
+                "cities": ["Natal", "Mossoró", "Parnamirim"]
+            }
+        },
+        {
+            "input": "85",
+            "valid": true,
+            "info": {
+                "ddd": "85",
+                "uf": "CE",
+                "ufs": ["CE"],
+                "cities": ["Fortaleza"]
+            }
+        },
+        {
+            "input": "86",
+            "valid": true,
+            "info": {
+                "ddd": "86",
+                "uf": "PI",
+                "ufs": ["PI"],
+                "cities": ["Teresina", "Parnaíba"]
+            }
+        },
+        {
+            "input": "87",
+            "valid": true,
+            "info": {
+                "ddd": "87",
+                "uf": "PE",
+                "ufs": ["PE"],
+                "cities": ["Petrolina"]
+            }
+        },
+        {
+            "input": "88",
+            "valid": true,
+            "info": {
+                "ddd": "88",
+                "uf": "CE",
+                "ufs": ["CE"],
+                "cities": ["Juazeiro do Norte", "Sobral"]
+            }
+        },
+        {
+            "input": "89",
+            "valid": true,
+            "info": {
+                "ddd": "89",
+                "uf": "PI",
+                "ufs": ["PI"],
+                "cities": ["Picos"]
+            }
+        },
+        {
+            "input": "91",
+            "valid": true,
+            "info": {
+                "ddd": "91",
+                "uf": "PA",
+                "ufs": ["PA"],
+                "cities": ["Belém", "Ananindeua"]
+            }
+        },
+        {
+            "input": "92",
+            "valid": true,
+            "info": {
+                "ddd": "92",
+                "uf": "AM",
+                "ufs": ["AM"],
+                "cities": ["Manaus", "Parintins"]
+            }
+        },
+        {
+            "input": "93",
+            "valid": true,
+            "info": {
+                "ddd": "93",
+                "uf": "PA",
+                "ufs": ["PA"],
+                "cities": ["Santarém", "Altamira"]
+            }
+        },
+        {
+            "input": "94",
+            "valid": true,
+            "info": {
+                "ddd": "94",
+                "uf": "PA",
+                "ufs": ["PA"],
+                "cities": ["Marabá"]
+            }
+        },
+        {
+            "input": "95",
+            "valid": true,
+            "info": {
+                "ddd": "95",
+                "uf": "RR",
+                "ufs": ["RR"],
+                "cities": ["Boa Vista"]
+            }
+        },
+        {
+            "input": "96",
+            "valid": true,
+            "info": {
+                "ddd": "96",
+                "uf": "AP",
+                "ufs": ["AP"],
+                "cities": ["Macapá"]
+            }
+        },
+        {
+            "input": "97",
+            "valid": true,
+            "info": {
+                "ddd": "97",
+                "uf": "AM",
+                "ufs": ["AM"],
+                "cities": ["Tefé"]
+            }
+        },
+        {
+            "input": "98",
+            "valid": true,
+            "info": {
+                "ddd": "98",
+                "uf": "MA",
+                "ufs": ["MA"],
+                "cities": ["São Luís"]
+            }
+        },
+        {
+            "input": "99",
+            "valid": true,
+            "info": {
+                "ddd": "99",
+                "uf": "MA",
+                "ufs": ["MA"],
+                "cities": ["Imperatriz", "Açailândia"]
+            }
+        },
+        {
+            "input": 11,
+            "valid": true,
+            "info": {
+                "ddd": "11",
+                "uf": "SP",
+                "ufs": ["SP"],
+                "cities": [
+                    "São Paulo",
+                    "Guarulhos",
+                    "Osasco",
+                    "Santo André",
+                    "São Bernardo do Campo"
+                ]
+            }
+        },
+        {
+            "input": 99,
+            "valid": true,
+            "info": {
+                "ddd": "99",
+                "uf": "MA",
+                "ufs": ["MA"],
+                "cities": ["Imperatriz", "Açailândia"]
+            }
+        },
+        {
+            "input": "(61)",
+            "valid": true,
+            "info": {
+                "ddd": "61",
+                "uf": "DF",
+                "ufs": ["DF", "GO"],
+                "cities": ["Brasília", "Luziânia", "Valparaíso de Goiás"]
+            }
+        },
+        {
+            "input": " ( 21 ) ",
+            "valid": true,
+            "info": {
+                "ddd": "21",
+                "uf": "RJ",
+                "ufs": ["RJ"],
+                "cities": [
+                    "Rio de Janeiro",
+                    "Niterói",
+                    "São Gonçalo",
+                    "Duque de Caxias",
+                    "Nova Iguaçu"
+                ]
+            }
+        },
+        {
+            "input": "011",
+            "valid": true,
+            "info": {
+                "ddd": "11",
+                "uf": "SP",
+                "ufs": ["SP"],
+                "cities": [
+                    "São Paulo",
+                    "Guarulhos",
+                    "Osasco",
+                    "Santo André",
+                    "São Bernardo do Campo"
+                ]
+            }
+        },
+        {
+            "input": "0 11",
+            "valid": true,
+            "info": {
+                "ddd": "11",
+                "uf": "SP",
+                "ufs": ["SP"],
+                "cities": [
+                    "São Paulo",
+                    "Guarulhos",
+                    "Osasco",
+                    "Santo André",
+                    "São Bernardo do Campo"
+                ]
+            }
+        },
+        {
+            "input": "\t48\n",
+            "valid": true,
+            "info": {
+                "ddd": "48",
+                "uf": "SC",
+                "ufs": ["SC"],
+                "cities": ["Florianópolis", "São José", "Criciúma"]
+            }
+        },
+        {
+            "input": "\u000b\f\r85",
+            "valid": true,
+            "info": {
+                "ddd": "85",
+                "uf": "CE",
+                "ufs": ["CE"],
+                "cities": ["Fortaleza"]
+            }
+        },
+        {
+            "input": "(011)",
+            "valid": true,
+            "info": {
+                "ddd": "11",
+                "uf": "SP",
+                "ufs": ["SP"],
+                "cities": [
+                    "São Paulo",
+                    "Guarulhos",
+                    "Osasco",
+                    "Santo André",
+                    "São Bernardo do Campo"
+                ]
+            }
+        },
+        {
+            "input": "",
+            "valid": false
+        },
+        {
+            "input": "1",
+            "valid": false
+        },
+        {
+            "input": "111",
+            "valid": false
+        },
+        {
+            "input": "0011",
+            "valid": false
+        },
+        {
+            "input": "10",
+            "valid": false
+        },
+        {
+            "input": "20",
+            "valid": false
+        },
+        {
+            "input": "23",
+            "valid": false
+        },
+        {
+            "input": "25",
+            "valid": false
+        },
+        {
+            "input": "26",
+            "valid": false
+        },
+        {
+            "input": "29",
+            "valid": false
+        },
+        {
+            "input": "30",
+            "valid": false
+        },
+        {
+            "input": "36",
+            "valid": false
+        },
+        {
+            "input": "39",
+            "valid": false
+        },
+        {
+            "input": "40",
+            "valid": false
+        },
+        {
+            "input": "50",
+            "valid": false
+        },
+        {
+            "input": "52",
+            "valid": false
+        },
+        {
+            "input": "56",
+            "valid": false
+        },
+        {
+            "input": "57",
+            "valid": false
+        },
+        {
+            "input": "58",
+            "valid": false
+        },
+        {
+            "input": "59",
+            "valid": false
+        },
+        {
+            "input": "60",
+            "valid": false
+        },
+        {
+            "input": "70",
+            "valid": false
+        },
+        {
+            "input": "72",
+            "valid": false
+        },
+        {
+            "input": "76",
+            "valid": false
+        },
+        {
+            "input": "78",
+            "valid": false
+        },
+        {
+            "input": "80",
+            "valid": false
+        },
+        {
+            "input": "90",
+            "valid": false
+        },
+        {
+            "input": "00",
+            "valid": false
+        },
+        {
+            "input": "01",
+            "valid": false
+        },
+        {
+            "input": "09",
+            "valid": false
+        },
+        {
+            "input": "100",
+            "valid": false
+        },
+        {
+            "input": "1a",
+            "valid": false
+        },
+        {
+            "input": "a1",
+            "valid": false
+        },
+        {
+            "input": "+55",
+            "valid": false
+        },
+        {
+            "input": "11a",
+            "valid": false
+        },
+        {
+            "input": "1 1x",
+            "valid": false
+        },
+        {
+            "input": "１１",
+            "valid": false
+        },
+        {
+            "input": "11.",
+            "valid": false
+        },
+        {
+            "input": "1-1",
+            "valid": false
+        },
+        {
+            "input": "(1)1x",
+            "valid": false
+        },
+        {
+            "input": "011a",
+            "valid": false
+        },
+        {
+            "input": 10,
+            "valid": false
+        },
+        {
+            "input": 20,
+            "valid": false
+        },
+        {
+            "input": 52,
+            "valid": false
+        },
+        {
+            "input": 0,
+            "valid": false
+        },
+        {
+            "input": 5,
+            "valid": false
+        },
+        {
+            "input": 100,
+            "valid": false
+        },
+        {
+            "input": "0110",
+            "valid": false
+        }
+    ],
+    "byUf": [
+        {
+            "uf": "AC",
+            "ddds": ["68"]
+        },
+        {
+            "uf": "AL",
+            "ddds": ["82"]
+        },
+        {
+            "uf": "AM",
+            "ddds": ["92", "97"]
+        },
+        {
+            "uf": "AP",
+            "ddds": ["96"]
+        },
+        {
+            "uf": "BA",
+            "ddds": ["71", "73", "74", "75", "77"]
+        },
+        {
+            "uf": "CE",
+            "ddds": ["85", "88"]
+        },
+        {
+            "uf": "DF",
+            "ddds": ["61"]
+        },
+        {
+            "uf": "ES",
+            "ddds": ["27", "28"]
+        },
+        {
+            "uf": "GO",
+            "ddds": ["61", "62", "64"]
+        },
+        {
+            "uf": "MA",
+            "ddds": ["98", "99"]
+        },
+        {
+            "uf": "MG",
+            "ddds": ["31", "32", "33", "34", "35", "37", "38"]
+        },
+        {
+            "uf": "MS",
+            "ddds": ["67"]
+        },
+        {
+            "uf": "MT",
+            "ddds": ["65", "66"]
+        },
+        {
+            "uf": "PA",
+            "ddds": ["91", "93", "94"]
+        },
+        {
+            "uf": "PB",
+            "ddds": ["83"]
+        },
+        {
+            "uf": "PE",
+            "ddds": ["81", "87"]
+        },
+        {
+            "uf": "PI",
+            "ddds": ["86", "89"]
+        },
+        {
+            "uf": "PR",
+            "ddds": ["41", "42", "43", "44", "45", "46"]
+        },
+        {
+            "uf": "RJ",
+            "ddds": ["21", "22", "24"]
+        },
+        {
+            "uf": "RN",
+            "ddds": ["84"]
+        },
+        {
+            "uf": "RO",
+            "ddds": ["69"]
+        },
+        {
+            "uf": "RR",
+            "ddds": ["95"]
+        },
+        {
+            "uf": "RS",
+            "ddds": ["51", "53", "54", "55"]
+        },
+        {
+            "uf": "SC",
+            "ddds": ["47", "48", "49"]
+        },
+        {
+            "uf": "SE",
+            "ddds": ["79"]
+        },
+        {
+            "uf": "SP",
+            "ddds": ["11", "12", "13", "14", "15", "16", "17", "18", "19"]
+        },
+        {
+            "uf": "TO",
+            "ddds": ["63"]
+        },
+        {
+            "uf": "sp",
+            "ddds": ["11", "12", "13", "14", "15", "16", "17", "18", "19"]
+        },
+        {
+            "uf": " go\t",
+            "ddds": ["61", "62", "64"]
+        },
+        {
+            "uf": "XX",
+            "ddds": []
+        },
+        {
+            "uf": "",
+            "ddds": []
+        },
+        {
+            "uf": "S P",
+            "ddds": ["11", "12", "13", "14", "15", "16", "17", "18", "19"]
+        },
+        {
+            "uf": "São",
+            "ddds": []
+        }
+    ]
+}

@@ -51,7 +51,7 @@ import { libraries, statusLabel, upcoming } from '../../data/catalog';
                         <span class="capi-lib-name">Mais {{ upcoming.length }} a caminho</span>
                         <span class="capi-status is-soon">{{ statusLabel.soon }}</span>
                         <span class="capi-lib-summary">
-                            Boleto, bancos, chave de NF-e, NCM, feriados e outros. Veja o roteiro
+                            Bancos, NCM, CFOP e o gerador de dados coerentes. Veja o roteiro
                             completo no catálogo.
                         </span>
                     </a>

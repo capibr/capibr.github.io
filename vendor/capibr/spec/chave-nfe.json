@@ -1,0 +1,977 @@
+{
+    "$schema": "./schema/chave-nfe.schema.json",
+    "document": "chave-nfe",
+    "description": "Access key (chave de acesso) of 44 characters of NF-e, NFC-e, CT-e, CT-e OS, MDF-e, BP-e, GTV-e, NF3e, NFCom, NFAg, NFGas and DC-e: cUF, AAMM, CNPJ (alphanumeric allowed) or CPF of the issuer, model, series, number, form of issue, numeric code and a module 11 check digit over ASCII minus 48. details is what parse() returns (null when invalid).",
+    "cases": [
+        {
+            "input": "52060433009911002506550120000007800267301615",
+            "valid": true,
+            "normalized": "52060433009911002506550120000007800267301615",
+            "formatted": "5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615",
+            "meta": {
+                "uf": "GO",
+                "type": "nfe",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "GO",
+                "ufCode": "52",
+                "year": 2006,
+                "month": 4,
+                "issuer": "33009911002506",
+                "issuerType": "cnpj",
+                "model": "55",
+                "modelName": "NF-e",
+                "modelType": "nfe",
+                "series": "012",
+                "number": "000000780",
+                "emissionType": "0",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "26730161",
+                "checkDigit": "5"
+            }
+        },
+        {
+            "input": "5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615",
+            "valid": true,
+            "normalized": "52060433009911002506550120000007800267301615",
+            "formatted": "5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615",
+            "meta": {
+                "uf": "GO",
+                "type": "nfe",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "GO",
+                "ufCode": "52",
+                "year": 2006,
+                "month": 4,
+                "issuer": "33009911002506",
+                "issuerType": "cnpj",
+                "model": "55",
+                "modelName": "NF-e",
+                "modelType": "nfe",
+                "series": "012",
+                "number": "000000780",
+                "emissionType": "0",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "26730161",
+                "checkDigit": "5"
+            }
+        },
+        {
+            "input": "5206.0433.0099.1100.2506.5501.2000.0007.8002.6730.1615",
+            "valid": true,
+            "normalized": "52060433009911002506550120000007800267301615",
+            "formatted": "5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615",
+            "meta": {
+                "uf": "GO",
+                "type": "nfe",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "GO",
+                "ufCode": "52",
+                "year": 2006,
+                "month": 4,
+                "issuer": "33009911002506",
+                "issuerType": "cnpj",
+                "model": "55",
+                "modelName": "NF-e",
+                "modelType": "nfe",
+                "series": "012",
+                "number": "000000780",
+                "emissionType": "0",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "26730161",
+                "checkDigit": "5"
+            }
+        },
+        {
+            "input": " 52060433009911002506550120000007800267301615\n",
+            "valid": true,
+            "normalized": "52060433009911002506550120000007800267301615",
+            "formatted": "5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615",
+            "meta": {
+                "uf": "GO",
+                "type": "nfe",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "GO",
+                "ufCode": "52",
+                "year": 2006,
+                "month": 4,
+                "issuer": "33009911002506",
+                "issuerType": "cnpj",
+                "model": "55",
+                "modelName": "NF-e",
+                "modelType": "nfe",
+                "series": "012",
+                "number": "000000780",
+                "emissionType": "0",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "26730161",
+                "checkDigit": "5"
+            }
+        },
+        {
+            "input": "35261284773274000103550010000123451234567897",
+            "valid": true,
+            "normalized": "35261284773274000103550010000123451234567897",
+            "formatted": "3526 1284 7732 7400 0103 5500 1000 0123 4512 3456 7897",
+            "meta": {
+                "uf": "SP",
+                "type": "nfe",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "SP",
+                "ufCode": "35",
+                "year": 2026,
+                "month": 12,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "55",
+                "modelName": "NF-e",
+                "modelType": "nfe",
+                "series": "001",
+                "number": "000012345",
+                "emissionType": "1",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "23456789",
+                "checkDigit": "7"
+            }
+        },
+        {
+            "input": "51261284773274000103570010000123451234567898",
+            "valid": true,
+            "normalized": "51261284773274000103570010000123451234567898",
+            "formatted": "5126 1284 7732 7400 0103 5700 1000 0123 4512 3456 7898",
+            "meta": {
+                "uf": "MT",
+                "type": "cte",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "MT",
+                "ufCode": "51",
+                "year": 2026,
+                "month": 12,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "57",
+                "modelName": "CT-e",
+                "modelType": "cte",
+                "series": "001",
+                "number": "000012345",
+                "emissionType": "1",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "23456789",
+                "checkDigit": "8"
+            }
+        },
+        {
+            "input": "53261284773274000103580010000123451234567896",
+            "valid": true,
+            "normalized": "53261284773274000103580010000123451234567896",
+            "formatted": "5326 1284 7732 7400 0103 5800 1000 0123 4512 3456 7896",
+            "meta": {
+                "uf": "DF",
+                "type": "mdfe",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "DF",
+                "ufCode": "53",
+                "year": 2026,
+                "month": 12,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "58",
+                "modelName": "MDF-e",
+                "modelType": "mdfe",
+                "series": "001",
+                "number": "000012345",
+                "emissionType": "1",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "23456789",
+                "checkDigit": "6"
+            }
+        },
+        {
+            "input": "11261284773274000103620010000123451234567897",
+            "valid": true,
+            "normalized": "11261284773274000103620010000123451234567897",
+            "formatted": "1126 1284 7732 7400 0103 6200 1000 0123 4512 3456 7897",
+            "meta": {
+                "uf": "RO",
+                "type": "nfcom",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "RO",
+                "ufCode": "11",
+                "year": 2026,
+                "month": 12,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "62",
+                "modelName": "NFCom",
+                "modelType": "nfcom",
+                "series": "001",
+                "number": "000012345",
+                "emissionType": "1",
+                "site": "2",
+                "issuerKind": null,
+                "numericCode": "3456789",
+                "checkDigit": "7"
+            }
+        },
+        {
+            "input": "43261284773274000103630010000123451234567894",
+            "valid": true,
+            "normalized": "43261284773274000103630010000123451234567894",
+            "formatted": "4326 1284 7732 7400 0103 6300 1000 0123 4512 3456 7894",
+            "meta": {
+                "uf": "RS",
+                "type": "bpe",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "RS",
+                "ufCode": "43",
+                "year": 2026,
+                "month": 12,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "63",
+                "modelName": "BP-e",
+                "modelType": "bpe",
+                "series": "001",
+                "number": "000012345",
+                "emissionType": "1",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "23456789",
+                "checkDigit": "4"
+            }
+        },
+        {
+            "input": "29261284773274000103640010000123451234567899",
+            "valid": true,
+            "normalized": "29261284773274000103640010000123451234567899",
+            "formatted": "2926 1284 7732 7400 0103 6400 1000 0123 4512 3456 7899",
+            "meta": {
+                "uf": "BA",
+                "type": "gtve",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "BA",
+                "ufCode": "29",
+                "year": 2026,
+                "month": 12,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "64",
+                "modelName": "GTV-e",
+                "modelType": "gtve",
+                "series": "001",
+                "number": "000012345",
+                "emissionType": "1",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "23456789",
+                "checkDigit": "9"
+            }
+        },
+        {
+            "input": "31261284773274000103650010000123451234567890",
+            "valid": true,
+            "normalized": "31261284773274000103650010000123451234567890",
+            "formatted": "3126 1284 7732 7400 0103 6500 1000 0123 4512 3456 7890",
+            "meta": {
+                "uf": "MG",
+                "type": "nfce",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "MG",
+                "ufCode": "31",
+                "year": 2026,
+                "month": 12,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "65",
+                "modelName": "NFC-e",
+                "modelType": "nfce",
+                "series": "001",
+                "number": "000012345",
+                "emissionType": "1",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "23456789",
+                "checkDigit": "0"
+            }
+        },
+        {
+            "input": "41261284773274000103660010000123451234567890",
+            "valid": true,
+            "normalized": "41261284773274000103660010000123451234567890",
+            "formatted": "4126 1284 7732 7400 0103 6600 1000 0123 4512 3456 7890",
+            "meta": {
+                "uf": "PR",
+                "type": "nf3e",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "PR",
+                "ufCode": "41",
+                "year": 2026,
+                "month": 12,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "66",
+                "modelName": "NF3e",
+                "modelType": "nf3e",
+                "series": "001",
+                "number": "000012345",
+                "emissionType": "1",
+                "site": "2",
+                "issuerKind": null,
+                "numericCode": "3456789",
+                "checkDigit": "0"
+            }
+        },
+        {
+            "input": "23261284773274000103670010000123451234567896",
+            "valid": true,
+            "normalized": "23261284773274000103670010000123451234567896",
+            "formatted": "2326 1284 7732 7400 0103 6700 1000 0123 4512 3456 7896",
+            "meta": {
+                "uf": "CE",
+                "type": "cteos",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "CE",
+                "ufCode": "23",
+                "year": 2026,
+                "month": 12,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "67",
+                "modelName": "CT-e OS",
+                "modelType": "cteos",
+                "series": "001",
+                "number": "000012345",
+                "emissionType": "1",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "23456789",
+                "checkDigit": "6"
+            }
+        },
+        {
+            "input": "26261284773274000103750010000123451234567893",
+            "valid": true,
+            "normalized": "26261284773274000103750010000123451234567893",
+            "formatted": "2626 1284 7732 7400 0103 7500 1000 0123 4512 3456 7893",
+            "meta": {
+                "uf": "PE",
+                "type": "nfag",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "PE",
+                "ufCode": "26",
+                "year": 2026,
+                "month": 12,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "75",
+                "modelName": "NFAg",
+                "modelType": "nfag",
+                "series": "001",
+                "number": "000012345",
+                "emissionType": "1",
+                "site": "2",
+                "issuerKind": null,
+                "numericCode": "3456789",
+                "checkDigit": "3"
+            }
+        },
+        {
+            "input": "15261284773274000103760010000123451234567893",
+            "valid": true,
+            "normalized": "15261284773274000103760010000123451234567893",
+            "formatted": "1526 1284 7732 7400 0103 7600 1000 0123 4512 3456 7893",
+            "meta": {
+                "uf": "PA",
+                "type": "nfgas",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "PA",
+                "ufCode": "15",
+                "year": 2026,
+                "month": 12,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "76",
+                "modelName": "NFGas",
+                "modelType": "nfgas",
+                "series": "001",
+                "number": "000012345",
+                "emissionType": "1",
+                "site": "2",
+                "issuerKind": null,
+                "numericCode": "3456789",
+                "checkDigit": "3"
+            }
+        },
+        {
+            "input": "13261284773274000103990010000123451234567895",
+            "valid": true,
+            "normalized": "13261284773274000103990010000123451234567895",
+            "formatted": "1326 1284 7732 7400 0103 9900 1000 0123 4512 3456 7895",
+            "meta": {
+                "uf": "AM",
+                "type": "dce",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "AM",
+                "ufCode": "13",
+                "year": 2026,
+                "month": 12,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "99",
+                "modelName": "DC-e",
+                "modelType": "dce",
+                "series": "001",
+                "number": "000012345",
+                "emissionType": "1",
+                "site": "3",
+                "issuerKind": "2",
+                "numericCode": "456789",
+                "checkDigit": "5"
+            }
+        },
+        {
+            "input": "1126 1284 7732 7400 0103 6200 1000 0123 4512 3456 7897",
+            "valid": true,
+            "normalized": "11261284773274000103620010000123451234567897",
+            "formatted": "1126 1284 7732 7400 0103 6200 1000 0123 4512 3456 7897",
+            "meta": {
+                "uf": "RO",
+                "type": "nfcom",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "RO",
+                "ufCode": "11",
+                "year": 2026,
+                "month": 12,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "62",
+                "modelName": "NFCom",
+                "modelType": "nfcom",
+                "series": "001",
+                "number": "000012345",
+                "emissionType": "1",
+                "site": "2",
+                "issuerKind": null,
+                "numericCode": "3456789",
+                "checkDigit": "7"
+            }
+        },
+        {
+            "input": "1326 1284 7732 7400 0103 9900 1000 0123 4512 3456 7895",
+            "valid": true,
+            "normalized": "13261284773274000103990010000123451234567895",
+            "formatted": "1326 1284 7732 7400 0103 9900 1000 0123 4512 3456 7895",
+            "meta": {
+                "uf": "AM",
+                "type": "dce",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "AM",
+                "ufCode": "13",
+                "year": 2026,
+                "month": 12,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "99",
+                "modelName": "DC-e",
+                "modelType": "dce",
+                "series": "001",
+                "number": "000012345",
+                "emissionType": "1",
+                "site": "3",
+                "issuerKind": "2",
+                "numericCode": "456789",
+                "checkDigit": "5"
+            }
+        },
+        {
+            "input": "35260712ABC34501DE35550010000000011123456784",
+            "valid": true,
+            "normalized": "35260712ABC34501DE35550010000000011123456784",
+            "formatted": "3526 0712 ABC3 4501 DE35 5500 1000 0000 0111 2345 6784",
+            "meta": {
+                "uf": "SP",
+                "type": "nfe",
+                "isAlphanumeric": true
+            },
+            "details": {
+                "uf": "SP",
+                "ufCode": "35",
+                "year": 2026,
+                "month": 7,
+                "issuer": "12ABC34501DE35",
+                "issuerType": "cnpj",
+                "model": "55",
+                "modelName": "NF-e",
+                "modelType": "nfe",
+                "series": "001",
+                "number": "000000001",
+                "emissionType": "1",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "12345678",
+                "checkDigit": "4"
+            }
+        },
+        {
+            "input": "35260712abc34501de35550010000000011123456784",
+            "valid": true,
+            "normalized": "35260712ABC34501DE35550010000000011123456784",
+            "formatted": "3526 0712 ABC3 4501 DE35 5500 1000 0000 0111 2345 6784",
+            "meta": {
+                "uf": "SP",
+                "type": "nfe",
+                "isAlphanumeric": true
+            },
+            "details": {
+                "uf": "SP",
+                "ufCode": "35",
+                "year": 2026,
+                "month": 7,
+                "issuer": "12ABC34501DE35",
+                "issuerType": "cnpj",
+                "model": "55",
+                "modelName": "NF-e",
+                "modelType": "nfe",
+                "series": "001",
+                "number": "000000001",
+                "emissionType": "1",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "12345678",
+                "checkDigit": "4"
+            }
+        },
+        {
+            "input": "4126 0812 ABC3 4501 DE35 5700 1000 0000 0111 2345 6782",
+            "valid": true,
+            "normalized": "41260812ABC34501DE35570010000000011123456782",
+            "formatted": "4126 0812 ABC3 4501 DE35 5700 1000 0000 0111 2345 6782",
+            "meta": {
+                "uf": "PR",
+                "type": "cte",
+                "isAlphanumeric": true
+            },
+            "details": {
+                "uf": "PR",
+                "ufCode": "41",
+                "year": 2026,
+                "month": 8,
+                "issuer": "12ABC34501DE35",
+                "issuerType": "cnpj",
+                "model": "57",
+                "modelName": "CT-e",
+                "modelType": "cte",
+                "series": "001",
+                "number": "000000001",
+                "emissionType": "1",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "12345678",
+                "checkDigit": "2"
+            }
+        },
+        {
+            "input": "51251200052998224725558900000000011000000010",
+            "valid": true,
+            "normalized": "51251200052998224725558900000000011000000010",
+            "formatted": "5125 1200 0529 9822 4725 5589 0000 0000 0110 0000 0010",
+            "meta": {
+                "uf": "MT",
+                "type": "nfe",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "MT",
+                "ufCode": "51",
+                "year": 2025,
+                "month": 12,
+                "issuer": "52998224725",
+                "issuerType": "cpf",
+                "model": "55",
+                "modelName": "NF-e",
+                "modelType": "nfe",
+                "series": "890",
+                "number": "000000001",
+                "emissionType": "1",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "00000001",
+                "checkDigit": "0"
+            }
+        },
+        {
+            "input": "53250100000000000191650010000001234123456788",
+            "valid": true,
+            "normalized": "53250100000000000191650010000001234123456788",
+            "formatted": "5325 0100 0000 0000 0191 6500 1000 0001 2341 2345 6788",
+            "meta": {
+                "uf": "DF",
+                "type": "nfce",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "DF",
+                "ufCode": "53",
+                "year": 2025,
+                "month": 1,
+                "issuer": "00000000000191",
+                "issuerType": "cnpj",
+                "model": "65",
+                "modelName": "NFC-e",
+                "modelType": "nfce",
+                "series": "001",
+                "number": "000000123",
+                "emissionType": "4",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "12345678",
+                "checkDigit": "8"
+            }
+        },
+        {
+            "input": "35260184773274000103550010000000001000000010",
+            "valid": true,
+            "normalized": "35260184773274000103550010000000001000000010",
+            "formatted": "3526 0184 7732 7400 0103 5500 1000 0000 0010 0000 0010",
+            "meta": {
+                "uf": "SP",
+                "type": "nfe",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "SP",
+                "ufCode": "35",
+                "year": 2026,
+                "month": 1,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "55",
+                "modelName": "NF-e",
+                "modelType": "nfe",
+                "series": "001",
+                "number": "000000000",
+                "emissionType": "1",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "00000001",
+                "checkDigit": "0"
+            }
+        },
+        {
+            "input": "17000184773274000103580000000000000000000002",
+            "valid": true,
+            "normalized": "17000184773274000103580000000000000000000002",
+            "formatted": "1700 0184 7732 7400 0103 5800 0000 0000 0000 0000 0002",
+            "meta": {
+                "uf": "TO",
+                "type": "mdfe",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "TO",
+                "ufCode": "17",
+                "year": 2000,
+                "month": 1,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "58",
+                "modelName": "MDF-e",
+                "modelType": "mdfe",
+                "series": "000",
+                "number": "000000000",
+                "emissionType": "0",
+                "site": null,
+                "issuerKind": null,
+                "numericCode": "00000000",
+                "checkDigit": "2"
+            }
+        },
+        {
+            "input": "28991284773274000103990010000000011012345677",
+            "valid": true,
+            "normalized": "28991284773274000103990010000000011012345677",
+            "formatted": "2899 1284 7732 7400 0103 9900 1000 0000 0110 1234 5677",
+            "meta": {
+                "uf": "SE",
+                "type": "dce",
+                "isAlphanumeric": false
+            },
+            "details": {
+                "uf": "SE",
+                "ufCode": "28",
+                "year": 2099,
+                "month": 12,
+                "issuer": "84773274000103",
+                "issuerType": "cnpj",
+                "model": "99",
+                "modelName": "DC-e",
+                "modelType": "dce",
+                "series": "001",
+                "number": "000000001",
+                "emissionType": "1",
+                "site": "1",
+                "issuerKind": "0",
+                "numericCode": "234567",
+                "checkDigit": "7"
+            }
+        },
+        {
+            "input": "",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": "",
+            "details": null
+        },
+        {
+            "input": "5206043300991100250655012000000780026730161",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "5206043300991100250655012000000780026730161",
+            "formatted": "5206043300991100250655012000000780026730161",
+            "details": null
+        },
+        {
+            "input": "520604330099110025065501200000078002673016150",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "520604330099110025065501200000078002673016150",
+            "formatted": "520604330099110025065501200000078002673016150",
+            "details": null
+        },
+        {
+            "input": "é2060433009911002506550120000007800267301615",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "é2060433009911002506550120000007800267301615",
+            "formatted": "é2060433009911002506550120000007800267301615",
+            "details": null
+        },
+        {
+            "input": "520604330099110025065501200000078002673016é",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "520604330099110025065501200000078002673016é",
+            "formatted": "520604330099110025065501200000078002673016é",
+            "details": null
+        },
+        {
+            "input": "A2060433009911002506550120000007800267301615",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "A2060433009911002506550120000007800267301615",
+            "formatted": "A206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615",
+            "details": null
+        },
+        {
+            "input": "520604330099110025A6550120000007800267301615",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "520604330099110025A6550120000007800267301615",
+            "formatted": "5206 0433 0099 1100 25A6 5501 2000 0007 8002 6730 1615",
+            "details": null
+        },
+        {
+            "input": "520604330099110025065501200000X7800267301615",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "520604330099110025065501200000X7800267301615",
+            "formatted": "5206 0433 0099 1100 2506 5501 2000 00X7 8002 6730 1615",
+            "details": null
+        },
+        {
+            "input": "5206043300_911002506550120000007800267301615",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "5206043300_911002506550120000007800267301615",
+            "formatted": "5206043300_911002506550120000007800267301615",
+            "details": null
+        },
+        {
+            "input": "5206043300991100250655012000000780026730161A",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "5206043300991100250655012000000780026730161A",
+            "formatted": "5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 161A",
+            "details": null
+        },
+        {
+            "input": "00260184773274000103550010000000011000000011",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "00260184773274000103550010000000011000000011",
+            "formatted": "0026 0184 7732 7400 0103 5500 1000 0000 0110 0000 0011",
+            "details": null
+        },
+        {
+            "input": "10260184773274000103550010000000011000000018",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "10260184773274000103550010000000011000000018",
+            "formatted": "1026 0184 7732 7400 0103 5500 1000 0000 0110 0000 0018",
+            "details": null
+        },
+        {
+            "input": "34260184773274000103550010000000011000000010",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "34260184773274000103550010000000011000000010",
+            "formatted": "3426 0184 7732 7400 0103 5500 1000 0000 0110 0000 0010",
+            "details": null
+        },
+        {
+            "input": "54260184773274000103550010000000011000000012",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "54260184773274000103550010000000011000000012",
+            "formatted": "5426 0184 7732 7400 0103 5500 1000 0000 0110 0000 0012",
+            "details": null
+        },
+        {
+            "input": "91260184773274000103550010000000011000000016",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "91260184773274000103550010000000011000000016",
+            "formatted": "9126 0184 7732 7400 0103 5500 1000 0000 0110 0000 0016",
+            "details": null
+        },
+        {
+            "input": "35260084773274000103550010000000011000000013",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "35260084773274000103550010000000011000000013",
+            "formatted": "3526 0084 7732 7400 0103 5500 1000 0000 0110 0000 0013",
+            "details": null
+        },
+        {
+            "input": "35261384773274000103550010000000011000000017",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "35261384773274000103550010000000011000000017",
+            "formatted": "3526 1384 7732 7400 0103 5500 1000 0000 0110 0000 0017",
+            "details": null
+        },
+        {
+            "input": "35260184773274000103010010000000011000000019",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "35260184773274000103010010000000011000000019",
+            "formatted": "3526 0184 7732 7400 0103 0100 1000 0000 0110 0000 0019",
+            "details": null
+        },
+        {
+            "input": "35260184773274000103590010000000011000000011",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "35260184773274000103590010000000011000000011",
+            "formatted": "3526 0184 7732 7400 0103 5900 1000 0000 0110 0000 0011",
+            "details": null
+        },
+        {
+            "input": "35260184773274000103600010000000011000000011",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "35260184773274000103600010000000011000000011",
+            "formatted": "3526 0184 7732 7400 0103 6000 1000 0000 0110 0000 0011",
+            "details": null
+        },
+        {
+            "input": "52060433009911002506550120000007800267301616",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "52060433009911002506550120000007800267301616",
+            "formatted": "5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1616",
+            "details": null
+        },
+        {
+            "input": "35261284773274000103550010000123451234567898",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "35261284773274000103550010000123451234567898",
+            "formatted": "3526 1284 7732 7400 0103 5500 1000 0123 4512 3456 7898",
+            "details": null
+        },
+        {
+            "input": "35260712ABC34501DE35550010000000011123456785",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "35260712ABC34501DE35550010000000011123456785",
+            "formatted": "3526 0712 ABC3 4501 DE35 5500 1000 0000 0111 2345 6785",
+            "details": null
+        },
+        {
+            "input": "35260184773274000104550010000000011000000019",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "35260184773274000104550010000000011000000019",
+            "formatted": "3526 0184 7732 7400 0104 5500 1000 0000 0110 0000 0019",
+            "details": null
+        },
+        {
+            "input": "35260100052998224726550010000000011000000015",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "35260100052998224726550010000000011000000015",
+            "formatted": "3526 0100 0529 9822 4726 5500 1000 0000 0110 0000 0015",
+            "details": null
+        },
+        {
+            "input": "35260100000000000000550010000000011000000019",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "35260100000000000000550010000000011000000019",
+            "formatted": "3526 0100 0000 0000 0000 5500 1000 0000 0110 0000 0019",
+            "details": null
+        },
+        {
+            "input": "35260111152998224725550010000000011000000010",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "35260111152998224725550010000000011000000010",
+            "formatted": "3526 0111 1529 9822 4725 5500 1000 0000 0110 0000 0010",
+            "details": null
+        }
+    ]
+}

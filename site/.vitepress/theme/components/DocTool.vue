@@ -7,9 +7,11 @@ import {
     DOC_TOOLS,
     generateDocs,
     inspectDoc,
+    type CheckOptions,
     type DocId,
     type GenerateOptions,
 } from '../tools/docs';
+import { UF_OPTIONS } from '../tools/ufs';
 
 // One compact card per document: the validator on top (input, examples and the
 // result as the package returns it) and the generator below, with the options
@@ -19,7 +21,8 @@ const props = defineProps<{ doc: DocId }>();
 const tool = DOC_TOOLS[props.doc];
 const resultId = `${props.doc}-tool-result`;
 const value = ref(tool.examples[0]);
-const outcome = computed(() => inspectDoc(props.doc, value.value));
+const check = ref<CheckOptions>({ uf: '', cin: false });
+const outcome = computed(() => inspectDoc(props.doc, value.value, check.value));
 
 const options = ref<GenerateOptions>(defaultOptions(props.doc));
 const count = ref(1);
@@ -43,6 +46,8 @@ function run(): void {
 
 function useGenerated(): void {
     value.value = generateDocs(props.doc, 1, options.value)[0];
+    // A generated CIN is read as a CIN, a generated RG as an RG.
+    if (tool.check) check.value = { ...check.value, cin: options.value.choice === 'cin' };
 }
 </script>
 
@@ -50,7 +55,18 @@ function useGenerated(): void {
     <div class="capi-tool is-compact">
         <label class="capi-field">
             <span>{{ tool.field }}</span>
+            <textarea
+                v-if="tool.multiline"
+                v-model="value"
+                rows="3"
+                spellcheck="false"
+                autocomplete="off"
+                autocapitalize="off"
+                :placeholder="tool.placeholder"
+                :aria-describedby="resultId"
+            ></textarea>
             <input
+                v-else
                 v-model="value"
                 type="text"
                 :inputmode="tool.numeric ? 'numeric' : 'text'"
@@ -62,16 +78,34 @@ function useGenerated(): void {
             />
         </label>
 
+        <div v-if="tool.check" class="capi-row">
+            <label class="capi-inline">
+                <span>{{ tool.check.ufLabel }}</span>
+                <select v-model="check.uf">
+                    <option value="">Não informado</option>
+                    <option v-for="option in UF_OPTIONS" :key="option.uf" :value="option.uf">
+                        {{ option.uf }} ({{ option.name }})
+                    </option>
+                </select>
+            </label>
+            <label class="capi-check">
+                <input v-model="check.cin" type="checkbox" />
+                <span>{{ tool.check.cinLabel }}</span>
+            </label>
+        </div>
+
         <div class="capi-row">
             <span class="capi-hint">Exemplos:</span>
             <button
-                v-for="example in tool.examples"
+                v-for="(example, i) in tool.examples"
                 :key="example"
                 type="button"
                 class="capi-chip"
+                :class="{ 'is-label': tool.exampleLabels }"
+                :title="tool.exampleLabels ? example : undefined"
                 @click="value = example"
             >
-                {{ example }}
+                {{ tool.exampleLabels?.[i] ?? example }}
             </button>
             <button type="button" class="capi-button" @click="useGenerated">
                 {{ tool.feminine ? 'Gerar uma válida' : 'Gerar um válido' }}

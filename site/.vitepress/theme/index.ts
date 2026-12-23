@@ -66,5 +66,26 @@ export default {
             'DocTool',
             defineAsyncComponent(() => import('./components/DocTool.vue')),
         );
+        app.component(
+            'PixCodeBuilder',
+            defineAsyncComponent(() => import('./components/PixCodeBuilder.vue')),
+        );
+        // The tools that are not documents: holidays, business days, words and DDDs.
+        app.component(
+            'FeriadosTool',
+            defineAsyncComponent(() => import('./components/FeriadosTool.vue')),
+        );
+        app.component(
+            'DiasUteisTool',
+            defineAsyncComponent(() => import('./components/DiasUteisTool.vue')),
+        );
+        app.component(
+            'ExtensoTool',
+            defineAsyncComponent(() => import('./components/ExtensoTool.vue')),
+        );
+        app.component(
+            'DddTool',
+            defineAsyncComponent(() => import('./components/DddTool.vue')),
+        );
     },
 } satisfies Theme;

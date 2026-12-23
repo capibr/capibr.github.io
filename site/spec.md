@@ -35,7 +35,14 @@ esperado.
 - `valid` é a resposta esperada.
 - `reason` é opcional nos inválidos; quando aparece, o pacote precisa devolver esse código. Um
   caso válido nunca tem `reason`.
-- A IE tem também o campo `state`, com a UF.
+- A IE tem também o campo `state`, com a UF, e o RG os campos `uf` e `cin`.
+- Os pacotes que leem um documento e devolvem os campos dele (boleto, Pix copia e cola, chave de
+  NF-e, telefone) trazem em cada caso também o que `parse()` ou `info()` precisa devolver.
+- Os pacotes que não são documentos ([feriados](/bibliotecas/feriados),
+  [dias úteis](/bibliotecas/dias-uteis) e [extenso](/bibliotecas/extenso)) usam outra forma: cada
+  caso tem `function`, `args` (os argumentos nomeados da chamada) e `expected`, ou `error: true`
+  quando a chamada precisa lançar exceção. O [DDD](/bibliotecas/ddd) tem os casos de `info()` e
+  os de `byUf()`.
 
 O formato dos arquivos segue um [JSON Schema](https://github.com/capibr/spec/blob/main/schema/document.schema.json),
 e a lista de códigos de motivo, com a ordem em que são verificados, fica em
@@ -61,8 +68,8 @@ e a lista de códigos de motivo, com a ordem em que são verificados, fica em
 | Java       | Em breve, com os mesmos arquivos                |
 
 Hoje o repositório [br](https://github.com/capibr/br) leva uma cópia dos casos dos pacotes dele
-em `spec/`; o spec central reúne os 13 documentos herdados da identum e passa a ser a fonte
-única conforme cada pacote migra.
+em `spec/`, dos 22 pacotes com casos (o `core` não tem); o spec central reúne os 13 documentos
+herdados da identum e passa a ser a fonte única conforme cada pacote migra.
 
 ## Contribuir com um caso
 

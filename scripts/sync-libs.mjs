@@ -13,8 +13,10 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const vendorDir = join(root, 'vendor', 'capibr');
 
-// Packages copied, in dependency order (pix uses cpf and cnpj; every other
-// package uses only core). Each entry is packages/js/<name>/src.
+// Packages copied, in dependency order (pix uses cpf and cnpj; pix-copia-e-cola
+// uses pix; chave-nfe uses cpf and cnpj; rg uses cpf; dias-uteis uses feriados;
+// telefone uses ddd; feriados and extenso use nothing; every other package uses
+// only core). Each entry is packages/js/<name>/src.
 const packages = [
     'core',
     'cpf',
@@ -30,6 +32,15 @@ const packages = [
     'certidao',
     'cartao',
     'cep',
+    'boleto',
+    'pix-copia-e-cola',
+    'chave-nfe',
+    'feriados',
+    'dias-uteis',
+    'extenso',
+    'ddd',
+    'telefone',
+    'rg',
 ];
 
 const source = process.env.CAPIBR_BR_PATH;

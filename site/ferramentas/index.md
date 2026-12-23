@@ -1,5 +1,5 @@
 ---
-description: Valide e gere CPF, CNPJ (com o alfanumérico), chave PIX, Inscrição Estadual, CNH, RENAVAM, placa, título de eleitor, certidão, PIS, CNS, cartão de teste e CEP online, no navegador, com o código das bibliotecas Capibr. Nada do que você digita sai da página.
+description: Valide e gere CPF, CNPJ (com o alfanumérico), chave PIX, Pix copia e cola, boleto, chave de NF-e, Inscrição Estadual, CNH, RENAVAM, placa, título de eleitor, RG, certidão, PIS, CNS, cartão de teste, CEP e telefone online, consulte DDD e feriados, conte dias úteis e escreva valores por extenso, no navegador, com o código das bibliotecas Capibr. Nada do que você digita sai da página.
 outline: [2, 3]
 ---
 
@@ -9,14 +9,17 @@ Teste as bibliotecas sem instalar nada. Estas ferramentas rodam o próprio códi
 pacotes Capibr no seu navegador, na mesma versão que está no site, então o resultado é
 exatamente o que o pacote devolveria. **Nada do que você digita sai da página.**
 
-| Grupo               | Ferramentas                                                                                                         |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Cadastro e empresas | [CPF](#validador-de-cpf), [CNPJ](#validador-de-cnpj), [chave PIX](#validador-de-chave-pix) e [IE](#validador-de-ie) |
-| Documentos pessoais | [Título de eleitor](#titulo-eleitor) e [certidão](#certidao)                                                        |
-| Veículos            | [CNH](#cnh), [RENAVAM](#renavam) e [placa](#placa)                                                                  |
-| Saúde e trabalho    | [PIS](#pis) e [CNS](#cns)                                                                                           |
-| Pagamentos          | [Cartão](#cartao)                                                                                                   |
-| Endereço            | [CEP](#cep)                                                                                                         |
+| Grupo               | Ferramentas                                                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Cadastro e empresas | [CPF](#validador-de-cpf), [CNPJ](#validador-de-cnpj), [chave PIX](#validador-de-chave-pix) e [IE](#validador-de-ie)      |
+| Documentos pessoais | [Título de eleitor](#titulo-eleitor), [certidão](#certidao) e [RG](#rg)                                                  |
+| Veículos            | [CNH](#cnh), [RENAVAM](#renavam) e [placa](#placa)                                                                       |
+| Saúde e trabalho    | [PIS](#pis) e [CNS](#cns)                                                                                                |
+| Pagamentos          | [Cartão](#cartao), [boleto](#boleto) e [Pix copia e cola](#pix-copia-e-cola), com o [montador](#montar-pix-copia-e-cola) |
+| Fiscal              | [Chave de NF-e](#chave-nfe)                                                                                              |
+| Endereço e telefone | [CEP](#cep), [telefone](#telefone) e [DDD](#ddd)                                                                         |
+| Datas               | [Feriados](#feriados) e [dias úteis](#dias-uteis)                                                                        |
+| Utilidades          | [Por extenso](#extenso)                                                                                                  |
 
 ## Validador de CPF
 
@@ -169,6 +172,17 @@ entre os campos. O resultado mostra o tipo de certidão e o ano do registro. Doc
     <DocTool doc="certidao" />
 </ClientOnly>
 
+### RG {#rg}
+
+O RG, com ou sem pontos e hífen, ou a Carteira de Identidade Nacional (CIN), cujo número é o CPF.
+O RG é conferido só pelo formato (de 5 a 14 caracteres, com um `X` opcional no fim), porque
+nenhum estado publica o dígito verificador; marque a CIN para conferir os dígitos do CPF. O
+estado emissor é opcional. Documentação: [rg](/bibliotecas/rg).
+
+<ClientOnly>
+    <DocTool doc="rg" />
+</ClientOnly>
+
 ## Veículos
 
 ### CNH {#cnh}
@@ -234,7 +248,73 @@ são cartões reais e não pagam nada.
     <DocTool doc="cartao" />
 </ClientOnly>
 
-## Endereço
+### Boleto {#boleto}
+
+A linha digitável (47 dígitos no bancário, 48 na arrecadação) ou o código de barras de 44
+dígitos, com ou sem a máscara. O resultado mostra o tipo, o banco, o vencimento, o valor ou o
+segmento, o código de barras e a linha digitável. O nome do banco vem de uma lista curta desta
+página; o pacote devolve só o código. Documentação: [boleto](/bibliotecas/boleto).
+
+<ClientOnly>
+    <DocTool doc="boleto" />
+</ClientOnly>
+
+### Pix copia e cola {#pix-copia-e-cola}
+
+Cole o código do Pix copia e cola (o texto do QR Code). O resultado mostra se ele é estático ou
+dinâmico, a chave, o recebedor, a cidade, o valor e o txid, depois de conferir a estrutura, a
+chave e o CRC. A ferramenta não consulta o DICT nem busca o payload de um código dinâmico.
+Documentação: [pix-copia-e-cola](/bibliotecas/pix-copia-e-cola).
+
+<ClientOnly>
+    <DocTool doc="pix-copia-e-cola" />
+</ClientOnly>
+
+#### Montar um Pix copia e cola {#montar-pix-copia-e-cola}
+
+Monte um código estático com a chave, o nome e a cidade do recebedor e, se quiser, o valor, o
+txid e uma mensagem, com o `build()` do pacote. Confira o código num aplicativo de banco antes de
+divulgar.
+
+<ClientOnly>
+    <PixCodeBuilder />
+</ClientOnly>
+
+::: code-group
+
+```ts [TypeScript]
+import { build } from '@capibr/pix-copia-e-cola';
+
+build({
+    key: 'pix@bcb.gov.br',
+    merchantName: 'Fulano de Tal',
+    merchantCity: 'BRASILIA',
+    amountInCents: 10050,
+});
+```
+
+```php [PHP]
+use Capibr\PixCopiaECola\PixCopiaECola;
+
+PixCopiaECola::build(key: 'pix@bcb.gov.br', merchantName: 'Fulano de Tal', merchantCity: 'BRASILIA', amountInCents: 10050);
+```
+
+:::
+
+## Fiscal
+
+### Chave de NF-e {#chave-nfe}
+
+A chave de acesso de 44 posições de NF-e, NFC-e, CT-e, MDF-e e dos outros documentos fiscais
+eletrônicos, com ou sem espaços, inclusive com o CNPJ alfanumérico. O resultado separa a chave:
+documento, UF, mês de emissão, emitente, série, número e dígito verificador. Documentação:
+[chave-nfe](/bibliotecas/chave-nfe).
+
+<ClientOnly>
+    <DocTool doc="chave-nfe" />
+</ClientOnly>
+
+## Endereço e telefone
 
 ### CEP {#cep}
 
@@ -245,13 +325,66 @@ Correios. Documentação: [cep](/bibliotecas/cep).
     <DocTool doc="cep" />
 </ClientOnly>
 
+### Telefone {#telefone}
+
+Fixo, celular, 0800 e afins ou um código curto como 190, com ou sem `+55`, DDD entre parênteses e
+hífen. O resultado mostra o tipo, o DDD, o estado e o formato internacional (E.164), pelas regras
+de numeração da Anatel. Documentação: [telefone](/bibliotecas/telefone).
+
+<ClientOnly>
+    <DocTool doc="telefone" />
+</ClientOnly>
+
+### DDD {#ddd}
+
+Digite um DDD para ver o estado, os estados que ele atende e alguns municípios, ou escolha um na
+lista dos 67 códigos em vigor. Documentação: [ddd](/bibliotecas/ddd).
+
+<ClientOnly>
+    <DddTool />
+</ClientOnly>
+
+## Datas
+
+### Feriados {#feriados}
+
+Os feriados nacionais de um ano, de 1950 a 9999, e os do estado escolhido, com os pontos
+facultativos federais (Carnaval e Corpus Christi) se você quiser. Passe o mouse sobre o nome para
+ver a base legal. Abaixo, confira uma data. Feriados municipais não entram. Documentação:
+[feriados](/bibliotecas/feriados).
+
+<ClientOnly>
+    <FeriadosTool />
+</ClientOnly>
+
+### Dias úteis {#dias-uteis}
+
+Some dias úteis a uma data ou conte os dias úteis entre duas datas, com os feriados nacionais, os
+do estado e, se você quiser, os pontos facultativos. Não serve para prazos processuais nem
+bancários, que têm calendários próprios. Documentação: [dias-uteis](/bibliotecas/dias-uteis).
+
+<ClientOnly>
+    <DiasUteisTool />
+</ClientOnly>
+
+## Utilidades
+
+### Por extenso {#extenso}
+
+Escreva um número, um valor em reais ou um ordinal por extenso, como num cheque ou num contrato.
+Documentação: [extenso](/bibliotecas/extenso).
+
+<ClientOnly>
+    <ExtensoTool />
+</ClientOnly>
+
 ::: warning Só para testes
-Os números, as placas e as chaves gerados aqui são aleatórios e válidos, então podem coincidir
-com os de uma pessoa, empresa ou veículo real. Use-os em testes e dados de exemplo, nunca para se
-passar por alguém.
+Os números, as placas, as chaves, os boletos e os códigos gerados aqui são aleatórios e válidos,
+então podem coincidir com os de uma pessoa, empresa ou veículo real. Use-os em testes e dados de
+exemplo, nunca para se passar por alguém.
 :::
 
 ## Em breve
 
-Os próximos documentos ganham validador e gerador aqui assim que os pacotes saírem: boleto, chave
-de NF-e e o [gerador](/bibliotecas/#utilidades) de pessoas, empresas e veículos coerentes.
+O próximo a ganhar uma ferramenta aqui é o [gerador](/bibliotecas/#utilidades) de pessoas,
+empresas e veículos coerentes, assim que o pacote sair.

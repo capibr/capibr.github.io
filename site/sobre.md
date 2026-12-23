@@ -5,7 +5,7 @@ description: O que é o Capibr, quem é a Capi, o roteiro em fases, a licença e
 # Sobre o Capibr
 
 O Capibr é uma organização de código aberto com **ferramentas para o que só existe no Brasil**:
-CPF, CNPJ, Inscrição Estadual, PIX, boleto, CEP, feriados, valores por extenso e outras coisas
+CPF, CNPJ, Inscrição Estadual, PIX, boleto, CEP, telefone, feriados, dias úteis, valores por extenso e outras coisas
 que toda empresa brasileira precisa tratar e que todo projeto acaba reescrevendo do zero, cada
 um de um jeito.
 
@@ -58,13 +58,13 @@ Toda biblioteca do Capibr segue as mesmas regras, conferidas no CI a cada pull r
 O roteiro é por fases, e cada fase só termina quando os pacotes estão publicados nas linguagens
 da fase, com a documentação neste site.
 
-| Fase | O que entra                                                                                                                                                  | Situação                                                        |
-| :--: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-|  1   | A base: organização, [spec](/spec), este site, `core` e `cpf` em TypeScript e PHP.                                                                           | Em andamento                                                    |
-|  2   | Os documentos da identum, um pacote por documento: `cnpj` (com o alfanumérico), `ie`, `cnh`, `renavam`, `placa`, `titulo-eleitor`, `pis`, `cns`, `certidao`. | Em andamento: todos com código pronto                           |
-|  3   | Pagamentos e fiscal: `pix` (com o copia e cola), `cartao`, `boleto`, `bancos`, `chave-nfe`, `ncm`, `cfop`.                                                   | Em andamento: as chaves do `pix` e o `cartao` com código pronto |
-|  4   | Endereço, datas e utilidades: `cep`, `feriados`, `extenso` e o `gerador` de pessoas, empresas, veículos e contas coerentes.                                  | Em andamento: `cep` com código pronto                           |
-|  5   | Novas linguagens: Python e depois Java, com os mesmos nomes e os mesmos casos do spec.                                                                       | Planejada                                                       |
+| Fase | O que entra                                                                                                                                                                 | Situação                                                              |
+| :--: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+|  1   | A base: organização, [spec](/spec), este site, `core` e `cpf` em TypeScript e PHP.                                                                                          | Em andamento                                                          |
+|  2   | Os documentos da identum, um pacote por documento: `cnpj` (com o alfanumérico), `ie`, `cnh`, `renavam`, `placa`, `titulo-eleitor`, `pis`, `cns`, `certidao`, e mais o `rg`. | Em andamento: todos com código pronto                                 |
+|  3   | Pagamentos e fiscal: `pix`, `pix-copia-e-cola`, `cartao`, `boleto`, `bancos`, `chave-nfe`, `ncm`, `cfop`.                                                                   | Em andamento: todos com código pronto, menos `bancos`, `ncm` e `cfop` |
+|  4   | Endereço, contato, datas e utilidades: `cep`, `telefone`, `ddd`, `feriados`, `dias-uteis`, `extenso` e o `gerador` de pessoas, empresas, veículos e contas coerentes.       | Em andamento: todos com código pronto, menos o `gerador`              |
+|  5   | Novas linguagens: Python e depois Java, com os mesmos nomes e os mesmos casos do spec.                                                                                      | Planejada                                                             |
 
 O que já existe e o que vem por aí, biblioteca por biblioteca, está no
 [catálogo](/bibliotecas/).

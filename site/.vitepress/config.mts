@@ -6,7 +6,7 @@ const siteUrl = 'https://capibr.github.io';
 const org = 'https://github.com/capibr';
 const title = 'Capibr';
 const description =
-    'Bibliotecas abertas e sem dependências para o que só existe no Brasil: validar, formatar e gerar CPF, CNPJ, IE, PIX, CNH, placa, CEP, cartão e mais, com a mesma API em TypeScript e PHP.';
+    'Bibliotecas abertas e sem dependências para o que só existe no Brasil: validar, formatar e gerar CPF, CNPJ, IE, PIX, boleto, CNH, placa, telefone, CEP e mais, além de feriados, dias úteis e valores por extenso, com a mesma API em TypeScript e PHP.';
 
 const vendor = (path: string): string =>
     fileURLToPath(new URL(`../../vendor/capibr/${path}`, import.meta.url));
@@ -106,6 +106,15 @@ export default defineConfig({
                 '@capibr/certidao': vendor('certidao/src/index.ts'),
                 '@capibr/cartao': vendor('cartao/src/index.ts'),
                 '@capibr/cep': vendor('cep/src/index.ts'),
+                '@capibr/boleto': vendor('boleto/src/index.ts'),
+                '@capibr/pix-copia-e-cola': vendor('pix-copia-e-cola/src/index.ts'),
+                '@capibr/chave-nfe': vendor('chave-nfe/src/index.ts'),
+                '@capibr/feriados': vendor('feriados/src/index.ts'),
+                '@capibr/dias-uteis': vendor('dias-uteis/src/index.ts'),
+                '@capibr/extenso': vendor('extenso/src/index.ts'),
+                '@capibr/ddd': vendor('ddd/src/index.ts'),
+                '@capibr/telefone': vendor('telefone/src/index.ts'),
+                '@capibr/rg': vendor('rg/src/index.ts'),
             },
         },
     },
@@ -186,15 +195,24 @@ function sidebar() {
                 { text: 'cnpj', link: '/bibliotecas/cnpj' },
                 { text: 'ie', link: '/bibliotecas/ie' },
                 { text: 'pix', link: '/bibliotecas/pix' },
+                { text: 'pix-copia-e-cola', link: '/bibliotecas/pix-copia-e-cola' },
                 { text: 'cnh', link: '/bibliotecas/cnh' },
                 { text: 'renavam', link: '/bibliotecas/renavam' },
                 { text: 'placa', link: '/bibliotecas/placa' },
                 { text: 'titulo-eleitor', link: '/bibliotecas/titulo-eleitor' },
                 { text: 'certidao', link: '/bibliotecas/certidao' },
+                { text: 'rg', link: '/bibliotecas/rg' },
                 { text: 'pis', link: '/bibliotecas/pis' },
                 { text: 'cns', link: '/bibliotecas/cns' },
                 { text: 'cartao', link: '/bibliotecas/cartao' },
+                { text: 'boleto', link: '/bibliotecas/boleto' },
+                { text: 'chave-nfe', link: '/bibliotecas/chave-nfe' },
                 { text: 'cep', link: '/bibliotecas/cep' },
+                { text: 'telefone', link: '/bibliotecas/telefone' },
+                { text: 'ddd', link: '/bibliotecas/ddd' },
+                { text: 'feriados', link: '/bibliotecas/feriados' },
+                { text: 'dias-uteis', link: '/bibliotecas/dias-uteis' },
+                { text: 'extenso', link: '/bibliotecas/extenso' },
             ],
         },
         {
