@@ -1,0 +1,797 @@
+{
+    "$schema": "./schema/conta-bancaria.schema.json",
+    "document": "conta-bancaria",
+    "description": "Agency and account check digits of the supported banks (Banco do Brasil 001, Santander 033, Bradesco 237, Itaú 341). Read by packages/js/conta-bancaria/tests/parity.test.ts and packages/php/conta-bancaria/tests/Unit/ParityTest.php.",
+    "supportedBanks": ["001", "033", "237", "341"],
+    "cases": [
+        {
+            "bank": "001",
+            "agencia": "1234-3",
+            "conta": "12345678-9",
+            "valid": true,
+            "normalized": {
+                "bank": "001",
+                "agencia": "12343",
+                "conta": "123456789"
+            },
+            "formatted": {
+                "agencia": "1234-3",
+                "conta": "12345678-9"
+            }
+        },
+        {
+            "bank": 1,
+            "agencia": "0001-9",
+            "conta": "1-9",
+            "valid": true,
+            "normalized": {
+                "bank": "001",
+                "agencia": "00019",
+                "conta": "19"
+            },
+            "formatted": {
+                "agencia": "0001-9",
+                "conta": "00000001-9"
+            }
+        },
+        {
+            "bank": "1",
+            "agencia": "3793-1",
+            "conta": "12345-5",
+            "valid": true,
+            "normalized": {
+                "bank": "001",
+                "agencia": "37931",
+                "conta": "123455"
+            },
+            "formatted": {
+                "agencia": "3793-1",
+                "conta": "00012345-5"
+            }
+        },
+        {
+            "bank": "001",
+            "agencia": "0006-X",
+            "conta": "01000002-x",
+            "valid": true,
+            "normalized": {
+                "bank": "001",
+                "agencia": "0006X",
+                "conta": "01000002X"
+            },
+            "formatted": {
+                "agencia": "0006-X",
+                "conta": "01000002-X"
+            }
+        },
+        {
+            "bank": "001",
+            "agencia": "1234-3",
+            "conta": "01000007-0",
+            "valid": true,
+            "normalized": {
+                "bank": "001",
+                "agencia": "12343",
+                "conta": "010000070"
+            },
+            "formatted": {
+                "agencia": "1234-3",
+                "conta": "01000007-0"
+            }
+        },
+        {
+            "bank": "001",
+            "agencia": "1234-3",
+            "conta": "12345678-0",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "field": "conta",
+            "normalized": {
+                "bank": "001",
+                "agencia": "12343",
+                "conta": "123456780"
+            },
+            "formatted": {
+                "agencia": "1234-3",
+                "conta": "12345678-0"
+            }
+        },
+        {
+            "bank": "001",
+            "agencia": "1234-4",
+            "conta": "12345678-9",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "field": "agencia",
+            "normalized": {
+                "bank": "001",
+                "agencia": "12344",
+                "conta": "123456789"
+            },
+            "formatted": {
+                "agencia": "1234-4",
+                "conta": "12345678-9"
+            }
+        },
+        {
+            "bank": "001",
+            "agencia": "1234-P",
+            "conta": "12345678-9",
+            "valid": false,
+            "reason": "invalid_format",
+            "field": "agencia",
+            "normalized": {
+                "bank": "001",
+                "agencia": "1234P",
+                "conta": "123456789"
+            },
+            "formatted": {
+                "agencia": "1234P",
+                "conta": "12345678-9"
+            }
+        },
+        {
+            "bank": "001",
+            "agencia": "1234",
+            "conta": "12345678-9",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "agencia",
+            "normalized": {
+                "bank": "001",
+                "agencia": "1234",
+                "conta": "123456789"
+            },
+            "formatted": {
+                "agencia": "1234",
+                "conta": "12345678-9"
+            }
+        },
+        {
+            "bank": "001",
+            "agencia": "123-4",
+            "conta": "12345678-9",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "agencia",
+            "normalized": {
+                "bank": "001",
+                "agencia": "1234",
+                "conta": "123456789"
+            },
+            "formatted": {
+                "agencia": "1234",
+                "conta": "12345678-9"
+            }
+        },
+        {
+            "bank": "001",
+            "agencia": "1234-3",
+            "conta": "123456789-0",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "conta",
+            "normalized": {
+                "bank": "001",
+                "agencia": "12343",
+                "conta": "1234567890"
+            },
+            "formatted": {
+                "agencia": "1234-3",
+                "conta": "1234567890"
+            }
+        },
+        {
+            "bank": "001",
+            "agencia": "1234-3",
+            "conta": "",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "conta",
+            "normalized": {
+                "bank": "001",
+                "agencia": "12343",
+                "conta": ""
+            },
+            "formatted": {
+                "agencia": "1234-3",
+                "conta": ""
+            }
+        },
+        {
+            "bank": "001",
+            "agencia": "1234-3",
+            "conta": "12A45-6",
+            "valid": false,
+            "reason": "invalid_format",
+            "field": "conta",
+            "normalized": {
+                "bank": "001",
+                "agencia": "12343",
+                "conta": "12A456"
+            },
+            "formatted": {
+                "agencia": "1234-3",
+                "conta": "12A456"
+            }
+        },
+        {
+            "bank": "001",
+            "agencia": " 1234 - 3",
+            "conta": "12345678-9",
+            "valid": true,
+            "normalized": {
+                "bank": "001",
+                "agencia": "12343",
+                "conta": "123456789"
+            },
+            "formatted": {
+                "agencia": "1234-3",
+                "conta": "12345678-9"
+            }
+        },
+        {
+            "bank": "033",
+            "agencia": "2001",
+            "conta": "01038237-7",
+            "valid": true,
+            "normalized": {
+                "bank": "033",
+                "agencia": "2001",
+                "conta": "010382377"
+            },
+            "formatted": {
+                "agencia": "2001",
+                "conta": "01038237-7"
+            }
+        },
+        {
+            "bank": 33,
+            "agencia": "2001",
+            "conta": "1038237-7",
+            "valid": true,
+            "normalized": {
+                "bank": "033",
+                "agencia": "2001",
+                "conta": "10382377"
+            },
+            "formatted": {
+                "agencia": "2001",
+                "conta": "01038237-7"
+            }
+        },
+        {
+            "bank": "033",
+            "agencia": "2001",
+            "conta": "01038237-8",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "field": "conta",
+            "normalized": {
+                "bank": "033",
+                "agencia": "2001",
+                "conta": "010382378"
+            },
+            "formatted": {
+                "agencia": "2001",
+                "conta": "01038237-8"
+            }
+        },
+        {
+            "bank": "033",
+            "agencia": "0019",
+            "conta": "13000123-6",
+            "valid": true,
+            "normalized": {
+                "bank": "033",
+                "agencia": "0019",
+                "conta": "130001236"
+            },
+            "formatted": {
+                "agencia": "0019",
+                "conta": "13000123-6"
+            }
+        },
+        {
+            "bank": "033",
+            "agencia": "2001-7",
+            "conta": "01038237-7",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "agencia",
+            "normalized": {
+                "bank": "033",
+                "agencia": "20017",
+                "conta": "010382377"
+            },
+            "formatted": {
+                "agencia": "20017",
+                "conta": "01038237-7"
+            }
+        },
+        {
+            "bank": "033",
+            "agencia": "2001",
+            "conta": "01038237-X",
+            "valid": false,
+            "reason": "invalid_format",
+            "field": "conta",
+            "normalized": {
+                "bank": "033",
+                "agencia": "2001",
+                "conta": "01038237X"
+            },
+            "formatted": {
+                "agencia": "2001",
+                "conta": "01038237X"
+            }
+        },
+        {
+            "bank": "33",
+            "agencia": "4321",
+            "conta": "1-3",
+            "valid": true,
+            "normalized": {
+                "bank": "033",
+                "agencia": "4321",
+                "conta": "13"
+            },
+            "formatted": {
+                "agencia": "4321",
+                "conta": "00000001-3"
+            }
+        },
+        {
+            "bank": "237",
+            "agencia": "9999-6",
+            "conta": "1234567-4",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "agencia": "99996",
+                "conta": "12345674"
+            },
+            "formatted": {
+                "agencia": "9999-6",
+                "conta": "1234567-4"
+            }
+        },
+        {
+            "bank": "237",
+            "agencia": "0001-9",
+            "conta": "0000001-9",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "agencia": "00019",
+                "conta": "00000019"
+            },
+            "formatted": {
+                "agencia": "0001-9",
+                "conta": "0000001-9"
+            }
+        },
+        {
+            "bank": "237",
+            "agencia": "9999-6",
+            "conta": "0000006-P",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "agencia": "99996",
+                "conta": "0000006P"
+            },
+            "formatted": {
+                "agencia": "9999-6",
+                "conta": "0000006-P"
+            }
+        },
+        {
+            "bank": "237",
+            "agencia": "9999-6",
+            "conta": "0000006-0",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "agencia": "99996",
+                "conta": "00000060"
+            },
+            "formatted": {
+                "agencia": "9999-6",
+                "conta": "0000006-0"
+            }
+        },
+        {
+            "bank": "237",
+            "agencia": "9999-6",
+            "conta": "0000006-p",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "agencia": "99996",
+                "conta": "0000006P"
+            },
+            "formatted": {
+                "agencia": "9999-6",
+                "conta": "0000006-P"
+            }
+        },
+        {
+            "bank": "237",
+            "agencia": "0006-P",
+            "conta": "1234567-4",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "agencia": "0006P",
+                "conta": "12345674"
+            },
+            "formatted": {
+                "agencia": "0006-P",
+                "conta": "1234567-4"
+            }
+        },
+        {
+            "bank": "237",
+            "agencia": "0006-0",
+            "conta": "1234567-4",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "agencia": "00060",
+                "conta": "12345674"
+            },
+            "formatted": {
+                "agencia": "0006-0",
+                "conta": "1234567-4"
+            }
+        },
+        {
+            "bank": "237",
+            "agencia": "9999-5",
+            "conta": "1234567-4",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "field": "agencia",
+            "normalized": {
+                "bank": "237",
+                "agencia": "99995",
+                "conta": "12345674"
+            },
+            "formatted": {
+                "agencia": "9999-5",
+                "conta": "1234567-4"
+            }
+        },
+        {
+            "bank": "237",
+            "agencia": "9999-6",
+            "conta": "1234567-X",
+            "valid": false,
+            "reason": "invalid_format",
+            "field": "conta",
+            "normalized": {
+                "bank": "237",
+                "agencia": "99996",
+                "conta": "1234567X"
+            },
+            "formatted": {
+                "agencia": "9999-6",
+                "conta": "1234567X"
+            }
+        },
+        {
+            "bank": "237",
+            "agencia": "9999-6",
+            "conta": "12345678-9",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "conta",
+            "normalized": {
+                "bank": "237",
+                "agencia": "99996",
+                "conta": "123456789"
+            },
+            "formatted": {
+                "agencia": "9999-6",
+                "conta": "123456789"
+            }
+        },
+        {
+            "bank": "237",
+            "agencia": "9999-6",
+            "conta": "0000014-0",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "agencia": "99996",
+                "conta": "00000140"
+            },
+            "formatted": {
+                "agencia": "9999-6",
+                "conta": "0000014-0"
+            }
+        },
+        {
+            "bank": "237",
+            "agencia": "9999-6",
+            "conta": "0000014-P",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "field": "conta",
+            "normalized": {
+                "bank": "237",
+                "agencia": "99996",
+                "conta": "0000014P"
+            },
+            "formatted": {
+                "agencia": "9999-6",
+                "conta": "0000014-P"
+            }
+        },
+        {
+            "bank": "341",
+            "agencia": "0057",
+            "conta": "72192-0",
+            "valid": true,
+            "normalized": {
+                "bank": "341",
+                "agencia": "0057",
+                "conta": "721920"
+            },
+            "formatted": {
+                "agencia": "0057",
+                "conta": "72192-0"
+            }
+        },
+        {
+            "bank": "341",
+            "agencia": "1500",
+            "conta": "5-2",
+            "valid": true,
+            "normalized": {
+                "bank": "341",
+                "agencia": "1500",
+                "conta": "52"
+            },
+            "formatted": {
+                "agencia": "1500",
+                "conta": "00005-2"
+            }
+        },
+        {
+            "bank": "341",
+            "agencia": "0057",
+            "conta": "72192-1",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "field": "conta",
+            "normalized": {
+                "bank": "341",
+                "agencia": "0057",
+                "conta": "721921"
+            },
+            "formatted": {
+                "agencia": "0057",
+                "conta": "72192-1"
+            }
+        },
+        {
+            "bank": "341",
+            "agencia": "0057-1",
+            "conta": "72192-0",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "agencia",
+            "normalized": {
+                "bank": "341",
+                "agencia": "00571",
+                "conta": "721920"
+            },
+            "formatted": {
+                "agencia": "00571",
+                "conta": "72192-0"
+            }
+        },
+        {
+            "bank": "341",
+            "agencia": "57",
+            "conta": "72192-0",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "agencia",
+            "normalized": {
+                "bank": "341",
+                "agencia": "57",
+                "conta": "721920"
+            },
+            "formatted": {
+                "agencia": "57",
+                "conta": "72192-0"
+            }
+        },
+        {
+            "bank": "341",
+            "agencia": "0057",
+            "conta": "123456-7",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "conta",
+            "normalized": {
+                "bank": "341",
+                "agencia": "0057",
+                "conta": "1234567"
+            },
+            "formatted": {
+                "agencia": "0057",
+                "conta": "1234567"
+            }
+        },
+        {
+            "bank": 341,
+            "agencia": "0057",
+            "conta": "721920",
+            "valid": true,
+            "normalized": {
+                "bank": "341",
+                "agencia": "0057",
+                "conta": "721920"
+            },
+            "formatted": {
+                "agencia": "0057",
+                "conta": "72192-0"
+            }
+        },
+        {
+            "bank": "104",
+            "agencia": "1234",
+            "conta": "00100005123-0",
+            "valid": false,
+            "reason": "unsupported_bank",
+            "field": "bank",
+            "normalized": {
+                "bank": "104",
+                "agencia": "1234",
+                "conta": "001000051230"
+            },
+            "formatted": {
+                "agencia": "1234",
+                "conta": "001000051230"
+            }
+        },
+        {
+            "bank": "260",
+            "agencia": "0001",
+            "conta": "1234567-8",
+            "valid": false,
+            "reason": "unsupported_bank",
+            "field": "bank",
+            "normalized": {
+                "bank": "260",
+                "agencia": "0001",
+                "conta": "12345678"
+            },
+            "formatted": {
+                "agencia": "0001",
+                "conta": "12345678"
+            }
+        },
+        {
+            "bank": "",
+            "agencia": "1234",
+            "conta": "1",
+            "valid": false,
+            "reason": "unsupported_bank",
+            "field": "bank",
+            "normalized": {
+                "bank": null,
+                "agencia": "1234",
+                "conta": "1"
+            },
+            "formatted": {
+                "agencia": "1234",
+                "conta": "1"
+            }
+        },
+        {
+            "bank": "abc",
+            "agencia": "1234",
+            "conta": "1",
+            "valid": false,
+            "reason": "unsupported_bank",
+            "field": "bank",
+            "normalized": {
+                "bank": null,
+                "agencia": "1234",
+                "conta": "1"
+            },
+            "formatted": {
+                "agencia": "1234",
+                "conta": "1"
+            }
+        },
+        {
+            "bank": "0001",
+            "agencia": "1234",
+            "conta": "1",
+            "valid": false,
+            "reason": "unsupported_bank",
+            "field": "bank",
+            "normalized": {
+                "bank": null,
+                "agencia": "1234",
+                "conta": "1"
+            },
+            "formatted": {
+                "agencia": "1234",
+                "conta": "1"
+            }
+        },
+        {
+            "bank": 1000,
+            "agencia": "1234",
+            "conta": "1",
+            "valid": false,
+            "reason": "unsupported_bank",
+            "field": "bank",
+            "normalized": {
+                "bank": null,
+                "agencia": "1234",
+                "conta": "1"
+            },
+            "formatted": {
+                "agencia": "1234",
+                "conta": "1"
+            }
+        },
+        {
+            "bank": -1,
+            "agencia": "1234",
+            "conta": "1",
+            "valid": false,
+            "reason": "unsupported_bank",
+            "field": "bank",
+            "normalized": {
+                "bank": null,
+                "agencia": "1234",
+                "conta": "1"
+            },
+            "formatted": {
+                "agencia": "1234",
+                "conta": "1"
+            }
+        },
+        {
+            "bank": " 237 ",
+            "agencia": "9999-6",
+            "conta": "1234567-4",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "agencia": "99996",
+                "conta": "12345674"
+            },
+            "formatted": {
+                "agencia": "9999-6",
+                "conta": "1234567-4"
+            }
+        },
+        {
+            "bank": "001",
+            "agencia": "1234/5",
+            "conta": "1",
+            "valid": false,
+            "reason": "invalid_format",
+            "field": "agencia",
+            "normalized": {
+                "bank": "001",
+                "agencia": "1234/5",
+                "conta": "1"
+            },
+            "formatted": {
+                "agencia": "1234/5",
+                "conta": "1"
+            }
+        }
+    ]
+}

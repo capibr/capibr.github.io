@@ -12,7 +12,8 @@ import { libraries, statusLabel, upcoming } from '../../data/catalog';
                     O código destes pacotes está pronto e testado no
                     <a href="https://github.com/capibr/br" target="_blank" rel="noopener"
                         >repositório br</a
-                    >. A primeira versão sai em breve no npm e no Packagist; enquanto isso, as
+                    >, em TypeScript e PHP, e o core, o CPF e o CNPJ também em Python. A primeira
+                    versão sai em breve no npm, no Packagist e no PyPI; enquanto isso, as
                     ferramentas do site rodam este mesmo código.
                 </p>
             </header>
@@ -27,6 +28,11 @@ import { libraries, statusLabel, upcoming } from '../../data/catalog';
                             {{ statusLabel[lib.status] }}
                         </span>
                         <span class="capi-lib-summary">{{ lib.summary }}</span>
+                        <span class="capi-lib-langs" aria-label="Linguagens">
+                            <span>TypeScript</span>
+                            <span>PHP</span>
+                            <span v-if="lib.python" class="is-new">Python</span>
+                        </span>
                     </a>
                 </li>
                 <li>
@@ -51,7 +57,7 @@ import { libraries, statusLabel, upcoming } from '../../data/catalog';
                         <span class="capi-lib-name">Mais {{ upcoming.length }} a caminho</span>
                         <span class="capi-status is-soon">{{ statusLabel.soon }}</span>
                         <span class="capi-lib-summary">
-                            Bancos, NCM, CFOP e o gerador de dados coerentes. Veja o roteiro
+                            Bancos, NCM e CFOP, e o Python dos outros pacotes. Veja o roteiro
                             completo no catálogo.
                         </span>
                     </a>

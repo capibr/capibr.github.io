@@ -23,37 +23,39 @@ bibliotecas, a documentação de cada uma e as ferramentas online, publicado em
 
 ## O que tem no site
 
-| Página                                                                    | O que mostra                                                                                |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| [Início](https://capibr.github.io/)                                       | O que é o Capibr, o que as bibliotecas têm em comum, instalação.                            |
-| [Começar](https://capibr.github.io/guia/comecar)                          | Instalação com npm e composer e o primeiro exemplo.                                         |
-| [Bibliotecas](https://capibr.github.io/bibliotecas/)                      | O catálogo, com o que está disponível e o que vem por aí.                                   |
-| [core](https://capibr.github.io/bibliotecas/core)                         | A base comum: códigos de motivo, resultado, classe base.                                    |
-| [cpf](https://capibr.github.io/bibliotecas/cpf)                           | A API completa do pacote de CPF, em TypeScript e PHP.                                       |
-| [cnpj](https://capibr.github.io/bibliotecas/cnpj)                         | CNPJ numérico e alfanumérico, com matriz ou filial.                                         |
-| [ie](https://capibr.github.io/bibliotecas/ie)                             | Inscrição Estadual dos 27 estados, com a regra de cada UF.                                  |
-| [pix](https://capibr.github.io/bibliotecas/pix)                           | Chaves PIX dos cinco tipos, com o tipo detectado.                                           |
-| [cnh](https://capibr.github.io/bibliotecas/cnh)                           | Número de registro da CNH.                                                                  |
-| [renavam](https://capibr.github.io/bibliotecas/renavam)                   | RENAVAM de 11 dígitos.                                                                      |
-| [placa](https://capibr.github.io/bibliotecas/placa)                       | Placa Mercosul e antiga, com o padrão detectado.                                            |
-| [titulo-eleitor](https://capibr.github.io/bibliotecas/titulo-eleitor)     | Título de eleitor, com o código do estado de 01 a 28.                                       |
-| [certidao](https://capibr.github.io/bibliotecas/certidao)                 | Matrícula das certidões de nascimento, casamento e óbito.                                   |
-| [pis](https://capibr.github.io/bibliotecas/pis)                           | PIS, PASEP, NIS e NIT.                                                                      |
-| [cns](https://capibr.github.io/bibliotecas/cns)                           | Cartão Nacional de Saúde, definitivo ou provisório.                                         |
-| [cartao](https://capibr.github.io/bibliotecas/cartao)                     | Número de cartão pelo Luhn, com a bandeira.                                                 |
-| [cep](https://capibr.github.io/bibliotecas/cep)                           | CEP: formato, máscara e geração.                                                            |
-| [rg](https://capibr.github.io/bibliotecas/rg)                             | RG pelo formato e a CIN pelo CPF.                                                           |
-| [boleto](https://capibr.github.io/bibliotecas/boleto)                     | Boleto bancário e de arrecadação, com banco, vencimento e valor.                            |
-| [pix-copia-e-cola](https://capibr.github.io/bibliotecas/pix-copia-e-cola) | Pix copia e cola (BR Code): leitura, validação e montagem.                                  |
-| [chave-nfe](https://capibr.github.io/bibliotecas/chave-nfe)               | Chave de acesso de 44 posições de NF-e, NFC-e, CT-e e outros.                               |
-| [telefone](https://capibr.github.io/bibliotecas/telefone)                 | Telefones pelas regras de numeração da Anatel.                                              |
-| [ddd](https://capibr.github.io/bibliotecas/ddd)                           | Os 67 DDDs em vigor, com estado e municípios.                                               |
-| [feriados](https://capibr.github.io/bibliotecas/feriados)                 | Feriados nacionais e estaduais e pontos facultativos.                                       |
-| [dias-uteis](https://capibr.github.io/bibliotecas/dias-uteis)             | Confere, soma e conta dias úteis.                                                           |
-| [extenso](https://capibr.github.io/bibliotecas/extenso)                   | Números, valores em reais e ordinais por extenso.                                           |
-| [Ferramentas](https://capibr.github.io/ferramentas/)                      | Validadores e geradores de 18 documentos, DDD, feriados, dias úteis e extenso no navegador. |
-| [Spec](https://capibr.github.io/spec)                                     | Os casos de teste que toda linguagem precisa passar.                                        |
-| [Sobre](https://capibr.github.io/sobre)                                   | A mascote, o roteiro em fases, como contribuir, segurança.                                  |
+| Página                                                                    | O que mostra                                                                                                             |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| [Início](https://capibr.github.io/)                                       | O que é o Capibr, o que as bibliotecas têm em comum, instalação.                                                         |
+| [Começar](https://capibr.github.io/guia/comecar)                          | Instalação com npm, composer e pip e o primeiro exemplo.                                                                 |
+| [Bibliotecas](https://capibr.github.io/bibliotecas/)                      | O catálogo, com o que está disponível e o que vem por aí.                                                                |
+| [core](https://capibr.github.io/bibliotecas/core)                         | A base comum: códigos de motivo, resultado, classe base, também em Python.                                               |
+| [cpf](https://capibr.github.io/bibliotecas/cpf)                           | A API completa do pacote de CPF, em TypeScript, PHP e Python.                                                            |
+| [cnpj](https://capibr.github.io/bibliotecas/cnpj)                         | CNPJ numérico e alfanumérico, com matriz ou filial, também em Python.                                                    |
+| [ie](https://capibr.github.io/bibliotecas/ie)                             | Inscrição Estadual dos 27 estados, com a regra de cada UF.                                                               |
+| [pix](https://capibr.github.io/bibliotecas/pix)                           | Chaves PIX dos cinco tipos, com o tipo detectado.                                                                        |
+| [cnh](https://capibr.github.io/bibliotecas/cnh)                           | Número de registro da CNH.                                                                                               |
+| [renavam](https://capibr.github.io/bibliotecas/renavam)                   | RENAVAM de 11 dígitos.                                                                                                   |
+| [placa](https://capibr.github.io/bibliotecas/placa)                       | Placa Mercosul e antiga, com o padrão detectado.                                                                         |
+| [titulo-eleitor](https://capibr.github.io/bibliotecas/titulo-eleitor)     | Título de eleitor, com o código do estado de 01 a 28.                                                                    |
+| [certidao](https://capibr.github.io/bibliotecas/certidao)                 | Matrícula das certidões de nascimento, casamento e óbito.                                                                |
+| [pis](https://capibr.github.io/bibliotecas/pis)                           | PIS, PASEP, NIS e NIT.                                                                                                   |
+| [cns](https://capibr.github.io/bibliotecas/cns)                           | Cartão Nacional de Saúde, definitivo ou provisório.                                                                      |
+| [cartao](https://capibr.github.io/bibliotecas/cartao)                     | Número de cartão pelo Luhn, com a bandeira.                                                                              |
+| [cep](https://capibr.github.io/bibliotecas/cep)                           | CEP: formato, máscara e geração.                                                                                         |
+| [rg](https://capibr.github.io/bibliotecas/rg)                             | RG pelo formato e a CIN pelo CPF.                                                                                        |
+| [boleto](https://capibr.github.io/bibliotecas/boleto)                     | Boleto bancário e de arrecadação, com banco, vencimento e valor.                                                         |
+| [conta-bancaria](https://capibr.github.io/bibliotecas/conta-bancaria)     | Agência e conta do Banco do Brasil, Santander, Bradesco e Itaú.                                                          |
+| [pix-copia-e-cola](https://capibr.github.io/bibliotecas/pix-copia-e-cola) | Pix copia e cola (BR Code): leitura, validação e montagem.                                                               |
+| [chave-nfe](https://capibr.github.io/bibliotecas/chave-nfe)               | Chave de acesso de 44 posições de NF-e, NFC-e, CT-e e outros.                                                            |
+| [telefone](https://capibr.github.io/bibliotecas/telefone)                 | Telefones pelas regras de numeração da Anatel.                                                                           |
+| [ddd](https://capibr.github.io/bibliotecas/ddd)                           | Os 67 DDDs em vigor, com estado e municípios.                                                                            |
+| [feriados](https://capibr.github.io/bibliotecas/feriados)                 | Feriados nacionais e estaduais e pontos facultativos.                                                                    |
+| [dias-uteis](https://capibr.github.io/bibliotecas/dias-uteis)             | Confere, soma e conta dias úteis.                                                                                        |
+| [extenso](https://capibr.github.io/bibliotecas/extenso)                   | Números, valores em reais e ordinais por extenso.                                                                        |
+| [gerador](https://capibr.github.io/bibliotecas/gerador)                   | Pessoa, empresa, veículo e cartão falsos e coerentes, para testes.                                                       |
+| [Ferramentas](https://capibr.github.io/ferramentas/)                      | Validadores e geradores de 19 documentos, DDD, feriados, dias úteis, extenso e o gerador de dados de teste no navegador. |
+| [Spec](https://capibr.github.io/spec)                                     | Os casos de teste que toda linguagem precisa passar.                                                                     |
+| [Sobre](https://capibr.github.io/sobre)                                   | A mascote, o roteiro em fases, como contribuir, segurança.                                                               |
 
 Para modelos de linguagem, o build também publica
 [`llms.txt`](https://capibr.github.io/llms.txt) e
@@ -104,7 +106,7 @@ O build falha se algum link interno estiver quebrado.
 As ferramentas online rodam o próprio código-fonte dos pacotes, para mostrar exatamente o que
 eles devolvem. Como o CI deste repositório não enxerga o
 [capibr/br](https://github.com/capibr/br), o código usado fica copiado em `vendor/capibr/`
-(os 23 pacotes, cada um com o seu `src`, e os casos do spec em `vendor/capibr/spec`) e o VitePress
+(os 25 pacotes, cada um com o seu `src`, e os casos do spec em `vendor/capibr/spec`) e o VitePress
 aponta os `@capibr/<nome>` para essas cópias. O `npm test` roda as ferramentas contra esses casos.
 
 **Não edite `vendor/` à mão.** Para atualizar depois de uma mudança no `br`:

@@ -1,5 +1,5 @@
 ---
-description: '@capibr/cnpj e capibr/cnpj: validação, formatação e geração de CNPJ numérico e alfanumérico em TypeScript e PHP, com matriz ou filial.'
+description: '@capibr/cnpj, capibr/cnpj e capibr-cnpj: validação, formatação e geração de CNPJ numérico e alfanumérico em TypeScript, PHP e Python, com matriz ou filial.'
 ---
 
 # cnpj <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
@@ -12,12 +12,15 @@ Funciona offline: confere o tamanho, os caracteres, as sequências reservadas
 (`00.000.000/0000-00`) e os dois dígitos verificadores (módulo 11), e informa se é a matriz e se
 é alfanumérico.
 
-| Linguagem               | Pacote                                                       | Requisito  | Código-fonte                                                                  |
-| ----------------------- | ------------------------------------------------------------ | ---------- | ----------------------------------------------------------------------------- |
-| JavaScript / TypeScript | [`@capibr/cnpj`](https://www.npmjs.com/package/@capibr/cnpj) | Node.js 22 | [packages/js/cnpj](https://github.com/capibr/br/tree/main/packages/js/cnpj)   |
-| PHP                     | [`capibr/cnpj`](https://packagist.org/packages/capibr/cnpj)  | PHP 8.3    | [packages/php/cnpj](https://github.com/capibr/br/tree/main/packages/php/cnpj) |
+| Linguagem               | Pacote                                                       | Requisito   | Código-fonte                                                                        |
+| ----------------------- | ------------------------------------------------------------ | ----------- | ----------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/cnpj`](https://www.npmjs.com/package/@capibr/cnpj) | Node.js 22  | [packages/js/cnpj](https://github.com/capibr/br/tree/main/packages/js/cnpj)         |
+| PHP                     | [`capibr/cnpj`](https://packagist.org/packages/capibr/cnpj)  | PHP 8.3     | [packages/php/cnpj](https://github.com/capibr/br/tree/main/packages/php/cnpj)       |
+| Python                  | [`capibr-cnpj`](https://pypi.org/project/capibr-cnpj/)       | Python 3.10 | [packages/python/cnpj](https://github.com/capibr/br/tree/main/packages/python/cnpj) |
 
-Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada. Para
+Os links do npm, do Packagist e do PyPI passam a funcionar quando a primeira versão for
+publicada. O pacote Python, `capibr-cnpj`, também está em pré-lançamento, com o alfanumérico, a
+mesma API em `snake_case` e os mesmos casos do spec. Para
 testar agora, use o [validador e o gerador online](/ferramentas/#validador-de-cnpj), que rodam
 este mesmo código.
 
@@ -31,6 +34,10 @@ npm install @capibr/cnpj
 
 ```sh [composer]
 composer require capibr/cnpj
+```
+
+```sh [pip]
+pip install capibr-cnpj
 ```
 
 :::
@@ -93,6 +100,25 @@ $bad->valid;          // false
 $bad->reason?->value; // 'bad_check_digit'
 ```
 
+```python [Python]
+from capibr import cnpj
+
+cnpj.is_valid("84.773.274/0001-03")  # True
+cnpj.is_valid("84773274000103")      # True
+cnpj.is_valid("12.ABC.345/01DE-35")  # True (alfanumérico)
+cnpj.is_valid("12.abc.345/01de-35")  # True (minúsculas viram maiúsculas)
+
+ok = cnpj.validate("84.773.274/0001-03")
+ok.valid                  # True
+ok.normalized             # '84773274000103'
+ok.meta.is_matriz         # True
+ok.meta.is_alphanumeric   # False
+
+bad = cnpj.validate("84.773.274/0001-04")
+bad.valid   # False
+bad.reason  # ReasonCode.BAD_CHECK_DIGIT (igual a 'bad_check_digit')
+```
+
 :::
 
 ### Motivos de um CNPJ inválido
@@ -115,12 +141,12 @@ sequência reservada e dígitos verificadores.
 
 Só os separadores saem antes da contagem: espaços, `.`, `/` e `-`. Qualquer outro caractere
 fica e conta. Por isso `'84,773,274/0001-03'` é `wrong_length` (as vírgulas ficam e somam 16
-caracteres). O tamanho conta bytes UTF-8, como o `strlen()` do PHP, para que as duas linguagens
+caracteres). O tamanho conta bytes UTF-8, como o `strlen()` do PHP, para que as três linguagens
 deem o mesmo motivo quando a entrada tem acento: `'é'` conta como 2.
 
 Esses casos (menos os dois últimos) estão em
-[`cnpj.json`](https://github.com/capibr/br/blob/main/spec/cnpj.json) e as duas linguagens
-precisam dar exatamente essas respostas.
+[`cnpj.json`](https://github.com/capibr/br/blob/main/spec/cnpj.json) e as três linguagens
+(TypeScript, PHP e Python) precisam dar exatamente essas respostas.
 
 ## O CNPJ alfanumérico
 
@@ -215,6 +241,17 @@ Cnpj::stripValue('84.773.274/0001-03'); // '84773274000103'
 Cnpj::stripValue('12.abc.345/01de-35'); // '12ABC34501DE35'
 ```
 
+```python [Python]
+from capibr import cnpj
+
+cnpj.format("84773274000103")  # '84.773.274/0001-03'
+cnpj.format("12abc34501de35")  # '12.ABC.345/01DE-35'
+cnpj.format("123")             # '123' (não cabe na máscara)
+
+cnpj.strip("84.773.274/0001-03")  # '84773274000103'
+cnpj.strip("12.abc.345/01de-35")  # '12ABC34501DE35'
+```
+
 :::
 
 ## Gerar CNPJs para teste
@@ -242,7 +279,18 @@ Cnpj::generate(false, true); // por exemplo '15LKDQP9JSD228'
 Cnpj::generate(true, true);  // por exemplo 'W5.7H4.CZG/HRPS-53'
 ```
 
+```python [Python]
+from capibr import cnpj
+
+cnpj.generate()                                  # por exemplo '28498803761766'
+cnpj.generate(formatted=True)                    # por exemplo '13.229.227/3019-45'
+cnpj.generate(alphanumeric=True)                 # por exemplo '15LKDQP9JSD228'
+cnpj.generate(formatted=True, alphanumeric=True) # por exemplo 'W5.7H4.CZG/HRPS-53'
+```
+
 :::
+
+No Python, `formatted` e `alphanumeric` são argumentos nomeados.
 
 ::: warning Só para testes
 Os números gerados são aleatórios e válidos, então podem coincidir com o CNPJ de uma empresa

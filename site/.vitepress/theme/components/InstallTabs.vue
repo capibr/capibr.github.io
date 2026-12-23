@@ -3,7 +3,8 @@ import { computed, ref, useId } from 'vue';
 import CopyButton from './CopyButton.vue';
 
 // Install command for one package, with a tab per package manager. The tabs
-// follow the WAI-ARIA tabs pattern (arrow keys move between them).
+// follow the WAI-ARIA tabs pattern (arrow keys move between them). Pass a
+// list with 'pip' for the packages that have a Python version.
 const props = withDefaults(defineProps<{ pkg: string; managers?: string[] }>(), {
     managers: () => ['npm', 'pnpm', 'yarn', 'bun', 'composer'],
 });
@@ -14,6 +15,7 @@ const commands: Record<string, (name: string) => string> = {
     yarn: (name) => `yarn add @capibr/${name}`,
     bun: (name) => `bun add @capibr/${name}`,
     composer: (name) => `composer require capibr/${name}`,
+    pip: (name) => `pip install capibr-${name}`,
 };
 
 const active = ref(props.managers[0]);

@@ -3,7 +3,8 @@
 // it in Node against known values, taken from the spec files of capibr/br
 // (spec/cpf.json, cnpj.json, pix.json and ie.json), and against every case of
 // the spec files of the other packages (documents, feriados, dias-uteis,
-// extenso and ddd), synced to vendor/capibr/spec. Run with `npm test`.
+// extenso, ddd, conta-bancaria and gerador), synced to vendor/capibr/spec. Run
+// with `npm test`.
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -30,6 +31,8 @@ await build({
             `export * from ${JSON.stringify(join(tools, 'extenso.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'ddd.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'ufs.ts'))};`,
+            `export * from ${JSON.stringify(join(tools, 'conta-bancaria.ts'))};`,
+            `export * from ${JSON.stringify(join(tools, 'gerador.ts'))};`,
             `export * from ${JSON.stringify(join(root, 'site', '.vitepress', 'theme', 'data', 'quality.ts'))};`,
             `export { StateEnum } from '@capibr/ie';`,
             `export { ReasonCode } from '@capibr/core';`,
@@ -68,6 +71,8 @@ await build({
                 'ddd',
                 'telefone',
                 'rg',
+                'conta-bancaria',
+                'gerador',
             ].map((name) => [
                 `@capibr/${name}`,
                 join(root, 'vendor', 'capibr', name, 'src', 'index.ts'),
@@ -136,6 +141,25 @@ const {
     dddGroups,
     UF_OPTIONS,
     describeUf,
+    BANKS,
+    bankInfo,
+    supportedBanks,
+    inspectConta,
+    generateContas,
+    contaLine,
+    explainContaReason,
+    pessoa,
+    empresa,
+    veiculo,
+    cartao,
+    withSeed,
+    GERADOR_KINDS,
+    defaultForm,
+    optionsOf,
+    generateRecord,
+    recordFields,
+    FIELD_LABELS,
+    literal,
 } = await import(pathToFileURL(outfile).href);
 
 const specDir = join(root, 'vendor', 'capibr', 'spec');
@@ -1021,13 +1045,203 @@ check('extenso: the modes, their examples and the tool', () => {
     );
 }
 
+// Conta bancária (spec/conta-bancaria.json)
+
+{
+    const spec = await readSpec('conta-bancaria');
+    check(`conta-bancaria: every case of spec/conta-bancaria.json (${spec.cases.length})`, () => {
+        assert.equal(spec.document, 'conta-bancaria');
+        for (const c of spec.cases) {
+            const label = JSON.stringify([c.bank, c.agencia, c.conta]);
+            const r = inspectConta(c.bank, c.agencia, c.conta);
+            assert.equal(r.valid, c.valid, label);
+            assert.equal(r.result.reason, c.reason ?? null, label);
+            assert.equal(r.result.field, c.field ?? null, label);
+            assert.deepEqual(
+                { bank: r.result.bank, agencia: r.result.agencia, conta: r.result.conta },
+                c.normalized,
+                label,
+            );
+            assert.deepEqual({ ...r.formatted }, c.formatted, label);
+            if (c.valid) assert.equal(r.reasonText, null, label);
+            else assert.ok(r.reasonText, label);
+        }
+    });
+}
+
+check('conta-bancaria: the banks of the tool, their examples and the generator', () => {
+    assert.deepEqual(
+        BANKS.map((bank) => bank.code),
+        supportedBanks(),
+    );
+    for (const bank of BANKS) {
+        assert.equal(bankInfo(bank.code), bank);
+        const { agencia, conta } = bank.example;
+        assert.equal(inspectConta(bank.code, agencia, conta).valid, true, bank.code);
+        for (const formatted of [false, true]) {
+            const items = generateContas(bank.code, 20, formatted);
+            assert.equal(items.length, 20);
+            for (const item of items) {
+                assert.equal(inspectConta(bank.code, item.agencia, item.conta).valid, true);
+                if (formatted) assert.match(item.conta, /-[0-9XP]$/);
+                else assert.doesNotMatch(`${item.agencia}${item.conta}`, /-/);
+            }
+        }
+    }
+    assert.equal(bankInfo('104'), undefined);
+    assert.equal(generateContas('341', 0, false).length, 1);
+    assert.equal(generateContas('341', 500, false).length, 100);
+    assert.equal(
+        contaLine({ agencia: '1234-3', conta: '00012345-5' }),
+        'agência 1234-3, conta 00012345-5',
+    );
+    assert.equal(inspectConta('104', '1234', '1').result.reason, 'unsupported_bank');
+    for (const reason of [
+        'unsupported_bank',
+        'invalid_format',
+        'wrong_length',
+        'bad_check_digit',
+    ]) {
+        assert.ok(explainContaReason(reason, 'conta'), reason);
+    }
+    assert.match(explainContaReason('bad_check_digit', 'agencia'), /agência/);
+    assert.equal(explainContaReason(null, null), null);
+});
+
+// Gerador (spec/gerador.json)
+
+{
+    const spec = await readSpec('gerador');
+    const fns = { pessoa, empresa, veiculo, cartao };
+    // The tool's form for a case's options, or null when the form has no field for one of
+    // them (minAge and maxAge).
+    const formOf = (fn, options) => {
+        const known = ['seed', 'referenceDate', 'formatted', 'uf', 'sex', 'pix'];
+        known.push('alphanumeric', 'oldPlate', 'brand');
+        if (Object.keys(options).some((key) => !known.includes(key))) return null;
+        return {
+            ...defaultForm(),
+            kind: fn,
+            uf: options.uf ?? '',
+            seed: options.seed === undefined ? '' : String(options.seed),
+            referenceDate: options.referenceDate ?? '',
+            formatted: options.formatted === true,
+            sex: options.sex ?? '',
+            pix: options.pix ?? '',
+            alphanumeric: options.alphanumeric === true,
+            oldPlate: options.oldPlate === true,
+            brand: options.brand ?? 'visa',
+        };
+    };
+    check(
+        `gerador: every case of spec/gerador.json (${spec.cases.length} cases, ${spec.sequences.length} sequences, ${spec.errors.length} errors)`,
+        () => {
+            assert.equal(spec.document, 'gerador');
+            let viaTool = 0;
+            for (const c of spec.cases) {
+                const label = `${c.function} ${JSON.stringify(c.options)}`;
+                assert.deepEqual(fns[c.function](c.options), c.output, label);
+                const form = formOf(c.function, c.options);
+                if (form === null) continue;
+                const r = generateRecord(form);
+                assert.equal(r.ok, true, label);
+                assert.deepEqual(r.record, c.output, label);
+                assert.deepEqual(JSON.parse(r.json), c.output, label);
+                viaTool++;
+            }
+            assert.ok(
+                viaTool >= spec.cases.length - 6,
+                `only ${viaTool} cases ran through the tool`,
+            );
+            for (const s of spec.sequences) {
+                const outputs = withSeed(s.seed, () =>
+                    s.calls.map((call) => fns[call.function](call.options)),
+                );
+                assert.deepEqual(outputs, s.outputs, `sequence ${s.seed}`);
+            }
+            for (const e of spec.errors) {
+                const label = `${e.function} ${JSON.stringify(e.options)}`;
+                assert.throws(() => fns[e.function](e.options), label);
+            }
+        },
+    );
+}
+
+check('gerador: the tool, its options and its errors', () => {
+    assert.deepEqual(
+        GERADOR_KINDS.map((k) => k.value),
+        ['pessoa', 'empresa', 'veiculo', 'cartao'],
+    );
+    const form = {
+        ...defaultForm(),
+        seed: '42',
+        referenceDate: '2026-12-23',
+        uf: 'MT',
+        pix: 'email',
+    };
+    assert.deepEqual(optionsOf(form), {
+        seed: 42,
+        referenceDate: '2026-12-23',
+        formatted: true,
+        uf: 'MT',
+        pix: 'email',
+    });
+    const r = generateRecord(form);
+    assert.equal(r.ok, true);
+    assert.equal(r.record.name, 'Rodrigo Teixeira Marques');
+    assert.equal(r.record.cpf, '268.428.731-77');
+    assert.equal(r.record.mobile, '(65) 99176-2416');
+    assert.equal(
+        r.call,
+        "pessoa({ seed: 42, referenceDate: '2026-12-23', formatted: true, uf: 'MT', pix: 'email' })",
+    );
+    const fields = recordFields(r.record);
+    assert.equal(fields.length, 16);
+    for (const field of fields) assert.ok(FIELD_LABELS[field.key], field.key);
+    assert.equal(fields.find((f) => f.key === 'uf').value, 'MT (Mato Grosso)');
+    assert.equal(
+        fields.find((f) => f.key === 'pix').value,
+        'rodrigo.marques40@example.com (E-mail)',
+    );
+    assert.equal(fields.find((f) => f.key === 'sex').value, 'M (masculino)');
+
+    // The options of one kind do not leak into another.
+    assert.deepEqual(optionsOf({ ...form, kind: 'veiculo' }), {
+        seed: 42,
+        referenceDate: '2026-12-23',
+        formatted: true,
+    });
+    const card = generateRecord({ ...form, kind: 'cartao', brand: 'mastercard' });
+    assert.deepEqual(card.record, {
+        number: '5348 6152 6842 8732',
+        brand: 'mastercard',
+        expiry: '03/31',
+    });
+    assert.equal(recordFields(card.record).find((f) => f.key === 'brand').value, 'Mastercard');
+
+    // Without a seed, fresh data every time; for every kind, a record comes out.
+    for (const kind of GERADOR_KINDS) {
+        const out = generateRecord({ ...defaultForm(), kind: kind.value });
+        assert.equal(out.ok, true, kind.value);
+        for (const field of recordFields(out.record)) assert.ok(FIELD_LABELS[field.key]);
+    }
+    assert.equal(generateRecord({ ...defaultForm(), seed: '4,2' }).ok, false);
+    assert.equal(generateRecord({ ...defaultForm(), seed: '9007199254740992' }).ok, false);
+    assert.match(generateRecord({ ...defaultForm(), uf: 'XX' }).error, /27 UFs/);
+    assert.equal(generateRecord({ ...defaultForm(), referenceDate: '1899-12-31' }).ok, false);
+    assert.equal(recordFields({ pix: null })[0].value, 'nenhuma');
+    assert.equal(literal("d'Ávila"), "'d\\'Ávila'");
+    assert.equal(literal(42), '42');
+    assert.equal(literal(true), 'true');
+});
+
 check('quality numbers add up and match the spec files', () => {
     assert.equal(
         totalSpecCases,
         specCases.reduce((sum, item) => sum + item.cases, 0),
     );
-    assert.equal(totalSpecCases, 1792);
-    assert.equal(specCases.length, 22);
+    assert.equal(totalSpecCases, 1981);
+    assert.equal(specCases.length, 24);
 });
 
 const byLink = Object.fromEntries(specCases.map((item) => [item.link, item.cases]));
@@ -1041,13 +1255,17 @@ for (const name of [
     'dias-uteis',
     'extenso',
     'ddd',
+    'conta-bancaria',
+    'gerador',
 ]) {
     const spec = await readSpec(name);
     const count =
         spec.cases.length +
         (spec.stateCases?.length ?? 0) +
         (spec.buildCases?.length ?? 0) +
-        (spec.byUf?.length ?? 0);
+        (spec.byUf?.length ?? 0) +
+        (spec.sequences?.length ?? 0) +
+        (spec.errors?.length ?? 0);
     check(`quality: ${name} has ${count} spec cases on the home page`, () => {
         assert.equal(byLink[`/bibliotecas/${name}`], count);
     });

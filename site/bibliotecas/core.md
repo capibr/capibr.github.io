@@ -1,5 +1,5 @@
 ---
-description: '@capibr/core e capibr/core: a base comum dos pacotes Capibr, com códigos de motivo, formato do resultado, classe base e aleatórios.'
+description: '@capibr/core, capibr/core e capibr-core: a base comum dos pacotes Capibr em TypeScript, PHP e Python, com códigos de motivo, formato do resultado, classe base e aleatórios.'
 ---
 
 # core <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" />
@@ -15,12 +15,15 @@ documento (como o [cpf](/bibliotecas/cpf)) já o trazem como dependência, e o p
 de cada documento reexporta o que você usa no dia a dia (`ReasonCode`, `ValidationException` e
 os tipos).
 
-| Linguagem               | Pacote                                                       | Requisito  | Código-fonte                                                                  |
-| ----------------------- | ------------------------------------------------------------ | ---------- | ----------------------------------------------------------------------------- |
-| JavaScript / TypeScript | [`@capibr/core`](https://www.npmjs.com/package/@capibr/core) | Node.js 22 | [packages/js/core](https://github.com/capibr/br/tree/main/packages/js/core)   |
-| PHP                     | [`capibr/core`](https://packagist.org/packages/capibr/core)  | PHP 8.3    | [packages/php/core](https://github.com/capibr/br/tree/main/packages/php/core) |
+| Linguagem               | Pacote                                                       | Requisito   | Código-fonte                                                                        |
+| ----------------------- | ------------------------------------------------------------ | ----------- | ----------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | [`@capibr/core`](https://www.npmjs.com/package/@capibr/core) | Node.js 22  | [packages/js/core](https://github.com/capibr/br/tree/main/packages/js/core)         |
+| PHP                     | [`capibr/core`](https://packagist.org/packages/capibr/core)  | PHP 8.3     | [packages/php/core](https://github.com/capibr/br/tree/main/packages/php/core)       |
+| Python                  | [`capibr-core`](https://pypi.org/project/capibr-core/)       | Python 3.10 | [packages/python/core](https://github.com/capibr/br/tree/main/packages/python/core) |
 
-Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada.
+Os links do npm, do Packagist e do PyPI passam a funcionar quando a primeira versão for
+publicada. O pacote Python está em pré-lançamento como os outros, por enquanto junto só do
+[cpf](/bibliotecas/cpf) e do [cnpj](/bibliotecas/cnpj).
 
 ## Instalação
 
@@ -34,28 +37,36 @@ npm install @capibr/core
 composer require capibr/core
 ```
 
+```sh [pip]
+pip install capibr-core
+```
+
 :::
 
-Sem dependências. O pacote JavaScript é só ESM.
+Sem dependências. O pacote JavaScript é só ESM; o Python fica no pacote `capibr.core` e traz
+tipos (`py.typed`).
 
 ## Códigos de motivo
 
 Quando uma validação falha, `reason` diz por quê, com um código estável em `snake_case`. Os
-códigos são os mesmos nas duas linguagens e nunca são traduzidos: use-os como chave das suas
+códigos são os mesmos em todas as linguagens e nunca são traduzidos: use-os como chave das suas
 mensagens. Quando mais de um motivo se aplica, vale o primeiro desta tabela.
 
-| Ordem | Código            | TypeScript                 | PHP                         | Quando acontece                                                      |
-| :---: | ----------------- | -------------------------- | --------------------------- | -------------------------------------------------------------------- |
-|   1   | `invalid_format`  | `ReasonCode.InvalidFormat` | `ReasonCode::InvalidFormat` | Caracteres ou formato errados, ou uma entrada que não é texto.       |
-|   2   | `wrong_length`    | `ReasonCode.WrongLength`   | `ReasonCode::WrongLength`   | O tipo de caractere está certo, a quantidade não.                    |
-|   3   | `bad_check_digit` | `ReasonCode.BadCheckDigit` | `ReasonCode::BadCheckDigit` | Formato e tamanho certos, mas os dígitos verificadores não conferem. |
-|   4   | `unknown_uf`      | `ReasonCode.UnknownUf`     | `ReasonCode::UnknownUf`     | O estado (UF) a que o documento se refere não existe.                |
-|   5   | `known_invalid`   | `ReasonCode.KnownInvalid`  | `ReasonCode::KnownInvalid`  | Sequência reservada que nunca é emitida, como `111.111.111-11`.      |
-|   6   | `denied`          | `ReasonCode.Denied`        | `ReasonCode::Denied`        | O valor está numa lista de bloqueio passada por quem chamou.         |
+| Ordem | Código            | TypeScript                 | PHP                         | Python                       | Quando acontece                                                      |
+| :---: | ----------------- | -------------------------- | --------------------------- | ---------------------------- | -------------------------------------------------------------------- |
+|   1   | `invalid_format`  | `ReasonCode.InvalidFormat` | `ReasonCode::InvalidFormat` | `ReasonCode.INVALID_FORMAT`  | Caracteres ou formato errados, ou uma entrada que não é texto.       |
+|   2   | `wrong_length`    | `ReasonCode.WrongLength`   | `ReasonCode::WrongLength`   | `ReasonCode.WRONG_LENGTH`    | O tipo de caractere está certo, a quantidade não.                    |
+|   3   | `bad_check_digit` | `ReasonCode.BadCheckDigit` | `ReasonCode::BadCheckDigit` | `ReasonCode.BAD_CHECK_DIGIT` | Formato e tamanho certos, mas os dígitos verificadores não conferem. |
+|   4   | `unknown_uf`      | `ReasonCode.UnknownUf`     | `ReasonCode::UnknownUf`     | `ReasonCode.UNKNOWN_UF`      | O estado (UF) a que o documento se refere não existe.                |
+|   5   | `known_invalid`   | `ReasonCode.KnownInvalid`  | `ReasonCode::KnownInvalid`  | `ReasonCode.KNOWN_INVALID`   | Sequência reservada que nunca é emitida, como `111.111.111-11`.      |
+|   6   | `denied`          | `ReasonCode.Denied`        | `ReasonCode::Denied`        | `ReasonCode.DENIED`          | O valor está numa lista de bloqueio passada por quem chamou.         |
+
+No Python, `ReasonCode` é um enum de `str`: `ReasonCode.BAD_CHECK_DIGIT == 'bad_check_digit'` é
+`True`.
 
 A lista oficial, com a ordem, fica em
 [`spec/schema/reasons.json`](https://github.com/capibr/spec/blob/main/schema/reasons.json) e é
-conferida pelos testes de paridade das duas linguagens.
+conferida pelos testes de paridade de cada linguagem.
 
 ## O resultado (`ValidationResult`)
 
@@ -80,7 +91,19 @@ final readonly class ValidationResult
 }
 ```
 
+```python [Python]
+@dataclass(frozen=True)
+class ValidationResult:
+    valid: bool
+    reason: ReasonCode | None   # None quando valid é True
+    normalized: str             # o valor sem máscara, válido ou não
+    meta: DocumentMeta | None   # só em valores válidos
+```
+
 :::
+
+No Python, `to_dict()` devolve o resultado no mesmo formato do objeto do TypeScript, e os campos
+de `DocumentMeta` usam `snake_case` (`key_type`, `is_matriz`, `is_alphanumeric`).
 
 ## Metadados (`DocumentMeta`)
 
@@ -158,7 +181,28 @@ final class Placa extends AbstractValidatableDocument
 (new Placa('ABC-1234'))->validate()->reason; // ReasonCode::WrongLength
 ```
 
+```python [Python]
+from capibr.core import AbstractValidatableDocument, ReasonCode
+
+
+class Placa(AbstractValidatableDocument):
+    def _document_name(self) -> str:
+        return "placa"
+
+    def _do_validate(self) -> ReasonCode | None:
+        return None if len(self.strip()) == 7 else ReasonCode.WRONG_LENGTH
+
+
+Placa("ABC-1234").validate()
+# ValidationResult(valid=False, reason=<ReasonCode.WRONG_LENGTH: 'wrong_length'>,
+#                  normalized='1234', meta=None)
+```
+
 :::
+
+No Python os métodos que a subclasse implementa começam com `_` (`_document_name()`,
+`_do_validate()`, `_sanitize()`, `_mask()` e `_extract_meta()`), e os públicos usam
+`snake_case`: `is_valid()`, `validate_or_fail()`, `allow_list()` e `deny_list()`.
 
 O `normalized` acima é `'1234'` porque o `sanitize()` padrão mantém só os dígitos. Um documento
 com letras (placa, CNPJ alfanumérico) sobrescreve `sanitize()`.
@@ -199,15 +243,30 @@ try {
 }
 ```
 
+```python [Python]
+from capibr.core import ValidationError
+
+try:
+    doc.validate_or_fail()
+except ValidationError as e:
+    e.document    # 'cpf'
+    e.reason      # ReasonCode.KNOWN_INVALID
+    e.normalized  # '11111111111'
+```
+
 :::
+
+No Python a exceção se chama `ValidationError` e também é exportada como `ValidationException`.
 
 ## Aleatórios
 
 Usados pelos geradores de documentos de teste. Não servem para criptografia.
 
-| TypeScript                          | PHP                                           | O que faz                                                   |
-| ----------------------------------- | --------------------------------------------- | ----------------------------------------------------------- |
-| `randomInt(min, max)`               | `Random::randomInt($min, $max)`               | Inteiro aleatório entre `min` e `max`, incluindo os dois.   |
-| `randomDigits(length, prefix = '')` | `Random::randomDigits($length, $prefix = '')` | Texto com `length` dígitos aleatórios, mantendo um prefixo. |
+| TypeScript                          | PHP                                           | Python                             | O que faz                                                   |
+| ----------------------------------- | --------------------------------------------- | ---------------------------------- | ----------------------------------------------------------- |
+| `randomInt(min, max)`               | `Random::randomInt($min, $max)`               | `random_int(minimum, maximum)`     | Inteiro aleatório entre `min` e `max`, incluindo os dois.   |
+| `randomDigits(length, prefix = '')` | `Random::randomDigits($length, $prefix = '')` | `random_digits(length, prefix="")` | Texto com `length` dígitos aleatórios, mantendo um prefixo. |
 
-No PHP a classe fica em `Capibr\Core\Support\Random`.
+No PHP a classe fica em `Capibr\Core\Support\Random`. No Python, `use_source()` troca a fonte dos
+números: `use_source(random.Random(42).randint)` deixa a geração repetível, e `use_source(None)`
+volta ao padrão.

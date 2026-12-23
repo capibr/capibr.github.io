@@ -41,6 +41,8 @@ const sections = [
             'bibliotecas/feriados.md',
             'bibliotecas/dias-uteis.md',
             'bibliotecas/extenso.md',
+            'bibliotecas/conta-bancaria.md',
+            'bibliotecas/gerador.md',
         ],
     ],
     ['Projeto', ['spec.md', 'sobre.md']],
@@ -48,7 +50,7 @@ const sections = [
 const skipped = new Set(['index.md', 'ferramentas/index.md']);
 
 const summary =
-    'Capibr: bibliotecas abertas e sem dependências para o que só existe no Brasil (CPF, CNPJ, IE, PIX, boleto, chave de NF-e, CNH, placa, CEP, telefone, feriados, dias úteis, valores por extenso e mais), com a mesma API em TypeScript (@capibr/<nome> no npm, Node.js 22+) e PHP (capibr/<nome> no Packagist, PHP 8.3+), e casos de teste compartilhados no repositório capibr/spec. Hoje: @capibr/core, @capibr/cpf, @capibr/cnpj (com o CNPJ alfanumérico), @capibr/ie (27 estados), @capibr/pix, @capibr/pix-copia-e-cola, @capibr/boleto, @capibr/chave-nfe, @capibr/cnh, @capibr/renavam, @capibr/placa, @capibr/titulo-eleitor, @capibr/rg, @capibr/certidao, @capibr/pis, @capibr/cns, @capibr/cartao, @capibr/cep, @capibr/telefone, @capibr/ddd, @capibr/feriados, @capibr/dias-uteis e @capibr/extenso em pré-lançamento; @safeaccess/identum publicada com 13 documentos.';
+    'Capibr: bibliotecas abertas e sem dependências para o que só existe no Brasil (CPF, CNPJ, IE, PIX, boleto, agência e conta, chave de NF-e, CNH, placa, CEP, telefone, feriados, dias úteis, valores por extenso, dados de teste e mais), com a mesma API em TypeScript (@capibr/<nome> no npm, Node.js 22+) e PHP (capibr/<nome> no Packagist, PHP 8.3+), e em Python (capibr-<nome> no PyPI, Python 3.10+) para core, cpf e cnpj, e casos de teste compartilhados no repositório capibr/spec. Hoje: @capibr/core, @capibr/cpf, @capibr/cnpj (com o CNPJ alfanumérico), @capibr/ie (27 estados), @capibr/pix, @capibr/pix-copia-e-cola, @capibr/boleto, @capibr/chave-nfe, @capibr/cnh, @capibr/renavam, @capibr/placa, @capibr/titulo-eleitor, @capibr/rg, @capibr/certidao, @capibr/pis, @capibr/cns, @capibr/cartao, @capibr/cep, @capibr/telefone, @capibr/ddd, @capibr/feriados, @capibr/dias-uteis, @capibr/extenso, @capibr/conta-bancaria (BB, Santander, Bradesco e Itaú) e @capibr/gerador em pré-lançamento, e capibr-core, capibr-cpf e capibr-cnpj em Python também em pré-lançamento; @safeaccess/identum publicada com 13 documentos.';
 
 function stripFrontmatter(markdown) {
     return markdown.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
@@ -139,9 +141,9 @@ for (const [section, files] of sections) {
 index.push(
     '## Optional',
     '',
-    '- [Ferramentas online](https://capibr.github.io/ferramentas/): validadores e geradores de CPF, CNPJ, chave PIX, Pix copia e cola (com o montador), boleto, chave de NF-e, IE, CNH, RENAVAM, placa, título de eleitor, RG, certidão, PIS, CNS, cartão (números de teste), CEP e telefone, consulta de DDD, feriados do ano, calculadora de dias úteis e valores por extenso, no navegador',
+    '- [Ferramentas online](https://capibr.github.io/ferramentas/): validadores e geradores de CPF, CNPJ, chave PIX, Pix copia e cola (com o montador), boleto, chave de NF-e, IE, CNH, RENAVAM, placa, título de eleitor, RG, certidão, PIS, CNS, cartão (números de teste), CEP, telefone e agência e conta, consulta de DDD, feriados do ano, calculadora de dias úteis, valores por extenso e o gerador de pessoas, empresas, veículos e cartões falsos para teste, no navegador',
     '- [Organização no GitHub](https://github.com/capibr): código, issues e discussões',
-    '- [Repositório br](https://github.com/capibr/br): os 23 pacotes @capibr (core, cpf, cnpj, ie, pix, pix-copia-e-cola, boleto, chave-nfe, cnh, renavam, placa, titulo-eleitor, rg, certidao, pis, cns, cartao, cep, telefone, ddd, feriados, dias-uteis e extenso) em TypeScript e PHP',
+    '- [Repositório br](https://github.com/capibr/br): os 25 pacotes @capibr (core, cpf, cnpj, ie, pix, pix-copia-e-cola, boleto, conta-bancaria, chave-nfe, cnh, renavam, placa, titulo-eleitor, rg, certidao, pis, cns, cartao, cep, telefone, ddd, feriados, dias-uteis, extenso e gerador) em TypeScript e PHP, e core, cpf e cnpj em Python',
     '- [Spec](https://github.com/capibr/spec): os casos de teste compartilhados',
     '- [Safe Access Identum](https://capibr.github.io/safeaccess-identum/llms.txt): llms.txt da identum, com 13 documentos',
     '',

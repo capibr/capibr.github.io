@@ -6,7 +6,7 @@ const siteUrl = 'https://capibr.github.io';
 const org = 'https://github.com/capibr';
 const title = 'Capibr';
 const description =
-    'Bibliotecas abertas e sem dependências para o que só existe no Brasil: validar, formatar e gerar CPF, CNPJ, IE, PIX, boleto, CNH, placa, telefone, CEP e mais, além de feriados, dias úteis e valores por extenso, com a mesma API em TypeScript e PHP.';
+    'Bibliotecas abertas e sem dependências para o que só existe no Brasil: validar, formatar e gerar CPF, CNPJ, IE, PIX, boleto, agência e conta, CNH, placa, telefone, CEP e mais, além de feriados, dias úteis, valores por extenso e dados de teste coerentes, com a mesma API em TypeScript e PHP, e em Python para CPF e CNPJ.';
 
 const vendor = (path: string): string =>
     fileURLToPath(new URL(`../../vendor/capibr/${path}`, import.meta.url));
@@ -115,6 +115,8 @@ export default defineConfig({
                 '@capibr/ddd': vendor('ddd/src/index.ts'),
                 '@capibr/telefone': vendor('telefone/src/index.ts'),
                 '@capibr/rg': vendor('rg/src/index.ts'),
+                '@capibr/conta-bancaria': vendor('conta-bancaria/src/index.ts'),
+                '@capibr/gerador': vendor('gerador/src/index.ts'),
             },
         },
     },
@@ -206,6 +208,7 @@ function sidebar() {
                 { text: 'cns', link: '/bibliotecas/cns' },
                 { text: 'cartao', link: '/bibliotecas/cartao' },
                 { text: 'boleto', link: '/bibliotecas/boleto' },
+                { text: 'conta-bancaria', link: '/bibliotecas/conta-bancaria' },
                 { text: 'chave-nfe', link: '/bibliotecas/chave-nfe' },
                 { text: 'cep', link: '/bibliotecas/cep' },
                 { text: 'telefone', link: '/bibliotecas/telefone' },
@@ -213,6 +216,7 @@ function sidebar() {
                 { text: 'feriados', link: '/bibliotecas/feriados' },
                 { text: 'dias-uteis', link: '/bibliotecas/dias-uteis' },
                 { text: 'extenso', link: '/bibliotecas/extenso' },
+                { text: 'gerador', link: '/bibliotecas/gerador' },
             ],
         },
         {

@@ -87,5 +87,14 @@ export default {
             'DddTool',
             defineAsyncComponent(() => import('./components/DddTool.vue')),
         );
+        // Bank agency and account, and the test data generator.
+        app.component(
+            'ContaBancariaTool',
+            defineAsyncComponent(() => import('./components/ContaBancariaTool.vue')),
+        );
+        app.component(
+            'GeradorTool',
+            defineAsyncComponent(() => import('./components/GeradorTool.vue')),
+        );
     },
 } satisfies Theme;

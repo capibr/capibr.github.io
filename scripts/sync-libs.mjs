@@ -15,8 +15,9 @@ const vendorDir = join(root, 'vendor', 'capibr');
 
 // Packages copied, in dependency order (pix uses cpf and cnpj; pix-copia-e-cola
 // uses pix; chave-nfe uses cpf and cnpj; rg uses cpf; dias-uteis uses feriados;
-// telefone uses ddd; feriados and extenso use nothing; every other package uses
-// only core). Each entry is packages/js/<name>/src.
+// telefone uses ddd; feriados and extenso use nothing; gerador uses core and
+// fifteen document packages, so it comes last; every other package uses only
+// core). Each entry is packages/js/<name>/src.
 const packages = [
     'core',
     'cpf',
@@ -41,6 +42,8 @@ const packages = [
     'ddd',
     'telefone',
     'rg',
+    'conta-bancaria',
+    'gerador',
 ];
 
 const source = process.env.CAPIBR_BR_PATH;

@@ -14,3 +14,10 @@ export function clampCount(count: number): number {
 export function many(count: number, make: () => string): string[] {
     return Array.from({ length: clampCount(count) }, make);
 }
+
+/** A value as TypeScript source, with single quotes like the examples of the site. */
+export function literal(value: unknown): string {
+    return typeof value === 'string'
+        ? `'${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`
+        : JSON.stringify(value);
+}

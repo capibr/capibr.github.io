@@ -14,6 +14,8 @@ export interface Library {
     status: Status;
     /** Page on this site, when there is one. */
     link?: string;
+    /** True when the package also has a Python version (capibr-<name> on PyPI). */
+    python?: boolean;
 }
 
 export const libraries: Library[] = [
@@ -23,6 +25,7 @@ export const libraries: Library[] = [
         summary: 'Valida, formata e gera CPF, com a região fiscal.',
         status: 'prerelease',
         link: '/bibliotecas/cpf',
+        python: true,
     },
     {
         name: 'cnpj',
@@ -30,6 +33,7 @@ export const libraries: Library[] = [
         summary: 'CNPJ numérico e alfanumérico, com matriz ou filial.',
         status: 'prerelease',
         link: '/bibliotecas/cnpj',
+        python: true,
     },
     {
         name: 'ie',
@@ -172,16 +176,31 @@ export const libraries: Library[] = [
         link: '/bibliotecas/extenso',
     },
     {
+        name: 'conta-bancaria',
+        label: 'Agência e conta',
+        summary: 'Dígitos de agência e conta do BB, Santander, Bradesco e Itaú.',
+        status: 'prerelease',
+        link: '/bibliotecas/conta-bancaria',
+    },
+    {
+        name: 'gerador',
+        label: 'Gerador',
+        summary: 'Pessoa, empresa, veículo e cartão falsos e coerentes, para testes.',
+        status: 'prerelease',
+        link: '/bibliotecas/gerador',
+    },
+    {
         name: 'core',
         label: 'core',
         summary: 'A base comum: códigos de motivo, resultado e classe base.',
         status: 'prerelease',
         link: '/bibliotecas/core',
+        python: true,
     },
 ];
 
 /** Documents on the roadmap, in the order of the catalog page. */
-export const upcoming: string[] = ['Bancos', 'NCM', 'CFOP', 'Gerador'];
+export const upcoming: string[] = ['Bancos', 'NCM', 'CFOP'];
 
 export const statusLabel: Record<Status, string> = {
     prerelease: 'Pré-lançamento',
@@ -190,4 +209,9 @@ export const statusLabel: Record<Status, string> = {
 };
 
 /** Requirements shown in the library headers. */
-export const requirements = { node: 'Node.js 22+', php: 'PHP 8.3+' };
+export const requirements = { node: 'Node.js 22+', php: 'PHP 8.3+', python: 'Python 3.10+' };
+
+/** Whether the package `name` also has a Python version. */
+export function hasPython(name: string): boolean {
+    return libraries.some((lib) => lib.name === name && lib.python === true);
+}

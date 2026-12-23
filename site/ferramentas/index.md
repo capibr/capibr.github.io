@@ -1,5 +1,5 @@
 ---
-description: Valide e gere CPF, CNPJ (com o alfanumérico), chave PIX, Pix copia e cola, boleto, chave de NF-e, Inscrição Estadual, CNH, RENAVAM, placa, título de eleitor, RG, certidão, PIS, CNS, cartão de teste, CEP e telefone online, consulte DDD e feriados, conte dias úteis e escreva valores por extenso, no navegador, com o código das bibliotecas Capibr. Nada do que você digita sai da página.
+description: Valide e gere CPF, CNPJ (com o alfanumérico), chave PIX, Pix copia e cola, boleto, agência e conta, chave de NF-e, Inscrição Estadual, CNH, RENAVAM, placa, título de eleitor, RG, certidão, PIS, CNS, cartão de teste, CEP e telefone online, consulte DDD e feriados, conte dias úteis, escreva valores por extenso e gere pessoas, empresas e veículos falsos para teste, no navegador, com o código das bibliotecas Capibr. Nada do que você digita sai da página.
 outline: [2, 3]
 ---
 
@@ -9,17 +9,17 @@ Teste as bibliotecas sem instalar nada. Estas ferramentas rodam o próprio códi
 pacotes Capibr no seu navegador, na mesma versão que está no site, então o resultado é
 exatamente o que o pacote devolveria. **Nada do que você digita sai da página.**
 
-| Grupo               | Ferramentas                                                                                                              |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Cadastro e empresas | [CPF](#validador-de-cpf), [CNPJ](#validador-de-cnpj), [chave PIX](#validador-de-chave-pix) e [IE](#validador-de-ie)      |
-| Documentos pessoais | [Título de eleitor](#titulo-eleitor), [certidão](#certidao) e [RG](#rg)                                                  |
-| Veículos            | [CNH](#cnh), [RENAVAM](#renavam) e [placa](#placa)                                                                       |
-| Saúde e trabalho    | [PIS](#pis) e [CNS](#cns)                                                                                                |
-| Pagamentos          | [Cartão](#cartao), [boleto](#boleto) e [Pix copia e cola](#pix-copia-e-cola), com o [montador](#montar-pix-copia-e-cola) |
-| Fiscal              | [Chave de NF-e](#chave-nfe)                                                                                              |
-| Endereço e telefone | [CEP](#cep), [telefone](#telefone) e [DDD](#ddd)                                                                         |
-| Datas               | [Feriados](#feriados) e [dias úteis](#dias-uteis)                                                                        |
-| Utilidades          | [Por extenso](#extenso)                                                                                                  |
+| Grupo               | Ferramentas                                                                                                                                                   |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cadastro e empresas | [CPF](#validador-de-cpf), [CNPJ](#validador-de-cnpj), [chave PIX](#validador-de-chave-pix) e [IE](#validador-de-ie)                                           |
+| Documentos pessoais | [Título de eleitor](#titulo-eleitor), [certidão](#certidao) e [RG](#rg)                                                                                       |
+| Veículos            | [CNH](#cnh), [RENAVAM](#renavam) e [placa](#placa)                                                                                                            |
+| Saúde e trabalho    | [PIS](#pis) e [CNS](#cns)                                                                                                                                     |
+| Pagamentos          | [Cartão](#cartao), [boleto](#boleto), [Pix copia e cola](#pix-copia-e-cola), com o [montador](#montar-pix-copia-e-cola), e [agência e conta](#conta-bancaria) |
+| Fiscal              | [Chave de NF-e](#chave-nfe)                                                                                                                                   |
+| Endereço e telefone | [CEP](#cep), [telefone](#telefone) e [DDD](#ddd)                                                                                                              |
+| Datas               | [Feriados](#feriados) e [dias úteis](#dias-uteis)                                                                                                             |
+| Utilidades          | [Por extenso](#extenso) e [gerador de dados de teste](#gerador)                                                                                               |
 
 ## Validador de CPF
 
@@ -301,6 +301,34 @@ PixCopiaECola::build(key: 'pix@bcb.gov.br', merchantName: 'Fulano de Tal', merch
 
 :::
 
+### Agência e conta {#conta-bancaria}
+
+Escolha o banco e digite a agência e a conta, com o dígito verificador, com ou sem hífen. O
+pacote confere o Banco do Brasil (001), o Santander (033), o Bradesco (237) e o Itaú (341), pelas
+regras que os próprios bancos publicam; em "Outro banco", qualquer código responde
+`unsupported_bank`. O resultado mostra o que `validate()` e `format()` devolvem. A ferramenta
+confere os dígitos, não se a conta existe. Documentação: [conta-bancaria](/bibliotecas/conta-bancaria).
+
+<ClientOnly>
+    <ContaBancariaTool />
+</ClientOnly>
+
+::: code-group
+
+```ts [TypeScript]
+import { validate } from '@capibr/conta-bancaria';
+
+validate('001', '1234-3', '12345678-9');
+```
+
+```php [PHP]
+use Capibr\ContaBancaria\ContaBancaria;
+
+ContaBancaria::validate('001', '1234-3', '12345678-9');
+```
+
+:::
+
 ## Fiscal
 
 ### Chave de NF-e {#chave-nfe}
@@ -378,13 +406,42 @@ Documentação: [extenso](/bibliotecas/extenso).
     <ExtensoTool />
 </ClientOnly>
 
-::: warning Só para testes
-Os números, as placas, as chaves, os boletos e os códigos gerados aqui são aleatórios e válidos,
-então podem coincidir com os de uma pessoa, empresa ou veículo real. Use-os em testes e dados de
-exemplo, nunca para se passar por alguém.
+### Gerador de dados de teste {#gerador}
+
+Gere uma pessoa, uma empresa, um veículo ou um cartão de teste, com documentos que passam na
+validação dos pacotes Capibr e combinam entre si: o título de eleitor, o CEP, o DDD e a IE são da
+UF escolhida. Com uma semente (e a data de referência), as mesmas opções dão sempre o mesmo
+registro, igual ao do pacote em TypeScript e em PHP. Copie o registro como JSON para usar num
+teste. Documentação: [gerador](/bibliotecas/gerador).
+
+::: danger Dados falsos
+Tudo o que sai daqui é inventado e serve só para testes. Os números podem coincidir com os de uma
+pessoa, empresa ou veículo real: não use estes dados em cadastros de verdade nem para se passar
+por ninguém. O cartão de teste não paga nada.
 :::
 
-## Em breve
+<ClientOnly>
+    <GeradorTool />
+</ClientOnly>
 
-O próximo a ganhar uma ferramenta aqui é o [gerador](/bibliotecas/#utilidades) de pessoas,
-empresas e veículos coerentes, assim que o pacote sair.
+::: code-group
+
+```ts [TypeScript]
+import { pessoa } from '@capibr/gerador';
+
+pessoa({ seed: 42, uf: 'MT', formatted: true, referenceDate: '2026-12-23' });
+```
+
+```php [PHP]
+use Capibr\Gerador\Gerador;
+
+Gerador::pessoa(uf: 'MT', seed: 42, formatted: true, referenceDate: '2026-12-23');
+```
+
+:::
+
+::: warning Só para testes
+Os números, as placas, as chaves, os boletos, as contas, os códigos e os registros gerados aqui
+são aleatórios e válidos, então podem coincidir com os de uma pessoa, empresa ou veículo real.
+Use-os em testes e dados de exemplo, nunca para se passar por alguém.
+:::

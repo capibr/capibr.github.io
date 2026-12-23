@@ -53,7 +53,8 @@ const max = Math.max(...specCases.map((item) => item.cases));
                 </ul>
                 <p class="capi-spec-card-foot">
                     A IE soma os casos gerais e os de cada um dos 27 estados; o Pix copia e cola
-                    soma os de <code>build()</code>, e o DDD, os de cada estado.
+                    soma os de <code>build()</code>; o DDD, os de cada estado; e o gerador, as
+                    sequências de <code>withSeed()</code> e as opções recusadas.
                     <a :href="withBase('/spec')">Como o spec funciona</a>
                 </p>
             </figure>

@@ -4,7 +4,7 @@ Cópias do código-fonte TypeScript dos pacotes Capibr usados pelas ferramentas 
 (`/ferramentas`). **Não edite estes arquivos à mão:** eles vêm de
 [capibr/br](https://github.com/capibr/br) pelo script `scripts/sync-libs.mjs`.
 
-Origem: commit `12b110dc24f2d20dff98408fd85adb758d2411d7` (branch `main`) de capibr/br.
+Origem: commit `7211c9a5cc43c58c6ba7cca95f928da5a6d09a76` (branch `main`) de capibr/br.
 
 | Pacote | Versão | Pasta de origem |
 | ------ | ------ | --------------- |
@@ -31,9 +31,11 @@ Origem: commit `12b110dc24f2d20dff98408fd85adb758d2411d7` (branch `main`) de cap
 | `@capibr/ddd` | 0.1.0 | `packages/js/ddd/src` |
 | `@capibr/telefone` | 0.1.0 | `packages/js/telefone/src` |
 | `@capibr/rg` | 0.1.0 | `packages/js/rg/src` |
+| `@capibr/conta-bancaria` | 0.1.0 | `packages/js/conta-bancaria/src` |
+| `@capibr/gerador` | 0.1.0 | `packages/js/gerador/src` |
 
 Os casos do spec (`spec/`) também vêm de lá, para o `npm test` rodar as ferramentas contra
-eles: `cpf.json`, `cnpj.json`, `pix.json`, `ie.json`, `cnh.json`, `renavam.json`, `placa.json`, `pis.json`, `cns.json`, `titulo-eleitor.json`, `certidao.json`, `cartao.json`, `cep.json`, `boleto.json`, `pix-copia-e-cola.json`, `chave-nfe.json`, `feriados.json`, `dias-uteis.json`, `extenso.json`, `ddd.json`, `telefone.json`, `rg.json`.
+eles: `cpf.json`, `cnpj.json`, `pix.json`, `ie.json`, `cnh.json`, `renavam.json`, `placa.json`, `pis.json`, `cns.json`, `titulo-eleitor.json`, `certidao.json`, `cartao.json`, `cep.json`, `boleto.json`, `pix-copia-e-cola.json`, `chave-nfe.json`, `feriados.json`, `dias-uteis.json`, `extenso.json`, `ddd.json`, `telefone.json`, `rg.json`, `conta-bancaria.json`, `gerador.json`.
 
 Para atualizar:
 

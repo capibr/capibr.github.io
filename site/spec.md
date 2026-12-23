@@ -43,6 +43,11 @@ esperado.
   caso tem `function`, `args` (os argumentos nomeados da chamada) e `expected`, ou `error: true`
   quando a chamada precisa lançar exceção. O [DDD](/bibliotecas/ddd) tem os casos de `info()` e
   os de `byUf()`.
+- A [conta bancária](/bibliotecas/conta-bancaria) tem `bank`, `agencia` e `conta` em cada caso, com
+  o `field` do motivo e o que `validate()` e `format()` precisam devolver.
+- O [gerador](/bibliotecas/gerador) fixa as listas de onde sorteia, os primeiros números da
+  sequência de cada semente, os registros que cada chamada com semente precisa devolver, byte a
+  byte, as sequências de `withSeed()` e as opções que precisam ser recusadas.
 
 O formato dos arquivos segue um [JSON Schema](https://github.com/capibr/spec/blob/main/schema/document.schema.json),
 e a lista de códigos de motivo, com a ordem em que são verificados, fica em
@@ -60,15 +65,15 @@ e a lista de códigos de motivo, com a ordem em que são verificados, fica em
 
 ## Como as linguagens usam
 
-| Linguagem  | Onde o teste de paridade lê os casos            |
-| ---------- | ----------------------------------------------- |
-| TypeScript | `packages/js/<nome>/tests/parity.test.ts`       |
-| PHP        | `packages/php/<nome>/tests/Unit/ParityTest.php` |
-| Python     | Em breve, com os mesmos arquivos                |
-| Java       | Em breve, com os mesmos arquivos                |
+| Linguagem  | Onde o teste de paridade lê os casos                                                    |
+| ---------- | --------------------------------------------------------------------------------------- |
+| TypeScript | `packages/js/<nome>/tests/parity.test.ts`                                               |
+| PHP        | `packages/php/<nome>/tests/Unit/ParityTest.php`                                         |
+| Python     | `packages/python/<nome>/tests/test_parity.py` (hoje `cpf` e `cnpj`; os outros em breve) |
+| Java       | Em breve, com os mesmos arquivos                                                        |
 
 Hoje o repositório [br](https://github.com/capibr/br) leva uma cópia dos casos dos pacotes dele
-em `spec/`, dos 22 pacotes com casos (o `core` não tem); o spec central reúne os 13 documentos
+em `spec/`, dos 24 pacotes com casos (o `core` não tem); o spec central reúne os 13 documentos
 herdados da identum e passa a ser a fonte única conforme cada pacote migra.
 
 ## Contribuir com um caso

@@ -22,9 +22,13 @@ const DocDemo = defineAsyncComponent(() => import('./DocDemo.vue'));
                 </h1>
                 <p class="capi-hero-lede">
                     Bibliotecas abertas e sem dependências para CPF, CNPJ, IE, PIX e o que mais só
-                    existe no Brasil. A mesma API em TypeScript e PHP, com Python e Java a caminho.
+                    existe no Brasil. A mesma API em TypeScript e PHP, com Python já no CPF e no
+                    CNPJ e Java a caminho.
                 </p>
-                <InstallTabs pkg="cpf" />
+                <InstallTabs
+                    pkg="cpf"
+                    :managers="['npm', 'pnpm', 'yarn', 'bun', 'composer', 'pip']"
+                />
                 <div class="capi-hero-actions">
                     <a class="capi-btn is-brand" :href="withBase('/guia/comecar')">Começar</a>
                     <a class="capi-btn" :href="withBase('/bibliotecas/')">Ver as bibliotecas</a>

@@ -4,9 +4,11 @@ description: Catálogo das bibliotecas Capibr, com o que já está disponível e
 
 # Catálogo de bibliotecas
 
-Uma biblioteca por assunto, com o mesmo nome em todas as linguagens: `@capibr/<nome>` no npm e
-`capibr/<nome>` no Packagist. Todas seguem as mesmas regras: zero dependências além da base, a
-mesma API em TypeScript e PHP, 100% de cobertura e os casos do [spec](/spec).
+Uma biblioteca por assunto, com o mesmo nome em todas as linguagens: `@capibr/<nome>` no npm,
+`capibr/<nome>` no Packagist e `capibr-<nome>` no PyPI. Todas seguem as mesmas regras: zero
+dependências além da base, a mesma API em TypeScript e PHP, 100% de cobertura e os casos do
+[spec](/spec). O Python começou pelo `core`, pelo `cpf` e pelo `cnpj`; veja
+[as linguagens](#linguagens).
 
 **Legenda:** <Badge type="tip" text="Disponível" /> pode usar hoje.
 <Badge type="warning" text="Pré-lançamento" /> código pronto e testado, primeira versão ainda não
@@ -42,13 +44,14 @@ o SINTEGRA em BA, RS e PE de 14 dígitos, onde a identum divergia.
 
 ## Pagamentos
 
-| Biblioteca                                        | Status                                                                                | O que faz                                                                                                  |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| [pix](/bibliotecas/pix)                           | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Chaves PIX (CPF, CNPJ, e-mail, telefone e aleatória), com o tipo da chave.                                 |
-| [pix-copia-e-cola](/bibliotecas/pix-copia-e-cola) | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Pix copia e cola (BR Code): lê os campos, confere a estrutura, a chave e o CRC, e monta o código estático. |
-| [cartao](/bibliotecas/cartao)                     | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Número de cartão de pagamento (Luhn), com a bandeira: Visa, Mastercard, Amex, Elo e Hipercard.             |
-| [boleto](/bibliotecas/boleto)                     | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Linha digitável e código de barras de boletos bancários e de arrecadação, com banco, vencimento e valor.   |
-| bancos                                            | <Badge type="info" text="Em breve" />                                                 | Lista de bancos com código COMPE e ISPB, e validação de agência e conta.                                   |
+| Biblioteca                                        | Status                                                                                | O que faz                                                                                                                |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| [pix](/bibliotecas/pix)                           | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Chaves PIX (CPF, CNPJ, e-mail, telefone e aleatória), com o tipo da chave.                                               |
+| [pix-copia-e-cola](/bibliotecas/pix-copia-e-cola) | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Pix copia e cola (BR Code): lê os campos, confere a estrutura, a chave e o CRC, e monta o código estático.               |
+| [cartao](/bibliotecas/cartao)                     | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Número de cartão de pagamento (Luhn), com a bandeira: Visa, Mastercard, Amex, Elo e Hipercard.                           |
+| [boleto](/bibliotecas/boleto)                     | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Linha digitável e código de barras de boletos bancários e de arrecadação, com banco, vencimento e valor.                 |
+| [conta-bancaria](/bibliotecas/conta-bancaria)     | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Agência e conta com dígito verificador do Banco do Brasil, Santander, Bradesco e Itaú, pelas regras dos próprios bancos. |
+| bancos                                            | <Badge type="info" text="Em breve" />                                                 | Lista de bancos com código COMPE e ISPB.                                                                                 |
 
 ## Fiscal
 
@@ -70,10 +73,23 @@ o SINTEGRA em BA, RS e PE de 14 dígitos, onde a identum divergia.
 
 ## Utilidades
 
-| Biblioteca                      | Status                                                                                | O que faz                                                                                                      |
-| ------------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| [extenso](/bibliotecas/extenso) | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Números, valores em reais e ordinais por extenso, como num cheque ou contrato.                                 |
-| gerador                         | <Badge type="info" text="Em breve" />                                                 | Pessoas, empresas, veículos e contas falsas e coerentes entre si, para testes, no estilo dos geradores online. |
+| Biblioteca                      | Status                                                                                | O que faz                                                                                                                              |
+| ------------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| [extenso](/bibliotecas/extenso) | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Números, valores em reais e ordinais por extenso, como num cheque ou contrato.                                                         |
+| [gerador](/bibliotecas/gerador) | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> | Pessoas, empresas, veículos e cartões falsos e coerentes entre si, para testes, com o mesmo resultado por semente em TypeScript e PHP. |
+
+## Linguagens
+
+Todo pacote da lista existe em TypeScript e em PHP. O Python vem pacote a pacote, com os mesmos
+nomes e os mesmos casos do spec, e o Java depois.
+
+| Linguagem               | Pacotes                                                                        | Registro                   | Status                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------ | -------------------------- | ------------------------------------------------------------------------------------- |
+| JavaScript / TypeScript | Todos os desta página                                                          | npm, `@capibr/<nome>`      | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> |
+| PHP                     | Todos os desta página                                                          | Packagist, `capibr/<nome>` | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> |
+| Python                  | [core](/bibliotecas/core), [cpf](/bibliotecas/cpf) e [cnpj](/bibliotecas/cnpj) | PyPI, `capibr-<nome>`      | <Badge type="tip" text="Disponível" /> <Badge type="warning" text="Pré-lançamento" /> |
+| Python                  | Os outros                                                                      | PyPI, `capibr-<nome>`      | <Badge type="info" text="Em breve" />                                                 |
+| Java                    | Todos                                                                          | a definir                  | <Badge type="info" text="Em breve" />                                                 |
 
 ## Quer outra?
 

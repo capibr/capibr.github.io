@@ -925,6 +925,29 @@
     line-height: 1.55;
 }
 
+/* The languages of a package, under its summary. */
+.capi-lib-langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.capi-lib-langs span {
+    padding: 0 8px;
+    border: 1px solid var(--capi-line);
+    border-radius: 999px;
+    color: var(--capi-ink-3);
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 20px;
+}
+
+.capi-lib-langs span.is-new {
+    border-color: color-mix(in srgb, var(--capi-accent) 45%, transparent);
+    background: var(--capi-accent-soft);
+    color: var(--capi-accent);
+}
+
 /* Quality */
 .capi-quality {
     position: relative;
