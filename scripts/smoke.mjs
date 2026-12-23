@@ -3,8 +3,10 @@
 // valores conhecidos, tirados dos arquivos do spec do capibr/br (spec/cpf.json, cnpj.json, pix.json
 // e ie.json), e contra todos os casos dos arquivos do spec dos outros pacotes (documentos,
 // feriados, dias-uteis, extenso, ddd, conta-bancaria e gerador), sincronizados em
-// vendor/capibr/spec. Rode com `npm test`.
+// vendor/capibr/spec. Também confere que cada pacote do catálogo tem a sua página, com as abas
+// das linguagens em que ele existe. Rode com `npm test`.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -33,6 +35,7 @@ await build({
             `export * from ${JSON.stringify(join(tools, 'conta-bancaria.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'gerador.ts'))};`,
             `export * from ${JSON.stringify(join(root, 'site', '.vitepress', 'theme', 'data', 'quality.ts'))};`,
+            `export * from ${JSON.stringify(join(root, 'site', '.vitepress', 'theme', 'data', 'catalog.ts'))};`,
             `export { StateEnum } from '@capibr/ie';`,
             `export { ReasonCode } from '@capibr/core';`,
         ].join('\n'),
@@ -82,6 +85,8 @@ await build({
 
 const {
     inspectCpf,
+    libraries,
+    allLanguages,
     generateCpfs,
     inspectCnpj,
     generateCnpjs,
@@ -1270,6 +1275,29 @@ for (const name of [
         (spec.errors?.length ?? 0);
     check(`qualidade: ${name} tem ${count} casos do spec na home`, () => {
         assert.equal(byLink[`/bibliotecas/${name}`], count);
+    });
+}
+
+// Catálogo e páginas: cada pacote do catálogo tem a sua página, e cada página mostra as abas das
+// linguagens em que o pacote existe (e só elas).
+const tabOf = {
+    ts: '```ts [TypeScript]',
+    php: '```php [PHP]',
+    python: '```python [Python]',
+    java: '```java [Java]',
+};
+for (const lib of libraries) {
+    const languages = lib.languages ?? allLanguages;
+    check(`catálogo: ${lib.name} tem página, em ${languages.join(', ')}`, () => {
+        assert.equal(lib.link, `/bibliotecas/${lib.name}`);
+        const page = readFileSync(join(root, 'site', 'bibliotecas', `${lib.name}.md`), 'utf8');
+        // A CLI só tem exemplos de terminal, sem abas de linguagem.
+        for (const language of lib.name === 'cli' ? [] : allLanguages) {
+            const expected = languages.includes(language);
+            assert.equal(page.includes(tabOf[language]), expected, `${lib.name}: aba ${language}`);
+        }
+        assert.match(page, /<Badge type="warning" text="Pré-lançamento" \/>/);
+        assert.doesNotMatch(page, /text="Disponível"/);
     });
 }
 

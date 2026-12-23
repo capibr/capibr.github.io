@@ -84,16 +84,16 @@ O build falha se algum link interno estiver quebrado.
 
 ## Estrutura
 
-| Caminho                      | O que é                                                                      |
-| ---------------------------- | ---------------------------------------------------------------------------- |
-| `site/`                      | As páginas em Markdown (VitePress).                                          |
-| `site/.vitepress/config.mts` | Configuração: menu, barra lateral, busca, Open Graph, sitemap, aliases.      |
-| `site/.vitepress/theme/`     | Tema: estilos (`styles/`), componentes da home, das ferramentas e lógica.    |
-| `site/public/`               | Logo, favicons e a imagem de compartilhamento.                               |
-| `vendor/capibr/`             | **Cópias sincronizadas** do código TypeScript das bibliotecas (veja abaixo). |
-| `scripts/sync-libs.mjs`      | Copia o código e os casos do spec de um clone de `capibr/br` para `vendor/`. |
-| `scripts/smoke.mjs`          | Roda a lógica das ferramentas no Node contra os casos do spec (`npm test`).  |
-| `scripts/llms.mjs`           | Gera `llms.txt`, `llms-full.txt` e as cópias em Markdown depois do build.    |
+| Caminho                      | O que é                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `site/`                      | As páginas em Markdown (VitePress).                                                                          |
+| `site/.vitepress/config.mts` | Configuração: menu, barra lateral, busca, Open Graph, sitemap, aliases.                                      |
+| `site/.vitepress/theme/`     | Tema: estilos (`styles/`), componentes da home, das ferramentas e lógica.                                    |
+| `site/public/`               | Logo, favicons e a imagem de compartilhamento.                                                               |
+| `vendor/capibr/`             | **Cópias sincronizadas** do código TypeScript das bibliotecas (veja abaixo).                                 |
+| `scripts/sync-libs.mjs`      | Copia o código e os casos do spec de um clone de `capibr/br` para `vendor/`.                                 |
+| `scripts/smoke.mjs`          | Roda a lógica das ferramentas no Node contra os casos do spec e confere as páginas do catálogo (`npm test`). |
+| `scripts/llms.mjs`           | Gera `llms.txt`, `llms-full.txt` e as cópias em Markdown depois do build.                                    |
 
 ## Visual
 
