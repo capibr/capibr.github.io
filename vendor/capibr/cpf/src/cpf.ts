@@ -7,8 +7,8 @@ import {
 } from '@capibr/core';
 
 /**
- * Fiscal region by the 9th digit (index 8). Each digit maps to a group of
- * states, not a single UF, so the value is the region's state list.
+ * Região fiscal pelo 9º dígito (índice 8). Cada dígito corresponde a um grupo de
+ * estados, não a uma única UF, por isso o valor é a lista de estados da região.
  */
 const FISCAL_REGIONS: readonly string[] = [
     'RS',
@@ -24,9 +24,9 @@ const FISCAL_REGIONS: readonly string[] = [
 ];
 
 /**
- * Validates Brazilian CPF (Cadastro de Pessoas Físicas) numbers.
+ * Valida números de CPF (Cadastro de Pessoas Físicas).
  *
- * Applies the Mod-11 check-digit algorithm with two verification digits.
+ * Aplica o algoritmo de módulo 11 com dois dígitos verificadores.
  */
 export class Cpf extends AbstractValidatableDocument {
     protected documentName(): string {
@@ -34,13 +34,13 @@ export class Cpf extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid CPF.
+     * Gera um CPF válido.
      *
-     * @param formatted When true, returns the masked form (000.000.000-00).
-     * @returns A number that always passes {@link validate}.
+     * @param formatted Quando `true`, devolve a forma com máscara (000.000.000-00).
+     * @returns Um número que sempre passa em {@link validate}.
      */
     static generate(formatted = false): string {
-        // 9 random base digits, avoiding the all-same-digit sequence (reserved as invalid).
+        // 9 dígitos-base aleatórios, sem a sequência de dígitos repetidos (reservada, inválida).
         let base: string;
         do {
             base = randomDigits(9);
@@ -54,8 +54,8 @@ export class Cpf extends AbstractValidatableDocument {
     }
 
     /**
-     * Mod-11 check digit over `digits` with descending weights starting at
-     * `startWeight`. Remainder < 2 yields 0 (the CPF convention).
+     * Dígito verificador de módulo 11 sobre `digits`, com pesos decrescentes a partir de
+     * `startWeight`. Resto menor que 2 dá 0 (a convenção do CPF).
      */
     private static checkDigit(digits: string, startWeight: number): number {
         let sum = 0;
@@ -66,7 +66,9 @@ export class Cpf extends AbstractValidatableDocument {
         return rest < 2 ? 0 : 11 - rest;
     }
 
-    /** True when every character of `digits` is the same (000..., 111..., and so on). */
+    /**
+     * `true` quando todos os caracteres de `digits` são iguais (000..., 111... e assim por diante).
+     */
     private static isRepeated(digits: string): boolean {
         return new Set(digits).size === 1;
     }
@@ -74,20 +76,19 @@ export class Cpf extends AbstractValidatableDocument {
     protected doValidate(): ReasonCode | null {
         const digits = this.sanitize(this._raw);
 
-        // CPF must have exactly 11 digits.
         if (digits.length !== 11) {
             return ReasonCode.WrongLength;
         }
 
-        // Receita Federal reserves every 11-same-digit sequence (000...000, 111...111)
-        // as invalid: no valid CPF has all digits equal.
+        // A Receita Federal reserva toda sequência de 11 dígitos iguais (000...000, 111...111)
+        // como inválida: nenhum CPF válido tem todos os dígitos iguais.
         if (Cpf.isRepeated(digits)) {
             return ReasonCode.KnownInvalid;
         }
 
-        // DV1: weighted sum of the first 9 digits (weights 10 down to 2), mod 11.
-        // DV2: weighted sum of the first 10 digits, DV1 included (weights 11 down to 2), mod 11.
-        // In both, a remainder below 2 gives 0, otherwise 11 - remainder.
+        // DV1: soma ponderada dos 9 primeiros dígitos (pesos de 10 a 2), módulo 11.
+        // DV2: soma ponderada dos 10 primeiros dígitos, DV1 incluído (pesos de 11 a 2), módulo 11.
+        // Nos dois, resto menor que 2 dá 0; senão, 11 menos o resto.
         const dv1 = Cpf.checkDigit(digits.slice(0, 9), 10);
         const dv2 = Cpf.checkDigit(digits.slice(0, 10), 11);
 
@@ -98,12 +99,12 @@ export class Cpf extends AbstractValidatableDocument {
         return null;
     }
 
-    /** Fiscal region (group of states) inferred from the 9th digit. */
+    /** Região fiscal (grupo de estados) deduzida do 9º dígito. */
     protected extractMeta(normalized: string): DocumentMeta {
         return documentMeta({ uf: FISCAL_REGIONS[Number(normalized[8])] });
     }
 
-    /** Canonical CPF mask: 000.000.000-00. */
+    /** Máscara canônica do CPF: 000.000.000-00. */
     protected mask(stripped: string): string {
         return stripped.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4');
     }

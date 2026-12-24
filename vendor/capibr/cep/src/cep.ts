@@ -1,10 +1,10 @@
 import { AbstractValidatableDocument, randomDigits, ReasonCode } from '@capibr/core';
 
 /**
- * Validates Brazilian CEP (Código de Endereçamento Postal) numbers.
+ * Valida números de CEP (Código de Endereçamento Postal).
  *
- * Format-only: a CEP is valid when exactly 8 digits remain once every other
- * character is removed. There is no check digit.
+ * Só formato: um CEP é válido quando restam exatamente 8 dígitos depois de remover todo
+ * outro caractere. Não há dígito verificador.
  */
 export class Cep extends AbstractValidatableDocument {
     protected documentName(): string {
@@ -12,10 +12,10 @@ export class Cep extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid CEP (8 random digits; format-only, no check digit).
+     * Gera um CEP válido (8 dígitos aleatórios; só formato, sem dígito verificador).
      *
-     * @param formatted When true, returns the masked form (00000-000).
-     * @returns A number that always passes {@link validate}.
+     * @param formatted Quando `true`, devolve a forma com máscara (00000-000).
+     * @returns Um número que sempre passa em {@link validate}.
      */
     static generate(formatted = false): string {
         const value = randomDigits(8);
@@ -25,13 +25,12 @@ export class Cep extends AbstractValidatableDocument {
     protected doValidate(): ReasonCode | null {
         const digits = this.sanitize(this._raw);
 
-        // CEP (postal code) must have exactly 8 digits.
-        // This is a format check only: range and locality rules belong to the consuming
-        // application, since Correios (ECT) may assign new ranges after this release.
+        // Só o formato é conferido: as regras de faixa e de localidade ficam com a aplicação,
+        // porque os Correios (ECT) podem atribuir faixas novas depois desta versão.
         return digits.length === 8 ? null : ReasonCode.WrongLength;
     }
 
-    /** Canonical CEP mask: 00000-000. */
+    /** Máscara canônica do CEP: 00000-000. */
     protected mask(stripped: string): string {
         return stripped.replace(/^(\d{5})(\d{3})$/, '$1-$2');
     }

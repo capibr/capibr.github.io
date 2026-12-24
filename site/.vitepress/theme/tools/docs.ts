@@ -1,10 +1,9 @@
 // Lógica dos cartões compactos de validador e gerador de /ferramentas, para os pacotes que têm a
-// forma de documento (validate, format e generate): cnh, renavam, placa, titulo-eleitor, certidao,
-// pis, cns, cartao, cep, boleto, pix-copia-e-cola, chave-nfe, telefone e rg. Roda cada biblioteca a
-// partir do código copiado em vendor (veja tools/cpf.ts), para os cartões mostrarem o que os
-// pacotes devolvem.
+// forma de documento (validate, format e generate): cnh, renavam, license-plate, titulo-eleitor,
+// certidao, pis, cns, payment-card, cep, boleto, pix-copia-e-cola, chave-nfe, phone e rg. Roda cada
+// biblioteca a partir do código copiado em vendor (veja tools/cpf.ts), para os cartões mostrarem o
+// que os pacotes devolvem.
 import * as boleto from '@capibr/boleto';
-import * as cartao from '@capibr/cartao';
 import * as cep from '@capibr/cep';
 import * as certidao from '@capibr/certidao';
 import * as chaveNfe from '@capibr/chave-nfe';
@@ -12,18 +11,19 @@ import * as cnh from '@capibr/cnh';
 import * as cnpj from '@capibr/cnpj';
 import * as cns from '@capibr/cns';
 import * as cpf from '@capibr/cpf';
+import * as licensePlate from '@capibr/license-plate';
+import * as paymentCard from '@capibr/payment-card';
+import * as phone from '@capibr/phone';
 import * as pis from '@capibr/pis';
 import * as pixCopiaECola from '@capibr/pix-copia-e-cola';
-import * as placa from '@capibr/placa';
 import * as renavam from '@capibr/renavam';
 import * as rg from '@capibr/rg';
-import * as telefone from '@capibr/telefone';
 import * as tituloEleitor from '@capibr/titulo-eleitor';
 import type { BoletoType } from '@capibr/boleto';
-import type { CardBrand } from '@capibr/cartao';
 import type { DocumentMeta, ValidationResult } from '@capibr/core';
+import type { CardBrand } from '@capibr/payment-card';
+import type { PhoneType } from '@capibr/phone';
 import type { PixKeyType } from '@capibr/pix';
-import type { TelefoneType } from '@capibr/telefone';
 import { explainReason } from './reasons';
 import { compactMeta, many } from './shared';
 import { describeUf } from './ufs';
@@ -31,17 +31,17 @@ import { describeUf } from './ufs';
 export type DocId =
     | 'cnh'
     | 'renavam'
-    | 'placa'
+    | 'license-plate'
     | 'titulo-eleitor'
     | 'certidao'
     | 'pis'
     | 'cns'
-    | 'cartao'
+    | 'payment-card'
     | 'cep'
     | 'boleto'
     | 'pix-copia-e-cola'
     | 'chave-nfe'
-    | 'telefone'
+    | 'phone'
     | 'rg';
 
 export interface DocOption {
@@ -102,11 +102,11 @@ export interface DocTool {
 /** Os grupos da página das ferramentas, em ordem, com os cartões de cada um. */
 export const DOC_GROUPS: readonly { title: string; ids: readonly DocId[] }[] = [
     { title: 'Documentos pessoais', ids: ['titulo-eleitor', 'certidao', 'rg'] },
-    { title: 'Veículos', ids: ['cnh', 'renavam', 'placa'] },
+    { title: 'Veículos', ids: ['cnh', 'renavam', 'license-plate'] },
     { title: 'Saúde e trabalho', ids: ['pis', 'cns'] },
-    { title: 'Pagamentos', ids: ['cartao', 'boleto', 'pix-copia-e-cola'] },
+    { title: 'Pagamentos', ids: ['payment-card', 'boleto', 'pix-copia-e-cola'] },
     { title: 'Fiscal', ids: ['chave-nfe'] },
-    { title: 'Endereço e telefone', ids: ['cep', 'telefone'] },
+    { title: 'Endereço e telefone', ids: ['cep', 'phone'] },
 ];
 
 export const PLATE_LAYOUTS: readonly DocOption[] = [
@@ -123,8 +123,8 @@ export const CARD_BRANDS: readonly { value: CardBrand; label: string }[] = [
 ];
 
 export const BOLETO_TYPES: readonly { value: BoletoType; label: string }[] = [
-    { value: 'bancario', label: 'Bancário (cobrança)' },
-    { value: 'arrecadacao', label: 'Arrecadação (contas e tributos)' },
+    { value: 'bank', label: 'Bancário (cobrança)' },
+    { value: 'collection', label: 'Arrecadação (contas e tributos)' },
 ];
 
 /** Os modelos do gerador; o valor '55a' é a NF-e com CNPJ alfanumérico. */
@@ -152,7 +152,7 @@ export const PIX_CODE_KEY_TYPES: readonly { value: PixKeyType; label: string }[]
     { value: 'cnpj', label: 'CNPJ' },
 ];
 
-export const PHONE_TYPES: readonly { value: TelefoneType; label: string }[] = [
+export const PHONE_TYPES: readonly { value: PhoneType; label: string }[] = [
     { value: 'mobile', label: 'Celular' },
     { value: 'landline', label: 'Fixo' },
     { value: 'satellite', label: 'Satélite' },
@@ -210,8 +210,8 @@ export const DOC_TOOLS: Readonly<Record<DocId, DocTool>> = {
         examples: ['60390908553', '34.118.026-873', '60390908550', '390908553'],
         generateLabel: 'Gerar RENAVAM',
     },
-    placa: {
-        id: 'placa',
+    'license-plate': {
+        id: 'license-plate',
         label: 'Placa',
         feminine: true,
         field: 'Placa',
@@ -275,8 +275,8 @@ export const DOC_TOOLS: Readonly<Record<DocId, DocTool>> = {
         generateLabel: 'Gerar CNS',
         generateNote: 'O gerador cria cartões provisórios, que começam com 7, 8 ou 9.',
     },
-    cartao: {
-        id: 'cartao',
+    'payment-card': {
+        id: 'payment-card',
         label: 'Cartão',
         feminine: false,
         field: 'Número do cartão',
@@ -382,8 +382,8 @@ export const DOC_TOOLS: Readonly<Record<DocId, DocTool>> = {
         generateNote:
             'Só para testes: as chaves passam na validação, mas são aleatórias e não correspondem a documento nenhum.',
     },
-    telefone: {
-        id: 'telefone',
+    phone: {
+        id: 'phone',
         label: 'Telefone',
         feminine: false,
         field: 'Número de telefone',
@@ -438,10 +438,10 @@ const LIBRARIES: Readonly<Record<DocId, Library>> = {
         format: renavam.format,
         generate: () => renavam.generate(),
     },
-    placa: {
-        validate: placa.validate,
-        format: placa.format,
-        generate: ({ formatted, choice }) => placa.generate(formatted, choice === 'old'),
+    'license-plate': {
+        validate: licensePlate.validate,
+        format: licensePlate.format,
+        generate: ({ formatted, choice }) => licensePlate.generate(formatted, choice === 'old'),
     },
     'titulo-eleitor': {
         validate: tituloEleitor.validate,
@@ -455,18 +455,18 @@ const LIBRARIES: Readonly<Record<DocId, Library>> = {
     },
     pis: { validate: pis.validate, format: pis.format, generate: (o) => pis.generate(o.formatted) },
     cns: { validate: cns.validate, format: cns.format, generate: (o) => cns.generate(o.formatted) },
-    cartao: {
-        validate: cartao.validate,
-        format: cartao.format,
+    'payment-card': {
+        validate: paymentCard.validate,
+        format: paymentCard.format,
         generate: ({ formatted, choice }) =>
-            cartao.generate((choice || 'visa') as CardBrand, formatted),
+            paymentCard.generate((choice || 'visa') as CardBrand, formatted),
     },
     cep: { validate: cep.validate, format: cep.format, generate: (o) => cep.generate(o.formatted) },
     boleto: {
         validate: boleto.validate,
         format: boleto.format,
         generate: ({ formatted, choice }) =>
-            boleto.generate((choice || 'bancario') as BoletoType, formatted),
+            boleto.generate((choice || 'bank') as BoletoType, formatted),
     },
     'pix-copia-e-cola': {
         validate: pixCopiaECola.validate,
@@ -479,11 +479,11 @@ const LIBRARIES: Readonly<Record<DocId, Library>> = {
         generate: ({ formatted, choice }) =>
             chaveNfe.generate((choice || '55').slice(0, 2), formatted, choice === '55a'),
     },
-    telefone: {
-        validate: telefone.validate,
-        format: telefone.format,
+    phone: {
+        validate: phone.validate,
+        format: phone.format,
         generate: ({ formatted, choice }) =>
-            telefone.generate((choice || 'mobile') as TelefoneType, null, formatted),
+            phone.generate((choice || 'mobile') as PhoneType, null, formatted),
     },
     rg: {
         validate: (value, check) => rg.validate(value, rgOptions(check)),
@@ -541,8 +541,8 @@ export interface Fact {
 }
 
 const BOLETO_TYPE_NAMES: Readonly<Record<string, string>> = {
-    bancario: 'Bancário (cobrança)',
-    arrecadacao: 'Arrecadação (contas, tributos e convênios)',
+    bank: 'Bancário (cobrança)',
+    collection: 'Arrecadação (contas, tributos e convênios)',
 };
 
 const PIX_KEY_NAMES: Readonly<Record<string, string>> = {
@@ -571,7 +571,7 @@ function boletoFacts(value: string): Fact[] {
     const info = boleto.parse(value);
     if (!info) return [];
     const facts: Fact[] = [{ label: 'tipo', value: BOLETO_TYPE_NAMES[info.type] ?? info.type }];
-    if (info.type === 'bancario') {
+    if (info.type === 'bank') {
         const bank = BANK_NAMES[info.bankCode ?? ''];
         facts.push(
             { label: 'banco', value: bank ? `${info.bankCode} (${bank})` : `${info.bankCode}` },
@@ -591,7 +591,7 @@ function boletoFacts(value: string): Fact[] {
             value: info.amountInCents === null ? 'não informado' : brl(info.amountInCents),
         },
         { label: 'código de barras', value: info.barcode },
-        { label: 'linha digitável', value: boleto.format(info.linhaDigitavel) },
+        { label: 'linha digitável', value: boleto.format(info.digitableLine) },
     );
     return facts;
 }
@@ -628,7 +628,7 @@ function pixCodeFacts(value: string): Fact[] {
         },
         { label: 'txid', value: info.txid ?? 'sem identificador (***)' },
     );
-    if (info.infoAdicional !== null) facts.push({ label: 'mensagem', value: info.infoAdicional });
+    if (info.additionalInfo !== null) facts.push({ label: 'mensagem', value: info.additionalInfo });
     if (info.postalCode !== null) facts.push({ label: 'CEP', value: info.postalCode });
     if (info.pointOfInitiationMethod === '12') {
         facts.push({ label: 'uso', value: 'paga uma vez só (campo 01 igual a 12)' });
@@ -666,15 +666,15 @@ const PHONE_TYPE_NAMES: Readonly<Record<string, string>> = Object.fromEntries(
     PHONE_TYPES.map((t) => [t.value, t.label]),
 );
 
-function telefoneFacts(value: string): Fact[] {
-    const info = telefone.info(value);
+function phoneFacts(value: string): Fact[] {
+    const info = phone.info(value);
     if (!info) return [];
     const facts: Fact[] = [{ label: 'tipo', value: PHONE_TYPE_NAMES[info.type] ?? info.type }];
     if (info.ddd !== null) {
         facts.push(
             { label: 'DDD', value: info.ddd },
             { label: 'estado', value: describeUf(info.uf) },
-            { label: 'E.164', value: telefone.formatE164(value) },
+            { label: 'E.164', value: phone.formatE164(value) },
         );
     }
     return facts;
@@ -714,11 +714,11 @@ function factsOf(
             return pixCodeFacts(value);
         case 'chave-nfe':
             return chaveNfeFacts(value);
-        case 'telefone':
-            return telefoneFacts(value);
+        case 'phone':
+            return phoneFacts(value);
         case 'rg':
             return rgFacts(value, check);
-        case 'placa':
+        case 'license-plate':
             return [
                 { label: 'padrão', value: meta?.pattern === 'old' ? 'Antigo (cinza)' : 'Mercosul' },
             ];
@@ -729,7 +729,7 @@ function factsOf(
                     value: meta?.type === 'definitive' ? 'Definitivo' : 'Provisório',
                 },
             ];
-        case 'cartao': {
+        case 'payment-card': {
             const brand = CARD_BRANDS.find((b) => b.value === meta?.brand)?.label;
             return [{ label: 'bandeira', value: brand ?? 'Não identificada' }];
         }
@@ -806,7 +806,7 @@ export interface PixCodeInput {
     /** O identificador da transação, ou '' para nenhum (***). */
     txid: string;
     /** A mensagem para quem paga (26-02), ou ''. */
-    infoAdicional: string;
+    additionalInfo: string;
 }
 
 export type PixCodeOutcome = { ok: true; code: string } | { ok: false; error: string };
@@ -841,9 +841,9 @@ export function buildPixCode(input: PixCodeInput): PixCodeOutcome {
                 merchantCity: input.merchantCity.trim(),
                 ...(amountInCents === undefined ? {} : { amountInCents }),
                 ...(input.txid.trim() === '' ? {} : { txid: input.txid.trim() }),
-                ...(input.infoAdicional.trim() === ''
+                ...(input.additionalInfo.trim() === ''
                     ? {}
-                    : { infoAdicional: input.infoAdicional.trim() }),
+                    : { additionalInfo: input.additionalInfo.trim() }),
             }),
         };
     } catch {

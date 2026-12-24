@@ -55,7 +55,9 @@ Os tipos de `validar`, `formatar` e `limpar` são `cpf`, `cnpj`, `pix`, `ie` (co
 `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`, `boleto`,
 `pix-copia-e-cola`, `chave-nfe`, `telefone`, `rg` (com `--uf` ou `--cin`) e `conta-bancaria`
 (agência e conta, com `--banco`). `gerar` faz os mesmos documentos e também `pessoa`, `empresa`,
-`veiculo` e `cartao`, do [gerador](/bibliotecas/gerador).
+`veiculo` e `cartao`, do [`fake-data`](/bibliotecas/fake-data). Os comandos e as opções ficam em
+português, e o nome do pacote em inglês também vale como tipo: `phone`, `license-plate`,
+`payment-card` e `bank-account`, e em `gerar` também `person`, `company` e `vehicle`.
 
 ## Exemplos
 
@@ -139,7 +141,7 @@ $ capibr validar cpf 529.982.247-25 --json
     "type": null,
     "brand": null,
     "keyType": null,
-    "isMatriz": null,
+    "isHeadOffice": null,
     "isAlphanumeric": null,
     "pattern": null
   }
@@ -149,7 +151,7 @@ $ capibr validar cpf 529.982.247-25 --json
 ## Mesma semente, mesmos dados
 
 `gerar --semente N` dá sempre os mesmos dados, e a primeira pessoa, empresa, veículo ou cartão de
-uma semente é o mesmo que o [gerador](/bibliotecas/gerador) devolve com a mesma semente, em
+uma semente é o mesmo que o [`fake-data`](/bibliotecas/fake-data) devolve com a mesma semente, em
 qualquer linguagem. Para que não mude com o passar dos dias, passe também
 `--referencia AAAA-MM-DD`. Com `--qtd`, os itens seguem a mesma sequência da semente. Os dados
 gerados são fictícios e servem só para testes.

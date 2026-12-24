@@ -6,37 +6,37 @@ import {
     type PixCopiaEColaOptions,
 } from './pix-copia-e-cola.js';
 
-/** True when `value` is a valid PIX copia e cola (BR Code). */
+/** `true` quando `value` é um PIX copia e cola (BR Code) válido. */
 export function isValid(value: string): boolean {
     return new PixCopiaECola(value).isValid();
 }
 
-/** Validates `value`; `meta.type` is `static` or `dynamic` and `meta.keyType` the key type. */
+/** Valida `value`; `meta.type` é `static` ou `dynamic` e `meta.keyType` é o tipo da chave. */
 export function validate(value: string): ValidationResult {
     return new PixCopiaECola(value).validate();
 }
 
-/** The BR Code has no mask: returns the code without the surrounding whitespace. */
+/** O BR Code não tem máscara: devolve o código sem os espaços em branco das pontas. */
 export function format(value: string): string {
     return new PixCopiaECola(value).format();
 }
 
-/** Removes the surrounding whitespace; the code itself is kept as typed. */
+/** Remove os espaços em branco das pontas; o código em si fica como foi digitado. */
 export function strip(value: string): string {
     return new PixCopiaECola(value).strip();
 }
 
-/** Generates a valid static BR Code with a generated key of the given type (EVP by default). */
+/** Gera um BR Code estático válido com uma chave gerada do tipo dado (EVP por padrão). */
 export function generate(keyType: PixKeyType = 'evp'): string {
     return PixCopiaECola.generate(keyType);
 }
 
-/** The fields of a valid BR Code (key, amount, payee, txid and the others), else null. */
+/** Os campos de um BR Code válido (chave, valor, recebedor, txid e os demais); senão `null`. */
 export function parse(value: string): PixCopiaEColaInfo | null {
     return new PixCopiaECola(value).parse();
 }
 
-/** Builds a static BR Code from its fields; throws a RangeError when a field does not fit. */
+/** Monta um BR Code estático a partir dos campos; lança RangeError quando um campo não cabe. */
 export function build(options: PixCopiaEColaOptions): string {
     return PixCopiaECola.build(options);
 }

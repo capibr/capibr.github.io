@@ -2,11 +2,11 @@
 // copiadas em vendor (os mesmos aliases da configuração do VitePress) e a roda no Node contra
 // valores conhecidos, tirados dos arquivos do spec do capibr/br (spec/cpf.json, cnpj.json, pix.json
 // e ie.json), e contra todos os casos dos arquivos do spec dos outros pacotes (documentos,
-// feriados, dias-uteis, extenso, ddd, conta-bancaria e gerador), sincronizados em
+// holidays, business-days, number-to-words, ddd, bank-account e fake-data), sincronizados em
 // vendor/capibr/spec. Também confere que cada pacote do catálogo tem a sua página, com as abas
 // das linguagens em que ele existe. Rode com `npm test`.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -29,13 +29,14 @@ await build({
             `export * from ${JSON.stringify(join(tools, 'detect.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'docs.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'calendar.ts'))};`,
-            `export * from ${JSON.stringify(join(tools, 'extenso.ts'))};`,
+            `export * from ${JSON.stringify(join(tools, 'number-to-words.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'ddd.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'ufs.ts'))};`,
-            `export * from ${JSON.stringify(join(tools, 'conta-bancaria.ts'))};`,
-            `export * from ${JSON.stringify(join(tools, 'gerador.ts'))};`,
+            `export * from ${JSON.stringify(join(tools, 'bank-account.ts'))};`,
+            `export * from ${JSON.stringify(join(tools, 'fake-data.ts'))};`,
             `export * from ${JSON.stringify(join(root, 'site', '.vitepress', 'theme', 'data', 'quality.ts'))};`,
             `export * from ${JSON.stringify(join(root, 'site', '.vitepress', 'theme', 'data', 'catalog.ts'))};`,
+            `export * from ${JSON.stringify(join(root, 'site', '.vitepress', 'moved.ts'))};`,
             `export { StateEnum } from '@capibr/ie';`,
             `export { ReasonCode } from '@capibr/core';`,
         ].join('\n'),
@@ -57,24 +58,24 @@ await build({
             [
                 'cnh',
                 'renavam',
-                'placa',
+                'license-plate',
                 'pis',
                 'cns',
                 'titulo-eleitor',
                 'certidao',
-                'cartao',
+                'payment-card',
                 'cep',
                 'boleto',
                 'pix-copia-e-cola',
                 'chave-nfe',
-                'feriados',
-                'dias-uteis',
-                'extenso',
+                'holidays',
+                'business-days',
+                'number-to-words',
                 'ddd',
-                'telefone',
+                'phone',
                 'rg',
-                'conta-bancaria',
-                'gerador',
+                'bank-account',
+                'fake-data',
             ].map((name) => [
                 `@capibr/${name}`,
                 join(root, 'vendor', 'capibr', name, 'src', 'index.ts'),
@@ -135,11 +136,11 @@ const {
     addDays,
     countDays,
     weekdayOf,
-    numero,
-    moeda,
+    cardinal,
+    currency,
     ordinal,
     spell,
-    EXTENSO_MODES,
+    SPELL_MODES,
     lookupDdd,
     byUf,
     dddGroups,
@@ -152,18 +153,19 @@ const {
     generateAccounts,
     accountLine,
     explainAccountReason,
-    pessoa,
-    empresa,
-    veiculo,
-    cartao,
+    person,
+    company,
+    vehicle,
+    paymentCard,
     withSeed,
-    GERADOR_KINDS,
+    RECORD_KINDS,
     defaultForm,
     optionsOf,
     generateRecord,
     recordFields,
     FIELD_LABELS,
     literal,
+    movedLibraries,
 } = await import(pathToFileURL(outfile).href);
 
 const specDir = join(root, 'vendor', 'capibr', 'spec');
@@ -248,15 +250,15 @@ check('CNPJ: numérico e alfanumérico válidos, com matriz e formato no meta', 
         ['A0000000000032', 'A0000000000032', 'A0.000.000/0000-32', false, true],
         ['ZZZZZZZZZZZZ62', 'ZZZZZZZZZZZZ62', 'ZZ.ZZZ.ZZZ/ZZZZ-62', false, true],
     ];
-    for (const [input, normalized, formatted, isMatriz, isAlphanumeric] of cases) {
+    for (const [input, normalized, formatted, isHeadOffice, isAlphanumeric] of cases) {
         const r = inspectCnpj(input);
         assert.equal(r.valid, true, input);
         assert.equal(r.reason, null, input);
         assert.equal(r.normalized, normalized, input);
         assert.equal(r.formatted, formatted, input);
-        assert.equal(r.isMatriz, isMatriz, input);
+        assert.equal(r.isHeadOffice, isHeadOffice, input);
         assert.equal(r.isAlphanumeric, isAlphanumeric, input);
-        assert.deepEqual(r.meta, { isMatriz, isAlphanumeric }, input);
+        assert.deepEqual(r.meta, { isHeadOffice, isAlphanumeric }, input);
     }
 });
 
@@ -280,7 +282,7 @@ check('CNPJ: os inválidos dão o motivo do spec', () => {
         assert.equal(r.reason, reason, input);
         assert.ok(r.reasonText, input);
         assert.equal(r.meta, null, input);
-        assert.equal(r.isMatriz, null, input);
+        assert.equal(r.isHeadOffice, null, input);
     }
 });
 
@@ -478,16 +480,16 @@ check('demonstração da home: vereditos, motivos e fatos', () => {
 // Os outros documentos (tools/docs.ts), contra todos os casos dos seus arquivos do spec
 
 // Os cartões do commit 12b110d do capibr/br, cujos valores válidos sempre trazem fatos.
-const NEW_DOC_IDS = ['boleto', 'pix-copia-e-cola', 'chave-nfe', 'telefone', 'rg'];
+const NEW_DOC_IDS = ['boleto', 'pix-copia-e-cola', 'chave-nfe', 'phone', 'rg'];
 const DOC_IDS = [
     'cnh',
     'renavam',
-    'placa',
+    'license-plate',
     'titulo-eleitor',
     'certidao',
     'pis',
     'cns',
-    'cartao',
+    'payment-card',
     'cep',
     ...NEW_DOC_IDS,
 ];
@@ -573,7 +575,7 @@ for (const id of DOC_IDS) {
                     assert.equal(fact(r, 'CRC'), c.details.crc, label);
                     assert.equal(fact(r, 'URL'), c.details.url ?? undefined, label);
                     break;
-                case 'telefone':
+                case 'phone':
                     assert.equal(
                         fact(r, 'tipo'),
                         PHONE_TYPES.find((t) => t.value === c.info.type).label,
@@ -618,10 +620,10 @@ for (const id of DOC_IDS) {
 }
 
 check('docs: fatos dos cartões', () => {
-    assert.deepEqual(inspectDoc('placa', 'bra-1a23').facts, [
+    assert.deepEqual(inspectDoc('license-plate', 'bra-1a23').facts, [
         { label: 'padrão', value: 'Mercosul' },
     ]);
-    assert.deepEqual(inspectDoc('placa', 'abc-1234').facts, [
+    assert.deepEqual(inspectDoc('license-plate', 'abc-1234').facts, [
         { label: 'padrão', value: 'Antigo (cinza)' },
     ]);
     assert.deepEqual(inspectDoc('cns', '100 0000 0006 0018').facts, [
@@ -630,10 +632,10 @@ check('docs: fatos dos cartões', () => {
     assert.deepEqual(inspectDoc('cns', '700 0000 0000 0005').facts, [
         { label: 'tipo', value: 'Provisório' },
     ]);
-    assert.deepEqual(inspectDoc('cartao', '6362970000457013').facts, [
+    assert.deepEqual(inspectDoc('payment-card', '6362970000457013').facts, [
         { label: 'bandeira', value: 'Elo' },
     ]);
-    assert.deepEqual(inspectDoc('cartao', '6011111111111117').facts, [
+    assert.deepEqual(inspectDoc('payment-card', '6011111111111117').facts, [
         { label: 'bandeira', value: 'Não identificada' },
     ]);
     assert.deepEqual(inspectDoc('certidao', '001883 01 55 1987 1 00018 050 0000566 65').facts, [
@@ -656,11 +658,14 @@ check('docs: fatos dos cartões', () => {
 });
 
 check('docs: os geradores seguem a escolha (padrão da placa, bandeira do cartão)', () => {
-    for (const plate of generateDocs('placa', 20, { formatted: true, choice: 'old' })) {
+    for (const plate of generateDocs('license-plate', 20, { formatted: true, choice: 'old' })) {
         assert.match(plate, /^[A-Z]{3}-\d{4}$/);
-        assert.equal(inspectDoc('placa', plate).meta.pattern, 'old');
+        assert.equal(inspectDoc('license-plate', plate).meta.pattern, 'old');
     }
-    for (const plate of generateDocs('placa', 20, { formatted: true, choice: 'mercosul' })) {
+    for (const plate of generateDocs('license-plate', 20, {
+        formatted: true,
+        choice: 'mercosul',
+    })) {
         assert.match(plate, /^[A-Z]{3}\d[A-Z]\d{2}$/);
     }
     assert.deepEqual(
@@ -672,15 +677,15 @@ check('docs: os geradores seguem a escolha (padrão da placa, bandeira do cartã
         ['visa', 'mastercard', 'amex', 'elo', 'hipercard'],
     );
     for (const { value: brand } of CARD_BRANDS) {
-        for (const card of generateDocs('cartao', 20, { formatted: false, choice: brand })) {
-            assert.equal(inspectDoc('cartao', card).meta.brand, brand, card);
+        for (const card of generateDocs('payment-card', 20, { formatted: false, choice: brand })) {
+            assert.equal(inspectDoc('payment-card', card).meta.brand, brand, card);
         }
     }
     for (const cns of generateDocs('cns', 20, { formatted: false, choice: '' })) {
         assert.equal(inspectDoc('cns', cns).meta.type, 'provisional', cns);
     }
-    assert.match(DOC_TOOLS.cartao.generateNote, /testes/);
-    assert.equal(DOC_TOOLS.cartao.generateWarning, true);
+    assert.match(DOC_TOOLS['payment-card'].generateNote, /testes/);
+    assert.equal(DOC_TOOLS['payment-card'].generateWarning, true);
 });
 
 check('docs: todo código de motivo tem explicação em português para os documentos novos', () => {
@@ -741,13 +746,13 @@ check('docs: fatos dos cartões novos', () => {
     assert.equal(fact(dynamic, 'valor'), 'livre: quem paga digita o valor');
     assert.equal(fact(dynamic, 'txid'), 'sem identificador (***)');
 
-    assert.deepEqual(inspectDoc('telefone', '(61) 3333-4444').facts, [
+    assert.deepEqual(inspectDoc('phone', '(61) 3333-4444').facts, [
         { label: 'tipo', value: 'Fixo' },
         { label: 'DDD', value: '61' },
         { label: 'estado', value: 'DF (Distrito Federal)' },
         { label: 'E.164', value: '+556133334444' },
     ]);
-    assert.deepEqual(inspectDoc('telefone', '190').facts, [{ label: 'tipo', value: 'Emergência' }]);
+    assert.deepEqual(inspectDoc('phone', '190').facts, [{ label: 'tipo', value: 'Emergência' }]);
 
     assert.equal(inspectDoc('rg', '12.345.678-9', { uf: 'XX', cin: false }).reason, 'unknown_uf');
     assert.equal(
@@ -786,8 +791,8 @@ check('docs: os geradores dos cartões novos seguem a escolha', () => {
         }
     }
     for (const { value } of PHONE_TYPES) {
-        for (const phone of generateDocs('telefone', 10, { formatted: true, choice: value })) {
-            assert.equal(inspectDoc('telefone', phone).meta.type, value, phone);
+        for (const phone of generateDocs('phone', 10, { formatted: true, choice: value })) {
+            assert.equal(inspectDoc('phone', phone).meta.type, value, phone);
         }
     }
     assert.deepEqual(
@@ -813,7 +818,7 @@ check('docs: os geradores dos cartões novos seguem a escolha', () => {
         'merchantCity',
         'amountInCents',
         'txid',
-        'infoAdicional',
+        'additionalInfo',
     ]);
     const cases = spec.buildCases.filter((c) =>
         Object.keys(c.options).every((k) => supported.has(k)),
@@ -833,7 +838,7 @@ check('docs: os geradores dos cartões novos seguem a escolha', () => {
                 merchantCity: o.merchantCity,
                 amount,
                 txid: o.txid ?? '',
-                infoAdicional: o.infoAdicional ?? '',
+                additionalInfo: o.additionalInfo ?? '',
             });
             const label = JSON.stringify(o);
             if (c.error) {
@@ -852,7 +857,7 @@ check('docs: os geradores dos cartões novos seguem a escolha', () => {
     });
 }
 
-// Feriados (spec/feriados.json)
+// Feriados (spec/holidays.json)
 
 /** Os campos de um feriado que o spec fixa. */
 function pinned(h) {
@@ -860,9 +865,9 @@ function pinned(h) {
 }
 
 {
-    const spec = await readSpec('feriados');
-    check(`feriados: todos os casos do spec/feriados.json (${spec.cases.length})`, () => {
-        assert.equal(spec.document, 'feriados');
+    const spec = await readSpec('holidays');
+    check(`holidays: todos os casos do spec/holidays.json (${spec.cases.length})`, () => {
+        assert.equal(spec.document, 'holidays');
         for (const c of spec.cases) {
             const a = c.args;
             const label = `${c.function} ${JSON.stringify(a)}`;
@@ -899,7 +904,7 @@ function pinned(h) {
     });
 }
 
-check('feriados: a ferramenta lista, filtra e consulta', () => {
+check('holidays: a ferramenta lista, filtra e consulta', () => {
     const all = listHolidays(2026, 'SP', true).value.rows;
     const closed = listHolidays(2026, 'SP', false).value.rows;
     assert.ok(all.some((r) => r.type === 'optional'));
@@ -930,12 +935,12 @@ check('feriados: a ferramenta lista, filtra e consulta', () => {
     assert.equal(UF_OPTIONS.length, 27);
 });
 
-// Dias úteis (spec/dias-uteis.json)
+// Dias úteis (spec/business-days.json)
 
 {
-    const spec = await readSpec('dias-uteis');
-    check(`dias-uteis: todos os casos do spec/dias-uteis.json (${spec.cases.length})`, () => {
-        assert.equal(spec.document, 'dias-uteis');
+    const spec = await readSpec('business-days');
+    check(`business-days: todos os casos do spec/business-days.json (${spec.cases.length})`, () => {
+        assert.equal(spec.document, 'business-days');
         for (const c of spec.cases) {
             const a = c.args;
             const label = `${c.function} ${JSON.stringify(a)}`;
@@ -965,7 +970,7 @@ check('feriados: a ferramenta lista, filtra e consulta', () => {
     });
 }
 
-check('dias-uteis: a ferramenta recusa o que não é data nem número inteiro', () => {
+check('business-days: a ferramenta recusa o que não é data nem número inteiro', () => {
     assert.equal(addDays('2026-01-02', 1.5, '', false).ok, false);
     assert.equal(addDays('2026-01-02', '', '', false).value, '2026-01-02');
     assert.equal(addDays('', 1, '', false).ok, false);
@@ -973,54 +978,63 @@ check('dias-uteis: a ferramenta recusa o que não é data nem número inteiro', 
     assert.equal(countDays('2026-01-01', '2026-12-31', 'SP', true).value, 248);
 });
 
-// Extenso (spec/extenso.json)
+// Por extenso (spec/number-to-words.json)
 
 {
-    const spec = await readSpec('extenso');
-    check(`extenso: todos os casos do spec/extenso.json (${spec.cases.length})`, () => {
-        assert.equal(spec.document, 'extenso');
-        const fns = { numero, moeda, ordinal };
-        for (const c of spec.cases) {
-            const { value, ...options } = c.args;
-            const label = `${c.function} ${JSON.stringify(c.args)}`;
-            const run = () => fns[c.function](value, options);
-            if (c.error) assert.throws(run, label);
-            else assert.equal(run(), c.expected, label);
-            // A ferramenta recebe texto: um texto sem espaços em volta vai como está.
-            if (typeof value === 'string' && value.trim() === value) {
-                const r = spell(c.function, value, {
-                    feminino: options.feminino ?? false,
-                    quatorze: options.quatorze ?? false,
-                });
-                assert.equal(r.ok, !c.error, label);
-                if (!c.error) assert.equal(r.text, c.expected, label);
+    const spec = await readSpec('number-to-words');
+    check(
+        `number-to-words: todos os casos do spec/number-to-words.json (${spec.cases.length})`,
+        () => {
+            assert.equal(spec.document, 'number-to-words');
+            const fns = { cardinal, currency, ordinal };
+            for (const c of spec.cases) {
+                const { value, ...options } = c.args;
+                const label = `${c.function} ${JSON.stringify(c.args)}`;
+                const run = () => fns[c.function](value, options);
+                if (c.error) assert.throws(run, label);
+                else assert.equal(run(), c.expected, label);
+                // A ferramenta recebe texto: um texto sem espaços em volta vai como está.
+                if (typeof value === 'string' && value.trim() === value) {
+                    const r = spell(c.function, value, {
+                        feminine: options.feminine ?? false,
+                        alternateFourteen: options.alternateFourteen ?? false,
+                    });
+                    assert.equal(r.ok, !c.error, label);
+                    if (!c.error) assert.equal(r.text, c.expected, label);
+                }
             }
-        }
-    });
+        },
+    );
 }
 
-check('extenso: os modos, os exemplos e a ferramenta', () => {
+check('number-to-words: os modos, os exemplos e a ferramenta', () => {
     assert.deepEqual(
-        EXTENSO_MODES.map((m) => m.value),
-        ['numero', 'moeda', 'ordinal'],
+        SPELL_MODES.map((m) => m.value),
+        ['cardinal', 'currency', 'ordinal'],
     );
-    for (const mode of EXTENSO_MODES) {
+    for (const mode of SPELL_MODES) {
         for (const example of mode.examples) {
             assert.equal(
-                spell(mode.value, example, { feminino: false, quatorze: false }).ok,
+                spell(mode.value, example, { feminine: false, alternateFourteen: false }).ok,
                 true,
                 example,
             );
         }
     }
     assert.equal(
-        spell('moeda', ' 1,5 ', { feminino: false, quatorze: false }).text,
+        spell('currency', ' 1,5 ', { feminine: false, alternateFourteen: false }).text,
         'um real e cinquenta centavos',
     );
-    assert.equal(spell('numero', '14', { feminino: false, quatorze: true }).text, 'quatorze');
-    assert.equal(spell('ordinal', '2', { feminino: true, quatorze: false }).text, 'segunda');
-    assert.equal(spell('numero', '', { feminino: false, quatorze: false }).ok, false);
-    assert.equal(spell('ordinal', '2000', { feminino: false, quatorze: false }).ok, false);
+    assert.equal(
+        spell('cardinal', '14', { feminine: false, alternateFourteen: true }).text,
+        'quatorze',
+    );
+    assert.equal(
+        spell('ordinal', '2', { feminine: true, alternateFourteen: false }).text,
+        'segunda',
+    );
+    assert.equal(spell('cardinal', '', { feminine: false, alternateFourteen: false }).ok, false);
+    assert.equal(spell('ordinal', '2000', { feminine: false, alternateFourteen: false }).ok, false);
 });
 
 // DDD (spec/ddd.json)
@@ -1049,49 +1063,46 @@ check('extenso: os modos, os exemplos e a ferramenta', () => {
     );
 }
 
-// Conta bancária (spec/conta-bancaria.json)
+// Agência e conta (spec/bank-account.json)
 
 {
-    const spec = await readSpec('conta-bancaria');
-    check(
-        `conta-bancaria: todos os casos do spec/conta-bancaria.json (${spec.cases.length})`,
-        () => {
-            assert.equal(spec.document, 'conta-bancaria');
-            for (const c of spec.cases) {
-                const label = JSON.stringify([c.bank, c.agencia, c.conta]);
-                const r = inspectAccount(c.bank, c.agencia, c.conta);
-                assert.equal(r.valid, c.valid, label);
-                assert.equal(r.result.reason, c.reason ?? null, label);
-                assert.equal(r.result.field, c.field ?? null, label);
-                assert.deepEqual(
-                    { bank: r.result.bank, agencia: r.result.agencia, conta: r.result.conta },
-                    c.normalized,
-                    label,
-                );
-                assert.deepEqual({ ...r.formatted }, c.formatted, label);
-                if (c.valid) assert.equal(r.reasonText, null, label);
-                else assert.ok(r.reasonText, label);
-            }
-        },
-    );
+    const spec = await readSpec('bank-account');
+    check(`bank-account: todos os casos do spec/bank-account.json (${spec.cases.length})`, () => {
+        assert.equal(spec.document, 'bank-account');
+        for (const c of spec.cases) {
+            const label = JSON.stringify([c.bank, c.branch, c.account]);
+            const r = inspectAccount(c.bank, c.branch, c.account);
+            assert.equal(r.valid, c.valid, label);
+            assert.equal(r.result.reason, c.reason ?? null, label);
+            assert.equal(r.result.field, c.field ?? null, label);
+            assert.deepEqual(
+                { bank: r.result.bank, branch: r.result.branch, account: r.result.account },
+                c.normalized,
+                label,
+            );
+            assert.deepEqual({ ...r.formatted }, c.formatted, label);
+            if (c.valid) assert.equal(r.reasonText, null, label);
+            else assert.ok(r.reasonText, label);
+        }
+    });
 }
 
-check('conta-bancaria: os bancos da ferramenta, os exemplos e o gerador', () => {
+check('bank-account: os bancos da ferramenta, os exemplos e o gerador', () => {
     assert.deepEqual(
         BANKS.map((bank) => bank.code),
         supportedBanks(),
     );
     for (const bank of BANKS) {
         assert.equal(bankInfo(bank.code), bank);
-        const { agencia, conta } = bank.example;
-        assert.equal(inspectAccount(bank.code, agencia, conta).valid, true, bank.code);
+        const { branch, account } = bank.example;
+        assert.equal(inspectAccount(bank.code, branch, account).valid, true, bank.code);
         for (const formatted of [false, true]) {
             const items = generateAccounts(bank.code, 20, formatted);
             assert.equal(items.length, 20);
             for (const item of items) {
-                assert.equal(inspectAccount(bank.code, item.agencia, item.conta).valid, true);
-                if (formatted) assert.match(item.conta, /-[0-9XP]$/);
-                else assert.doesNotMatch(`${item.agencia}${item.conta}`, /-/);
+                assert.equal(inspectAccount(bank.code, item.branch, item.account).valid, true);
+                if (formatted) assert.match(item.account, /-[0-9XP]$/);
+                else assert.doesNotMatch(`${item.branch}${item.account}`, /-/);
             }
         }
     }
@@ -1099,7 +1110,7 @@ check('conta-bancaria: os bancos da ferramenta, os exemplos e o gerador', () => 
     assert.equal(generateAccounts('341', 0, false).length, 1);
     assert.equal(generateAccounts('341', 500, false).length, 100);
     assert.equal(
-        accountLine({ agencia: '1234-3', conta: '00012345-5' }),
+        accountLine({ branch: '1234-3', account: '00012345-5' }),
         'agência 1234-3, conta 00012345-5',
     );
     assert.equal(inspectAccount('104', '1234', '1').result.reason, 'unsupported_bank');
@@ -1109,17 +1120,17 @@ check('conta-bancaria: os bancos da ferramenta, os exemplos e o gerador', () => 
         'wrong_length',
         'bad_check_digit',
     ]) {
-        assert.ok(explainAccountReason(reason, 'conta'), reason);
+        assert.ok(explainAccountReason(reason, 'account'), reason);
     }
-    assert.match(explainAccountReason('bad_check_digit', 'agencia'), /agência/);
+    assert.match(explainAccountReason('bad_check_digit', 'branch'), /agência/);
     assert.equal(explainAccountReason(null, null), null);
 });
 
-// Gerador (spec/gerador.json)
+// Dados de teste (spec/fake-data.json)
 
 {
-    const spec = await readSpec('gerador');
-    const fns = { pessoa, empresa, veiculo, cartao };
+    const spec = await readSpec('fake-data');
+    const fns = { person, company, vehicle, paymentCard };
     // O formulário da ferramenta para as opções de um caso, ou null quando o formulário não tem
     // campo para alguma delas (minAge e maxAge).
     const formOf = (fn, options) => {
@@ -1141,9 +1152,9 @@ check('conta-bancaria: os bancos da ferramenta, os exemplos e o gerador', () => 
         };
     };
     check(
-        `gerador: every case of spec/gerador.json (${spec.cases.length} cases, ${spec.sequences.length} sequences, ${spec.errors.length} errors)`,
+        `fake-data: todos os casos do spec/fake-data.json (${spec.cases.length} cases, ${spec.sequences.length} sequências, ${spec.errors.length} erros)`,
         () => {
-            assert.equal(spec.document, 'gerador');
+            assert.equal(spec.document, 'fake-data');
             let viaTool = 0;
             for (const c of spec.cases) {
                 const label = `${c.function} ${JSON.stringify(c.options)}`;
@@ -1158,13 +1169,13 @@ check('conta-bancaria: os bancos da ferramenta, os exemplos e o gerador', () => 
             }
             assert.ok(
                 viaTool >= spec.cases.length - 6,
-                `only ${viaTool} cases ran through the tool`,
+                `só ${viaTool} casos passaram pela ferramenta`,
             );
             for (const s of spec.sequences) {
                 const outputs = withSeed(s.seed, () =>
                     s.calls.map((call) => fns[call.function](call.options)),
                 );
-                assert.deepEqual(outputs, s.outputs, `sequence ${s.seed}`);
+                assert.deepEqual(outputs, s.outputs, `sequência ${s.seed}`);
             }
             for (const e of spec.errors) {
                 const label = `${e.function} ${JSON.stringify(e.options)}`;
@@ -1174,10 +1185,10 @@ check('conta-bancaria: os bancos da ferramenta, os exemplos e o gerador', () => 
     );
 }
 
-check('gerador: a ferramenta, as opções e os erros', () => {
+check('fake-data: a ferramenta, as opções e os erros', () => {
     assert.deepEqual(
-        GERADOR_KINDS.map((k) => k.value),
-        ['pessoa', 'empresa', 'veiculo', 'cartao'],
+        RECORD_KINDS.map((k) => k.value),
+        ['person', 'company', 'vehicle', 'paymentCard'],
     );
     const form = {
         ...defaultForm(),
@@ -1200,7 +1211,7 @@ check('gerador: a ferramenta, as opções e os erros', () => {
     assert.equal(r.record.mobile, '(65) 99176-2416');
     assert.equal(
         r.call,
-        "pessoa({ seed: 42, referenceDate: '2026-12-23', formatted: true, uf: 'MT', pix: 'email' })",
+        "person({ seed: 42, referenceDate: '2026-12-23', formatted: true, uf: 'MT', pix: 'email' })",
     );
     const fields = recordFields(r.record);
     assert.equal(fields.length, 16);
@@ -1213,12 +1224,12 @@ check('gerador: a ferramenta, as opções e os erros', () => {
     assert.equal(fields.find((f) => f.key === 'sex').value, 'M (masculino)');
 
     // As opções de um tipo não vazam para outro.
-    assert.deepEqual(optionsOf({ ...form, kind: 'veiculo' }), {
+    assert.deepEqual(optionsOf({ ...form, kind: 'vehicle' }), {
         seed: 42,
         referenceDate: '2026-12-23',
         formatted: true,
     });
-    const card = generateRecord({ ...form, kind: 'cartao', brand: 'mastercard' });
+    const card = generateRecord({ ...form, kind: 'paymentCard', brand: 'mastercard' });
     assert.deepEqual(card.record, {
         number: '5348 6152 6842 8732',
         brand: 'mastercard',
@@ -1227,7 +1238,7 @@ check('gerador: a ferramenta, as opções e os erros', () => {
     assert.equal(recordFields(card.record).find((f) => f.key === 'brand').value, 'Mastercard');
 
     // Sem semente, dados novos a cada vez; em todo tipo, sai um registro.
-    for (const kind of GERADOR_KINDS) {
+    for (const kind of RECORD_KINDS) {
         const out = generateRecord({ ...defaultForm(), kind: kind.value });
         assert.equal(out.ok, true, kind.value);
         for (const field of recordFields(out.record)) assert.ok(FIELD_LABELS[field.key]);
@@ -1247,7 +1258,7 @@ check('os números de qualidade somam certo e batem com os arquivos do spec', ()
         totalSpecCases,
         specCases.reduce((sum, item) => sum + item.cases, 0),
     );
-    assert.equal(totalSpecCases, 1981);
+    assert.equal(totalSpecCases, 1991);
     assert.equal(specCases.length, 24);
 });
 
@@ -1258,12 +1269,12 @@ for (const name of [
     'pix',
     'ie',
     ...DOC_IDS,
-    'feriados',
-    'dias-uteis',
-    'extenso',
+    'holidays',
+    'business-days',
+    'number-to-words',
     'ddd',
-    'conta-bancaria',
-    'gerador',
+    'bank-account',
+    'fake-data',
 ]) {
     const spec = await readSpec(name);
     const count =
@@ -1300,6 +1311,18 @@ for (const lib of libraries) {
         assert.doesNotMatch(page, /text="Disponível"/);
     });
 }
+
+// Os endereços antigos das bibliotecas (bibliotecas/[old].md) levam a uma página que existe, e
+// nenhum deles tem mais página própria.
+check('endereços antigos: cada um leva a uma biblioteca do catálogo', () => {
+    const names = new Set(libraries.map((lib) => lib.name));
+    for (const [old, name] of Object.entries(movedLibraries)) {
+        assert.ok(names.has(name), `${old} -> ${name}`);
+        assert.ok(!names.has(old), old);
+        assert.equal(existsSync(join(root, 'site', 'bibliotecas', `${old}.md`)), false, old);
+    }
+    assert.equal(Object.keys(movedLibraries).length, 8);
+});
 
 await rm(out, { recursive: true, force: true });
 console.log(`\n${checks} verificações passaram.`);

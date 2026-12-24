@@ -8,7 +8,7 @@ description: '@capibr/ddd, capibr/ddd, capibr-ddd e io.github.capibr:capibr-ddd:
 
 Os códigos DDD (Códigos Nacionais) do Brasil, pela tabela da Anatel: os 67 códigos em vigor, o
 estado de cada um e municípios atendidos por ele. Funciona offline, com a tabela embutida no
-pacote. É a tabela que o [`telefone`](/bibliotecas/telefone) usa para conferir o DDD de um número.
+pacote. É a tabela que o [`phone`](/bibliotecas/phone) usa para conferir o DDD de um número.
 
 | Linguagem               | Pacote                                                                                             | Requisito   | Código-fonte                                                                      |
 | ----------------------- | -------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------- |
@@ -24,7 +24,7 @@ mesmo código.
 ::: info Uma tabela, não um validador de documento
 O `ddd` não segue o desenho dos documentos (`validate()`, `format()`, `generate()`): ele responde
 se um código está em vigor e o que se sabe dele. Para validar um número de telefone inteiro, use
-o [`telefone`](/bibliotecas/telefone).
+o [`phone`](/bibliotecas/phone).
 :::
 
 ## Instalação

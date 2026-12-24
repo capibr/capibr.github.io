@@ -4,54 +4,53 @@ import { ReasonCode as Reason } from './reason-code.js';
 import type { DocumentMeta, ValidationResult } from './validation-result.js';
 
 /**
- * Contract for document validators.
+ * Contrato dos validadores de documento.
  *
- * Defines the public API that all document validators must implement:
- * rich validation, a boolean shortcut, throwing validation, format-agnostic
- * allow/deny lists, and access to the raw input.
+ * Define a API pública que todo validador implementa: validação com resultado
+ * detalhado, atalho booleano, validação que lança exceção, listas de permissão e
+ * de bloqueio indiferentes à máscara e acesso ao valor original.
  *
- * @see {@link AbstractValidatableDocument} Default implementation base.
+ * @see {@link AbstractValidatableDocument} Implementação base padrão.
  */
 export interface ValidatableDocument {
-    /** Validates the current value and returns a rich result. */
+    /** Valida o valor atual e devolve o resultado detalhado. */
     validate(): ValidationResult;
-    /** Boolean shortcut for {@link validate}: true when valid. */
+    /** Atalho booleano de {@link validate}: `true` quando o valor é válido. */
     isValid(): boolean;
     /**
-     * Validates or throws a {@link ValidationException} carrying the reason.
+     * Valida ou lança uma {@link ValidationException} com o motivo da falha.
      *
-     * @throws {@link ValidationException} If validation fails.
+     * @throws {@link ValidationException} Se a validação falhar.
      */
     validateOrFail(): void;
-    /** Force-rejects the given values regardless of checksum (format-agnostic). */
+    /** Rejeita os valores dados, seja qual for o dígito verificador (indiferente à máscara). */
     denyList(values: string[]): this;
-    /** Force-accepts the given values regardless of checksum (format-agnostic). */
+    /** Aceita os valores dados, seja qual for o dígito verificador (indiferente à máscara). */
     allowList(values: string[]): this;
-    /** Returns the raw (as provided) input value. */
+    /** Devolve o valor original, como foi informado. */
     raw(): string;
-    /** Returns the canonical, unformatted value (all mask characters removed). */
+    /** Devolve o valor canônico, sem nenhum caractere de máscara. */
     strip(): string;
     /**
-     * Returns the value with its canonical mask applied (best-effort).
+     * Devolve o valor com a máscara canônica aplicada, quando possível.
      *
-     * Presentation helper, does not validate. If the stripped value does not
-     * fit the document's mask, the stripped value is returned unchanged.
+     * Só apresenta, não valida. Se o valor limpo não couber na máscara do
+     * documento, ele volta sem alteração.
      */
     format(): string;
 }
 
 /**
- * Base implementation for document validators.
+ * Implementação base dos validadores de documento.
  *
- * Subclasses implement {@link doValidate} with document-specific logic,
- * returning `null` when valid or the {@link ReasonCode} that applies otherwise.
- * This class owns the allow/deny-list checks, metadata assembly and the
- * validate / isValid / validateOrFail lifecycle.
+ * As subclasses implementam {@link doValidate} com a regra do documento,
+ * devolvendo `null` quando o valor é válido ou o {@link ReasonCode} que se aplica.
+ * Esta classe cuida das listas de permissão e de bloqueio, da montagem dos
+ * metadados e do ciclo validate / isValid / validateOrFail.
  *
- * Extend this class to create new document validators (each Capibr document
- * package does).
+ * Todo pacote de documento da Capibr estende esta classe.
  *
- * @see {@link ValidatableDocument} Contract this class implements.
+ * @see {@link ValidatableDocument} Contrato que esta classe implementa.
  */
 export abstract class AbstractValidatableDocument implements ValidatableDocument {
     protected readonly _raw: string;
@@ -60,10 +59,10 @@ export abstract class AbstractValidatableDocument implements ValidatableDocument
     private readonly _isString: boolean;
 
     /**
-     * @param value The document as typed. Plain JavaScript callers may pass a
-     *   value that is not a string (`null`, `undefined`, a number, an object);
-     *   it is kept as an empty raw value and always reported as `invalid_format`
-     *   instead of throwing a TypeError.
+     * @param value O documento como foi digitado. Quem chama em JavaScript puro
+     *   pode passar algo que não é string (`null`, `undefined`, um número, um
+     *   objeto): o valor original fica vazio e a validação sempre responde
+     *   `invalid_format`, em vez de lançar um TypeError.
      */
     constructor(value: string) {
         this._isString = typeof value === 'string';
@@ -74,16 +73,16 @@ export abstract class AbstractValidatableDocument implements ValidatableDocument
         return this._raw;
     }
 
-    /** Returns the canonical, unformatted value (all mask characters removed). */
+    /** Devolve o valor canônico, sem nenhum caractere de máscara. */
     strip(): string {
         return this.sanitize(this._raw);
     }
 
     /**
-     * Returns the value with its canonical mask applied (best-effort).
+     * Devolve o valor com a máscara canônica aplicada, quando possível.
      *
-     * Presentation helper, does not validate. Delegates to {@link mask}, which
-     * returns the stripped value unchanged when it does not fit the mask.
+     * Só apresenta, não valida. Delega a {@link mask}, que devolve o valor limpo
+     * sem alteração quando ele não cabe na máscara.
      */
     format(): string {
         return this.mask(this.sanitize(this._raw));
@@ -102,14 +101,14 @@ export abstract class AbstractValidatableDocument implements ValidatableDocument
     validate(): ValidationResult {
         const normalized = this.sanitize(this._raw);
 
-        // A non-string input is never a document, whatever the lists say.
+        // Uma entrada que não é string nunca é documento, digam o que disserem as listas.
         if (!this._isString) {
             return { valid: false, reason: Reason.InvalidFormat, normalized, meta: null };
         }
 
-        // Allow list wins over everything, including the checksum. The value was
-        // force-accepted by the caller, not proven to be a well-formed document,
-        // so no metadata is extracted (extractMeta() assumes a validated shape).
+        // A lista de permissão vence tudo, inclusive o dígito verificador. Quem chama
+        // aceitou o valor à força, sem provar que é um documento bem formado, então
+        // nenhum metadado é extraído (extractMeta() supõe um formato já validado).
         if (this.isAllowed(this._raw)) {
             return { valid: true, reason: null, normalized, meta: null };
         }
@@ -144,47 +143,49 @@ export abstract class AbstractValidatableDocument implements ValidatableDocument
     }
 
     /**
-     * Document-specific validation. Returns `null` when valid, otherwise the
-     * reason that applies (respecting the {@link ReasonCode} precedence order).
+     * Regra de validação do documento. Devolve `null` quando o valor é válido ou,
+     * senão, o motivo que se aplica (na ordem de precedência de {@link ReasonCode}).
      */
     protected abstract doValidate(): ReasonCode | null;
 
     /**
-     * Short identifier of the document type, used in exceptions
-     * (e.g., "cpf", "cnpj"). Must match the PHP counterpart.
+     * Identificador curto do tipo de documento, usado nas exceções (por exemplo
+     * "cpf", "cnpj"). Deve ser igual ao das outras linguagens.
      */
     protected abstract documentName(): string;
 
     /**
-     * Extracts metadata from a valid, normalized value. Default: no metadata.
-     * Validators that can derive information from the number override this.
+     * Extrai metadados de um valor válido e normalizado. Padrão: nenhum metadado.
+     * Os validadores que tiram alguma informação do número sobrescrevem este método.
      */
     protected extractMeta(_normalized: string): DocumentMeta | null {
         return null;
     }
 
     /**
-     * Normalizes a value for comparison and validation.
+     * Normaliza um valor para comparar e validar.
      *
-     * Default: strips every non-digit character. Validators whose format keeps
-     * letters (e.g., alphanumeric CNPJ, Mercosul plate) override this.
+     * Padrão: remove todo caractere que não é dígito. Os validadores cujo formato
+     * mantém letras (como o CNPJ alfanumérico e a placa Mercosul) sobrescrevem este método.
      */
     protected sanitize(value: string): string {
         return value.replace(/\D/g, '');
     }
 
     /**
-     * Applies the document's canonical mask to an already-stripped value.
+     * Aplica a máscara canônica do documento a um valor já limpo.
      *
-     * Default: no mask (documents without a canonical display format). Validators
-     * with a mask (CPF, CNPJ, CEP and others) override this and must return the input
-     * unchanged when it does not fit the mask (best-effort).
+     * Padrão: sem máscara (documentos sem formato canônico de exibição). Os
+     * validadores com máscara (CPF, CNPJ, CEP e outros) sobrescrevem este método e
+     * devolvem a entrada sem alteração quando ela não cabe na máscara.
      */
     protected mask(stripped: string): string {
         return stripped;
     }
 
-    /** Deny-list comparison is format-agnostic: both sides are sanitized first. */
+    /**
+     * A comparação com a lista de bloqueio ignora a máscara: os dois lados são normalizados antes.
+     */
     protected isDenied(value: string): boolean {
         const target = this.sanitize(value);
         return this._denyList.some(
@@ -192,7 +193,9 @@ export abstract class AbstractValidatableDocument implements ValidatableDocument
         );
     }
 
-    /** Allow-list comparison is format-agnostic: both sides are sanitized first. */
+    /**
+     * A comparação com a lista de permissão ignora a máscara: os dois lados são normalizados antes.
+     */
     protected isAllowed(value: string): boolean {
         const target = this.sanitize(value);
         return this._allowList.some(

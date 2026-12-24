@@ -3,23 +3,37 @@ description: Valide e gere CPF, CNPJ (com o alfanumérico), chave PIX, Pix copia
 outline: [2, 3]
 ---
 
+<script setup lang="ts">
+import { onMounted } from 'vue';
+import { movedLibraries } from '../.vitepress/moved';
+
+// As âncoras desta página seguem o nome de cada pacote; um link antigo (#feriados, #placa...) vai
+// para a âncora nova.
+onMounted(() => {
+    const target = movedLibraries[decodeURIComponent(location.hash.slice(1))];
+    if (!target) return;
+    history.replaceState(history.state, '', `#${target}`);
+    document.getElementById(target)?.scrollIntoView();
+});
+</script>
+
 # Ferramentas online
 
 Teste as bibliotecas sem instalar nada. Estas ferramentas rodam o próprio código-fonte dos
 pacotes Capibr no seu navegador, na mesma versão que está no site, então o resultado é
 exatamente o que o pacote devolveria. **Nada do que você digita sai da página.**
 
-| Grupo               | Ferramentas                                                                                                                                                   |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cadastro e empresas | [CPF](#validador-de-cpf), [CNPJ](#validador-de-cnpj), [chave PIX](#validador-de-chave-pix) e [IE](#validador-de-ie)                                           |
-| Documentos pessoais | [Título de eleitor](#titulo-eleitor), [certidão](#certidao) e [RG](#rg)                                                                                       |
-| Veículos            | [CNH](#cnh), [RENAVAM](#renavam) e [placa](#placa)                                                                                                            |
-| Saúde e trabalho    | [PIS](#pis) e [CNS](#cns)                                                                                                                                     |
-| Pagamentos          | [Cartão](#cartao), [boleto](#boleto), [Pix copia e cola](#pix-copia-e-cola), com o [montador](#montar-pix-copia-e-cola), e [agência e conta](#conta-bancaria) |
-| Fiscal              | [Chave de NF-e](#chave-nfe)                                                                                                                                   |
-| Endereço e telefone | [CEP](#cep), [telefone](#telefone) e [DDD](#ddd)                                                                                                              |
-| Datas               | [Feriados](#feriados) e [dias úteis](#dias-uteis)                                                                                                             |
-| Utilidades          | [Por extenso](#extenso) e [gerador de dados de teste](#gerador)                                                                                               |
+| Grupo               | Ferramentas                                                                                                                                                       |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cadastro e empresas | [CPF](#validador-de-cpf), [CNPJ](#validador-de-cnpj), [chave PIX](#validador-de-chave-pix) e [IE](#validador-de-ie)                                               |
+| Documentos pessoais | [Título de eleitor](#titulo-eleitor), [certidão](#certidao) e [RG](#rg)                                                                                           |
+| Veículos            | [CNH](#cnh), [RENAVAM](#renavam) e [placa](#license-plate)                                                                                                        |
+| Saúde e trabalho    | [PIS](#pis) e [CNS](#cns)                                                                                                                                         |
+| Pagamentos          | [Cartão](#payment-card), [boleto](#boleto), [Pix copia e cola](#pix-copia-e-cola), com o [montador](#montar-pix-copia-e-cola), e [agência e conta](#bank-account) |
+| Fiscal              | [Chave de NF-e](#chave-nfe)                                                                                                                                       |
+| Endereço e telefone | [CEP](#cep), [telefone](#phone) e [DDD](#ddd)                                                                                                                     |
+| Datas               | [Feriados](#holidays) e [dias úteis](#business-days)                                                                                                              |
+| Utilidades          | [Por extenso](#number-to-words) e [gerador de dados de teste](#fake-data)                                                                                         |
 
 ## Validador de CPF
 
@@ -250,13 +264,13 @@ O RENAVAM de 11 dígitos. O antigo, de 9, entra com dois zeros na frente. Docume
     <DocTool doc="renavam" />
 </ClientOnly>
 
-### Placa {#placa}
+### Placa {#license-plate}
 
 Placa Mercosul (`BRA1A23`) ou antiga (`ABC-1234`), em qualquer caixa. O resultado mostra o padrão
-(`meta.pattern`). Documentação: [placa](/bibliotecas/placa).
+(`meta.pattern`). Documentação: [license-plate](/bibliotecas/license-plate).
 
 <ClientOnly>
-    <DocTool doc="placa" />
+    <DocTool doc="license-plate" />
 </ClientOnly>
 
 ## Saúde e trabalho
@@ -281,10 +295,10 @@ provisório (`meta.type`). Documentação: [cns](/bibliotecas/cns).
 
 ## Pagamentos
 
-### Cartão {#cartao}
+### Cartão {#payment-card}
 
 O número de um cartão de pagamento, de 8 a 19 dígitos, conferido pelo algoritmo de Luhn. O
-resultado mostra a bandeira (`meta.brand`). Documentação: [cartao](/bibliotecas/cartao).
+resultado mostra a bandeira (`meta.brand`). Documentação: [payment-card](/bibliotecas/payment-card).
 
 ::: danger Não digite o seu cartão
 Nada sai da página, mas não há motivo para digitar um cartão de verdade aqui: use os exemplos ou
@@ -293,7 +307,7 @@ são cartões reais e não pagam nada.
 :::
 
 <ClientOnly>
-    <DocTool doc="cartao" />
+    <DocTool doc="payment-card" />
 </ClientOnly>
 
 ### Boleto {#boleto}
@@ -364,42 +378,42 @@ PixCopiaECola.build(
 
 :::
 
-### Agência e conta {#conta-bancaria}
+### Agência e conta {#bank-account}
 
 Escolha o banco e digite a agência e a conta, com o dígito verificador, com ou sem hífen. O pacote
 confere o Banco do Brasil (001), o Santander (033), o Bradesco (237) e o Itaú (341), pelas regras
 que os próprios bancos publicam; em "Outro banco", qualquer código responde `unsupported_bank`. O
 resultado mostra o que `validate()` e `format()` devolvem. A ferramenta confere os dígitos, não se a
-conta existe. Documentação: [conta-bancaria](/bibliotecas/conta-bancaria).
+conta existe. Documentação: [bank-account](/bibliotecas/bank-account).
 
 <ClientOnly>
-    <ContaBancariaTool />
+    <BankAccountTool />
 </ClientOnly>
 
 ::: code-group
 
 ```ts [TypeScript]
-import { validate } from '@capibr/conta-bancaria';
+import { validate } from '@capibr/bank-account';
 
 validate('001', '1234-3', '12345678-9');
 ```
 
 ```php [PHP]
-use Capibr\ContaBancaria\ContaBancaria;
+use Capibr\BankAccount\BankAccount;
 
-ContaBancaria::validate('001', '1234-3', '12345678-9');
+BankAccount::validate('001', '1234-3', '12345678-9');
 ```
 
 ```python [Python]
-from capibr import conta_bancaria
+from capibr import bank_account
 
-conta_bancaria.validate("001", "1234-3", "12345678-9")
+bank_account.validate("001", "1234-3", "12345678-9")
 ```
 
 ```java [Java]
-import io.github.capibr.contabancaria.ContaBancaria;
+import io.github.capibr.bankaccount.BankAccount;
 
-ContaBancaria.validate("001", "1234-3", "12345678-9");
+BankAccount.validate("001", "1234-3", "12345678-9");
 ```
 
 :::
@@ -428,14 +442,14 @@ Correios. Documentação: [cep](/bibliotecas/cep).
     <DocTool doc="cep" />
 </ClientOnly>
 
-### Telefone {#telefone}
+### Telefone {#phone}
 
 Fixo, celular, 0800 e afins ou um código curto como 190, com ou sem `+55`, DDD entre parênteses e
 hífen. O resultado mostra o tipo, o DDD, o estado e o formato internacional (E.164), pelas regras
-de numeração da Anatel. Documentação: [telefone](/bibliotecas/telefone).
+de numeração da Anatel. Documentação: [phone](/bibliotecas/phone).
 
 <ClientOnly>
-    <DocTool doc="telefone" />
+    <DocTool doc="phone" />
 </ClientOnly>
 
 ### DDD {#ddd}
@@ -449,45 +463,45 @@ lista dos 67 códigos em vigor. Documentação: [ddd](/bibliotecas/ddd).
 
 ## Datas
 
-### Feriados {#feriados}
+### Feriados {#holidays}
 
 Os feriados nacionais de um ano, de 1950 a 9999, e os do estado escolhido, com os pontos
 facultativos federais (Carnaval e Corpus Christi) se você quiser. Passe o mouse sobre o nome para
 ver a base legal. Abaixo, confira uma data. Feriados municipais não entram. Documentação:
-[feriados](/bibliotecas/feriados).
+[holidays](/bibliotecas/holidays).
 
 <ClientOnly>
-    <FeriadosTool />
+    <HolidaysTool />
 </ClientOnly>
 
-### Dias úteis {#dias-uteis}
+### Dias úteis {#business-days}
 
 Some dias úteis a uma data ou conte os dias úteis entre duas datas, com os feriados nacionais, os
 do estado e, se você quiser, os pontos facultativos. Não serve para prazos processuais nem
-bancários, que têm calendários próprios. Documentação: [dias-uteis](/bibliotecas/dias-uteis).
+bancários, que têm calendários próprios. Documentação: [business-days](/bibliotecas/business-days).
 
 <ClientOnly>
-    <DiasUteisTool />
+    <BusinessDaysTool />
 </ClientOnly>
 
 ## Utilidades
 
-### Por extenso {#extenso}
+### Por extenso {#number-to-words}
 
 Escreva um número, um valor em reais ou um ordinal por extenso, como num cheque ou num contrato.
-Documentação: [extenso](/bibliotecas/extenso).
+Documentação: [number-to-words](/bibliotecas/number-to-words).
 
 <ClientOnly>
-    <ExtensoTool />
+    <NumberToWordsTool />
 </ClientOnly>
 
-### Gerador de dados de teste {#gerador}
+### Gerador de dados de teste {#fake-data}
 
 Gere uma pessoa, uma empresa, um veículo ou um cartão de teste, com documentos que passam na
 validação dos pacotes Capibr e combinam entre si: o título de eleitor, o CEP, o DDD e a IE são da
 UF escolhida. Com uma semente (e a data de referência), as mesmas opções dão sempre o mesmo
 registro, igual ao do pacote nas quatro linguagens. Copie o registro como JSON para usar num
-teste. Documentação: [gerador](/bibliotecas/gerador).
+teste. Documentação: [fake-data](/bibliotecas/fake-data).
 
 ::: danger Dados falsos
 Tudo o que sai daqui é inventado e serve só para testes. Os números podem coincidir com os de uma
@@ -496,34 +510,34 @@ por ninguém. O cartão de teste não paga nada.
 :::
 
 <ClientOnly>
-    <GeradorTool />
+    <FakeDataTool />
 </ClientOnly>
 
 ::: code-group
 
 ```ts [TypeScript]
-import { pessoa } from '@capibr/gerador';
+import { person } from '@capibr/fake-data';
 
-pessoa({ seed: 42, uf: 'MT', formatted: true, referenceDate: '2026-12-23' });
+person({ seed: 42, uf: 'MT', formatted: true, referenceDate: '2026-12-23' });
 ```
 
 ```php [PHP]
-use Capibr\Gerador\Gerador;
+use Capibr\FakeData\FakeData;
 
-Gerador::pessoa(uf: 'MT', seed: 42, formatted: true, referenceDate: '2026-12-23');
+FakeData::person(uf: 'MT', seed: 42, formatted: true, referenceDate: '2026-12-23');
 ```
 
 ```python [Python]
-from capibr import gerador
+from capibr import fake_data
 
-gerador.pessoa(seed=42, uf="MT", formatted=True, reference_date="2026-12-23")
+fake_data.person(seed=42, uf="MT", formatted=True, reference_date="2026-12-23")
 ```
 
 ```java [Java]
-import io.github.capibr.gerador.Gerador;
-import io.github.capibr.gerador.PessoaOptions;
+import io.github.capibr.fakedata.FakeData;
+import io.github.capibr.fakedata.PersonOptions;
 
-Gerador.pessoa(PessoaOptions.defaults()
+FakeData.person(PersonOptions.defaults()
         .withSeed(42).withUf("MT").withFormatted(true).withReferenceDate("2026-12-23"));
 ```
 

@@ -7,25 +7,26 @@ import {
     type DocumentMeta,
 } from '@capibr/core';
 
-/** Characters of the alphanumeric CNPJ body, in the order the generator draws them. */
+/** Caracteres do corpo do CNPJ alfanumérico, na ordem em que o gerador os sorteia. */
 const ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 /**
- * Length of `value` in UTF-8 bytes. PHP's strlen() counts bytes, so counting the same
- * way here keeps the reason identical in both languages for input with non-ASCII
- * characters (for ASCII input it is the plain string length).
+ * Tamanho de `value` em bytes UTF-8. O strlen() do PHP conta bytes; contar do mesmo
+ * jeito aqui mantém o motivo igual nas linguagens quando a entrada tem caracteres fora
+ * do ASCII (com entrada ASCII é o próprio tamanho da string).
  */
 function byteLength(value: string): number {
     return new TextEncoder().encode(value).length;
 }
 
 /**
- * Validates Brazilian CNPJ (Cadastro Nacional da Pessoa Jurídica) numbers.
+ * Valida números de CNPJ (Cadastro Nacional da Pessoa Jurídica).
  *
- * Accepts the numeric CNPJ and the alphanumeric CNPJ that Receita Federal issues from
- * July 2026: the first 12 positions may be digits or letters A-Z, the last two (the
- * check digits) are always digits. Both use the same Mod-11 algorithm, with each
- * character valued at its ASCII code minus 48 ('0'-'9' are 0-9, 'A'-'Z' are 17-42).
+ * Aceita o CNPJ numérico e o CNPJ alfanumérico que a Receita Federal emite a partir de
+ * julho de 2026: as 12 primeiras posições podem ser dígitos ou letras A-Z e as duas
+ * últimas (os dígitos verificadores) são sempre dígitos. Os dois usam o mesmo módulo 11,
+ * com cada caractere valendo o seu código ASCII menos 48 ('0'-'9' valem 0-9, 'A'-'Z'
+ * valem 17-42).
  */
 export class Cnpj extends AbstractValidatableDocument {
     protected documentName(): string {
@@ -33,12 +34,12 @@ export class Cnpj extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid CNPJ.
+     * Gera um CNPJ válido.
      *
-     * @param formatted When true, returns the masked form (00.000.000/0000-00).
-     * @param alphanumeric When true, the first 12 positions are drawn from 0-9 and A-Z and
-     *   hold at least one letter; otherwise they are digits only.
-     * @returns A number that always passes {@link validate}.
+     * @param formatted Quando `true`, devolve a forma com máscara (00.000.000/0000-00).
+     * @param alphanumeric Quando `true`, as 12 primeiras posições são sorteadas entre 0-9 e
+     *   A-Z e têm ao menos uma letra; senão, são só dígitos.
+     * @returns Um número que sempre passa em {@link validate}.
      */
     static generate(formatted = false, alphanumeric = false): string {
         let base: string;
@@ -52,7 +53,7 @@ export class Cnpj extends AbstractValidatableDocument {
         return formatted ? new Cnpj(value).format() : value;
     }
 
-    /** Twelve characters drawn from 0-9 and A-Z. */
+    /** Doze caracteres sorteados entre 0-9 e A-Z. */
     private static randomBody(): string {
         let body = '';
         for (let i = 0; i < 12; i++) {
@@ -62,9 +63,9 @@ export class Cnpj extends AbstractValidatableDocument {
     }
 
     /**
-     * Mod-11 check digit over `chars`. Weights run 2, 3, ..., 9 from the rightmost
-     * character and start again at 2 (for DV1 over 12 characters: 5 4 3 2 9 8 7 6 5 4 3 2).
-     * A remainder below 2 gives 0, otherwise 11 - remainder.
+     * Dígito verificador de módulo 11 sobre `chars`. Os pesos vão de 2 a 9 a partir do
+     * caractere mais à direita e recomeçam em 2 (no DV1, sobre 12 caracteres:
+     * 5 4 3 2 9 8 7 6 5 4 3 2). Resto menor que 2 dá 0; senão, 11 menos o resto.
      */
     private static checkDigit(chars: string): number {
         let sum = 0;
@@ -75,15 +76,18 @@ export class Cnpj extends AbstractValidatableDocument {
         return rest < 2 ? 0 : 11 - rest;
     }
 
-    /** True when every character of `value` is the same (000..., 111..., and so on). */
+    /**
+     * `true` quando todos os caracteres de `value` são iguais (000..., 111... e assim por diante).
+     */
     private static isRepeated(value: string): boolean {
         return new Set(value).size === 1;
     }
 
     /**
-     * CNPJ keeps letters, so it cannot strip to digits only: removes the separators
-     * (ASCII whitespace, '.', '/' and '-') and uppercases ASCII letters. Any other
-     * character is kept so that validation reports it as invalid_format.
+     * O CNPJ mantém letras, então não dá para limpar deixando só dígitos: remove os
+     * separadores (espaço em branco ASCII, '.', '/' e '-') e põe as letras ASCII em
+     * maiúscula. Qualquer outro caractere fica, para que a validação o aponte como
+     * invalid_format.
      */
     protected sanitize(value: string): string {
         return value.replace(/[\t\n\v\f\r ./-]/g, '').replace(/[a-z]/g, (c) => c.toUpperCase());
@@ -92,19 +96,19 @@ export class Cnpj extends AbstractValidatableDocument {
     protected doValidate(): ReasonCode | null {
         const value = this.sanitize(this._raw);
 
-        // A CNPJ has exactly 14 characters (counted in UTF-8 bytes, as PHP does).
+        // Um CNPJ tem exatamente 14 caracteres (contados em bytes UTF-8, como no PHP).
         if (byteLength(value) !== 14) {
             return ReasonCode.WrongLength;
         }
 
-        // The first 12 positions are [0-9A-Z]; the check digits (positions 13 and 14) are digits.
+        // As 12 primeiras posições são [0-9A-Z]; os verificadores (posições 13 e 14) são dígitos.
         const body = value.slice(0, 12);
         if (/[^0-9A-Z]/.test(body) || /\D/.test(value.slice(12))) {
             return ReasonCode.InvalidFormat;
         }
 
-        // Receita Federal reserves the 14-same-digit sequences (00.000.000/0000-00 and so on).
-        // The check digits are digits, so only an all-digit value can repeat one character.
+        // A Receita Federal reserva as sequências de 14 dígitos iguais (00.000.000/0000-00 etc.).
+        // Os verificadores são dígitos, então só um valor todo numérico repete um caractere.
         if (Cnpj.isRepeated(value)) {
             return ReasonCode.KnownInvalid;
         }
@@ -116,17 +120,20 @@ export class Cnpj extends AbstractValidatableDocument {
     }
 
     /**
-     * Headquarters (the order number in positions 9 to 12 is 0001) and whether the
-     * number uses the alphanumeric format (any letter present).
+     * Matriz (o número de ordem nas posições 9 a 12 é 0001) e se o número usa o formato
+     * alfanumérico (há alguma letra).
      */
     protected extractMeta(normalized: string): DocumentMeta {
         return documentMeta({
-            isMatriz: normalized.slice(8, 12) === '0001',
+            isHeadOffice: normalized.slice(8, 12) === '0001',
             isAlphanumeric: /[A-Z]/.test(normalized),
         });
     }
 
-    /** Canonical CNPJ mask: XX.XXX.XXX/XXXX-00, with letters allowed in the first 12 positions. */
+    /**
+     * Máscara canônica do CNPJ: XX.XXX.XXX/XXXX-00, com letras permitidas nas 12 primeiras
+     * posições.
+     */
     protected mask(stripped: string): string {
         return stripped.replace(
             /^([0-9A-Z]{2})([0-9A-Z]{3})([0-9A-Z]{3})([0-9A-Z]{4})(\d{2})$/,

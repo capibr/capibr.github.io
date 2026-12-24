@@ -1,20 +1,20 @@
 import { AbstractValidatableDocument, randomDigits, ReasonCode } from '@capibr/core';
 
 /**
- * Weights of the 10 base digits, left to right (the base read from its last digit takes
- * 2, 3, 4, 5, 6, 7, 8, 9, 2, 3).
+ * Pesos dos 10 dígitos-base, da esquerda para a direita (a base lida a partir do último
+ * dígito recebe 2, 3, 4, 5, 6, 7, 8, 9, 2, 3).
  */
 const WEIGHTS: readonly number[] = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 
 /**
- * Validates Brazilian RENAVAM (Registro Nacional de Veículos Automotores) numbers:
- * 10 base digits and 1 check digit.
+ * Valida números de RENAVAM (Registro Nacional de Veículos Automotores): 10 dígitos-base
+ * e 1 dígito verificador.
  *
- * Check digit: weighted sum of the base (weights 2, 3, 4, 5, 6, 7, 8, 9, 2, 3 from the
- * last base digit to the first), then 11 minus the sum modulo 11; a result of 10 or 11
- * gives 0.
+ * Dígito verificador: soma ponderada da base (pesos 2, 3, 4, 5, 6, 7, 8, 9, 2, 3 do
+ * último dígito-base para o primeiro) e depois 11 menos a soma módulo 11; resultado 10
+ * ou 11 dá 0.
  *
- * The RENAVAM has no canonical mask: format() returns the digits.
+ * O RENAVAM não tem máscara canônica: format() devolve os dígitos.
  */
 export class Renavam extends AbstractValidatableDocument {
     protected documentName(): string {
@@ -22,11 +22,11 @@ export class Renavam extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid RENAVAM (11 digits).
+     * Gera um RENAVAM válido (11 dígitos).
      *
-     * @param _formatted The RENAVAM has no mask, so the number is the same either way;
-     *   kept for the same signature as the other documents.
-     * @returns A number that always passes {@link validate}.
+     * @param _formatted O RENAVAM não tem máscara, então o número é o mesmo de qualquer
+     *   jeito; o parâmetro fica pela mesma assinatura do PHP.
+     * @returns Um número que sempre passa em {@link validate}.
      */
     static generate(_formatted?: boolean): string {
         let base: string;
@@ -37,7 +37,10 @@ export class Renavam extends AbstractValidatableDocument {
         return base + Renavam.checkDigit(base);
     }
 
-    /** Check digit of the first 10 digits of `digits` (the base); any later digit is ignored. */
+    /**
+     * Dígito verificador dos 10 primeiros dígitos de `digits` (a base); qualquer dígito depois é
+     * ignorado.
+     */
     private static checkDigit(digits: string): number {
         let sum = 0;
         for (let i = 0; i < 10; i++) {
@@ -47,7 +50,9 @@ export class Renavam extends AbstractValidatableDocument {
         return dv >= 10 ? 0 : dv;
     }
 
-    /** True when every character of `digits` is the same (000..., 111..., and so on). */
+    /**
+     * `true` quando todos os caracteres de `digits` são iguais (000..., 111... e assim por diante).
+     */
     private static isRepeated(digits: string): boolean {
         return new Set(digits).size === 1;
     }
@@ -55,12 +60,11 @@ export class Renavam extends AbstractValidatableDocument {
     protected doValidate(): ReasonCode | null {
         const digits = this.sanitize(this._raw);
 
-        // A RENAVAM has exactly 11 digits.
         if (digits.length !== 11) {
             return ReasonCode.WrongLength;
         }
 
-        // The national registry does not assign a number made of one digit repeated.
+        // O registro nacional não atribui número formado por um único dígito repetido.
         if (Renavam.isRepeated(digits)) {
             return ReasonCode.KnownInvalid;
         }

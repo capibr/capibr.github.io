@@ -1,12 +1,12 @@
 import type { ReasonCode } from '../contracts/reason-code.js';
 
 /**
- * Root exception for all validation errors. Catch this to handle any
- * failure coming out of a Capibr validator.
+ * Exceção raiz de todos os erros de validação. Capture-a para tratar qualquer falha
+ * vinda de um validador da Capibr.
  *
- * Carries structured context (the document type, the machine-readable
- * {@link ReasonCode} and the normalized input) so callers can branch
- * programmatically instead of parsing the message string.
+ * Carrega o contexto estruturado (o tipo de documento, o {@link ReasonCode} legível
+ * por máquina e a entrada normalizada), para que quem chama decida pelo código, sem
+ * interpretar o texto da mensagem.
  */
 export class ValidationException extends Error {
     readonly document: string;

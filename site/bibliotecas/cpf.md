@@ -81,7 +81,7 @@ validate('529.982.247-25');
 //   reason: null,
 //   normalized: '52998224725',
 //   meta: { uf: 'ES-RJ', type: null, brand: null, keyType: null,
-//           isMatriz: null, isAlphanumeric: null, pattern: null }
+//           isHeadOffice: null, isAlphanumeric: null, pattern: null }
 // }
 
 validate('529.982.247-24');

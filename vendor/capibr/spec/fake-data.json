@@ -1,0 +1,3091 @@
+{
+    "$schema": "./schema/fake-data.schema.json",
+    "document": "fake-data",
+    "description": "Coherent fake data for tests (people, companies, vehicles and payment cards), built on the document packages. The tables are the lists both languages draw from; random holds the first numbers of the seeded sequence (Mulberry32); each case calls a generator with its options and expects the output byte for byte, which proves that a seed gives the same data in TypeScript and PHP; sequences call several generators inside withSeed(); errors list options that are rejected, with the reason code or invalid_argument (RangeError in TypeScript, InvalidArgumentException in PHP).",
+    "tables": {
+        "ufs": [
+            "AC",
+            "AL",
+            "AM",
+            "AP",
+            "BA",
+            "CE",
+            "DF",
+            "ES",
+            "GO",
+            "MA",
+            "MG",
+            "MS",
+            "MT",
+            "PA",
+            "PB",
+            "PE",
+            "PI",
+            "PR",
+            "RJ",
+            "RN",
+            "RO",
+            "RR",
+            "RS",
+            "SC",
+            "SE",
+            "SP",
+            "TO"
+        ],
+        "firstNames": {
+            "F": [
+                "Maria",
+                "Ana",
+                "Juliana",
+                "Fernanda",
+                "Patrícia",
+                "Aline",
+                "Camila",
+                "Amanda",
+                "Bruna",
+                "Jéssica",
+                "Letícia",
+                "Júlia",
+                "Luciana",
+                "Vanessa",
+                "Mariana",
+                "Gabriela",
+                "Beatriz",
+                "Larissa",
+                "Débora",
+                "Carla",
+                "Renata",
+                "Sandra",
+                "Cláudia",
+                "Adriana",
+                "Simone",
+                "Daniela",
+                "Raquel",
+                "Tatiane",
+                "Natália",
+                "Bianca",
+                "Laura",
+                "Isabela",
+                "Sofia",
+                "Helena",
+                "Valentina",
+                "Lúcia",
+                "Rosana",
+                "Priscila",
+                "Cristina",
+                "Viviane"
+            ],
+            "M": [
+                "José",
+                "João",
+                "Antônio",
+                "Francisco",
+                "Carlos",
+                "Paulo",
+                "Pedro",
+                "Lucas",
+                "Luiz",
+                "Marcos",
+                "Gabriel",
+                "Rafael",
+                "Daniel",
+                "Marcelo",
+                "Bruno",
+                "Eduardo",
+                "Felipe",
+                "Rodrigo",
+                "Gustavo",
+                "Fernando",
+                "Fábio",
+                "Leonardo",
+                "Thiago",
+                "Mateus",
+                "Diego",
+                "Vinícius",
+                "Leandro",
+                "Ricardo",
+                "André",
+                "Sérgio",
+                "Roberto",
+                "Márcio",
+                "Alexandre",
+                "Renato",
+                "Guilherme",
+                "Henrique",
+                "Arthur",
+                "Miguel",
+                "Davi",
+                "Samuel"
+            ]
+        },
+        "surnames": [
+            "Silva",
+            "Santos",
+            "Oliveira",
+            "Souza",
+            "Rodrigues",
+            "Ferreira",
+            "Alves",
+            "Pereira",
+            "Lima",
+            "Gomes",
+            "Costa",
+            "Ribeiro",
+            "Martins",
+            "Carvalho",
+            "Almeida",
+            "Lopes",
+            "Soares",
+            "Fernandes",
+            "Vieira",
+            "Barbosa",
+            "Rocha",
+            "Dias",
+            "Nascimento",
+            "Andrade",
+            "Moreira",
+            "Nunes",
+            "Marques",
+            "Machado",
+            "Mendes",
+            "Freitas",
+            "Cardoso",
+            "Ramos",
+            "Gonçalves",
+            "Santana",
+            "Teixeira",
+            "Araújo",
+            "Moura",
+            "Correia",
+            "Pinto",
+            "Campos"
+        ],
+        "activities": [
+            {
+                "legal": "Comércio de Alimentos",
+                "trade": "Alimentos"
+            },
+            {
+                "legal": "Serviços de Informática",
+                "trade": "Tecnologia"
+            },
+            {
+                "legal": "Transportes",
+                "trade": "Transportes"
+            },
+            {
+                "legal": "Construções",
+                "trade": "Construtora"
+            },
+            {
+                "legal": "Comércio de Materiais de Construção",
+                "trade": "Materiais"
+            },
+            {
+                "legal": "Consultoria Empresarial",
+                "trade": "Consultoria"
+            },
+            {
+                "legal": "Indústria de Confecções",
+                "trade": "Confecções"
+            },
+            {
+                "legal": "Comércio de Calçados",
+                "trade": "Calçados"
+            },
+            {
+                "legal": "Serviços Médicos",
+                "trade": "Clínica"
+            },
+            {
+                "legal": "Comércio Varejista",
+                "trade": "Comercial"
+            },
+            {
+                "legal": "Agropecuária",
+                "trade": "Agro"
+            },
+            {
+                "legal": "Engenharia",
+                "trade": "Engenharia"
+            },
+            {
+                "legal": "Distribuidora de Bebidas",
+                "trade": "Bebidas"
+            },
+            {
+                "legal": "Serviços Contábeis",
+                "trade": "Contabilidade"
+            },
+            {
+                "legal": "Comércio de Peças Automotivas",
+                "trade": "Autopeças"
+            },
+            {
+                "legal": "Gráfica e Editora",
+                "trade": "Gráfica"
+            }
+        ],
+        "companySuffixes": ["Ltda", "S.A.", "Ltda ME", "Ltda EPP"],
+        "cepRanges": {
+            "AC": [[69900, 69999]],
+            "AL": [[57000, 57999]],
+            "AM": [
+                [69000, 69299],
+                [69400, 69899]
+            ],
+            "AP": [[68900, 68999]],
+            "BA": [[40000, 48999]],
+            "CE": [[60000, 63999]],
+            "DF": [
+                [70000, 72799],
+                [73000, 73699]
+            ],
+            "ES": [[29000, 29999]],
+            "GO": [
+                [72800, 72999],
+                [73700, 76799]
+            ],
+            "MA": [[65000, 65999]],
+            "MG": [[30000, 39999]],
+            "MS": [[79000, 79999]],
+            "MT": [[78000, 78899]],
+            "PA": [[66000, 68899]],
+            "PB": [[58000, 58999]],
+            "PE": [[50000, 56999]],
+            "PI": [[64000, 64999]],
+            "PR": [[80000, 87999]],
+            "RJ": [[20000, 28999]],
+            "RN": [[59000, 59999]],
+            "RO": [[76800, 76999]],
+            "RR": [[69300, 69399]],
+            "RS": [[90000, 99999]],
+            "SC": [[88000, 89999]],
+            "SE": [[49000, 49999]],
+            "SP": [[1000, 19999]],
+            "TO": [[77000, 77999]]
+        },
+        "tituloUfCodes": {
+            "SP": "01",
+            "MG": "02",
+            "RJ": "03",
+            "RS": "04",
+            "BA": "05",
+            "PR": "06",
+            "CE": "07",
+            "PE": "08",
+            "SC": "09",
+            "GO": "10",
+            "MA": "11",
+            "PB": "12",
+            "PA": "13",
+            "ES": "14",
+            "PI": "15",
+            "RN": "16",
+            "AL": "17",
+            "MT": "18",
+            "MS": "19",
+            "DF": "20",
+            "SE": "21",
+            "AM": "22",
+            "RO": "23",
+            "AC": "24",
+            "AP": "25",
+            "RR": "26",
+            "TO": "27"
+        },
+        "emailDomains": ["example.com", "example.net", "example.org"],
+        "fold": {
+            "á": "a",
+            "â": "a",
+            "ã": "a",
+            "é": "e",
+            "ê": "e",
+            "í": "i",
+            "ó": "o",
+            "ô": "o",
+            "õ": "o",
+            "ú": "u",
+            "ç": "c"
+        }
+    },
+    "random": [
+        {
+            "seed": 0,
+            "values": [
+                1144304738, 1416247, 958946056, 627933444, 2007157716, 2340967985, 2642484575,
+                2787370982
+            ]
+        },
+        {
+            "seed": 1,
+            "values": [
+                2693262067, 11749833, 2265367787, 4213581821, 4159151403, 1207330352, 2632122864,
+                3095568220
+            ]
+        },
+        {
+            "seed": 42,
+            "values": [
+                2581720956, 1925393290, 3661312704, 2876485805, 750819978, 2261697747, 1173505300,
+                2683257857
+            ]
+        },
+        {
+            "seed": -1,
+            "values": [
+                3850105811, 813802916, 3073704848, 4054706436, 3630262831, 2315588663, 2922715533,
+                2042566601
+            ]
+        },
+        {
+            "seed": 4294967296,
+            "values": [
+                1144304738, 1416247, 958946056, 627933444, 2007157716, 2340967985, 2642484575,
+                2787370982
+            ]
+        },
+        {
+            "seed": 9007199254740991,
+            "values": [
+                3850105811, 813802916, 3073704848, 4054706436, 3630262831, 2315588663, 2922715533,
+                2042566601
+            ]
+        },
+        {
+            "seed": -9007199254740991,
+            "values": [
+                2693262067, 11749833, 2265367787, 4213581821, 4159151403, 1207330352, 2632122864,
+                3095568220
+            ]
+        }
+    ],
+    "cases": [
+        {
+            "function": "person",
+            "options": {
+                "seed": 100,
+                "referenceDate": "2026-12-23",
+                "sex": "F"
+            },
+            "output": {
+                "name": "Luciana Dias Araújo",
+                "sex": "F",
+                "birthDate": "1974-08-31",
+                "age": 52,
+                "cpf": "05256112317",
+                "rg": "905227581",
+                "cnh": "66218099752",
+                "tituloEleitor": "077112380752",
+                "pis": "47264088855",
+                "cns": "854257369699593",
+                "uf": "CE",
+                "cep": "61340526",
+                "phone": "8843364656",
+                "mobile": "88911577544",
+                "email": "luciana.araujo13@example.net",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 101,
+                "referenceDate": "2026-12-23",
+                "uf": "mt"
+            },
+            "output": {
+                "name": "Laura Dias Marques",
+                "sex": "F",
+                "birthDate": "1984-09-02",
+                "age": 42,
+                "cpf": "59203738495",
+                "rg": "104017206",
+                "cnh": "05048479601",
+                "tituloEleitor": "000947581805",
+                "pis": "11094173724",
+                "cns": "891269437186548",
+                "uf": "MT",
+                "cep": "78788321",
+                "phone": "6546017176",
+                "mobile": "65952666818",
+                "email": "laura.marques85@example.net",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 102,
+                "referenceDate": "2026-12-23",
+                "pix": "cpf"
+            },
+            "output": {
+                "name": "Roberto Campos Moura",
+                "sex": "M",
+                "birthDate": "1964-08-30",
+                "age": 62,
+                "cpf": "84159887880",
+                "rg": "351468449",
+                "cnh": "72827204110",
+                "tituloEleitor": "615968170310",
+                "pis": "65185230240",
+                "cns": "968588003013560",
+                "uf": "RJ",
+                "cep": "21728659",
+                "phone": "2127761159",
+                "mobile": "21982539799",
+                "email": "roberto.moura84@example.org",
+                "pix": {
+                    "type": "cpf",
+                    "key": "84159887880"
+                }
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 103,
+                "referenceDate": "2026-12-23",
+                "uf": "DF",
+                "sex": "M"
+            },
+            "output": {
+                "name": "Rafael Correia Ferreira",
+                "sex": "M",
+                "birthDate": "1953-04-21",
+                "age": 73,
+                "cpf": "24071002557",
+                "rg": "304675865",
+                "cnh": "64119084443",
+                "tituloEleitor": "400427722097",
+                "pis": "44754711317",
+                "cns": "843644968159047",
+                "uf": "DF",
+                "cep": "70324749",
+                "phone": "6158982398",
+                "mobile": "61959544891",
+                "email": "rafael.ferreira73@example.org",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 104,
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "name": "Sérgio Gomes Vieira",
+                "sex": "M",
+                "birthDate": "2006-11-02",
+                "age": 20,
+                "cpf": "510.967.559-71",
+                "rg": "493560616",
+                "cnh": "79169428522",
+                "tituloEleitor": "108094012747",
+                "pis": "597.11080.21-6",
+                "cns": "863 7723 5846 1108",
+                "uf": "TO",
+                "cep": "77145-538",
+                "phone": "(63) 5819-3420",
+                "mobile": "(63) 91352-6792",
+                "email": "sergio.vieira91@example.com",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 105,
+                "referenceDate": "2026-12-23",
+                "uf": "RJ"
+            },
+            "output": {
+                "name": "Luciana Correia Freitas",
+                "sex": "F",
+                "birthDate": "1970-04-16",
+                "age": 56,
+                "cpf": "89528443869",
+                "rg": "999994705",
+                "cnh": "07258833116",
+                "tituloEleitor": "094696040370",
+                "pis": "70108565379",
+                "cns": "942031489648308",
+                "uf": "RJ",
+                "cep": "27261086",
+                "phone": "2426335146",
+                "mobile": "24933114592",
+                "email": "luciana.freitas76@example.com",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 106,
+                "referenceDate": "2026-12-23",
+                "sex": "F",
+                "pix": "email"
+            },
+            "output": {
+                "name": "Raquel Rodrigues Gonçalves",
+                "sex": "F",
+                "birthDate": "1993-07-20",
+                "age": 33,
+                "cpf": "78015914108",
+                "rg": "647961522",
+                "cnh": "13295234852",
+                "tituloEleitor": "618731090710",
+                "pis": "21788899999",
+                "cns": "852112517795544",
+                "uf": "CE",
+                "cep": "60965666",
+                "phone": "8824061840",
+                "mobile": "88909892441",
+                "email": "raquel.goncalves33@example.org",
+                "pix": {
+                    "type": "email",
+                    "key": "raquel.goncalves33@example.org"
+                }
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 107,
+                "referenceDate": "2026-12-23",
+                "uf": "RS",
+                "minAge": 18,
+                "maxAge": 18
+            },
+            "output": {
+                "name": "Bruno Machado Barbosa",
+                "sex": "M",
+                "birthDate": "2008-04-24",
+                "age": 18,
+                "cpf": "18130585049",
+                "rg": "207133815",
+                "cnh": "50239858861",
+                "tituloEleitor": "888318880400",
+                "pis": "55884952921",
+                "cns": "936030586099725",
+                "uf": "RS",
+                "cep": "95658562",
+                "phone": "5337210581",
+                "mobile": "53952281208",
+                "email": "bruno.barbosa31@example.com",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 108,
+                "referenceDate": "2026-12-23",
+                "minAge": 100,
+                "maxAge": 100,
+                "pix": "evp"
+            },
+            "output": {
+                "name": "Bianca Santana Rocha",
+                "sex": "F",
+                "birthDate": "1926-05-20",
+                "age": 100,
+                "cpf": "40858230860",
+                "rg": "232699302",
+                "cnh": "45586072936",
+                "tituloEleitor": "001397991902",
+                "pis": "64249826131",
+                "cns": "713772098253281",
+                "uf": "MS",
+                "cep": "79520206",
+                "phone": "6729698685",
+                "mobile": "67962454357",
+                "email": "bianca.rocha89@example.org",
+                "pix": {
+                    "type": "evp",
+                    "key": "0fabd613-8357-441e-9f2b-1095825a0b87"
+                }
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 109,
+                "referenceDate": "2024-02-29",
+                "uf": "AC",
+                "sex": "M",
+                "formatted": true,
+                "minAge": 30,
+                "maxAge": 30
+            },
+            "output": {
+                "name": "Miguel Gonçalves Andrade",
+                "sex": "M",
+                "birthDate": "1993-06-27",
+                "age": 30,
+                "cpf": "551.474.024-20",
+                "rg": "259227867",
+                "cnh": "74287767981",
+                "tituloEleitor": "871366122461",
+                "pis": "747.18647.04-5",
+                "cns": "880 3145 8870 6396",
+                "uf": "AC",
+                "cep": "69918-042",
+                "phone": "(68) 5887-8704",
+                "mobile": "(68) 92478-0347",
+                "email": "miguel.andrade46@example.org",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 110,
+                "referenceDate": "1900-01-01",
+                "pix": "phone"
+            },
+            "output": {
+                "name": "Renato Cardoso Gomes",
+                "sex": "M",
+                "birthDate": "1858-09-26",
+                "age": 41,
+                "cpf": "08619289705",
+                "rg": "321677674",
+                "cnh": "50179159331",
+                "tituloEleitor": "211455632569",
+                "pis": "65341502493",
+                "cns": "847886569317695",
+                "uf": "AP",
+                "cep": "68916995",
+                "phone": "9642930762",
+                "mobile": "96948186089",
+                "email": "renato.gomes95@example.org",
+                "pix": {
+                    "type": "phone",
+                    "key": "+5596948186089"
+                }
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 111,
+                "referenceDate": "2025-02-28",
+                "uf": "mt",
+                "pix": "cpf",
+                "formatted": true
+            },
+            "output": {
+                "name": "Alexandre Rodrigues Barbosa",
+                "sex": "M",
+                "birthDate": "1944-12-04",
+                "age": 80,
+                "cpf": "441.572.580-53",
+                "rg": "371886050",
+                "cnh": "40756723640",
+                "tituloEleitor": "890335751830",
+                "pis": "270.87800.11-1",
+                "cns": "832 3402 0423 0655",
+                "uf": "MT",
+                "cep": "78618-709",
+                "phone": "(65) 5644-3172",
+                "mobile": "(65) 95734-8588",
+                "email": "alexandre.barbosa22@example.org",
+                "pix": {
+                    "type": "cpf",
+                    "key": "44157258053"
+                }
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 112,
+                "referenceDate": "2026-12-23",
+                "sex": "F"
+            },
+            "output": {
+                "name": "Raquel Nascimento Martins",
+                "sex": "F",
+                "birthDate": "1999-09-10",
+                "age": 27,
+                "cpf": "39691342260",
+                "rg": "319142272",
+                "cnh": "71287434700",
+                "tituloEleitor": "971307321562",
+                "pis": "06116073798",
+                "cns": "931996494019330",
+                "uf": "PI",
+                "cep": "64979479",
+                "phone": "8643848850",
+                "mobile": "86973727535",
+                "email": "raquel.martins10@example.net",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 113,
+                "referenceDate": "2026-12-23",
+                "uf": "DF"
+            },
+            "output": {
+                "name": "André Vieira Carvalho",
+                "sex": "M",
+                "birthDate": "1981-02-10",
+                "age": 45,
+                "cpf": "47878572585",
+                "rg": "239238977",
+                "cnh": "96637559131",
+                "tituloEleitor": "663862572046",
+                "pis": "90019013413",
+                "cns": "842646795423094",
+                "uf": "DF",
+                "cep": "71134976",
+                "phone": "6128141606",
+                "mobile": "61964059370",
+                "email": "andre.carvalho23@example.net",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 114,
+                "referenceDate": "2026-12-23",
+                "pix": "evp",
+                "formatted": true
+            },
+            "output": {
+                "name": "Isabela Gonçalves Vieira",
+                "sex": "F",
+                "birthDate": "1977-10-16",
+                "age": 49,
+                "cpf": "961.495.505-83",
+                "rg": "383119799",
+                "cnh": "40698131660",
+                "tituloEleitor": "077860811902",
+                "pis": "240.35802.89-5",
+                "cns": "901 6352 4373 5418",
+                "uf": "MS",
+                "cep": "79559-221",
+                "phone": "(67) 4343-2875",
+                "mobile": "(67) 94456-4305",
+                "email": "isabela.vieira39@example.com",
+                "pix": {
+                    "type": "evp",
+                    "key": "1992684d-c40a-4485-b0a1-749c8cc15d72"
+                }
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 115,
+                "referenceDate": "2026-12-23",
+                "uf": "RJ",
+                "sex": "M"
+            },
+            "output": {
+                "name": "Gabriel Pinto Moura",
+                "sex": "M",
+                "birthDate": "1992-07-25",
+                "age": 34,
+                "cpf": "60477566707",
+                "rg": "654895087",
+                "cnh": "28255412970",
+                "tituloEleitor": "550053510345",
+                "pis": "09717467043",
+                "cns": "716051554918503",
+                "uf": "RJ",
+                "cep": "22049437",
+                "phone": "2159606579",
+                "mobile": "21987934633",
+                "email": "gabriel.moura87@example.net",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 0,
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Bruna Ferreira Barbosa",
+                "sex": "F",
+                "birthDate": "1974-08-05",
+                "age": 52,
+                "cpf": "64520947693",
+                "rg": "865128307",
+                "cnh": "95430752162",
+                "tituloEleitor": "965637801481",
+                "pis": "40010732984",
+                "cns": "880278702430875",
+                "uf": "ES",
+                "cep": "29559805",
+                "phone": "2823640166",
+                "mobile": "28922951765",
+                "email": "bruna.barbosa40@example.net",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": -1,
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Natália Correia Gonçalves",
+                "sex": "F",
+                "birthDate": "1975-08-29",
+                "age": 51,
+                "cpf": "41981374710",
+                "rg": "911399781",
+                "cnh": "05230425490",
+                "tituloEleitor": "295931632194",
+                "pis": "67198964359",
+                "cns": "925481820655724",
+                "uf": "SE",
+                "cep": "49450735",
+                "phone": "7934478846",
+                "mobile": "79944229218",
+                "email": "natalia.goncalves30@example.com",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 4294967296,
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Bruna Ferreira Barbosa",
+                "sex": "F",
+                "birthDate": "1974-08-05",
+                "age": 52,
+                "cpf": "64520947693",
+                "rg": "865128307",
+                "cnh": "95430752162",
+                "tituloEleitor": "965637801481",
+                "pis": "40010732984",
+                "cns": "880278702430875",
+                "uf": "ES",
+                "cep": "29559805",
+                "phone": "2823640166",
+                "mobile": "28922951765",
+                "email": "bruna.barbosa40@example.net",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 9007199254740991,
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Natália Correia Gonçalves",
+                "sex": "F",
+                "birthDate": "1975-08-29",
+                "age": 51,
+                "cpf": "41981374710",
+                "rg": "911399781",
+                "cnh": "05230425490",
+                "tituloEleitor": "295931632194",
+                "pis": "67198964359",
+                "cns": "925481820655724",
+                "uf": "SE",
+                "cep": "49450735",
+                "phone": "7934478846",
+                "mobile": "79944229218",
+                "email": "natalia.goncalves30@example.com",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": -9007199254740991,
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Sandra Campos Correia",
+                "sex": "F",
+                "birthDate": "1991-08-04",
+                "age": 35,
+                "cpf": "74944142153",
+                "rg": "403721045",
+                "cnh": "72265717459",
+                "tituloEleitor": "881226531503",
+                "pis": "97169191314",
+                "cns": "836550882138216",
+                "uf": "PI",
+                "cep": "64654531",
+                "phone": "8623661552",
+                "mobile": "86972998010",
+                "email": "sandra.correia98@example.com",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "AC",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "921204862488",
+                "pis": "01340073444",
+                "cns": "976331193163069",
+                "uf": "AC",
+                "cep": "69992586",
+                "phone": "6825689859",
+                "mobile": "68995805375",
+                "email": "juliana.machado77@example.org",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "AL",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "837957471783",
+                "pis": "99580537578",
+                "cns": "958467532009861",
+                "uf": "AL",
+                "cep": "57014657",
+                "phone": "8239686819",
+                "mobile": "82955132887",
+                "email": "juliana.machado69@example.org",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "AM",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "549495102208",
+                "pis": "95846753207",
+                "cns": "798606579296860",
+                "uf": "AM",
+                "cep": "69764195",
+                "phone": "9723288769",
+                "mobile": "97967942578",
+                "email": "juliana.machado27@example.net",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "AP",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "813542222577",
+                "pis": "76967942578",
+                "cns": "915451244101011",
+                "uf": "AP",
+                "cep": "68987901",
+                "phone": "9637337785",
+                "mobile": "96974525702",
+                "email": "juliana.machado84@example.org",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "BA",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "039978480566",
+                "pis": "34007344974",
+                "cns": "969156898599589",
+                "uf": "BA",
+                "cep": "40051537",
+                "phone": "7459584675",
+                "mobile": "74932009860",
+                "email": "juliana.machado65@example.net",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "CE",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "489219790795",
+                "pis": "57815451249",
+                "cns": "810101890144735",
+                "uf": "CE",
+                "cep": "61440778",
+                "phone": "8854525702",
+                "mobile": "88988743923",
+                "email": "juliana.machado52@example.org",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "DF",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "946221172003",
+                "pis": "63311931632",
+                "cns": "769586915689858",
+                "uf": "DF",
+                "cep": "73573958",
+                "phone": "6143757958",
+                "mobile": "61946753200",
+                "email": "juliana.machado94@example.org",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "ES",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "426715701457",
+                "pis": "97633119310",
+                "cns": "830695869156898",
+                "uf": "ES",
+                "cep": "29837599",
+                "phone": "2850537579",
+                "mobile": "28958467532",
+                "email": "juliana.machado10@example.com",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "GO",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "688297471015",
+                "pis": "31193163063",
+                "cns": "958691568985995",
+                "uf": "GO",
+                "cep": "75310805",
+                "phone": "6245795846",
+                "mobile": "62975320098",
+                "email": "juliana.machado66@example.com",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "MA",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "768015851155",
+                "pis": "44976331197",
+                "cns": "716306958691561",
+                "uf": "MA",
+                "cep": "65891985",
+                "phone": "9955805375",
+                "mobile": "99979584675",
+                "email": "juliana.machado38@example.com",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "MG",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "259638120299",
+                "pis": "79789292534",
+                "cns": "976765284174551",
+                "uf": "MG",
+                "cep": "38880911",
+                "phone": "3343985924",
+                "mobile": "33996739980",
+                "email": "juliana.machado25@example.org",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "MS",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "826577521902",
+                "pis": "91568985994",
+                "cns": "880537579584675",
+                "uf": "MS",
+                "cep": "79551320",
+                "phone": "6758606579",
+                "mobile": "67929686819",
+                "email": "juliana.machado55@example.net",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "MT",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "965989701848",
+                "pis": "98013400739",
+                "cns": "849763311931634",
+                "uf": "MT",
+                "cep": "78039695",
+                "phone": "6649156898",
+                "mobile": "66959958053",
+                "email": "juliana.machado75@example.net",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "PA",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "823159481350",
+                "pis": "67532009860",
+                "cns": "765792968681950",
+                "uf": "PA",
+                "cep": "67643132",
+                "phone": "9457696794",
+                "mobile": "94925781545",
+                "email": "juliana.machado26@example.com",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "PB",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "356981021295",
+                "pis": "00734497636",
+                "cns": "811931630695864",
+                "uf": "PB",
+                "cep": "58919156",
+                "phone": "8358599580",
+                "mobile": "83953757958",
+                "email": "juliana.machado48@example.net",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "PE",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "994860630833",
+                "pis": "96868195515",
+                "cns": "828876967942577",
+                "uf": "PE",
+                "cep": "55977154",
+                "phone": "8722441010",
+                "mobile": "87918901447",
+                "email": "juliana.machado43@example.net",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "PI",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "005699951597",
+                "pis": "37579584673",
+                "cns": "968681955132888",
+                "uf": "PI",
+                "cep": "64735696",
+                "phone": "8954257815",
+                "mobile": "89945124410",
+                "email": "juliana.machado25@example.com",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "PR",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "322426960604",
+                "pis": "63069586916",
+                "cns": "868985995805373",
+                "uf": "PR",
+                "cep": "84395795",
+                "phone": "4536753200",
+                "mobile": "45998606579",
+                "email": "juliana.machado35@example.org",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "RJ",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "020176120302",
+                "pis": "73449763310",
+                "cns": "793163069586914",
+                "uf": "RJ",
+                "cep": "24769689",
+                "phone": "2449958053",
+                "mobile": "24975795846",
+                "email": "juliana.machado76@example.net",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "RN",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "921371771627",
+                "pis": "86915689852",
+                "cns": "995805375795848",
+                "uf": "RN",
+                "cep": "59642753",
+                "phone": "8420986065",
+                "mobile": "84979296868",
+                "email": "juliana.machado22@example.org",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "RO",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "548568272380",
+                "pis": "05375795848",
+                "cns": "875320098606573",
+                "uf": "RO",
+                "cep": "76998296",
+                "phone": "6948195513",
+                "mobile": "69928876967",
+                "email": "juliana.machado95@example.net",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "RR",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "133293262623",
+                "pis": "31630695865",
+                "cns": "775795846753205",
+                "uf": "RR",
+                "cep": "69302986",
+                "phone": "9545792968",
+                "mobile": "95968195513",
+                "email": "juliana.machado28@example.org",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "RS",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "356334520400",
+                "pis": "19316306950",
+                "cns": "969156898599589",
+                "uf": "RS",
+                "cep": "90056537",
+                "phone": "5459584675",
+                "mobile": "54932009860",
+                "email": "juliana.machado65@example.net",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "SC",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "551696710906",
+                "pis": "20098606578",
+                "cns": "929686819551320",
+                "uf": "SC",
+                "cep": "89627876",
+                "phone": "4947942578",
+                "mobile": "49915451244",
+                "email": "juliana.machado25@example.com",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "SE",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "328056372151",
+                "pis": "57958467530",
+                "cns": "700986065792965",
+                "uf": "SE",
+                "cep": "49804681",
+                "phone": "7945132887",
+                "mobile": "79969679425",
+                "email": "juliana.machado81@example.org",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "SP",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "236835180116",
+                "pis": "09860657926",
+                "cns": "968681955132888",
+                "uf": "SP",
+                "cep": "14982696",
+                "phone": "1754257815",
+                "mobile": "17945124410",
+                "email": "juliana.machado25@example.com",
+                "pix": null
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "TO",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "891064912755",
+                "pis": "85995805376",
+                "cns": "879584675320091",
+                "uf": "TO",
+                "cep": "77833606",
+                "phone": "6349296868",
+                "mobile": "63919551328",
+                "email": "juliana.machado87@example.org",
+                "pix": null
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 200,
+                "referenceDate": "2026-12-23",
+                "uf": "AC"
+            },
+            "output": {
+                "legalName": "Martins Comércio Varejista S.A.",
+                "tradeName": "Comercial Martins",
+                "cnpj": "67492938882999",
+                "ie": "0160353427454",
+                "uf": "AC",
+                "openingDate": "2017-12-20",
+                "cep": "69974547",
+                "phone": "6822061365",
+                "email": "contato@comercial-martins.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 201,
+                "referenceDate": "2026-12-23",
+                "alphanumeric": true
+            },
+            "output": {
+                "legalName": "Fernandes Indústria de Confecções Ltda EPP",
+                "tradeName": "Confecções Fernandes",
+                "cnpj": "15FDIVWTW83C74",
+                "ie": "287377180",
+                "uf": "MS",
+                "openingDate": "2026-11-19",
+                "cep": "79976673",
+                "phone": "6759369482",
+                "email": "contato@confeccoes-fernandes.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 202,
+                "referenceDate": "2026-12-23",
+                "uf": "MG"
+            },
+            "output": {
+                "legalName": "Ferreira Gráfica e Editora Ltda",
+                "tradeName": "Gráfica Ferreira",
+                "cnpj": "43243211666298",
+                "ie": "3714154182446",
+                "uf": "MG",
+                "openingDate": "2014-11-18",
+                "cep": "38193723",
+                "phone": "3757514415",
+                "email": "contato@grafica-ferreira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 203,
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Costa Consultoria Empresarial Ltda",
+                "tradeName": "Consultoria Costa",
+                "cnpj": "69.799.798/2288-73",
+                "ie": "298739120",
+                "uf": "RO",
+                "openingDate": "2013-11-29",
+                "cep": "76955-978",
+                "phone": "(69) 3612-1927",
+                "email": "contato@consultoria-costa.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 204,
+                "referenceDate": "2026-12-23",
+                "uf": "RO",
+                "alphanumeric": true
+            },
+            "output": {
+                "legalName": "Andrade Comércio de Calçados S.A.",
+                "tradeName": "Calçados Andrade",
+                "cnpj": "8ARDWG0ELGDV80",
+                "ie": "60328865649843",
+                "uf": "RO",
+                "openingDate": "2010-07-14",
+                "cep": "76835139",
+                "phone": "6930356123",
+                "email": "contato@calcados-andrade.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 205,
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "legalName": "Moura Serviços Médicos Ltda ME",
+                "tradeName": "Clínica Moura",
+                "cnpj": "44683395245762",
+                "ie": "818699884",
+                "uf": "ES",
+                "openingDate": "1999-05-31",
+                "cep": "29233841",
+                "phone": "2744127289",
+                "email": "contato@clinica-moura.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 206,
+                "referenceDate": "2026-12-23",
+                "uf": "AP"
+            },
+            "output": {
+                "legalName": "Marques Comércio de Peças Automotivas Ltda EPP",
+                "tradeName": "Autopeças Marques",
+                "cnpj": "26939493178443",
+                "ie": "036574546",
+                "uf": "AP",
+                "openingDate": "1988-11-27",
+                "cep": "68916066",
+                "phone": "9625669686",
+                "email": "contato@autopecas-marques.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 207,
+                "referenceDate": "2026-12-23",
+                "alphanumeric": true,
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Moura Serviços Contábeis Ltda ME",
+                "tradeName": "Contabilidade Moura",
+                "cnpj": "4X.H9H.X8P/ZA4G-76",
+                "ie": "039877817",
+                "uf": "AP",
+                "openingDate": "2015-06-14",
+                "cep": "68969-397",
+                "phone": "(96) 2443-8289",
+                "email": "contato@contabilidade-moura.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 208,
+                "referenceDate": "2026-12-23",
+                "uf": "PA"
+            },
+            "output": {
+                "legalName": "Ribeiro Engenharia Ltda ME",
+                "tradeName": "Engenharia Ribeiro",
+                "cnpj": "89163177333600",
+                "ie": "150189915",
+                "uf": "PA",
+                "openingDate": "1998-12-05",
+                "cep": "67505695",
+                "phone": "9155492065",
+                "email": "contato@engenharia-ribeiro.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 209,
+                "referenceDate": "1950-06-15"
+            },
+            "output": {
+                "legalName": "Campos Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Campos",
+                "cnpj": "31247297730353",
+                "ie": "037363352",
+                "uf": "AP",
+                "openingDate": "1944-07-11",
+                "cep": "68956189",
+                "phone": "9652842565",
+                "email": "contato@contabilidade-campos.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "AC",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "0184575102370",
+                "uf": "AC",
+                "openingDate": "2017-04-25",
+                "cep": "69983-026",
+                "phone": "(68) 3804-4882",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "AL",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "240517466",
+                "uf": "AL",
+                "openingDate": "2019-05-09",
+                "cep": "57285-638",
+                "phone": "(82) 4601-1594",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "AM",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "045951535",
+                "uf": "AM",
+                "openingDate": "1994-12-28",
+                "cep": "69561-656",
+                "phone": "(92) 2956-5699",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "AP",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "037073699",
+                "uf": "AP",
+                "openingDate": "1990-04-12",
+                "cep": "68935-842",
+                "phone": "(96) 4278-6752",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "BA",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "61040868",
+                "uf": "BA",
+                "openingDate": "2006-03-12",
+                "cep": "40458-239",
+                "phone": "(77) 4327-1548",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "CE",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "533937361",
+                "uf": "CE",
+                "openingDate": "2007-12-17",
+                "cep": "61985-416",
+                "phone": "(88) 3318-5809",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "DF",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "0734554669420",
+                "uf": "DF",
+                "openingDate": "1995-06-15",
+                "cep": "72730-364",
+                "phone": "(61) 3547-5044",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "ES",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "533937361",
+                "uf": "ES",
+                "openingDate": "2007-12-17",
+                "cep": "29496-416",
+                "phone": "(28) 3318-5809",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "GO",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "533937361",
+                "uf": "GO",
+                "openingDate": "2007-12-17",
+                "cep": "75137-416",
+                "phone": "(64) 3318-5809",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "MA",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "127075437",
+                "uf": "MA",
+                "openingDate": "1996-10-29",
+                "cep": "65713-871",
+                "phone": "(98) 2367-0736",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "MG",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "1655045742120",
+                "uf": "MG",
+                "openingDate": "2012-09-30",
+                "cep": "31150-738",
+                "phone": "(31) 5403-3586",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "MS",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "288710436",
+                "uf": "MS",
+                "openingDate": "2015-03-30",
+                "cep": "79553-951",
+                "phone": "(67) 3575-6564",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "MT",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "94022866661",
+                "uf": "MT",
+                "openingDate": "2000-03-27",
+                "cep": "78477-587",
+                "phone": "(66) 2671-3661",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "PA",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "158710436",
+                "uf": "PA",
+                "openingDate": "2015-03-30",
+                "cep": "67604-951",
+                "phone": "(93) 3575-6564",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "PB",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "533937361",
+                "uf": "PB",
+                "openingDate": "2007-12-17",
+                "cep": "58496-416",
+                "phone": "(83) 3318-5809",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "PE",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "84208750514449",
+                "uf": "PE",
+                "openingDate": "2015-01-07",
+                "cep": "52987-126",
+                "phone": "(81) 3968-5733",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "PI",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "533937361",
+                "uf": "PI",
+                "openingDate": "2007-12-17",
+                "cep": "64496-416",
+                "phone": "(89) 3318-5809",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "PR",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "8335925050",
+                "uf": "PR",
+                "openingDate": "2007-04-30",
+                "cep": "81372-763",
+                "phone": "(46) 2696-5288",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "RJ",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "41956569",
+                "uf": "RJ",
+                "openingDate": "1990-04-18",
+                "cep": "20192-706",
+                "phone": "(22) 5797-2691",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "RN",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "2063588481",
+                "uf": "RN",
+                "openingDate": "1999-11-17",
+                "cep": "59333-082",
+                "phone": "(84) 3087-1043",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "RO",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "72935670754377",
+                "uf": "RO",
+                "openingDate": "1998-06-13",
+                "cep": "76979-713",
+                "phone": "(69) 3670-7369",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "RR",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "436259515",
+                "uf": "RR",
+                "openingDate": "2013-12-01",
+                "cep": "69353-756",
+                "phone": "(95) 4419-5656",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "RS",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "6358848163",
+                "uf": "RS",
+                "openingDate": "2024-12-23",
+                "cep": "98763-254",
+                "phone": "(51) 5710-4362",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "SC",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "533937361",
+                "uf": "SC",
+                "openingDate": "2007-12-17",
+                "cep": "88992-416",
+                "phone": "(49) 3318-5809",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "SE",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "533937361",
+                "uf": "SE",
+                "openingDate": "2007-12-17",
+                "cep": "49496-416",
+                "phone": "(79) 3318-5809",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "SP",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "834042501184",
+                "uf": "SP",
+                "openingDate": "2004-05-02",
+                "cep": "12393-637",
+                "phone": "(12) 5890-4751",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "TO",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "427949610",
+                "uf": "TO",
+                "openingDate": "2018-11-02",
+                "cep": "77633-754",
+                "phone": "(63) 5139-8270",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 133,
+                "uf": "AC",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "legalName": "Nascimento Comércio de Peças Automotivas Ltda EPP",
+                "tradeName": "Autopeças Nascimento",
+                "cnpj": "88554506612989",
+                "ie": "0179168486335",
+                "uf": "AC",
+                "openingDate": "2007-08-04",
+                "cep": "69900698",
+                "phone": "6830389689",
+                "email": "contato@autopecas-nascimento.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 266,
+                "uf": "AC",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "legalName": "Teixeira Comércio de Peças Automotivas Ltda",
+                "tradeName": "Autopeças Teixeira",
+                "cnpj": "09220016106764",
+                "ie": "0195162794412",
+                "uf": "AC",
+                "openingDate": "2012-05-30",
+                "cep": "69999417",
+                "phone": "6849180261",
+                "email": "contato@autopecas-teixeira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 403,
+                "uf": "AM",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "legalName": "Martins Transportes S.A.",
+                "tradeName": "Transportes Martins",
+                "cnpj": "16403804119497",
+                "ie": "049314602",
+                "uf": "AM",
+                "openingDate": "1990-01-06",
+                "cep": "69000425",
+                "phone": "9753029303",
+                "email": "contato@transportes-martins.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 1399,
+                "uf": "AM",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "legalName": "Araújo Serviços Médicos Ltda EPP",
+                "tradeName": "Clínica Araújo",
+                "cnpj": "42628946240458",
+                "ie": "041664132",
+                "uf": "AM",
+                "openingDate": "2005-05-24",
+                "cep": "69299362",
+                "phone": "9221644540",
+                "email": "contato@clinica-araujo.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 2015,
+                "uf": "AM",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "legalName": "Pereira Agropecuária Ltda ME",
+                "tradeName": "Agro Pereira",
+                "cnpj": "33964850121462",
+                "ie": "044640137",
+                "uf": "AM",
+                "openingDate": "2006-11-07",
+                "cep": "69400894",
+                "phone": "9746490764",
+                "email": "contato@agro-pereira.example.com"
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 881,
+                "uf": "AM",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "legalName": "Souza Agropecuária S.A.",
+                "tradeName": "Agro Souza",
+                "cnpj": "35498932257981",
+                "ie": "043198821",
+                "uf": "AM",
+                "openingDate": "2015-09-17",
+                "cep": "69899744",
+                "phone": "9249664848",
+                "email": "contato@agro-souza.example.com"
+            }
+        },
+        {
+            "function": "vehicle",
+            "options": {
+                "seed": 300,
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "licensePlate": "VAU5D93",
+                "renavam": "49165054339",
+                "modelYear": 2026
+            }
+        },
+        {
+            "function": "vehicle",
+            "options": {
+                "seed": 301,
+                "referenceDate": "2026-12-23",
+                "oldPlate": true
+            },
+            "output": {
+                "licensePlate": "MGU9680",
+                "renavam": "82136100648",
+                "modelYear": 2023
+            }
+        },
+        {
+            "function": "vehicle",
+            "options": {
+                "seed": 302,
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "licensePlate": "VZF1A64",
+                "renavam": "99745907759",
+                "modelYear": 2025
+            }
+        },
+        {
+            "function": "vehicle",
+            "options": {
+                "seed": 303,
+                "referenceDate": "2026-12-23",
+                "oldPlate": true
+            },
+            "output": {
+                "licensePlate": "YUJ5363",
+                "renavam": "31454642903",
+                "modelYear": 2017
+            }
+        },
+        {
+            "function": "vehicle",
+            "options": {
+                "seed": 304,
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "licensePlate": "KJS5O62",
+                "renavam": "61435332637",
+                "modelYear": 2011
+            }
+        },
+        {
+            "function": "vehicle",
+            "options": {
+                "seed": 305,
+                "referenceDate": "2026-12-23",
+                "oldPlate": true,
+                "formatted": true
+            },
+            "output": {
+                "licensePlate": "QMH-5310",
+                "renavam": "40606629784",
+                "modelYear": 2010
+            }
+        },
+        {
+            "function": "vehicle",
+            "options": {
+                "seed": 306,
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "licensePlate": "QDG1J17",
+                "renavam": "86708265313",
+                "modelYear": 2011
+            }
+        },
+        {
+            "function": "vehicle",
+            "options": {
+                "seed": 307,
+                "referenceDate": "2000-01-01",
+                "oldPlate": true
+            },
+            "output": {
+                "licensePlate": "AWM5879",
+                "renavam": "73082223713",
+                "modelYear": 1999
+            }
+        },
+        {
+            "function": "paymentCard",
+            "options": {
+                "seed": 400,
+                "brand": "visa",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "number": "4840587979581149",
+                "brand": "visa",
+                "expiry": "09/29"
+            }
+        },
+        {
+            "function": "paymentCard",
+            "options": {
+                "seed": 410,
+                "brand": "visa",
+                "formatted": true,
+                "referenceDate": "2093-05-01"
+            },
+            "output": {
+                "number": "4920 3026 5674 1450",
+                "brand": "visa",
+                "expiry": "12/97"
+            }
+        },
+        {
+            "function": "paymentCard",
+            "options": {
+                "seed": 401,
+                "brand": "mastercard",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "number": "5274816080281451",
+                "brand": "mastercard",
+                "expiry": "11/27"
+            }
+        },
+        {
+            "function": "paymentCard",
+            "options": {
+                "seed": 411,
+                "brand": "mastercard",
+                "formatted": true,
+                "referenceDate": "2093-05-01"
+            },
+            "output": {
+                "number": "5491 7560 8986 0169",
+                "brand": "mastercard",
+                "expiry": "12/94"
+            }
+        },
+        {
+            "function": "paymentCard",
+            "options": {
+                "seed": 402,
+                "brand": "amex",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "number": "348399187944415",
+                "brand": "amex",
+                "expiry": "10/32"
+            }
+        },
+        {
+            "function": "paymentCard",
+            "options": {
+                "seed": 412,
+                "brand": "amex",
+                "formatted": true,
+                "referenceDate": "2093-05-01"
+            },
+            "output": {
+                "number": "3437 657200 76037",
+                "brand": "amex",
+                "expiry": "02/95"
+            }
+        },
+        {
+            "function": "paymentCard",
+            "options": {
+                "seed": 403,
+                "brand": "elo",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "number": "6363681216403803",
+                "brand": "elo",
+                "expiry": "06/28"
+            }
+        },
+        {
+            "function": "paymentCard",
+            "options": {
+                "seed": 413,
+                "brand": "elo",
+                "formatted": true,
+                "referenceDate": "2093-05-01"
+            },
+            "output": {
+                "number": "5041 7514 9003 7239",
+                "brand": "elo",
+                "expiry": "04/98"
+            }
+        },
+        {
+            "function": "paymentCard",
+            "options": {
+                "seed": 404,
+                "brand": "hipercard",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "number": "6062828114673227",
+                "brand": "hipercard",
+                "expiry": "12/27"
+            }
+        },
+        {
+            "function": "paymentCard",
+            "options": {
+                "seed": 414,
+                "brand": "hipercard",
+                "formatted": true,
+                "referenceDate": "2093-05-01"
+            },
+            "output": {
+                "number": "6370 9502 2151 6409",
+                "brand": "hipercard",
+                "expiry": "12/94"
+            }
+        },
+        {
+            "function": "paymentCard",
+            "options": {
+                "seed": 420,
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "number": "4954291103470988",
+                "brand": "visa",
+                "expiry": "09/27"
+            }
+        }
+    ],
+    "sequences": [
+        {
+            "seed": 1,
+            "calls": [
+                {
+                    "function": "person",
+                    "options": {
+                        "referenceDate": "2026-12-23"
+                    }
+                },
+                {
+                    "function": "person",
+                    "options": {
+                        "referenceDate": "2026-12-23"
+                    }
+                },
+                {
+                    "function": "company",
+                    "options": {
+                        "referenceDate": "2026-12-23"
+                    }
+                }
+            ],
+            "outputs": [
+                {
+                    "name": "Sandra Campos Correia",
+                    "sex": "F",
+                    "birthDate": "1991-08-04",
+                    "age": 35,
+                    "cpf": "74944142153",
+                    "rg": "403721045",
+                    "cnh": "72265717459",
+                    "tituloEleitor": "881226531503",
+                    "pis": "97169191314",
+                    "cns": "836550882138216",
+                    "uf": "PI",
+                    "cep": "64654531",
+                    "phone": "8623661552",
+                    "mobile": "86972998010",
+                    "email": "sandra.correia98@example.com",
+                    "pix": null
+                },
+                {
+                    "name": "Francisco Costa Teixeira",
+                    "sex": "M",
+                    "birthDate": "1958-10-09",
+                    "age": 68,
+                    "cpf": "20145283909",
+                    "rg": "866233229",
+                    "cnh": "91300732199",
+                    "tituloEleitor": "923683451635",
+                    "pis": "56108172622",
+                    "cns": "890116053720998",
+                    "uf": "RN",
+                    "cep": "59014813",
+                    "phone": "8443712965",
+                    "mobile": "84901621660",
+                    "email": "francisco.teixeira16@example.com",
+                    "pix": null
+                },
+                {
+                    "legalName": "Machado Agropecuária Ltda EPP",
+                    "tradeName": "Agro Machado",
+                    "cnpj": "66908908553113",
+                    "ie": "7248632424880",
+                    "uf": "MG",
+                    "openingDate": "2005-01-07",
+                    "cep": "38383102",
+                    "phone": "3439091586",
+                    "email": "contato@agro-machado.example.com"
+                }
+            ]
+        },
+        {
+            "seed": 2,
+            "calls": [
+                {
+                    "function": "vehicle",
+                    "options": {
+                        "referenceDate": "2026-12-23"
+                    }
+                },
+                {
+                    "function": "person",
+                    "options": {
+                        "seed": 1,
+                        "referenceDate": "2026-12-23"
+                    }
+                },
+                {
+                    "function": "paymentCard",
+                    "options": {
+                        "referenceDate": "2026-12-23"
+                    }
+                }
+            ],
+            "outputs": [
+                {
+                    "licensePlate": "TIH5W64",
+                    "renavam": "37172485168",
+                    "modelYear": 2014
+                },
+                {
+                    "name": "Sandra Campos Correia",
+                    "sex": "F",
+                    "birthDate": "1991-08-04",
+                    "age": 35,
+                    "cpf": "74944142153",
+                    "rg": "403721045",
+                    "cnh": "72265717459",
+                    "tituloEleitor": "881226531503",
+                    "pis": "97169191314",
+                    "cns": "836550882138216",
+                    "uf": "PI",
+                    "cep": "64654531",
+                    "phone": "8623661552",
+                    "mobile": "86972998010",
+                    "email": "sandra.correia98@example.com",
+                    "pix": null
+                },
+                {
+                    "number": "4909011094692432",
+                    "brand": "visa",
+                    "expiry": "01/31"
+                }
+            ]
+        },
+        {
+            "seed": -5,
+            "calls": [
+                {
+                    "function": "company",
+                    "options": {
+                        "uf": "SC",
+                        "referenceDate": "2026-12-23",
+                        "alphanumeric": true
+                    }
+                },
+                {
+                    "function": "paymentCard",
+                    "options": {
+                        "brand": "elo",
+                        "referenceDate": "2026-12-23"
+                    }
+                }
+            ],
+            "outputs": [
+                {
+                    "legalName": "Barbosa Comércio de Alimentos Ltda EPP",
+                    "tradeName": "Alimentos Barbosa",
+                    "cnpj": "SZUILJQLTG0127",
+                    "ie": "040221938",
+                    "uf": "SC",
+                    "openingDate": "2008-06-13",
+                    "cep": "89621602",
+                    "phone": "4846269049",
+                    "email": "contato@alimentos-barbosa.example.com"
+                },
+                {
+                    "number": "6363685104502790",
+                    "brand": "elo",
+                    "expiry": "03/28"
+                }
+            ]
+        }
+    ],
+    "errors": [
+        {
+            "function": "person",
+            "options": {
+                "uf": "XX"
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "person",
+            "options": {
+                "uf": "ZZ"
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "person",
+            "options": {
+                "uf": " SP"
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "company",
+            "options": {
+                "uf": "Brasil"
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "person",
+            "options": {
+                "sex": "X"
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "sex": "f"
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "minAge": 17
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "maxAge": 101
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "minAge": 50,
+                "maxAge": 40
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "pix": "cnpj"
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "referenceDate": "2026-02-30"
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "referenceDate": "2025-02-29"
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "referenceDate": "1899-12-31"
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "referenceDate": "2026-1-01"
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "referenceDate": "26-01-01"
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "referenceDate": "2026-01-01T00:00"
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "referenceDate": ""
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "referenceDate": "2026-13-01"
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "referenceDate": "2026-00-10"
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "referenceDate": "2026-01-00"
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "referenceDate": "+2026-01-01"
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "vehicle",
+            "options": {
+                "referenceDate": "2026/01/01"
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "paymentCard",
+            "options": {
+                "referenceDate": "2026-01-32"
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "company",
+            "options": {
+                "referenceDate": "hoje"
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 9007199254740992
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": -9007199254740992
+            },
+            "error": "invalid_argument"
+        },
+        {
+            "function": "paymentCard",
+            "options": {
+                "brand": "diners"
+            },
+            "error": "invalid_argument"
+        }
+    ]
+}

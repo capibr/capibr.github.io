@@ -1,0 +1,293 @@
+/**
+ * Tabelas de dados do gerador. As mesmas tabelas estão em
+ * `packages/php/fake-data/src/Tables.php` (e nas versões de Python e Java) e em
+ * `spec/fake-data.json` (`tables`), e os testes de paridade as comparam, já que um sorteio com
+ * semente só dá o mesmo resultado em todas as linguagens quando as listas são iguais.
+ *
+ * Os nomes são uma lista curta de nomes brasileiros comuns escolhidos para dados de teste:
+ * são ilustrativos, não estatísticos, e não carregam frequência.
+ */
+
+/** As 27 unidades federativas, em ordem alfabética (a ordem de um sorteio). */
+export const UFS: readonly string[] = [
+    'AC',
+    'AL',
+    'AM',
+    'AP',
+    'BA',
+    'CE',
+    'DF',
+    'ES',
+    'GO',
+    'MA',
+    'MG',
+    'MS',
+    'MT',
+    'PA',
+    'PB',
+    'PE',
+    'PI',
+    'PR',
+    'RJ',
+    'RN',
+    'RO',
+    'RR',
+    'RS',
+    'SC',
+    'SE',
+    'SP',
+    'TO',
+];
+
+/** Primeiros nomes por sexo. */
+export const FIRST_NAMES: Readonly<Record<'F' | 'M', readonly string[]>> = {
+    F: [
+        'Maria',
+        'Ana',
+        'Juliana',
+        'Fernanda',
+        'Patrícia',
+        'Aline',
+        'Camila',
+        'Amanda',
+        'Bruna',
+        'Jéssica',
+        'Letícia',
+        'Júlia',
+        'Luciana',
+        'Vanessa',
+        'Mariana',
+        'Gabriela',
+        'Beatriz',
+        'Larissa',
+        'Débora',
+        'Carla',
+        'Renata',
+        'Sandra',
+        'Cláudia',
+        'Adriana',
+        'Simone',
+        'Daniela',
+        'Raquel',
+        'Tatiane',
+        'Natália',
+        'Bianca',
+        'Laura',
+        'Isabela',
+        'Sofia',
+        'Helena',
+        'Valentina',
+        'Lúcia',
+        'Rosana',
+        'Priscila',
+        'Cristina',
+        'Viviane',
+    ],
+    M: [
+        'José',
+        'João',
+        'Antônio',
+        'Francisco',
+        'Carlos',
+        'Paulo',
+        'Pedro',
+        'Lucas',
+        'Luiz',
+        'Marcos',
+        'Gabriel',
+        'Rafael',
+        'Daniel',
+        'Marcelo',
+        'Bruno',
+        'Eduardo',
+        'Felipe',
+        'Rodrigo',
+        'Gustavo',
+        'Fernando',
+        'Fábio',
+        'Leonardo',
+        'Thiago',
+        'Mateus',
+        'Diego',
+        'Vinícius',
+        'Leandro',
+        'Ricardo',
+        'André',
+        'Sérgio',
+        'Roberto',
+        'Márcio',
+        'Alexandre',
+        'Renato',
+        'Guilherme',
+        'Henrique',
+        'Arthur',
+        'Miguel',
+        'Davi',
+        'Samuel',
+    ],
+};
+
+/** Sobrenomes, para pessoas e para nomes de empresa. */
+export const SURNAMES: readonly string[] = [
+    'Silva',
+    'Santos',
+    'Oliveira',
+    'Souza',
+    'Rodrigues',
+    'Ferreira',
+    'Alves',
+    'Pereira',
+    'Lima',
+    'Gomes',
+    'Costa',
+    'Ribeiro',
+    'Martins',
+    'Carvalho',
+    'Almeida',
+    'Lopes',
+    'Soares',
+    'Fernandes',
+    'Vieira',
+    'Barbosa',
+    'Rocha',
+    'Dias',
+    'Nascimento',
+    'Andrade',
+    'Moreira',
+    'Nunes',
+    'Marques',
+    'Machado',
+    'Mendes',
+    'Freitas',
+    'Cardoso',
+    'Ramos',
+    'Gonçalves',
+    'Santana',
+    'Teixeira',
+    'Araújo',
+    'Moura',
+    'Correia',
+    'Pinto',
+    'Campos',
+];
+
+/** Ramos de atividade: as palavras da razão social e do nome fantasia. */
+export const ACTIVITIES: readonly { readonly legal: string; readonly trade: string }[] = [
+    { legal: 'Comércio de Alimentos', trade: 'Alimentos' },
+    { legal: 'Serviços de Informática', trade: 'Tecnologia' },
+    { legal: 'Transportes', trade: 'Transportes' },
+    { legal: 'Construções', trade: 'Construtora' },
+    { legal: 'Comércio de Materiais de Construção', trade: 'Materiais' },
+    { legal: 'Consultoria Empresarial', trade: 'Consultoria' },
+    { legal: 'Indústria de Confecções', trade: 'Confecções' },
+    { legal: 'Comércio de Calçados', trade: 'Calçados' },
+    { legal: 'Serviços Médicos', trade: 'Clínica' },
+    { legal: 'Comércio Varejista', trade: 'Comercial' },
+    { legal: 'Agropecuária', trade: 'Agro' },
+    { legal: 'Engenharia', trade: 'Engenharia' },
+    { legal: 'Distribuidora de Bebidas', trade: 'Bebidas' },
+    { legal: 'Serviços Contábeis', trade: 'Contabilidade' },
+    { legal: 'Comércio de Peças Automotivas', trade: 'Autopeças' },
+    { legal: 'Gráfica e Editora', trade: 'Gráfica' },
+];
+
+/** Terminações da razão social. */
+export const COMPANY_SUFFIXES: readonly string[] = ['Ltda', 'S.A.', 'Ltda ME', 'Ltda EPP'];
+
+/**
+ * Faixas de CEP de cada estado, como os cinco primeiros dígitos (limites inclusivos), a
+ * partir das faixas que os Correios atribuem a cada estado. Um CEP gerado cai dentro delas;
+ * ele não é conferido contra o guia de logradouros.
+ */
+export const CEP_RANGES: Readonly<Record<string, readonly (readonly [number, number])[]>> = {
+    AC: [[69900, 69999]],
+    AL: [[57000, 57999]],
+    AM: [
+        [69000, 69299],
+        [69400, 69899],
+    ],
+    AP: [[68900, 68999]],
+    BA: [[40000, 48999]],
+    CE: [[60000, 63999]],
+    DF: [
+        [70000, 72799],
+        [73000, 73699],
+    ],
+    ES: [[29000, 29999]],
+    GO: [
+        [72800, 72999],
+        [73700, 76799],
+    ],
+    MA: [[65000, 65999]],
+    MG: [[30000, 39999]],
+    MS: [[79000, 79999]],
+    MT: [[78000, 78899]],
+    PA: [[66000, 68899]],
+    PB: [[58000, 58999]],
+    PE: [[50000, 56999]],
+    PI: [[64000, 64999]],
+    PR: [[80000, 87999]],
+    RJ: [[20000, 28999]],
+    RN: [[59000, 59999]],
+    RO: [[76800, 76999]],
+    RR: [[69300, 69399]],
+    RS: [[90000, 99999]],
+    SC: [[88000, 89999]],
+    SE: [[49000, 49999]],
+    SP: [[1000, 19999]],
+    TO: [[77000, 77999]],
+};
+
+/**
+ * O código de estado que o título de eleitor traz nas posições 9 e 10 (Resolução TSE
+ * nº 23.659/2021; 28 é ZZ, eleitores no exterior, que uma pessoa de um estado nunca recebe).
+ */
+export const TITULO_UF_CODES: Readonly<Record<string, string>> = {
+    SP: '01',
+    MG: '02',
+    RJ: '03',
+    RS: '04',
+    BA: '05',
+    PR: '06',
+    CE: '07',
+    PE: '08',
+    SC: '09',
+    GO: '10',
+    MA: '11',
+    PB: '12',
+    PA: '13',
+    ES: '14',
+    PI: '15',
+    RN: '16',
+    AL: '17',
+    MT: '18',
+    MS: '19',
+    DF: '20',
+    SE: '21',
+    AM: '22',
+    RO: '23',
+    AC: '24',
+    AP: '25',
+    RR: '26',
+    TO: '27',
+};
+
+/** Domínios reservados para documentação e testes (RFC 2606): nenhum e-mail chega a uma pessoa. */
+export const EMAIL_DOMAINS: readonly string[] = ['example.com', 'example.net', 'example.org'];
+
+/**
+ * As letras acentuadas das tabelas acima e a letra ASCII de cada uma, para os endereços de e-mail.
+ */
+export const FOLD: Readonly<Record<string, string>> = {
+    á: 'a',
+    â: 'a',
+    ã: 'a',
+    é: 'e',
+    ê: 'e',
+    í: 'i',
+    ó: 'o',
+    ô: 'o',
+    õ: 'o',
+    ú: 'u',
+    ç: 'c',
+};

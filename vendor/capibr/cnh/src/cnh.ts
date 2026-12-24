@@ -1,17 +1,16 @@
 import { AbstractValidatableDocument, randomDigits, ReasonCode } from '@capibr/core';
 
 /**
- * Validates the registration number of the Brazilian CNH (Carteira Nacional de
- * Habilitação): 9 base digits and 2 check digits.
+ * Valida o número de registro da CNH (Carteira Nacional de Habilitação): 9 dígitos-base
+ * e 2 dígitos verificadores.
  *
- * Check digits, over the 9 base digits:
- *  1. DV1: weighted sum with weights 9 down to 1, modulo 11. A remainder of 10 gives 0
- *     and marks DV1 as overflowed.
- *  2. DV2: weighted sum with weights 1 up to 9, modulo 11. When DV1 overflowed, 2 is
- *     subtracted, wrapping a negative result by adding 9 (so 0 becomes 9 and 1 becomes 10).
- *     A result of 10 gives 0.
+ * Dígitos verificadores, sobre os 9 dígitos-base:
+ *  1. DV1: soma ponderada com pesos de 9 a 1, módulo 11. Resto 10 dá 0 e marca o DV1
+ *     como estourado.
+ *  2. DV2: soma ponderada com pesos de 1 a 9, módulo 11. Se o DV1 estourou, subtrai 2,
+ *     somando 11 a um resultado negativo (então 0 vira 9 e 1 vira 10). Resultado 10 dá 0.
  *
- * The CNH has no canonical mask: format() returns the digits.
+ * A CNH não tem máscara canônica: format() devolve os dígitos.
  */
 export class Cnh extends AbstractValidatableDocument {
     protected documentName(): string {
@@ -19,13 +18,13 @@ export class Cnh extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid CNH registration number (11 digits, no mask).
+     * Gera um número de registro de CNH válido (11 dígitos, sem máscara).
      *
-     * @returns A number that always passes {@link validate}.
+     * @returns Um número que sempre passa em {@link validate}.
      */
     static generate(): string {
-        // A base of one digit repeated nine times gives that digit eleven times,
-        // which validation rejects as known_invalid, so it is drawn again.
+        // Uma base de um dígito repetido nove vezes dá esse dígito onze vezes, que a
+        // validação rejeita como known_invalid, então ela é sorteada de novo.
         let base: string;
         do {
             base = randomDigits(9);
@@ -35,8 +34,8 @@ export class Cnh extends AbstractValidatableDocument {
     }
 
     /**
-     * The two check digits of the first 9 digits of `digits` (the base), as a 2-character
-     * string. Any digit after the ninth is ignored.
+     * Os dois dígitos verificadores dos 9 primeiros dígitos de `digits` (a base), como uma
+     * string de 2 caracteres. Qualquer dígito depois do nono é ignorado.
      */
     private static checkDigits(digits: string): string {
         let sum1 = 0;
@@ -51,8 +50,8 @@ export class Cnh extends AbstractValidatableDocument {
         let dv2 = sum2 % 11;
         if (dv1 === 10) {
             dv1 = 0;
-            // Subtract 2, adding 9 when the result is negative: the same as (dv2 + 9) % 11
-            // for a remainder from 0 to 10.
+            // Subtrai 2, somando 11 quando o resultado é negativo: o mesmo que (dv2 + 9) % 11
+            // para um resto de 0 a 10.
             dv2 = (dv2 + 9) % 11;
         }
         if (dv2 === 10) {
@@ -62,7 +61,9 @@ export class Cnh extends AbstractValidatableDocument {
         return `${dv1}${dv2}`;
     }
 
-    /** True when every character of `digits` is the same (000..., 111..., and so on). */
+    /**
+     * `true` quando todos os caracteres de `digits` são iguais (000..., 111... e assim por diante).
+     */
     private static isRepeated(digits: string): boolean {
         return new Set(digits).size === 1;
     }
@@ -70,12 +71,11 @@ export class Cnh extends AbstractValidatableDocument {
     protected doValidate(): ReasonCode | null {
         const digits = this.sanitize(this._raw);
 
-        // A CNH registration number has exactly 11 digits.
         if (digits.length !== 11) {
             return ReasonCode.WrongLength;
         }
 
-        // The issuing authority does not use a number made of one digit repeated.
+        // O órgão emissor não usa número formado por um único dígito repetido.
         if (Cnh.isRepeated(digits)) {
             return ReasonCode.KnownInvalid;
         }

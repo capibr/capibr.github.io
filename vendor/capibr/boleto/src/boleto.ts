@@ -7,45 +7,51 @@ import {
     type DocumentMeta,
 } from '@capibr/core';
 
-/** The two boleto families: bank collection (cobrança) and utility/tax collection (arrecadação). */
-export type BoletoType = 'bancario' | 'arrecadacao';
+/** As duas famílias de boleto: cobrança bancária e arrecadação (concessionárias e tributos). */
+export type BoletoType = 'bank' | 'collection';
 
-/** Everything the number itself says about a valid boleto. */
+/** Tudo o que o próprio número diz de um boleto válido. */
 export interface BoletoInfo {
-    /** `bancario` (bank collection) or `arrecadacao` (utilities, taxes and other agreements). */
+    /**
+     * `bank` (cobrança bancária) ou `collection` (concessionárias, tributos e outros
+     * convênios).
+     */
     readonly type: BoletoType;
-    /** The 44-digit barcode. */
+    /** O código de barras de 44 dígitos. */
     readonly barcode: string;
-    /** The typeable line, digits only: 47 digits (bancário) or 48 (arrecadação). */
-    readonly linhaDigitavel: string;
-    /** Bancário: the 3-digit bank code (barcode positions 1 to 3). Null for arrecadação. */
+    /** A linha digitável, só dígitos: 47 dígitos (bancário) ou 48 (arrecadação). */
+    readonly digitableLine: string;
+    /**
+     * Bancário: o código do banco, 3 dígitos (posições 1 a 3 do código de barras). `null` na
+     * arrecadação.
+     */
     readonly bankCode: string | null;
-    /** Bancário: the currency code (position 4, 9 is the real). Null for arrecadação. */
+    /** Bancário: o código da moeda (posição 4; 9 é o real). `null` na arrecadação. */
     readonly currencyCode: string | null;
-    /** Bancário: the due-date factor (positions 6 to 9). Null for arrecadação. */
+    /** Bancário: o fator de vencimento (posições 6 a 9). `null` na arrecadação. */
     readonly dueFactor: number | null;
     /**
-     * Bancário: the due date (YYYY-MM-DD) of the factor in the cycle that started on
-     * 2025-02-22; null when the factor is below 1000 (0000 means no due date) and for
+     * Bancário: a data de vencimento (AAAA-MM-DD) do fator no ciclo que começou em
+     * 2025-02-22; `null` quando o fator é menor que 1000 (0000 indica sem vencimento) e na
      * arrecadação.
      */
     readonly dueDate: string | null;
     /**
-     * The amount in cents: positions 10 to 19 for bancário; positions 5 to 15 for
-     * arrecadação when the value identifier is 6 or 8 (an amount in reais), else null.
+     * O valor em centavos: posições 10 a 19 no bancário; na arrecadação, posições 5 a 15
+     * quando o identificador de valor é 6 ou 8 (valor em reais), senão `null`.
      */
     readonly amountInCents: number | null;
-    /** Arrecadação: the segment (position 2). Null for bancário. */
+    /** Arrecadação: o segmento (posição 2). `null` no bancário. */
     readonly segment: number | null;
-    /** Arrecadação: the segment name as FEBRABAN lists it. Null for bancário. */
+    /** Arrecadação: o nome do segmento como a FEBRABAN o lista. `null` no bancário. */
     readonly segmentName: string | null;
-    /** Arrecadação: the value identifier (position 3: 6, 7, 8 or 9). Null for bancário. */
+    /** Arrecadação: o identificador de valor (posição 3: 6, 7, 8 ou 9). `null` no bancário. */
     readonly valueIdentifier: number | null;
-    /** Bancário: the free field of the bank (positions 20 to 44). Null for arrecadação. */
+    /** Bancário: o campo livre do banco (posições 20 a 44). `null` na arrecadação. */
     readonly freeField: string | null;
 }
 
-/** FEBRABAN segment codes of arrecadação (position 2) and their names. */
+/** Códigos de segmento da arrecadação na FEBRABAN (posição 2) e seus nomes. */
 const SEGMENTS: Readonly<Record<string, string>> = {
     '1': 'Prefeituras',
     '2': 'Saneamento',
@@ -57,22 +63,26 @@ const SEGMENTS: Readonly<Record<string, string>> = {
     '9': 'Uso exclusivo do banco',
 };
 
-/** The segment codes FEBRABAN defines (0 and 8 are not defined). */
+/** Os códigos de segmento que a FEBRABAN define (0 e 8 não são definidos). */
 const SEGMENT_CODES = '12345679';
 
-/** Value identifiers (position 3): 6 and 7 use module 10, 8 and 9 use module 11. */
+/** Identificadores de valor (posição 3): 6 e 7 usam módulo 10, 8 e 9 usam módulo 11. */
 const VALUE_IDENTIFIERS = '6789';
 
-/** First digits the generator draws for a bank code: anything but 8, which marks arrecadação. */
+/**
+ * Primeiros dígitos que o gerador sorteia para o código do banco: qualquer um menos 8, que marca a
+ * arrecadação.
+ */
 const BANK_FIRST_DIGITS = '012345679';
 
-/** Day 1000 of the due-date factor cycle that started on 2025-02-22, in UTC milliseconds. */
+/** Dia 1000 do ciclo do fator de vencimento que começou em 2025-02-22, em milissegundos UTC. */
 const FACTOR_BASE = Date.UTC(2025, 1, 22);
 const DAY_MS = 86_400_000;
 
 /**
- * Module 10 check digit: weights 2, 1, 2, 1, ... from the rightmost digit, the digits of
- * each product added up, and 10 minus the remainder of the sum by 10 (0 when it is 0).
+ * Dígito verificador de módulo 10: pesos 2, 1, 2, 1, ... a partir do dígito mais à
+ * direita, somando os algarismos de cada produto, e 10 menos o resto da soma por 10
+ * (0 quando o resto é 0).
  */
 function mod10(digits: string): number {
     let sum = 0;
@@ -84,7 +94,10 @@ function mod10(digits: string): number {
     return rest === 0 ? 0 : 10 - rest;
 }
 
-/** Weighted sum of module 11: weights 2, 3, ..., 9 from the rightmost digit, then 2 again. */
+/**
+ * Soma ponderada do módulo 11: pesos 2, 3, ..., 9 a partir do dígito mais à direita, recomeçando em
+ * 2.
+ */
 function sum11(digits: string): number {
     let sum = 0;
     for (let i = digits.length - 1, w = 2; i >= 0; i--, w = w === 9 ? 2 : w + 1) {
@@ -93,26 +106,29 @@ function sum11(digits: string): number {
     return sum % 11;
 }
 
-/** Arrecadação module 11: 11 minus the remainder, 0 when the remainder is 0 or 1. */
-function mod11Arrecadacao(digits: string): number {
+/** Módulo 11 da arrecadação: 11 menos o resto, 0 quando o resto é 0 ou 1. */
+function mod11Collection(digits: string): number {
     const rest = sum11(digits);
     return rest < 2 ? 0 : 11 - rest;
 }
 
-/** Bancário module 11 (general check digit): 11 minus the remainder, 1 when that is 0, 10 or 11. */
-function mod11Bancario(digits: string): number {
+/**
+ * Módulo 11 do bancário (dígito verificador geral): 11 menos o resto, 1 quando isso dá 0, 10 ou 11.
+ */
+function mod11Bank(digits: string): number {
     const rest = sum11(digits);
     return rest < 2 ? 1 : 11 - rest;
 }
 
 /**
- * Validates, converts and decodes Brazilian boletos.
+ * Valida, converte e decodifica boletos.
  *
- * Bancário (bank collection, Banco Central Carta-Circular 2.926): a 44-digit barcode or a
- * 47-digit typeable line (linha digitável), with three module 10 field check digits and a
- * module 11 general check digit. Arrecadação (FEBRABAN collection layout): a 44-digit barcode
- * starting with 8 or a 48-digit typeable line, with module 10 or 11 check digits chosen by
- * the value identifier.
+ * Bancário (cobrança bancária, Carta-Circular 2.926 do Banco Central): código de barras de
+ * 44 dígitos ou linha digitável de 47 dígitos, com três dígitos verificadores de campo em
+ * módulo 10 e um dígito verificador geral em módulo 11. Arrecadação (leiaute de
+ * arrecadação da FEBRABAN): código de barras de 44 dígitos começando com 8 ou linha
+ * digitável de 48 dígitos, com dígitos verificadores em módulo 10 ou 11 conforme o
+ * identificador de valor.
  */
 export class Boleto extends AbstractValidatableDocument {
     protected documentName(): string {
@@ -120,26 +136,26 @@ export class Boleto extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid boleto and returns its typeable line.
+     * Gera um boleto válido e devolve a linha digitável.
      *
-     * @param type `bancario` (47 digits, the default) or `arrecadacao` (48 digits).
-     * @param formatted When true, returns the line with its separators.
-     * @throws {RangeError} When `type` is not one of the two {@link BoletoType} values.
+     * @param type `bank` (47 dígitos, o padrão) ou `collection` (48 dígitos).
+     * @param formatted Quando `true`, devolve a linha com os separadores.
+     * @throws {RangeError} Quando `type` não é um dos dois valores de {@link BoletoType}.
      */
-    static generate(type: BoletoType = 'bancario', formatted = false): string {
+    static generate(type: BoletoType = 'bank', formatted = false): string {
         let barcode: string;
-        if (type === 'bancario') {
+        if (type === 'bank') {
             const bank = BANK_FIRST_DIGITS[randomInt(0, BANK_FIRST_DIGITS.length - 1)] as string;
             const rest = randomDigits(3, bank) + '9';
             const tail = String(randomInt(1000, 9999)) + randomDigits(35);
-            barcode = rest + mod11Bancario(rest + tail) + tail;
-        } else if (type === 'arrecadacao') {
+            barcode = rest + mod11Bank(rest + tail) + tail;
+        } else if (type === 'collection') {
             const head =
                 '8' +
                 SEGMENT_CODES[randomInt(0, SEGMENT_CODES.length - 1)] +
                 VALUE_IDENTIFIERS[randomInt(0, VALUE_IDENTIFIERS.length - 1)];
             const tail = randomDigits(40);
-            barcode = head + Boleto.arrecadacaoCheckDigit(head + tail) + tail;
+            barcode = head + Boleto.collectionCheckDigit(head + tail) + tail;
         } else {
             throw new RangeError(`Unknown boleto type: ${String(type)}`);
         }
@@ -154,9 +170,9 @@ export class Boleto extends AbstractValidatableDocument {
         if (length !== 44 && length !== 47 && length !== 48) {
             return ReasonCode.WrongLength;
         }
-        if (Boleto.typeOf(value) === 'arrecadacao') {
-            // A typeable line of 47 digits is bancário only, and a bank code never takes the
-            // 8 that identifies arrecadação, so such a line cannot convert to a barcode.
+        if (Boleto.typeOf(value) === 'collection') {
+            // Uma linha digitável de 47 dígitos só existe no bancário, e o código de banco nunca
+            // usa o 8 que identifica a arrecadação, então essa linha não vira código de barras.
             if (
                 length === 47 ||
                 value[0] !== '8' ||
@@ -191,33 +207,38 @@ export class Boleto extends AbstractValidatableDocument {
     }
 
     /**
-     * The boleto family: a value that starts with 8 (the FEBRABAN product identifier of
-     * arrecadação) or has 48 digits is arrecadação, anything else is bancário.
+     * A família do boleto: um valor que começa com 8 (o identificador de produto da
+     * arrecadação na FEBRABAN) ou tem 48 dígitos é arrecadação; qualquer outro é bancário.
      */
     private static typeOf(value: string): BoletoType {
-        return value[0] === '8' || value.length === 48 ? 'arrecadacao' : 'bancario';
+        return value[0] === '8' || value.length === 48 ? 'collection' : 'bank';
     }
 
-    /** Module 10 for value identifiers 6 and 7, module 11 for 8 and 9. */
+    /** Módulo 10 para os identificadores de valor 6 e 7, módulo 11 para 8 e 9. */
     private static fieldCheckDigit(value: string, field: string): number {
-        return value[2] === '6' || value[2] === '7' ? mod10(field) : mod11Arrecadacao(field);
+        return value[2] === '6' || value[2] === '7' ? mod10(field) : mod11Collection(field);
     }
 
-    /** The general check digit of an arrecadação barcode, over its 43 other digits. */
-    private static arrecadacaoCheckDigit(digits: string): number {
+    /**
+     * O dígito verificador geral de um código de barras de arrecadação, sobre os outros 43 dígitos.
+     */
+    private static collectionCheckDigit(digits: string): number {
         return Boleto.fieldCheckDigit(digits, digits);
     }
 
-    /** Whether the general check digit of a 44-digit barcode verifies. */
+    /** Se o dígito verificador geral de um código de barras de 44 dígitos confere. */
     private static generalCheckDigitOk(barcode: string): boolean {
         if (barcode[0] === '8') {
             const rest = barcode.slice(0, 3) + barcode.slice(4);
-            return String(Boleto.arrecadacaoCheckDigit(rest)) === barcode[3];
+            return String(Boleto.collectionCheckDigit(rest)) === barcode[3];
         }
-        return String(mod11Bancario(barcode.slice(0, 4) + barcode.slice(5))) === barcode[4];
+        return String(mod11Bank(barcode.slice(0, 4) + barcode.slice(5))) === barcode[4];
     }
 
-    /** The 44-digit barcode of a barcode or typeable line (47 or 48 digits). */
+    /**
+     * O código de barras de 44 dígitos de um código de barras ou de uma linha digitável (47 ou 48
+     * dígitos).
+     */
     private static barcodeOf(value: string): string {
         if (value.length === 47) {
             return (
@@ -236,7 +257,7 @@ export class Boleto extends AbstractValidatableDocument {
         return value;
     }
 
-    /** The typeable line (digits only) of a valid 44-digit barcode. */
+    /** A linha digitável (só dígitos) de um código de barras válido de 44 dígitos. */
     private static lineOf(barcode: string): string {
         if (barcode[0] === '8') {
             let line = '';
@@ -261,23 +282,23 @@ export class Boleto extends AbstractValidatableDocument {
     }
 
     /**
-     * Decodes the boleto: type, barcode, typeable line, bank, due date, amount and segment.
-     * Returns null when the value is not a valid boleto. The allow and deny lists are not
-     * consulted: this reads the number itself.
+     * Decodifica o boleto: tipo, código de barras, linha digitável, banco, vencimento, valor e
+     * segmento. Devolve `null` quando o valor não é um boleto válido. As listas de permissão e
+     * de bloqueio não são consultadas: o método lê o próprio número.
      */
     parse(): BoletoInfo | null {
         if (this.doValidate() !== null) {
             return null;
         }
         const barcode = Boleto.barcodeOf(this.sanitize(this._raw));
-        const linhaDigitavel = Boleto.lineOf(barcode);
+        const digitableLine = Boleto.lineOf(barcode);
 
         if (barcode[0] === '8') {
             const identifier = Number(barcode[2]);
             return {
-                type: 'arrecadacao',
+                type: 'collection',
                 barcode,
-                linhaDigitavel,
+                digitableLine,
                 bankCode: null,
                 currencyCode: null,
                 dueFactor: null,
@@ -292,9 +313,9 @@ export class Boleto extends AbstractValidatableDocument {
 
         const dueFactor = Number(barcode.slice(5, 9));
         return {
-            type: 'bancario',
+            type: 'bank',
             barcode,
-            linhaDigitavel,
+            digitableLine,
             bankCode: barcode.slice(0, 3),
             currencyCode: barcode[3] as string,
             dueFactor,
@@ -312,25 +333,25 @@ export class Boleto extends AbstractValidatableDocument {
         };
     }
 
-    /** The 44-digit barcode, or null when the value is not a valid boleto. */
+    /** O código de barras de 44 dígitos, ou `null` quando o valor não é um boleto válido. */
     toBarcode(): string | null {
         return this.parse()?.barcode ?? null;
     }
 
-    /** The typeable line (digits only), or null when the value is not a valid boleto. */
-    toLinhaDigitavel(): string | null {
-        return this.parse()?.linhaDigitavel ?? null;
+    /** A linha digitável (só dígitos), ou `null` quando o valor não é um boleto válido. */
+    toDigitableLine(): string | null {
+        return this.parse()?.digitableLine ?? null;
     }
 
-    /** The boleto family. */
+    /** A família do boleto. */
     protected extractMeta(normalized: string): DocumentMeta {
         return documentMeta({ type: Boleto.typeOf(normalized) });
     }
 
     /**
-     * Masks of the typeable line: `00000.00000 00000.000000 00000.000000 0 00000000000000`
-     * (bancário, 47 digits) and `00000000000-0 00000000000-0 00000000000-0 00000000000-0`
-     * (arrecadação, 48 digits). A barcode (44 digits) has no mask.
+     * Máscaras da linha digitável: `00000.00000 00000.000000 00000.000000 0 00000000000000`
+     * (bancário, 47 dígitos) e `00000000000-0 00000000000-0 00000000000-0 00000000000-0`
+     * (arrecadação, 48 dígitos). O código de barras (44 dígitos) não tem máscara.
      */
     protected mask(stripped: string): string {
         return stripped

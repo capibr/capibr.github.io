@@ -11,7 +11,8 @@ const distDir = join(siteDir, '.vitepress', 'dist');
 const siteUrl = 'https://capibr.github.io';
 
 // As páginas na ordem de leitura, agrupadas como na barra lateral. A home e a página das
-// ferramentas são interativas, então ficam de fora.
+// ferramentas são interativas, e bibliotecas/[old].md só leva os endereços antigos das bibliotecas
+// aos novos, então ficam de fora.
 const sections = [
     ['Guia', ['guia/comecar.md']],
     [
@@ -25,33 +26,33 @@ const sections = [
             'bibliotecas/pix.md',
             'bibliotecas/cnh.md',
             'bibliotecas/renavam.md',
-            'bibliotecas/placa.md',
+            'bibliotecas/license-plate.md',
             'bibliotecas/titulo-eleitor.md',
             'bibliotecas/certidao.md',
             'bibliotecas/pis.md',
             'bibliotecas/cns.md',
-            'bibliotecas/cartao.md',
+            'bibliotecas/payment-card.md',
             'bibliotecas/cep.md',
             'bibliotecas/rg.md',
             'bibliotecas/boleto.md',
             'bibliotecas/pix-copia-e-cola.md',
             'bibliotecas/chave-nfe.md',
-            'bibliotecas/telefone.md',
+            'bibliotecas/phone.md',
             'bibliotecas/ddd.md',
-            'bibliotecas/feriados.md',
-            'bibliotecas/dias-uteis.md',
-            'bibliotecas/extenso.md',
-            'bibliotecas/conta-bancaria.md',
-            'bibliotecas/gerador.md',
+            'bibliotecas/holidays.md',
+            'bibliotecas/business-days.md',
+            'bibliotecas/number-to-words.md',
+            'bibliotecas/bank-account.md',
+            'bibliotecas/fake-data.md',
         ],
     ],
     ['CLI e Faker', ['bibliotecas/cli.md', 'bibliotecas/faker.md']],
     ['Projeto', ['spec.md', 'sobre.md']],
 ];
-const skipped = new Set(['index.md', 'ferramentas/index.md']);
+const skipped = new Set(['index.md', 'ferramentas/index.md', 'bibliotecas/[old].md']);
 
 const summary =
-    'Capibr: bibliotecas abertas e sem dependências para o que só existe no Brasil (CPF, CNPJ, IE, PIX, boleto, agência e conta, chave de NF-e, CNH, placa, CEP, telefone, feriados, dias úteis, valores por extenso, dados de teste e mais), com a mesma API em TypeScript (@capibr/<nome> no npm, Node.js 22+), PHP (capibr/<nome> no Packagist, PHP 8.3+), Python (capibr-<nome> no PyPI, Python 3.10+) e Java (io.github.capibr:capibr-<nome> no Maven Central, Java 17+), e casos de teste compartilhados que as quatro linguagens passam. São 25 pacotes: core, cpf, cnpj (com o CNPJ alfanumérico), ie (27 estados), pix, pix-copia-e-cola, boleto, chave-nfe, cnh, renavam, placa, titulo-eleitor, rg, certidao, pis, cns, cartao, cep, telefone, ddd, feriados, dias-uteis, extenso, conta-bancaria (BB, Santander, Bradesco e Itaú) e gerador, mais a linha de comando @capibr/cli e o plugin do Faker (@capibr/faker e capibr/faker-provider). Tudo em pré-lançamento: o código está pronto e testado, mas a primeira versão ainda não foi publicada nos registros. A @safeaccess/identum, com 13 documentos, está publicada.';
+    'Capibr: bibliotecas abertas e sem dependências para o que só existe no Brasil (CPF, CNPJ, IE, PIX, boleto, agência e conta, chave de NF-e, CNH, placa, CEP, telefone, feriados, dias úteis, valores por extenso, dados de teste e mais), com a mesma API em TypeScript (@capibr/<nome> no npm, Node.js 22+), PHP (capibr/<nome> no Packagist, PHP 8.3+), Python (capibr-<nome> no PyPI, Python 3.10+) e Java (io.github.capibr:capibr-<nome> no Maven Central, Java 17+), e casos de teste compartilhados que as quatro linguagens passam. São 25 pacotes: core, cpf, cnpj (com o CNPJ alfanumérico), ie (27 estados), pix, pix-copia-e-cola, boleto, chave-nfe, cnh, renavam, license-plate, titulo-eleitor, rg, certidao, pis, cns, payment-card, cep, phone, ddd, holidays, business-days, number-to-words, bank-account (BB, Santander, Bradesco e Itaú) e fake-data, mais a linha de comando @capibr/cli e o plugin do Faker (@capibr/faker e capibr/faker-provider). Tudo em pré-lançamento: o código está pronto e testado, mas a primeira versão ainda não foi publicada nos registros. A @safeaccess/identum, com 13 documentos, está publicada.';
 
 function stripFrontmatter(markdown) {
     return markdown.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
@@ -144,7 +145,7 @@ index.push(
     '',
     '- [Ferramentas online](https://capibr.github.io/ferramentas/): validadores e geradores de CPF, CNPJ, chave PIX, Pix copia e cola (com o montador), boleto, chave de NF-e, IE, CNH, RENAVAM, placa, título de eleitor, RG, certidão, PIS, CNS, cartão (números de teste), CEP, telefone e agência e conta, consulta de DDD, feriados do ano, calculadora de dias úteis, valores por extenso e o gerador de pessoas, empresas, veículos e cartões falsos para teste, no navegador',
     '- [Organização no GitHub](https://github.com/capibr): código, issues e discussões',
-    '- [Repositório br](https://github.com/capibr/br): os 25 pacotes (core, cpf, cnpj, ie, pix, pix-copia-e-cola, boleto, conta-bancaria, chave-nfe, cnh, renavam, placa, titulo-eleitor, rg, certidao, pis, cns, cartao, cep, telefone, ddd, feriados, dias-uteis, extenso e gerador) em TypeScript, PHP, Python e Java, a CLI e o plugin do Faker',
+    '- [Repositório br](https://github.com/capibr/br): os 25 pacotes (core, cpf, cnpj, ie, pix, pix-copia-e-cola, boleto, bank-account, chave-nfe, cnh, renavam, license-plate, titulo-eleitor, rg, certidao, pis, cns, payment-card, cep, phone, ddd, holidays, business-days, number-to-words e fake-data) em TypeScript, PHP, Python e Java, a CLI e o plugin do Faker',
     '- [Spec](https://capibr.github.io/spec): como funcionam os casos de teste compartilhados',
     '- [Safe Access Identum](https://capibr.github.io/safeaccess-identum/llms.txt): llms.txt da identum, com 13 documentos',
     '',

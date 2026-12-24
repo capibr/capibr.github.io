@@ -1,9 +1,9 @@
-// Números da seção de qualidade da home, tirados do capibr/br em 2026-12-23 (branch
-// integration/batch-2027-01, commit e60c370). Atualize quando o spec ou as barreiras do CI
+// Números da seção de qualidade da home, tirados do capibr/br em 2026-12-24 (branch
+// integration/batch-2027-01, commit 05b9737). Atualize quando o spec ou as barreiras do CI
 // mudarem.
 //   casos do spec: spec/*.json, itens em "cases" (mais "stateCases" na IE,
 //                  "buildCases" no pix-copia-e-cola, "byUf" no DDD e "sequences" e
-//                  "errors" no gerador)
+//                  "errors" no fake-data)
 //   cobertura:     limites do vitest.config.ts em todo pacote JS (100), fail_under do
 //                  pyproject.toml em todo pacote Python (100) e o JaCoCo do pom.xml do
 //                  Java (100% de linhas, branches e métodos)
@@ -19,29 +19,29 @@ export interface SpecCount {
 }
 
 export const specCases: SpecCount[] = [
-    { doc: 'IE', cases: 453, link: '/bibliotecas/ie' },
-    { doc: 'Telefone', cases: 227, link: '/bibliotecas/telefone' },
+    { doc: 'IE', cases: 463, link: '/bibliotecas/ie' },
+    { doc: 'Telefone', cases: 227, link: '/bibliotecas/phone' },
     { doc: 'DDD', cases: 157, link: '/bibliotecas/ddd' },
-    { doc: 'Gerador', cases: 140, link: '/bibliotecas/gerador' },
+    { doc: 'Gerador', cases: 140, link: '/bibliotecas/fake-data' },
     { doc: 'Copia e cola', cases: 97, link: '/bibliotecas/pix-copia-e-cola' },
-    { doc: 'Extenso', cases: 79, link: '/bibliotecas/extenso' },
+    { doc: 'Extenso', cases: 79, link: '/bibliotecas/number-to-words' },
     { doc: 'Boleto', cases: 64, link: '/bibliotecas/boleto' },
-    { doc: 'Feriados', cases: 60, link: '/bibliotecas/feriados' },
-    { doc: 'Dias úteis', cases: 57, link: '/bibliotecas/dias-uteis' },
-    { doc: 'Conta', cases: 49, link: '/bibliotecas/conta-bancaria' },
+    { doc: 'Feriados', cases: 60, link: '/bibliotecas/holidays' },
+    { doc: 'Dias úteis', cases: 57, link: '/bibliotecas/business-days' },
+    { doc: 'Conta', cases: 49, link: '/bibliotecas/bank-account' },
     { doc: 'CNPJ', cases: 53, link: '/bibliotecas/cnpj' },
     { doc: 'Chave NF-e', cases: 53, link: '/bibliotecas/chave-nfe' },
     { doc: 'PIX', cases: 52, link: '/bibliotecas/pix' },
     { doc: 'CNH', cases: 50, link: '/bibliotecas/cnh' },
     { doc: 'Título', cases: 48, link: '/bibliotecas/titulo-eleitor' },
-    { doc: 'Placa', cases: 43, link: '/bibliotecas/placa' },
+    { doc: 'Placa', cases: 43, link: '/bibliotecas/license-plate' },
     { doc: 'RG', cases: 43, link: '/bibliotecas/rg' },
     { doc: 'CPF', cases: 42, link: '/bibliotecas/cpf' },
     { doc: 'CNS', cases: 40, link: '/bibliotecas/cns' },
     { doc: 'CEP', cases: 37, link: '/bibliotecas/cep' },
     { doc: 'PIS', cases: 36, link: '/bibliotecas/pis' },
     { doc: 'RENAVAM', cases: 35, link: '/bibliotecas/renavam' },
-    { doc: 'Cartão', cases: 33, link: '/bibliotecas/cartao' },
+    { doc: 'Cartão', cases: 33, link: '/bibliotecas/payment-card' },
     { doc: 'Certidão', cases: 33, link: '/bibliotecas/certidao' },
 ];
 

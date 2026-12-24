@@ -9,43 +9,43 @@ import {
 import { Cnpj } from '@capibr/cnpj';
 import { Cpf } from '@capibr/cpf';
 
-/** Everything the 44 characters of a valid access key say. */
+/** Tudo o que os 44 caracteres de uma chave de acesso válida dizem. */
 export interface ChaveNfeInfo {
-    /** The state of the issuer, e.g. `SP` (from cUF, positions 1 and 2). */
+    /** O estado do emitente, como `SP` (do cUF, posições 1 e 2). */
     readonly uf: string;
-    /** The IBGE code of the state, e.g. `35` (cUF). */
+    /** O código IBGE do estado, como `35` (cUF). */
     readonly ufCode: string;
-    /** Year of issue, 2000 plus the two digits of AAMM (positions 3 and 4). */
+    /** Ano de emissão, 2000 mais os dois dígitos do AAMM (posições 3 e 4). */
     readonly year: number;
-    /** Month of issue, 1 to 12 (positions 5 and 6). */
+    /** Mês de emissão, de 1 a 12 (posições 5 e 6). */
     readonly month: number;
-    /** The issuer: a 14-character CNPJ, or an 11-digit CPF (positions 7 to 20). */
+    /** O emitente: um CNPJ de 14 caracteres ou um CPF de 11 dígitos (posições 7 a 20). */
     readonly issuer: string;
-    /** `cnpj` or `cpf`. */
+    /** `cnpj` ou `cpf`. */
     readonly issuerType: 'cnpj' | 'cpf';
-    /** The model code, e.g. `55` (mod, positions 21 and 22). */
+    /** O código do modelo, como `55` (mod, posições 21 e 22). */
     readonly model: string;
-    /** The model name, e.g. `NF-e`. */
+    /** O nome do modelo, como `NF-e`. */
     readonly modelName: string;
-    /** The model as a short identifier, e.g. `nfe` (also `meta.type`). */
+    /** O modelo como identificador curto, como `nfe` (também em `meta.type`). */
     readonly modelType: string;
-    /** The series, 3 digits (serie, positions 23 to 25). */
+    /** A série, 3 dígitos (serie, posições 23 a 25). */
     readonly series: string;
-    /** The document number, 9 digits (positions 26 to 34). */
+    /** O número do documento, 9 dígitos (posições 26 a 34). */
     readonly number: string;
-    /** The form of issue (tpEmis, position 35). */
+    /** A forma de emissão (tpEmis, posição 35). */
     readonly emissionType: string;
-    /** The authorizer site (nSiteAutoriz) of NFCom, NF3e, NFAg, NFGas and DC-e, else null. */
+    /** O site autorizador (nSiteAutoriz) de NFCom, NF3e, NFAg, NFGas e DC-e; senão `null`. */
     readonly site: string | null;
-    /** The kind of issuer (tpEmit) of the DC-e, else null. */
+    /** O tipo de emitente (tpEmit) da DC-e; senão `null`. */
     readonly issuerKind: string | null;
-    /** The numeric code (cNF and its equivalents): 8 digits, or 7 or 6 in some models. */
+    /** O código numérico (cNF e seus equivalentes): 8 dígitos, ou 7 ou 6 em alguns modelos. */
     readonly numericCode: string;
-    /** The check digit (cDV, position 44). */
+    /** O dígito verificador (cDV, posição 44). */
     readonly checkDigit: string;
 }
 
-/** IBGE codes of the 27 federative units. */
+/** Códigos IBGE das 27 unidades federativas. */
 const UFS: Readonly<Record<string, string>> = {
     '11': 'RO',
     '12': 'AC',
@@ -77,9 +77,9 @@ const UFS: Readonly<Record<string, string>> = {
 };
 
 /**
- * The document models whose access key has this layout, with their name, short identifier
- * and the size of the numeric code: 8 (cNF after tpEmis), 7 (nSiteAutoriz, then the code) or
- * 6 (DC-e: tpEmit, nSiteAutoriz, then the code).
+ * Os modelos de documento cuja chave de acesso tem este layout, com nome, identificador
+ * curto e o tamanho do código numérico: 8 (cNF depois do tpEmis), 7 (nSiteAutoriz e depois
+ * o código) ou 6 (DC-e: tpEmit, nSiteAutoriz e depois o código).
  */
 const MODELS: Readonly<Record<string, readonly [string, string, number]>> = {
     '55': ['NF-e', 'nfe', 8],
@@ -97,18 +97,19 @@ const MODELS: Readonly<Record<string, readonly [string, string, number]>> = {
 };
 
 /**
- * Length of `value` in UTF-8 bytes. PHP's strlen() counts bytes, so counting the same
- * way here keeps the reason identical in both languages for input with non-ASCII
- * characters (for ASCII input it is the plain string length).
+ * Tamanho de `value` em bytes UTF-8. O strlen() do PHP conta bytes; contar do mesmo
+ * jeito aqui mantém o motivo igual nas linguagens quando a entrada tem caracteres fora
+ * do ASCII (com entrada ASCII é o próprio tamanho da string).
  */
 function byteLength(value: string): number {
     return new TextEncoder().encode(value).length;
 }
 
 /**
- * Module 11 check digit over the first 43 characters, each valued at its ASCII code minus
- * 48 (digits are 0 to 9, letters A to Z 17 to 42): weights 2 to 9 from the rightmost
- * character, starting again at 2; 0 when the remainder is 0 or 1, else 11 minus it.
+ * Dígito verificador de módulo 11 sobre os 43 primeiros caracteres, cada um valendo o seu
+ * código ASCII menos 48 (dígitos valem 0 a 9, letras de A a Z valem 17 a 42): pesos de 2 a
+ * 9 a partir do caractere mais à direita, recomeçando em 2; 0 quando o resto é 0 ou 1,
+ * senão 11 menos o resto.
  */
 function checkDigit(chars: string): number {
     let sum = 0;
@@ -120,12 +121,13 @@ function checkDigit(chars: string): number {
 }
 
 /**
- * Validates, formats, decodes and generates the 44-character access key (chave de acesso)
- * of NF-e, NFC-e, CT-e, CT-e OS, MDF-e, BP-e, GTV-e, NF3e, NFCom, NFAg, NFGas and DC-e.
+ * Valida, formata, decodifica e gera a chave de acesso de 44 caracteres de NF-e, NFC-e,
+ * CT-e, CT-e OS, MDF-e, BP-e, GTV-e, NF3e, NFCom, NFAg, NFGas e DC-e.
  *
- * Checks the length, the characters (letters only in the 12 first positions of the issuer's
- * CNPJ, as the alphanumeric CNPJ allows), the state, the month, the model, the check digit
- * (module 11) and the issuer's CNPJ (through `@capibr/cnpj`) or CPF (through `@capibr/cpf`).
+ * Confere o tamanho, os caracteres (letras só nas 12 primeiras posições do CNPJ do
+ * emitente, como o CNPJ alfanumérico permite), o estado, o mês, o modelo, o dígito
+ * verificador (módulo 11) e o CNPJ (por meio de `@capibr/cnpj`) ou o CPF (por meio de
+ * `@capibr/cpf`) do emitente.
  */
 export class ChaveNfe extends AbstractValidatableDocument {
     protected documentName(): string {
@@ -133,12 +135,12 @@ export class ChaveNfe extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid access key.
+     * Gera uma chave de acesso válida.
      *
-     * @param model The model code (`55`, NF-e, by default).
-     * @param formatted When true, returns the key in groups of 4 characters.
-     * @param alphanumeric When true, the issuer is an alphanumeric CNPJ.
-     * @throws {RangeError} When `model` is not one of the known models.
+     * @param model O código do modelo (`55`, NF-e, por padrão).
+     * @param formatted Quando `true`, devolve a chave em grupos de 4 caracteres.
+     * @param alphanumeric Quando `true`, o emitente é um CNPJ alfanumérico.
+     * @throws {RangeError} Quando `model` não é um dos modelos conhecidos.
      */
     static generate(model = '55', formatted = false, alphanumeric = false): string {
         if (!Object.hasOwn(MODELS, model)) {
@@ -157,9 +159,10 @@ export class ChaveNfe extends AbstractValidatableDocument {
     }
 
     /**
-     * The key keeps letters (alphanumeric CNPJ), so it cannot strip to digits only: removes
-     * the separators (ASCII whitespace, '.', '/' and '-') and uppercases ASCII letters. Any
-     * other character is kept so that validation reports it as invalid_format.
+     * A chave mantém letras (CNPJ alfanumérico), então não dá para limpar deixando só dígitos:
+     * remove os separadores (espaço em branco ASCII, '.', '/' e '-') e põe as letras ASCII em
+     * maiúscula. Qualquer outro caractere fica, para que a validação o aponte como
+     * invalid_format.
      */
     protected sanitize(value: string): string {
         return value.replace(/[\t\n\v\f\r ./-]/g, '').replace(/[a-z]/g, (c) => c.toUpperCase());
@@ -168,12 +171,12 @@ export class ChaveNfe extends AbstractValidatableDocument {
     protected doValidate(): ReasonCode | null {
         const value = this.sanitize(this._raw);
 
-        // 44 characters, counted in UTF-8 bytes as PHP does.
+        // 44 caracteres, contados em bytes UTF-8 como no PHP.
         if (byteLength(value) !== 44) {
             return ReasonCode.WrongLength;
         }
-        // Positions 7 to 18 (the CNPJ body) may hold letters; every other position is a digit.
-        // The value has 44 bytes, so a match of these 44 ASCII characters covers all of it.
+        // As posições 7 a 18 (o corpo do CNPJ) podem ter letras; todas as outras são dígitos.
+        // O valor tem 44 bytes, então casar estes 44 caracteres ASCII cobre o valor todo.
         if (!/\d{6}[0-9A-Z]{12}\d{26}/.test(value)) {
             return ReasonCode.InvalidFormat;
         }
@@ -191,8 +194,8 @@ export class ChaveNfe extends AbstractValidatableDocument {
     }
 
     /**
-     * `cnpj` when positions 7 to 20 are a valid CNPJ, `cpf` when they are 000 followed by a
-     * valid CPF (the MOC fills a CPF with zeros on the left), else null.
+     * `cnpj` quando as posições 7 a 20 são um CNPJ válido, `cpf` quando são 000 seguido de um
+     * CPF válido (o MOC completa o CPF com zeros à esquerda); senão `null`.
      */
     private static issuerType(value: string): 'cnpj' | 'cpf' | null {
         const issuer = value.slice(6, 20);
@@ -202,7 +205,10 @@ export class ChaveNfe extends AbstractValidatableDocument {
         return issuer.startsWith('000') && new Cpf(issuer.slice(3)).isValid() ? 'cpf' : null;
     }
 
-    /** The decoded fields of a valid key, or null. The allow and deny lists are not consulted. */
+    /**
+     * Os campos decodificados de uma chave válida, ou `null`. As listas de permissão e de bloqueio
+     * não são consultadas.
+     */
     parse(): ChaveNfeInfo | null {
         if (this.doValidate() !== null) {
             return null;
@@ -232,7 +238,7 @@ export class ChaveNfe extends AbstractValidatableDocument {
         };
     }
 
-    /** The state, the model (`nfe`, `cte` and so on) and whether the issuer's CNPJ has letters. */
+    /** O estado, o modelo (`nfe`, `cte` e assim por diante) e se o CNPJ do emitente tem letras. */
     protected extractMeta(normalized: string): DocumentMeta {
         return documentMeta({
             uf: UFS[normalized.slice(0, 2)] as string,
@@ -241,7 +247,7 @@ export class ChaveNfe extends AbstractValidatableDocument {
         });
     }
 
-    /** Groups of 4 characters separated by spaces, as the DANFE prints the key. */
+    /** Grupos de 4 caracteres separados por espaço, como o DANFE imprime a chave. */
     protected mask(stripped: string): string {
         return /^[0-9A-Z]{44}$/.test(stripped)
             ? (stripped.match(/.{4}/g) as string[]).join(' ')

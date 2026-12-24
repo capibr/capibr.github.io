@@ -3,46 +3,46 @@ import { Ie } from './ie.js';
 import type { StateInput } from './state.js';
 
 /**
- * True when `value` is a valid IE of `state`, masked or not.
+ * `true` quando `value` é uma IE válida de `state`, com ou sem máscara.
  *
- * @throws {@link InvalidStateRuleException} When the state is not a Brazilian UF.
+ * @throws {@link InvalidStateRuleException} Quando o estado não é uma UF brasileira.
  */
 export function isValid(value: string, state: StateInput): boolean {
     return new Ie(value, state).isValid();
 }
 
 /**
- * Validates `value` as an IE of `state` and returns the rich result (valid, reason,
+ * Valida `value` como IE de `state` e devolve o resultado detalhado (valid, reason,
  * normalized, meta).
  *
- * @throws {@link InvalidStateRuleException} When the state is not a Brazilian UF.
+ * @throws {@link InvalidStateRuleException} Quando o estado não é uma UF brasileira.
  */
 export function validate(value: string, state: StateInput): ValidationResult {
     return new Ie(value, state).validate();
 }
 
 /**
- * Returns the IE without separators. There is no IE mask yet, so this is the
- * same as {@link strip}; the state is checked all the same.
+ * Devolve a IE sem separadores. Ainda não há máscara de IE, então dá o mesmo que
+ * {@link strip}; o estado é conferido do mesmo jeito.
  *
- * @throws {@link InvalidStateRuleException} When the state is not a Brazilian UF.
+ * @throws {@link InvalidStateRuleException} Quando o estado não é uma UF brasileira.
  */
 export function format(value: string, state: StateInput): string {
     return new Ie(value, state).format();
 }
 
 /**
- * Removes every character that is not a digit. The state plays no part, so it is
- * not asked for. A value that is not a string (plain JavaScript callers) gives `''`.
+ * Remove todo caractere que não é dígito. O estado não influi, por isso não é pedido.
+ * Um valor que não é string (quem chama em JavaScript puro) dá `''`.
  */
 export function strip(value: string): string {
     return typeof value === 'string' ? value.replace(/\D/g, '') : '';
 }
 
 /**
- * Generates a valid IE for `state`, unmasked.
+ * Gera uma IE válida de `state`, sem máscara.
  *
- * @throws {@link InvalidStateRuleException} When the state is not a Brazilian UF.
+ * @throws {@link InvalidStateRuleException} Quando o estado não é uma UF brasileira.
  */
 export function generate(state: StateInput): string {
     return Ie.generate(state);

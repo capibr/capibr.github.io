@@ -109,7 +109,7 @@ validate('12.345.678-9', { uf: 'SP' });
 //   reason: null,
 //   normalized: '123456789',
 //   meta: { uf: 'SP', type: 'rg', brand: null, keyType: null,
-//           isMatriz: null, isAlphanumeric: null, pattern: null }
+//           isHeadOffice: null, isAlphanumeric: null, pattern: null }
 // }
 
 info('12.345.678-9', { uf: 'sp' }); // { type: 'rg', uf: 'SP', checked: false }

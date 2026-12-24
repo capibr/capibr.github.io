@@ -2,9 +2,9 @@ import { CODES } from './codes.js';
 import type { DddInfo } from './types.js';
 
 /**
- * Reads a DDD as typed: a number, or a string with optional ASCII whitespace and
- * parentheses around it (`' (11) '`) and an optional leading national prefix `0`
- * (`'011'`). Returns the two digits, or `null` when the value is not shaped like a DDD.
+ * Lê um DDD como foi digitado: um número, ou uma string com espaços em branco ASCII e
+ * parênteses opcionais em volta (`' (11) '`) e um prefixo nacional `0` opcional na frente
+ * (`'011'`). Devolve os dois dígitos, ou `null` quando o valor não tem forma de DDD.
  */
 function normalize(ddd: unknown): string | null {
     if (typeof ddd === 'number') {
@@ -18,15 +18,15 @@ function normalize(ddd: unknown): string | null {
     return match === null ? null : (match[1] as string);
 }
 
-/** Copies an entry, so that callers cannot change the embedded table. */
+/** Copia uma entrada, para que quem chama não altere a tabela embutida. */
 function copy(entry: DddInfo): DddInfo {
     return { ddd: entry.ddd, uf: entry.uf, ufs: [...entry.ufs], cities: [...entry.cities] };
 }
 
 /**
- * The code's entry, or `null` when it is not a Código Nacional in force.
+ * A entrada do código, ou `null` quando ele não é um Código Nacional em vigor.
  *
- * @param ddd The code as a number (`11`) or a string (`'11'`, `'(11)'`, `'011'`).
+ * @param ddd O código como número (`11`) ou string (`'11'`, `'(11)'`, `'011'`).
  */
 export function info(ddd: string | number): DddInfo | null {
     const code = normalize(ddd);
@@ -34,27 +34,27 @@ export function info(ddd: string | number): DddInfo | null {
     return entry === undefined ? null : copy(entry);
 }
 
-/** True when `ddd` is a Código Nacional in force (`'11'`, `'(61)'`, `'011'`, `11`). */
+/** `true` quando `ddd` é um Código Nacional em vigor (`'11'`, `'(61)'`, `'011'`, `11`). */
 export function isValid(ddd: string | number): boolean {
     return info(ddd) !== null;
 }
 
 /**
- * The codes used in a state, in ascending order: every code with a municipality of the
- * state in Anatel's table (`byUf('GO')` includes `'61'`). An unknown state gives `[]`.
+ * Os códigos usados num estado, em ordem crescente: todo código com algum município do estado
+ * na tabela da Anatel (`byUf('GO')` inclui `'61'`). Um estado desconhecido dá `[]`.
  *
- * @param uf The UF abbreviation in any case, ASCII whitespace around it allowed.
+ * @param uf A sigla da UF em qualquer caixa; os espaços em branco ASCII são ignorados.
  */
 export function byUf(uf: string): string[] {
     if (typeof uf !== 'string') {
         return [];
     }
-    // ASCII-only uppercasing, as PHP's strtoupper() does ('ſ' must not turn into 'S').
+    // Maiúscula só nas letras ASCII, como faz o strtoupper() do PHP ('ſ' não pode virar 'S').
     const target = uf.replace(/[\t\n\v\f\r ]/g, '').replace(/[a-z]/g, (c) => c.toUpperCase());
     return CODES.filter((c) => c.ufs.includes(target)).map((c) => c.ddd);
 }
 
-/** Every Código Nacional in force, in ascending order of the code. */
+/** Todos os Códigos Nacionais em vigor, em ordem crescente do código. */
 export function all(): DddInfo[] {
     return CODES.map(copy);
 }

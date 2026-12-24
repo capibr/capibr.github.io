@@ -86,7 +86,7 @@ validate('100 0000 0006 0018');
 //   reason: null,
 //   normalized: '100000000060018',
 //   meta: { uf: null, type: 'definitive', brand: null, keyType: null,
-//           isMatriz: null, isAlphanumeric: null, pattern: null }
+//           isHeadOffice: null, isAlphanumeric: null, pattern: null }
 // }
 
 validate('700 0000 0000 0005').meta?.type; // 'provisional'

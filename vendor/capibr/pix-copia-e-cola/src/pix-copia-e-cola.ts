@@ -8,76 +8,87 @@ import {
 } from '@capibr/core';
 import { Pix, type PixKeyType } from '@capibr/pix';
 
-/** A static BR Code carries the PIX key; a dynamic one carries the URL of a payload. */
+/** O BR Code estático traz a chave PIX; o dinâmico traz a URL de um payload. */
 export type BrCodeType = 'static' | 'dynamic';
 
-/** The fields of a valid PIX copia e cola (BR Code). */
+/** Os campos de um PIX copia e cola (BR Code) válido. */
 export interface PixCopiaEColaInfo {
-    /** `static` (a PIX key, field 26-01) or `dynamic` (a payload URL, field 26-25). */
+    /** `static` (uma chave PIX, campo 26-01) ou `dynamic` (uma URL de payload, campo 26-25). */
     readonly type: BrCodeType;
-    /** Field 01, Point of Initiation Method: `11` (static), `12` (single use) or null. */
+    /** Campo 01, Point of Initiation Method: `11` (estático), `12` (uso único) ou `null`. */
     readonly pointOfInitiationMethod: string | null;
-    /** Field 26-01, the PIX key, or null when the code has none. */
+    /** Campo 26-01, a chave PIX, ou `null` quando o código não tem chave. */
     readonly key: string | null;
-    /** The type of the key (`cpf`, `cnpj`, `email`, `phone` or `evp`), or null. */
+    /** O tipo da chave (`cpf`, `cnpj`, `email`, `phone` ou `evp`), ou `null`. */
     readonly keyType: PixKeyType | null;
-    /** Field 26-25, the payload URL without the protocol, or null. */
+    /** Campo 26-25, a URL do payload sem o protocolo, ou `null`. */
     readonly url: string | null;
-    /** Field 26-02, the free text for the payer, or null. */
-    readonly infoAdicional: string | null;
-    /** Field 26-03, the ISPB of the cash-out facilitator (Pix Saque), or null. */
+    /** Campo 26-02, o texto livre para o pagador, ou `null`. */
+    readonly additionalInfo: string | null;
+    /** Campo 26-03, o ISPB do facilitador de saque (Pix Saque), ou `null`. */
     readonly fss: string | null;
-    /** Field 52, Merchant Category Code (`0000` when not informed). */
+    /** Campo 52, Merchant Category Code (`0000` quando não informado). */
     readonly merchantCategoryCode: string;
-    /** Field 53, Transaction Currency (`986`, the real). */
+    /** Campo 53, Transaction Currency (`986`, o real). */
     readonly transactionCurrency: string;
-    /** Field 54, Transaction Amount as written in the code (`100.50`), or null. */
+    /** Campo 54, Transaction Amount como está escrito no código (`100.50`), ou `null`. */
     readonly amount: string | null;
-    /** Field 58, Country Code (`BR`). */
+    /** Campo 58, Country Code (`BR`). */
     readonly countryCode: string;
-    /** Field 59, Merchant Name (the payee). */
+    /** Campo 59, Merchant Name (o recebedor). */
     readonly merchantName: string;
-    /** Field 60, Merchant City. */
+    /** Campo 60, Merchant City. */
     readonly merchantCity: string;
-    /** Field 61, Postal Code, or null. */
+    /** Campo 61, Postal Code, ou `null`. */
     readonly postalCode: string | null;
-    /** Field 62-05, the transaction id, or null when absent or `***` (no id). */
+    /**
+     * Campo 62-05, o identificador da transação, ou `null` quando ausente ou `***` (sem
+     * identificador).
+     */
     readonly txid: string | null;
-    /** Field 63, the CRC16 as written in the code. */
+    /** Campo 63, o CRC16 como está escrito no código. */
     readonly crc: string;
 }
 
-/** The fields {@link PixCopiaECola.build} writes into a static BR Code. */
+/** Os campos que {@link PixCopiaECola.build} escreve num BR Code estático. */
 export interface PixCopiaEColaOptions {
-    /** The PIX key (CPF, CNPJ, e-mail, phone in E.164 or random key), as the DICT has it. */
+    /** A chave PIX (CPF, CNPJ, e-mail, telefone em E.164 ou chave aleatória), como está no DICT. */
     readonly key: string;
-    /** The payee's name, 1 to 25 characters. */
+    /** O nome do recebedor, de 1 a 25 caracteres. */
     readonly merchantName: string;
-    /** The payee's city, 1 to 15 characters. */
+    /** A cidade do recebedor, de 1 a 15 caracteres. */
     readonly merchantCity: string;
-    /** The amount in cents (a positive integer); left out, the payer types the amount. */
+    /** O valor em centavos (um inteiro positivo); se omitido, o pagador digita o valor. */
     readonly amountInCents?: number;
-    /** The transaction id: 1 to 25 letters and digits, or `***` (the default, no id). */
+    /**
+     * O identificador da transação: de 1 a 25 letras e dígitos, ou `***` (o padrão, sem
+     * identificador).
+     */
     readonly txid?: string;
-    /** Free text shown to the payer (field 26-02). */
-    readonly infoAdicional?: string;
-    /** The payee's postal code (field 61). */
+    /** Texto livre exibido ao pagador (campo 26-02). */
+    readonly additionalInfo?: string;
+    /** O CEP do recebedor (campo 61). */
     readonly postalCode?: string;
-    /** Merchant Category Code, 4 digits (`0000`, the default, when not informed). */
+    /** Merchant Category Code, 4 dígitos (`0000`, o padrão, quando não informado). */
     readonly merchantCategoryCode?: string;
-    /** When true, writes field 01 as `12`: the code pays only once. */
+    /** Quando `true`, escreve o campo 01 como `12`: o código paga uma única vez. */
     readonly unique?: boolean;
 }
 
-/** The GUI of the PIX arrangement in a Merchant Account Information template. */
+/** O GUI do arranjo PIX num template Merchant Account Information. */
 const GUI = 'br.gov.bcb.pix';
-/** What trim() removes in PHP: space, tab, line feed, carriage return, NUL and vertical tab. */
+/**
+ * O que o trim() do PHP remove: espaço, tabulação, quebra de linha, retorno de carro, NUL e
+ * tabulação vertical.
+ */
 const TRIMMED = new Set([' ', '\t', '\n', '\r', '\0', '\v']);
-/** Root objects every PIX BR Code carries besides 00 (first), 63 (last) and the PIX MAI. */
+/**
+ * Objetos raiz que todo BR Code PIX traz além do 00 (o primeiro), do 63 (o último) e do MAI do PIX.
+ */
 const MANDATORY = ['52', '53', '58', '59', '60', '62'];
-/** Maximum length of each root object (EMV QRCPS and Manual do BR Code tables). */
+/** Tamanho máximo de cada objeto raiz (tabelas do EMV QRCPS e do Manual do BR Code). */
 const ROOT_MAX: Readonly<Record<string, number>> = { '54': 13, '59': 25, '60': 15 };
-/** Fixed length of each root object that has one. */
+/** Tamanho fixo de cada objeto raiz que tem um. */
 const ROOT_FIXED: Readonly<Record<string, number>> = {
     '00': 2,
     '01': 2,
@@ -87,19 +98,20 @@ const ROOT_FIXED: Readonly<Record<string, number>> = {
     '63': 4,
 };
 
-/** One data object: its two-digit ID and its value. */
+/** Um objeto de dados: o ID de dois dígitos e o valor. */
 type DataObject = readonly [string, string];
 
 /**
- * Splits `value` into ID, length and value objects (EMV TLV): a two-digit ID, a two-digit
- * length from 01 to 99 counted in characters, then the value. Null when it does not split.
+ * Divide `value` em objetos de ID, tamanho e valor (TLV do EMV): um ID de dois dígitos, um
+ * tamanho de dois dígitos de 01 a 99 contado em caracteres e depois o valor. `null` quando
+ * não dá para dividir.
  */
 function parseTlv(value: string): DataObject[] | null {
     const chars = Array.from(value);
     const objects: DataObject[] = [];
     let i = 0;
     while (i < chars.length) {
-        // At most 4 characters: the ID and the length, all digits.
+        // No máximo 4 caracteres: o ID e o tamanho, todos dígitos.
         const head = chars.slice(i, i + 4).join('');
         const length = Number(head.slice(2));
         if (!/\d{4}/.test(head) || length === 0 || i + 4 + length > chars.length) {
@@ -111,12 +123,12 @@ function parseTlv(value: string): DataObject[] | null {
     return objects;
 }
 
-/** Number of characters (Unicode code points) of `value`. */
+/** Quantidade de caracteres (pontos de código Unicode) de `value`. */
 function charLength(value: string): number {
     return Array.from(value).length;
 }
 
-/** One data object written as ID, two-digit length and value. */
+/** Um objeto de dados escrito como ID, tamanho de dois dígitos e valor. */
 function tlv(id: string, value: string): string {
     const length = charLength(value);
     if (length < 1 || length > 99) {
@@ -126,8 +138,8 @@ function tlv(id: string, value: string): string {
 }
 
 /**
- * CRC16-CCITT-FALSE (polynomial 0x1021, initial value 0xFFFF) over the UTF-8 bytes of
- * `text`, as 4 upper-case hexadecimal digits.
+ * CRC16-CCITT-FALSE (polinômio 0x1021, valor inicial 0xFFFF) sobre os bytes UTF-8 de
+ * `text`, em 4 dígitos hexadecimais maiúsculos.
  */
 function crc16(text: string): string {
     let crc = 0xffff;
@@ -140,7 +152,7 @@ function crc16(text: string): string {
     return crc.toString(16).toUpperCase().padStart(4, '0');
 }
 
-/** The parsed objects of a well-formed BR Code. */
+/** Os objetos lidos de um BR Code bem formado. */
 interface Parsed {
     readonly root: ReadonlyMap<string, string>;
     readonly mai: ReadonlyMap<string, string>;
@@ -148,15 +160,14 @@ interface Parsed {
 }
 
 /**
- * Reads, validates and builds the PIX copia e cola: the BR Code text (EMV QRCPS
- * Merchant-Presented Mode, as the Banco Central adopts it for PIX) that a payer pastes into
- * the bank app.
+ * Lê, valida e monta o PIX copia e cola: o texto do BR Code (EMV QRCPS Merchant-Presented
+ * Mode, como o Banco Central o adota para o PIX) que o pagador cola no app do banco.
  *
- * Validation checks the structure (ID, length and value objects, 00 first and 63 last, no
- * repeated object), the mandatory objects, the PIX Merchant Account Information (GUI
- * `br.gov.bcb.pix` with a key or a URL), the length and the content of each known object,
- * the PIX key (through `@capibr/pix`) and the CRC16. It works offline: it does not fetch the
- * payload of a dynamic code or look the key up in the DICT.
+ * A validação confere a estrutura (objetos de ID, tamanho e valor, 00 primeiro e 63 por
+ * último, nenhum objeto repetido), os objetos obrigatórios, o Merchant Account Information
+ * do PIX (GUI `br.gov.bcb.pix` com uma chave ou uma URL), o tamanho e o conteúdo de cada
+ * objeto conhecido, a chave PIX (por meio de `@capibr/pix`) e o CRC16. Funciona offline:
+ * não busca o payload de um código dinâmico nem consulta a chave no DICT.
  */
 export class PixCopiaECola extends AbstractValidatableDocument {
     protected documentName(): string {
@@ -164,12 +175,12 @@ export class PixCopiaECola extends AbstractValidatableDocument {
     }
 
     /**
-     * Builds a static BR Code (PIX copia e cola) from its fields.
+     * Monta um BR Code estático (PIX copia e cola) a partir dos campos.
      *
-     * @throws {RangeError} When a field does not fit the BR Code: an amount that is not a
-     *   positive integer of cents, a value longer than 99 characters, or a code that would
-     *   not validate (an invalid key, a name over 25 characters, a city over 15, a txid with
-     *   other characters than letters and digits, and so on).
+     * @throws {RangeError} Quando um campo não cabe no BR Code: um valor que não é um inteiro
+     *   positivo de centavos, um campo com mais de 99 caracteres ou um código que não
+     *   validaria (uma chave inválida, um nome com mais de 25 caracteres, uma cidade com mais
+     *   de 15, um txid com caracteres que não são letras e dígitos e assim por diante).
      */
     static build(options: PixCopiaEColaOptions): string {
         const amount = options.amountInCents;
@@ -179,7 +190,7 @@ export class PixCopiaECola extends AbstractValidatableDocument {
         const mai =
             tlv('00', GUI) +
             tlv('01', options.key) +
-            (options.infoAdicional === undefined ? '' : tlv('02', options.infoAdicional));
+            (options.additionalInfo === undefined ? '' : tlv('02', options.additionalInfo));
         const payload =
             tlv('00', '01') +
             (options.unique === true ? tlv('01', '12') : '') +
@@ -208,8 +219,8 @@ export class PixCopiaECola extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid static BR Code for test data: a generated key of the given type
-     * (a random key by default), a fictitious payee, a random amount and a random txid.
+     * Gera um BR Code estático válido para dados de teste: uma chave gerada do tipo dado (uma
+     * chave aleatória por padrão), um recebedor fictício, um valor aleatório e um txid aleatório.
      */
     static generate(keyType: PixKeyType = 'evp'): string {
         return PixCopiaECola.build({
@@ -222,9 +233,9 @@ export class PixCopiaECola extends AbstractValidatableDocument {
     }
 
     /**
-     * The BR Code is text: the value is kept as typed, without the surrounding characters
-     * that PHP's trim() removes (space, tab, line feed, carriage return, NUL and vertical tab),
-     * so that both languages trim the same way.
+     * O BR Code é texto: o valor fica como foi digitado, sem os caracteres das pontas que o
+     * trim() do PHP remove (espaço, tabulação, quebra de linha, retorno de carro, NUL e
+     * tabulação vertical), para que todas as linguagens aparem do mesmo jeito.
      */
     protected sanitize(value: string): string {
         let start = 0;
@@ -239,13 +250,12 @@ export class PixCopiaECola extends AbstractValidatableDocument {
     }
 
     /**
-     * Splits the code into its objects and finds the PIX template. Null when the text is not
-     * Unicode, does not split into objects, repeats a root object, does not start with 00 or
-     * end with 63, lacks a mandatory object, has a template that does not split, or has no
-     * PIX template.
+     * Divide o código em objetos e acha o template do PIX. `null` quando o texto não é Unicode,
+     * não se divide em objetos, repete um objeto raiz, não começa com 00 ou não termina com 63,
+     * não tem um objeto obrigatório, tem um template que não se divide ou não tem template do PIX.
      */
     private static structure(value: string): Parsed | null {
-        // A lone surrogate is a JavaScript string that is not Unicode text (invalid UTF-8 in PHP).
+        // Um surrogate isolado torna a string um texto não Unicode (no PHP, UTF-8 inválido).
         const objects = /\p{Cs}/u.test(value) ? null : parseTlv(value);
         if (objects === null) {
             return null;
@@ -281,7 +291,9 @@ export class PixCopiaECola extends AbstractValidatableDocument {
         return { root, mai, additional: new Map(additional) };
     }
 
-    /** True when an object present in `objects` breaks its length in `fixed` or `max`. */
+    /**
+     * `true` quando um objeto presente em `objects` desrespeita o tamanho dele em `fixed` ou `max`.
+     */
     private static badLength(
         objects: ReadonlyMap<string, string>,
         fixed: Readonly<Record<string, number>>,
@@ -307,8 +319,8 @@ export class PixCopiaECola extends AbstractValidatableDocument {
         }
         const { root, mai, additional } = parsed;
 
-        // The key (77), infoAdicional (72) and URL (77) limits of the manual need no check of
-        // their own: they are what the 99-character template leaves next to the 14-character GUI.
+        // Os limites do manual para a chave (77), o additionalInfo (72) e a URL (77) não precisam de
+        // verificação própria: são o que o template de 99 caracteres deixa ao lado do GUI de 14.
         if (
             PixCopiaECola.badLength(root, ROOT_FIXED, ROOT_MAX) ||
             PixCopiaECola.badLength(mai, { '03': 8 }, {}) ||
@@ -317,8 +329,9 @@ export class PixCopiaECola extends AbstractValidatableDocument {
             return ReasonCode.WrongLength;
         }
 
-        // An absent URL reads as '' (a present one has at least 1 character), an absent fss
-        // as '' and an absent txid as '***' (no id), so that each check below reads one value.
+        // Uma URL ausente vale '' (uma presente tem ao menos 1 caractere), um fss ausente vale '' e
+        // um txid ausente vale '***' (sem identificador), para que cada verificação abaixo leia um
+        // só valor.
         const key = mai.get('01');
         const url = mai.get('25') ?? '';
         const amount = root.get('54');
@@ -354,7 +367,10 @@ export class PixCopiaECola extends AbstractValidatableDocument {
             : ReasonCode.BadCheckDigit;
     }
 
-    /** The parsed fields of a valid code, or null. The allow and deny lists are not consulted. */
+    /**
+     * Os campos lidos de um código válido, ou `null`. As listas de permissão e de bloqueio não são
+     * consultadas.
+     */
     parse(): PixCopiaEColaInfo | null {
         if (this.doValidate() !== null) {
             return null;
@@ -371,7 +387,7 @@ export class PixCopiaECola extends AbstractValidatableDocument {
             key,
             keyType: key === null ? null : (new Pix(key).validate().meta?.keyType as PixKeyType),
             url: mai.get('25') ?? null,
-            infoAdicional: mai.get('02') ?? null,
+            additionalInfo: mai.get('02') ?? null,
             fss: mai.get('03') ?? null,
             merchantCategoryCode: root.get('52') as string,
             transactionCurrency: root.get('53') as string,
@@ -385,7 +401,7 @@ export class PixCopiaECola extends AbstractValidatableDocument {
         };
     }
 
-    /** Whether the code is static or dynamic, and the type of its PIX key. */
+    /** Se o código é estático ou dinâmico e o tipo da chave PIX. */
     protected extractMeta(): DocumentMeta {
         const info = this.parse() as PixCopiaEColaInfo;
         return documentMeta({ type: info.type, keyType: info.keyType });

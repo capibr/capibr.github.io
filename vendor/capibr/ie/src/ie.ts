@@ -11,23 +11,22 @@ import { RULES } from './rules.js';
 import { resolveUf, type StateInput, type StateUf } from './state.js';
 
 /**
- * Validates Brazilian IE (Inscrição Estadual) numbers, with the rule of each of
- * the 27 states.
+ * Valida números de IE (Inscrição Estadual), com a regra de cada um dos 27 estados.
  *
- * The state picks the rule: the number of digits, the fixed leading digits some
- * states require, and the check digits. A number that fails any of them is
- * `bad_check_digit`; a state that is not a Brazilian UF throws
- * {@link InvalidStateRuleException} (reason `unknown_uf`).
+ * O estado escolhe a regra: a quantidade de dígitos, os dígitos iniciais fixos que
+ * alguns estados exigem e os dígitos verificadores. Um número que falha em qualquer
+ * deles é `bad_check_digit`; um estado que não é UF brasileira lança
+ * {@link InvalidStateRuleException} (motivo `unknown_uf`).
  */
 export class Ie extends AbstractValidatableDocument {
     private readonly uf: StateUf;
 
     /**
-     * @param value The IE as typed, masked or not (São Paulo's rural producer IE
-     *   keeps its leading `P`).
-     * @param state The IBGE code (`35`, `StateEnum.SP`, `'35'`) or the UF
-     *   abbreviation in any case (`'SP'`, `'sp'`).
-     * @throws {@link InvalidStateRuleException} When the state is not a Brazilian UF.
+     * @param value A IE como foi digitada, com ou sem máscara (a IE de produtor rural de
+     *   São Paulo mantém o `P` na frente).
+     * @param state O código IBGE (`35`, `StateEnum.SP`, `'35'`) ou a sigla da UF em
+     *   qualquer caixa (`'SP'`, `'sp'`).
+     * @throws {@link InvalidStateRuleException} Quando o estado não é uma UF brasileira.
      */
     constructor(value: string, state: StateInput) {
         super(value);
@@ -39,12 +38,12 @@ export class Ie extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid IE for the given state, unmasked.
+     * Gera uma IE válida do estado dado, sem máscara.
      *
-     * Draws numbers of one of the state's lengths, with its fixed leading digits,
-     * until one passes {@link validate}. Meant for test data, not a hot path.
+     * Sorteia números com um dos tamanhos do estado e os dígitos iniciais fixos dele até
+     * um passar em {@link validate}. Feito para dados de teste, não para caminho crítico.
      *
-     * @throws {@link InvalidStateRuleException} When the state is not a Brazilian UF.
+     * @throws {@link InvalidStateRuleException} Quando o estado não é uma UF brasileira.
      */
     static generate(state: StateInput): string {
         const uf = resolveUf(state);
@@ -77,7 +76,7 @@ export class Ie extends AbstractValidatableDocument {
         return valid ? null : ReasonCode.BadCheckDigit;
     }
 
-    /** The UF is known upfront (it picks the rule), so it is echoed back as metadata. */
+    /** A UF é conhecida de antemão (ela escolhe a regra), então volta como metadado. */
     protected extractMeta(): DocumentMeta {
         return documentMeta({ uf: this.uf });
     }

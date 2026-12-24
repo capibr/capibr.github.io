@@ -9,24 +9,32 @@ import {
 import { Cnpj } from '@capibr/cnpj';
 import { Cpf } from '@capibr/cpf';
 
-/** The five PIX key types (Banco Central DICT). */
+/** Os cinco tipos de chave PIX (DICT do Banco Central). */
 export type PixKeyType = 'cpf' | 'cnpj' | 'email' | 'phone' | 'evp';
 
-/** Random key (EVP): a UUID in 8-4-4-4-12 hexadecimal groups, any version, any case. */
+/**
+ * Chave aleatória (EVP): um UUID em grupos hexadecimais 8-4-4-4-12, de qualquer versão e em
+ * qualquer caixa.
+ */
 const EVP = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-/** Phone key in E.164: '+', a non-zero leading digit, 3 to 15 digits in all. */
+/**
+ * Chave telefone em E.164: '+', um primeiro dígito diferente de zero, de 3 a 15 dígitos ao todo.
+ */
 const PHONE = /^\+[1-9][0-9]\d{1,13}$/;
 /**
- * Pragmatic e-mail shape: something, '@', something, '.', something, with no '@' or ASCII
- * whitespace in the parts. The class is spelled out (not `\s`) because `\s` also matches
- * Unicode spaces in JavaScript and only ASCII ones in PHP.
+ * Formato pragmático de e-mail: algo, '@', algo, '.', algo, sem '@' nem espaço em branco
+ * ASCII nas partes. A classe é escrita por extenso (e não `\s`) porque em JavaScript `\s`
+ * também casa espaços Unicode, e no PHP só os ASCII.
  */
 const EMAIL = /^[^@\t\n\v\f\r ]+@[^@\t\n\v\f\r ]+\.[^@\t\n\v\f\r ]+$/;
-/** The DICT caps an e-mail key at 77 characters. */
+/** O DICT limita a chave e-mail a 77 caracteres. */
 const EMAIL_MAX_LENGTH = 77;
-/** What trim() removes in PHP: space, tab, line feed, carriage return, NUL and vertical tab. */
+/**
+ * O que o trim() do PHP remove: espaço, tabulação, quebra de linha, retorno de carro, NUL e
+ * tabulação vertical.
+ */
 const TRIMMED = new Set([' ', '\t', '\n', '\r', '\0', '\v']);
-/** The 67 area codes (DDD) Anatel assigns in Brazil, used by the phone generator. */
+/** Os 67 códigos de área (DDD) que a Anatel atribui no Brasil, usados pelo gerador de telefone. */
 const DDDS: readonly string[] = [
     '11',
     '12',
@@ -98,21 +106,21 @@ const DDDS: readonly string[] = [
 ];
 
 /**
- * Length of `value` in UTF-8 bytes. PHP's strlen() counts bytes, so counting the same
- * way here keeps the e-mail length limit identical in both languages (for ASCII input it
- * is the plain string length).
+ * Tamanho de `value` em bytes UTF-8. O strlen() do PHP conta bytes; contar do mesmo
+ * jeito aqui mantém o limite do e-mail igual nas linguagens (com entrada ASCII é o
+ * próprio tamanho da string).
  */
 function byteLength(value: string): number {
     return new TextEncoder().encode(value).length;
 }
 
 /**
- * Validates PIX keys (Banco Central DICT), a composite of the five key types: CPF, CNPJ,
- * e-mail, phone (E.164) and the random key (EVP, a UUID).
+ * Valida chaves PIX (DICT do Banco Central), uma composição dos cinco tipos de chave:
+ * CPF, CNPJ, e-mail, telefone (E.164) e a chave aleatória (EVP, um UUID).
  *
- * Validation is format and checksum only (CPF and CNPJ keys go through their own
- * validators); it does not check whether the key is registered in the DICT, which is an
- * online lookup. The detected type is exposed as `meta.keyType`.
+ * A validação confere só formato e dígito verificador (as chaves CPF e CNPJ passam pelos
+ * próprios validadores); não verifica se a chave está registrada no DICT, o que exige
+ * consulta online. O tipo detectado fica em `meta.keyType`.
  */
 export class Pix extends AbstractValidatableDocument {
     protected documentName(): string {
@@ -120,13 +128,13 @@ export class Pix extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid PIX key of the given type (a random key by default).
+     * Gera uma chave PIX válida do tipo dado (uma chave aleatória por padrão).
      *
-     * CPF and CNPJ keys are unmasked; the e-mail uses the reserved `example.com` domain;
-     * the phone is a Brazilian mobile in E.164 (`+55`, a real area code and 9 digits
-     * starting with 9). For test data only: none of them is registered in the DICT.
+     * As chaves CPF e CNPJ vêm sem máscara; o e-mail usa o domínio reservado `example.com`;
+     * o telefone é um celular brasileiro em E.164 (`+55`, um DDD real e 9 dígitos começando
+     * por 9). Só para dados de teste: nenhuma delas está registrada no DICT.
      *
-     * @throws {RangeError} When `type` is not one of the {@link PixKeyType} values.
+     * @throws {RangeError} Quando `type` não é um dos valores de {@link PixKeyType}.
      */
     static generate(type: PixKeyType = 'evp'): string {
         switch (type) {
@@ -145,7 +153,7 @@ export class Pix extends AbstractValidatableDocument {
         }
     }
 
-    /** A random version-4 UUID in lower case. */
+    /** Um UUID versão 4 aleatório, em minúsculas. */
     private static randomUuid(): string {
         const hex = (count: number): string => {
             let out = '';
@@ -160,9 +168,9 @@ export class Pix extends AbstractValidatableDocument {
     }
 
     /**
-     * PIX keys are not digit-only: the value is kept as typed, without the surrounding
-     * characters that PHP's trim() removes (space, tab, line feed, carriage return, NUL and
-     * vertical tab), so that both languages trim the same way.
+     * Chaves PIX não são só dígitos: o valor fica como foi digitado, sem os caracteres das
+     * pontas que o trim() do PHP remove (espaço, tabulação, quebra de linha, retorno de
+     * carro, NUL e tabulação vertical), para que todas as linguagens aparem do mesmo jeito.
      */
     protected sanitize(value: string): string {
         let start = 0;
@@ -192,8 +200,8 @@ export class Pix extends AbstractValidatableDocument {
     }
 
     /**
-     * Classifies the key by its shape. Order matters: '+' and '@' are unambiguous; a UUID
-     * is checked before the digit-only lengths of CPF (11) and CNPJ (14).
+     * Classifica a chave pelo formato. A ordem importa: '+' e '@' não deixam dúvida; o UUID
+     * é verificado antes dos tamanhos só de dígitos do CPF (11) e do CNPJ (14).
      */
     private static detectType(value: string): PixKeyType | null {
         if (value.startsWith('+')) {
@@ -214,7 +222,7 @@ export class Pix extends AbstractValidatableDocument {
         return null;
     }
 
-    /** The detected key type. */
+    /** O tipo de chave detectado. */
     protected extractMeta(normalized: string): DocumentMeta {
         return documentMeta({ keyType: Pix.detectType(normalized) });
     }

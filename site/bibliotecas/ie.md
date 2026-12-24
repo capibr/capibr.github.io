@@ -91,7 +91,7 @@ validate('343.173.196.450', 'SP');
 //   reason: null,
 //   normalized: '343173196450',
 //   meta: { uf: 'SP', type: null, brand: null, keyType: null,
-//           isMatriz: null, isAlphanumeric: null, pattern: null }
+//           isHeadOffice: null, isAlphanumeric: null, pattern: null }
 // }
 
 validate('343.173.196.451', 'SP');

@@ -1,13 +1,12 @@
 import { AbstractValidatableDocument, randomInt, ReasonCode } from '@capibr/core';
 
 /**
- * Validates Brazilian voter registration numbers (título de eleitor, número de
- * inscrição eleitoral).
+ * Valida números de título de eleitor (número de inscrição eleitoral).
  *
- * The 12 digits are an 8-digit sequential number, the 2-digit code of the state
- * where the registration was made (01 to 28), and two Mod-11 check digits: the
- * first over the sequential number, the second over the state code followed by
- * the first check digit (Resolução TSE nº 23.659/2021, art. 36).
+ * Os 12 dígitos são um sequencial de 8 dígitos, o código de 2 dígitos da UF onde a
+ * inscrição foi feita (01 a 28) e dois dígitos verificadores de módulo 11: o primeiro
+ * sobre o sequencial e o segundo sobre o código da UF seguido do primeiro verificador
+ * (Resolução TSE nº 23.659/2021, art. 36).
  */
 export class TituloEleitor extends AbstractValidatableDocument {
     protected documentName(): string {
@@ -15,14 +14,14 @@ export class TituloEleitor extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid voter registration number.
+     * Gera um número de título de eleitor válido.
      *
-     * @param _formatted Ignored: the título de eleitor has no canonical mask, so the value is
-     *   the same either way. The flag is kept so every Capibr generator takes the same arguments.
-     * @returns A number that always passes {@link validate}.
+     * @param _formatted Ignorado: o título de eleitor não tem máscara canônica, então o valor
+     *   é o mesmo de qualquer jeito. O parâmetro fica pela mesma assinatura do PHP.
+     * @returns Um número que sempre passa em {@link validate}.
      */
     static generate(_formatted?: boolean): string {
-        // 8-digit sequential number and a state code from 01 to 28.
+        // Sequencial de 8 dígitos e um código de UF de 01 a 28.
         const serial = String(randomInt(1, 99999999)).padStart(8, '0');
         const uf = String(randomInt(1, 28)).padStart(2, '0');
 
@@ -31,7 +30,7 @@ export class TituloEleitor extends AbstractValidatableDocument {
         return serial + uf + dv1 + dv2;
     }
 
-    /** Weighted sum of the sequential number (weights 2 to 9), mod 11; 10 gives 0. */
+    /** Soma ponderada do sequencial (pesos de 2 a 9), módulo 11; 10 dá 0. */
     private static firstCheckDigit(serial: string): number {
         let sum = 0;
         for (let i = 0; i < serial.length; i++) {
@@ -41,7 +40,7 @@ export class TituloEleitor extends AbstractValidatableDocument {
         return dv === 10 ? 0 : dv;
     }
 
-    /** State code digits and the first check digit (weights 7, 8, 9), mod 11; 10 gives 0. */
+    /** Dígitos do código da UF e o primeiro verificador (pesos 7, 8, 9), módulo 11; 10 dá 0. */
     private static secondCheckDigit(uf: string, dv1: number): number {
         let sum = dv1 * 9;
         for (let i = 0; i < uf.length; i++) {
@@ -51,7 +50,9 @@ export class TituloEleitor extends AbstractValidatableDocument {
         return dv === 10 ? 0 : dv;
     }
 
-    /** True when every character of `digits` is the same (000..., 111..., and so on). */
+    /**
+     * `true` quando todos os caracteres de `digits` são iguais (000..., 111... e assim por diante).
+     */
     private static isRepeated(digits: string): boolean {
         return new Set(digits).size === 1;
     }
@@ -59,12 +60,11 @@ export class TituloEleitor extends AbstractValidatableDocument {
     protected doValidate(): ReasonCode | null {
         const digits = this.sanitize(this._raw);
 
-        // The registration number has exactly 12 digits.
         if (digits.length !== 12) {
             return ReasonCode.WrongLength;
         }
 
-        // The electoral court does not issue all-same-digit sequences.
+        // A Justiça Eleitoral não emite sequências de dígitos todos iguais.
         if (TituloEleitor.isRepeated(digits)) {
             return ReasonCode.KnownInvalid;
         }
@@ -77,8 +77,8 @@ export class TituloEleitor extends AbstractValidatableDocument {
             return ReasonCode.BadCheckDigit;
         }
 
-        // The state code runs from 01 (SP) to 28 (Exterior, ZZ): Resolução TSE nº 23.659/2021,
-        // art. 36, sole paragraph, item b.
+        // O código da UF vai de 01 (SP) a 28 (Exterior, ZZ): Resolução TSE nº 23.659/2021,
+        // art. 36, parágrafo único, alínea b.
         const code = Number(uf);
         if (code < 1 || code > 28) {
             return ReasonCode.UnknownUf;

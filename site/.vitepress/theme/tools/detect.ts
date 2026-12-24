@@ -53,7 +53,7 @@ export function inspectDocument(value: string): Detection {
         formatted: r.formatted,
         facts: r.valid
             ? [
-                  { label: 'Estabelecimento', value: r.isMatriz ? 'Matriz' : 'Filial' },
+                  { label: 'Estabelecimento', value: r.isHeadOffice ? 'Matriz' : 'Filial' },
                   { label: 'Formato', value: r.isAlphanumeric ? 'Alfanumérico' : 'Numérico' },
               ]
             : [],

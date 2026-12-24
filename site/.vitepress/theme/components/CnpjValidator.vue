@@ -94,7 +94,7 @@ function useGenerated(alphanumeric: boolean): void {
                 </dd>
                 <template v-if="outcome.valid">
                     <dt>estabelecimento</dt>
-                    <dd>{{ outcome.isMatriz ? 'Matriz (ordem 0001)' : 'Filial' }}</dd>
+                    <dd>{{ outcome.isHeadOffice ? 'Matriz (ordem 0001)' : 'Filial' }}</dd>
                     <dt>formato</dt>
                     <dd>{{ outcome.isAlphanumeric ? 'Alfanumérico' : 'Numérico' }}</dd>
                 </template>

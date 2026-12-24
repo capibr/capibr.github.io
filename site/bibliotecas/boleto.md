@@ -65,11 +65,11 @@ implementation("io.github.capibr:capibr-boleto:0.1.0")
 
 | O que                  | TypeScript                  | PHP                                   | Python                              | Java                                     | Devolve                                                                                          |
 | ---------------------- | --------------------------- | ------------------------------------- | ----------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Validar com detalhes   | `validate(v)`               | `Boleto::validateValue($v)`           | `boleto.validate(v)`                | `Boleto.validate(v)`                     | `ValidationResult`, com `meta.type` igual a `bancario` ou `arrecadacao`                          |
+| Validar com detalhes   | `validate(v)`               | `Boleto::validateValue($v)`           | `boleto.validate(v)`                | `Boleto.validate(v)`                     | `ValidationResult`, com `meta.type` igual a `bank` ou `collection`                               |
 | Validar com sim ou não | `isValid(v)`                | `Boleto::isValidValue($v)`            | `boleto.is_valid(v)`                | `Boleto.isValid(v)`                      | `boolean`                                                                                        |
 | Ler os dados           | `parse(v)`                  | `Boleto::parseValue($v)`              | `boleto.parse(v)`                   | `Boleto.parse(v)`                        | banco, vencimento, valor, segmento e o resto; `null` quando o boleto não é válido                |
 | Linha para código      | `toBarcode(v)`              | `Boleto::toBarcodeValue($v)`          | `boleto.to_barcode(v)`              | `Boleto.toBarcode(v)`                    | o código de barras de 44 dígitos, ou `null`                                                      |
-| Código para linha      | `toLinhaDigitavel(v)`       | `Boleto::toLinhaDigitavelValue($v)`   | `boleto.to_linha_digitavel(v)`      | `Boleto.toLinhaDigitavel(v)`             | a linha digitável só com os dígitos, ou `null`                                                   |
+| Código para linha      | `toDigitableLine(v)`        | `Boleto::toDigitableLineValue($v)`    | `boleto.to_digitable_line(v)`       | `Boleto.toDigitableLine(v)`              | a linha digitável só com os dígitos, ou `null`                                                   |
 | Formatar               | `format(v)`                 | `Boleto::formatValue($v)`             | `boleto.format(v)`                  | `Boleto.format(v)`                       | a máscara da linha digitável (47 ou 48 dígitos); o resto volta só com os dígitos                 |
 | Tirar a máscara        | `strip(v)`                  | `Boleto::stripValue($v)`              | `boleto.strip(v)`                   | `Boleto.strip(v)`                        | só os dígitos                                                                                    |
 | Gerar um boleto        | `generate(type, formatted)` | `Boleto::generate($type, $formatted)` | `boleto.generate(type, formatted=)` | `Boleto.generate(BoletoType, formatted)` | uma linha digitável válida, bancária por padrão                                                  |
@@ -96,8 +96,8 @@ validate('03399.02827 03356.661243 57800.201014 8 20460000027371');
 //   valid: true,
 //   reason: null,
 //   normalized: '03399028270335666124357800201014820460000027371',
-//   meta: { uf: null, type: 'bancario', brand: null, keyType: null,
-//           isMatriz: null, isAlphanumeric: null, pattern: null }
+//   meta: { uf: null, type: 'bank', brand: null, keyType: null,
+//           isHeadOffice: null, isAlphanumeric: null, pattern: null }
 // }
 
 validate('03399.02828 03356.661243 57800.201014 8 20460000027371');
@@ -113,7 +113,7 @@ Boleto::isValidValue('83690000000-8 42500010987-5 65432109876-0 54321098765-6');
 
 $ok = Boleto::validateValue('03399.02827 03356.661243 57800.201014 8 20460000027371');
 $ok->normalized;  // '03399028270335666124357800201014820460000027371'
-$ok->meta?->type; // 'bancario'
+$ok->meta?->type; // 'bank'
 
 $bad = Boleto::validateValue('03399.02828 03356.661243 57800.201014 8 20460000027371');
 $bad->valid;          // false
@@ -131,7 +131,7 @@ boleto.is_valid("03399.02828 03356.661243 57800.201014 8 20460000027371")   # Fa
 ok = boleto.validate("03399.02827 03356.661243 57800.201014 8 20460000027371")
 ok.valid       # True
 ok.normalized  # '03399028270335666124357800201014820460000027371'
-ok.meta.type   # 'bancario'
+ok.meta.type   # 'bank'
 
 bad = boleto.validate("03399.02828 03356.661243 57800.201014 8 20460000027371")
 bad.valid   # False
@@ -149,7 +149,7 @@ Boleto.isValid("03399.02828 03356.661243 57800.201014 8 20460000027371");  // fa
 var ok = Boleto.validate("03399.02827 03356.661243 57800.201014 8 20460000027371");
 ok.valid();       // true
 ok.normalized();  // "03399028270335666124357800201014820460000027371"
-ok.meta().type(); // "bancario"
+ok.meta().type(); // "bank"
 
 var bad = Boleto.validate("03399.02828 03356.661243 57800.201014 8 20460000027371");
 bad.valid();  // false
@@ -188,9 +188,9 @@ import { parse } from '@capibr/boleto';
 
 parse('03399.02827 03356.661243 57800.201014 8 20460000027371');
 // {
-//   type: 'bancario',
+//   type: 'bank',
 //   barcode: '03398204600000273719028203356661245780020101',
-//   linhaDigitavel: '03399028270335666124357800201014820460000027371',
+//   digitableLine: '03399028270335666124357800201014820460000027371',
 //   bankCode: '033', currencyCode: '9',
 //   dueFactor: 2046, dueDate: '2028-01-04', amountInCents: 27371,
 //   segment: null, segmentName: null, valueIdentifier: null,
@@ -199,9 +199,9 @@ parse('03399.02827 03356.661243 57800.201014 8 20460000027371');
 
 parse('83690000000-8 42500010987-5 65432109876-0 54321098765-6');
 // {
-//   type: 'arrecadacao',
+//   type: 'collection',
 //   barcode: '83690000000425000109876543210987654321098765',
-//   linhaDigitavel: '836900000008425000109875654321098760543210987656',
+//   digitableLine: '836900000008425000109875654321098760543210987656',
 //   bankCode: null, currencyCode: null, dueFactor: null, dueDate: null,
 //   amountInCents: 4250, segment: 3, segmentName: 'Energia Elétrica e Gás',
 //   valueIdentifier: 6, freeField: null
@@ -219,9 +219,9 @@ $info->dueDate;       // '2028-01-04'
 $info->amountInCents; // 27371
 $info->toArray();     // os mesmos campos do TypeScript, num array
 
-$conta = Boleto::parseValue('83690000000-8 42500010987-5 65432109876-0 54321098765-6');
-$conta->segmentName;   // 'Energia Elétrica e Gás'
-$conta->amountInCents; // 4250
+$bill = Boleto::parseValue('83690000000-8 42500010987-5 65432109876-0 54321098765-6');
+$bill->segmentName;   // 'Energia Elétrica e Gás'
+$bill->amountInCents; // 4250
 
 Boleto::parseValue('123'); // null
 ```
@@ -230,7 +230,7 @@ Boleto::parseValue('123'); // null
 from capibr import boleto
 
 info = boleto.parse("03399.02827 03356.661243 57800.201014 8 20460000027371")
-info.type             # 'bancario'
+info.type             # 'bank'
 info.barcode          # '03398204600000273719028203356661245780020101'
 info.bank_code        # '033'
 info.due_factor       # 2046
@@ -238,12 +238,12 @@ info.due_date         # datetime.date(2028, 1, 4)
 info.amount_in_cents  # 27371
 info.free_field       # '9028203356661245780020101'
 
-conta = boleto.parse("83690000000-8 42500010987-5 65432109876-0 54321098765-6")
-conta.type             # 'arrecadacao'
-conta.amount_in_cents  # 4250
-conta.segment          # 3
-conta.segment_name     # 'Energia Elétrica e Gás'
-conta.due_date         # None
+bill = boleto.parse("83690000000-8 42500010987-5 65432109876-0 54321098765-6")
+bill.type             # 'collection'
+bill.amount_in_cents  # 4250
+bill.segment          # 3
+bill.segment_name     # 'Energia Elétrica e Gás'
+bill.due_date         # None
 
 boleto.parse("123")  # None
 ```
@@ -253,7 +253,7 @@ import io.github.capibr.boleto.Boleto;
 import io.github.capibr.boleto.BoletoInfo;
 
 BoletoInfo info = Boleto.parse("03399.02827 03356.661243 57800.201014 8 20460000027371").orElseThrow();
-info.type();          // BoletoType.BANCARIO
+info.type();          // BoletoType.BANK
 info.barcode();       // "03398204600000273719028203356661245780020101"
 info.bankCode();      // "033"
 info.dueFactor();     // 2046
@@ -261,12 +261,12 @@ info.dueDate();       // 2028-01-04 (LocalDate)
 info.amountInCents(); // 27371
 info.freeField();     // "9028203356661245780020101"
 
-BoletoInfo conta = Boleto.parse("83690000000-8 42500010987-5 65432109876-0 54321098765-6").orElseThrow();
-conta.type();          // BoletoType.ARRECADACAO
-conta.amountInCents(); // 4250
-conta.segment();       // 3
-conta.segmentName();   // "Energia Elétrica e Gás"
-conta.dueDate();       // null
+BoletoInfo bill = Boleto.parse("83690000000-8 42500010987-5 65432109876-0 54321098765-6").orElseThrow();
+bill.type();          // BoletoType.COLLECTION
+bill.amountInCents(); // 4250
+bill.segment();       // 3
+bill.segmentName();   // "Energia Elétrica e Gás"
+bill.dueDate();       // null
 
 Boleto.parse("123"); // Optional.empty
 ```
@@ -275,9 +275,9 @@ Boleto.parse("123"); // Optional.empty
 
 | Campo             | Bancário                                  | Arrecadação                                                  |
 | ----------------- | ----------------------------------------- | ------------------------------------------------------------ |
-| `type`            | `'bancario'`                              | `'arrecadacao'`                                              |
+| `type`            | `'bank'`                                  | `'collection'`                                               |
 | `barcode`         | o código de barras de 44 dígitos          | o código de barras de 44 dígitos                             |
-| `linhaDigitavel`  | a linha de 47 dígitos                     | a linha de 48 dígitos                                        |
+| `digitableLine`   | a linha de 47 dígitos                     | a linha de 48 dígitos                                        |
 | `bankCode`        | o código do banco (posições 1 a 3)        | `null`                                                       |
 | `currencyCode`    | o código da moeda (posição 4, `9` é real) | `null`                                                       |
 | `dueFactor`       | o fator de vencimento (posições 6 a 9)    | `null`                                                       |
@@ -294,7 +294,7 @@ O fator conta os dias desde 07/10/1997 e chegou a 9999 em 21/02/2025. A partir d
 voltou a 1000 e segue somando um por dia. `parse()` lê o fator nesse ciclo novo: `1000` é
 22/02/2025 e `9999` é 13/10/2049. Um fator abaixo de 1000 (`0000` é um boleto sem vencimento) dá
 `dueDate: null`. Um boleto antigo, vencido antes de 22/02/2025, tem o mesmo fator de uma data do
-ciclo novo; o fator vem em `dueFactor` para quem precisar fazer outra conta.
+ciclo novo; o fator vem em `dueFactor` para quem precisar fazer outra bill.
 
 ::: code-group
 
@@ -361,7 +361,7 @@ tipos. Por isso uma linha digitável de 47 dígitos começando com `8` é rejeit
 
 ## Converter, formatar e tirar a máscara
 
-`toBarcode()` e `toLinhaDigitavel()` convertem um formato no outro, e `format()` põe a máscara da
+`toBarcode()` e `toDigitableLine()` convertem um formato no outro, e `format()` põe a máscara da
 linha digitável: `00000.00000 00000.000000 00000.000000 0 00000000000000` no bancário e
 `00000000000-0 00000000000-0 00000000000-0 00000000000-0` na arrecadação. O código de barras não
 tem máscara.
@@ -369,11 +369,11 @@ tem máscara.
 ::: code-group
 
 ```ts [TypeScript]
-import { format, strip, toBarcode, toLinhaDigitavel } from '@capibr/boleto';
+import { format, strip, toBarcode, toDigitableLine } from '@capibr/boleto';
 
 toBarcode('03399.02827 03356.661243 57800.201014 8 20460000027371');
 // '03398204600000273719028203356661245780020101'
-toLinhaDigitavel('03398204600000273719028203356661245780020101');
+toDigitableLine('03398204600000273719028203356661245780020101');
 // '03399028270335666124357800201014820460000027371'
 toBarcode('123'); // null
 
@@ -393,7 +393,7 @@ use Capibr\Boleto\Boleto;
 
 Boleto::toBarcodeValue('03399.02827 03356.661243 57800.201014 8 20460000027371');
 // '03398204600000273719028203356661245780020101'
-Boleto::toLinhaDigitavelValue('03398204600000273719028203356661245780020101');
+Boleto::toDigitableLineValue('03398204600000273719028203356661245780020101');
 // '03399028270335666124357800201014820460000027371'
 Boleto::toBarcodeValue('123'); // null
 
@@ -408,7 +408,7 @@ from capibr import boleto
 
 boleto.to_barcode("03399.02827 03356.661243 57800.201014 8 20460000027371")
 # '03398204600000273719028203356661245780020101'
-boleto.to_linha_digitavel("03398204600000273719028203356661245780020101")
+boleto.to_digitable_line("03398204600000273719028203356661245780020101")
 # '03399028270335666124357800201014820460000027371'
 boleto.to_barcode("123")  # None
 
@@ -426,7 +426,7 @@ import io.github.capibr.boleto.Boleto;
 
 Boleto.toBarcode("03399.02827 03356.661243 57800.201014 8 20460000027371");
 // Optional[03398204600000273719028203356661245780020101]
-Boleto.toLinhaDigitavel("03398204600000273719028203356661245780020101");
+Boleto.toDigitableLine("03398204600000273719028203356661245780020101");
 // Optional[03399028270335666124357800201014820460000027371]
 Boleto.toBarcode("123"); // Optional.empty
 
@@ -441,12 +441,12 @@ Boleto.strip("03399.02827 03356.661243 57800.201014 8 20460000027371");
 
 :::
 
-`parse()`, `toBarcode()` e `toLinhaDigitavel()` leem o número em si e não consultam as listas de
+`parse()`, `toBarcode()` e `toDigitableLine()` leem o número em si e não consultam as listas de
 permissão e de bloqueio.
 
 ## Gerar boletos para teste
 
-`generate()` cria uma linha digitável válida, bancária por padrão; com `'arrecadacao'`, um boleto
+`generate()` cria uma linha digitável válida, bancária por padrão; com `'collection'`, um boleto
 de arrecadação. `formatted` põe a máscara.
 
 ::: code-group
@@ -455,25 +455,25 @@ de arrecadação. `formatted` põe a máscara.
 import { generate } from '@capibr/boleto';
 
 generate(); // por exemplo '73395719732471633111182471507069975843924086192'
-generate('bancario', true); // por exemplo '33793.49388 42247.582952 97240.173001 1 81134609390305'
-generate('arrecadacao', true); // por exemplo '81639981115-6 69760729293-8 69305564055-3 11516929832-6'
+generate('bank', true); // por exemplo '33793.49388 42247.582952 97240.173001 1 81134609390305'
+generate('collection', true); // por exemplo '81639981115-6 69760729293-8 69305564055-3 11516929832-6'
 ```
 
 ```php [PHP]
 use Capibr\Boleto\Boleto;
 
 Boleto::generate();                    // por exemplo '73395719732471633111182471507069975843924086192'
-Boleto::generate('bancario', true);    // por exemplo '33793.49388 42247.582952 97240.173001 1 81134609390305'
-Boleto::generate('arrecadacao', true); // por exemplo '86758699002-2 73746562661-9 75885936341-1 94153006155-0'
+Boleto::generate('bank', true);    // por exemplo '33793.49388 42247.582952 97240.173001 1 81134609390305'
+Boleto::generate('collection', true); // por exemplo '86758699002-2 73746562661-9 75885936341-1 94153006155-0'
 ```
 
 ```python [Python]
 from capibr import boleto
 
 boleto.generate()  # por exemplo '73395719732471633111182471507069975843924086192'
-boleto.generate("bancario", formatted=True)
+boleto.generate("bank", formatted=True)
 # por exemplo '33793.49388 42247.582952 97240.173001 1 81134609390305'
-boleto.generate("arrecadacao", formatted=True)
+boleto.generate("collection", formatted=True)
 # por exemplo '81639981115-6 69760729293-8 69305564055-3 11516929832-6'
 ```
 
@@ -482,9 +482,9 @@ import io.github.capibr.boleto.Boleto;
 import io.github.capibr.boleto.BoletoType;
 
 Boleto.generate(); // por exemplo "73395719732471633111182471507069975843924086192"
-Boleto.generate(BoletoType.BANCARIO, true);
+Boleto.generate(BoletoType.BANK, true);
 // por exemplo "33793.49388 42247.582952 97240.173001 1 81134609390305"
-Boleto.generate(BoletoType.ARRECADACAO, true);
+Boleto.generate(BoletoType.COLLECTION, true);
 // por exemplo "81639981115-6 69760729293-8 69305564055-3 11516929832-6"
 ```
 
@@ -506,8 +506,8 @@ permissão vence tudo, inclusive os dígitos verificadores, e um valor aceito po
 ```ts [TypeScript]
 import { Boleto } from '@capibr/boleto';
 
-const linha = '03399.02827 03356.661243 57800.201014 8 20460000027371';
-new Boleto(linha).denyList([linha]).validate().reason; // 'denied'
+const line = '03399.02827 03356.661243 57800.201014 8 20460000027371';
+new Boleto(line).denyList([line]).validate().reason; // 'denied'
 
 new Boleto('123').allowList(['123']).isValid(); // true
 ```
@@ -515,8 +515,8 @@ new Boleto('123').allowList(['123']).isValid(); // true
 ```php [PHP]
 use Capibr\Boleto\Boleto;
 
-$linha = '03399.02827 03356.661243 57800.201014 8 20460000027371';
-(new Boleto($linha))->denyList([$linha])->validate()->reason; // ReasonCode::Denied
+$line = '03399.02827 03356.661243 57800.201014 8 20460000027371';
+(new Boleto($line))->denyList([$line])->validate()->reason; // ReasonCode::Denied
 
 (new Boleto('123'))->allowList(['123'])->isValid(); // true
 ```
@@ -524,8 +524,8 @@ $linha = '03399.02827 03356.661243 57800.201014 8 20460000027371';
 ```python [Python]
 from capibr.boleto import Boleto
 
-linha = "03399.02827 03356.661243 57800.201014 8 20460000027371"
-Boleto(linha).deny_list([linha]).validate().reason  # ReasonCode.DENIED
+line = "03399.02827 03356.661243 57800.201014 8 20460000027371"
+Boleto(line).deny_list([line]).validate().reason  # ReasonCode.DENIED
 
 Boleto("123").allow_list(["123"]).is_valid()  # True
 ```
@@ -533,8 +533,8 @@ Boleto("123").allow_list(["123"]).is_valid()  # True
 ```java [Java]
 import io.github.capibr.boleto.Boleto;
 
-String linha = "03399.02827 03356.661243 57800.201014 8 20460000027371";
-new Boleto(linha).denyList(linha).validate().reason(); // ReasonCode.DENIED
+String line = "03399.02827 03356.661243 57800.201014 8 20460000027371";
+new Boleto(line).denyList(line).validate().reason(); // ReasonCode.DENIED
 
 new Boleto("123").allowList("123").isValid(); // true
 ```

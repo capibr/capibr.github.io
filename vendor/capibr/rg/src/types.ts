@@ -1,27 +1,29 @@
-/** How to read an RG. */
+/** Como ler um RG. */
 export interface RgOptions {
     /**
-     * The issuing state (UF abbreviation, any case, ASCII whitespace allowed). Echoed back
-     * in `meta.uf`; a value that names no state makes the number `unknown_uf`.
+     * O estado emissor (sigla da UF, em qualquer caixa, espaços em branco ASCII permitidos).
+     * Volta em `meta.uf`; um valor que não indica estado torna o número `unknown_uf`.
      */
     readonly uf?: string | null;
     /**
-     * Read the number as a Carteira de Identidade Nacional, whose number is the CPF
-     * (Decreto 10.977/2022, art. 3): validated with the CPF check digits.
+     * Lê o número como Carteira de Identidade Nacional, cujo número é o CPF (Decreto
+     * 10.977/2022, art. 3º): validado com os dígitos verificadores do CPF.
      */
     readonly cin?: boolean;
 }
 
-/** What a valid number is, and whether its check digits were verified. */
+/** O que um número válido é e se os dígitos verificadores dele foram conferidos. */
 export interface RgInfo {
-    /** `'cin'` for a Carteira de Identidade Nacional (CPF number), `'rg'` otherwise. */
+    /**
+     * `'cin'` para uma Carteira de Identidade Nacional (número de CPF); `'rg'` nos demais casos.
+     */
     readonly type: 'rg' | 'cin';
-    /** The state passed in `uf`, or `null`. */
+    /** O estado informado em `uf`, ou `null`. */
     readonly uf: string | null;
     /**
-     * True when check digits were verified (a CIN, through the CPF rule). False for an RG:
-     * no state publishes a check-digit rule that could be confirmed in an official source,
-     * so only the shape of the number is checked.
+     * `true` quando os dígitos verificadores foram conferidos (uma CIN, pela regra do CPF).
+     * `false` para um RG: nenhum estado publica uma regra de dígito verificador que se possa
+     * confirmar numa fonte oficial, então só o formato do número é conferido.
      */
     readonly checked: boolean;
 }

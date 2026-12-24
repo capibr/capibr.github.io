@@ -92,7 +92,7 @@ validate('52060433009911002506550120000007800267301615');
 //   reason: null,
 //   normalized: '52060433009911002506550120000007800267301615',
 //   meta: { uf: 'GO', type: 'nfe', brand: null, keyType: null,
-//           isMatriz: null, isAlphanumeric: false, pattern: null }
+//           isHeadOffice: null, isAlphanumeric: false, pattern: null }
 // }
 
 validate('52060433009911002506550120000007800267301616').reason; // 'bad_check_digit'
@@ -422,32 +422,32 @@ um valor aceito por ela não traz `meta`. `parse()` lê a chave em si e não con
 ```ts [TypeScript]
 import { ChaveNfe } from '@capibr/chave-nfe';
 
-const chave = '52060433009911002506550120000007800267301615';
-new ChaveNfe(chave).denyList([chave]).validate().reason; // 'denied'
+const key = '52060433009911002506550120000007800267301615';
+new ChaveNfe(key).denyList([key]).validate().reason; // 'denied'
 new ChaveNfe('123').allowList(['123']).isValid(); // true
 ```
 
 ```php [PHP]
 use Capibr\ChaveNfe\ChaveNfe;
 
-$chave = '52060433009911002506550120000007800267301615';
-(new ChaveNfe($chave))->denyList([$chave])->validate()->reason; // ReasonCode::Denied
+$key = '52060433009911002506550120000007800267301615';
+(new ChaveNfe($key))->denyList([$key])->validate()->reason; // ReasonCode::Denied
 (new ChaveNfe('123'))->allowList(['123'])->isValid(); // true
 ```
 
 ```python [Python]
 from capibr.chave_nfe import ChaveNfe
 
-chave = "52060433009911002506550120000007800267301615"
-ChaveNfe(chave).deny_list([chave]).validate().reason  # ReasonCode.DENIED
+key = "52060433009911002506550120000007800267301615"
+ChaveNfe(key).deny_list([key]).validate().reason  # ReasonCode.DENIED
 ChaveNfe("123").allow_list(["123"]).is_valid()        # True
 ```
 
 ```java [Java]
 import io.github.capibr.chavenfe.ChaveNfe;
 
-String chave = "52060433009911002506550120000007800267301615";
-new ChaveNfe(chave).denyList(chave).validate().reason(); // ReasonCode.DENIED
+String key = "52060433009911002506550120000007800267301615";
+new ChaveNfe(key).denyList(key).validate().reason(); // ReasonCode.DENIED
 new ChaveNfe("123").allowList("123").isValid();          // true
 ```
 

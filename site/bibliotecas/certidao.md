@@ -87,7 +87,7 @@ validate('001883 01 55 1987 1 00018 050 0000566 65');
 //   reason: null,
 //   normalized: '00188301551987100018050000056665',
 //   meta: { uf: null, type: 'birth', brand: null, keyType: null,
-//           isMatriz: null, isAlphanumeric: null, pattern: null }
+//           isHeadOffice: null, isAlphanumeric: null, pattern: null }
 // }
 
 validate('00188301551987400018050000056615').meta?.type; // 'death'

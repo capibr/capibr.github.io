@@ -1,17 +1,18 @@
-/** One Código Nacional (DDD) of Anatel's numbering plan. */
+/** Um Código Nacional (DDD) do plano de numeração da Anatel. */
 export interface DddInfo {
-    /** The two-digit code, e.g. `'11'`. */
+    /** O código de dois dígitos, como `'11'`. */
     readonly ddd: string;
-    /** The state (UF) the code belongs to, e.g. `'SP'`. */
+    /** O estado (UF) a que o código pertence, como `'SP'`. */
     readonly uf: string;
     /**
-     * Every state with a municipality under the code in Anatel's table. Usually just
-     * `uf`; `'61'` also covers municipalities of Goiás around Brasília.
+     * Todos os estados com algum município sob o código na tabela da Anatel. Em geral só `uf`;
+     * o `'61'` também cobre municípios de Goiás em volta de Brasília.
      */
     readonly ufs: readonly string[];
     /**
-     * Municipalities under the code, as read in Anatel's tables: the state capital first
-     * when the code covers it, then other large or regional seats. Not a full list.
+     * Municípios sob o código, como lidos nas tabelas da Anatel: a capital do estado primeiro,
+     * quando o código a cobre, depois outras cidades grandes ou polos regionais. Não é uma lista
+     * completa.
      */
     readonly cities: readonly string[];
 }

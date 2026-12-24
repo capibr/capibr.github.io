@@ -1,35 +1,35 @@
 import type { ReasonCode } from './reason-code.js';
 
 /**
- * Metadata extracted from a valid document, offline, from the number itself.
+ * Metadados extraídos de um documento válido, offline, a partir do próprio número.
  *
- * Fixed shape: every field is always present and defaults to `null`, mirroring
- * the PHP `DocumentMeta` value object exactly so that `meta` serializes
- * identically across both runtimes. Only the fields meaningful to a given
- * document carry a value (e.g. `uf` for CPF/IE, `type` for CNS); the rest are
- * `null`. Build instances with {@link documentMeta}.
+ * Formato fixo: todo campo está sempre presente e vale `null` por padrão, igual ao
+ * `DocumentMeta` das outras linguagens, para que `meta` seja serializado da mesma
+ * forma em todas. Só os campos que fazem sentido para o documento têm valor (por
+ * exemplo `uf` no CPF e na IE, `type` no CNS); os demais ficam `null`. Monte as
+ * instâncias com {@link documentMeta}.
  */
 export interface DocumentMeta {
-    /** Federative unit (state), e.g. 'SP' (CPF fiscal region, IE). */
+    /** Unidade federativa (estado), como 'SP' (região fiscal do CPF, IE). */
     readonly uf: string | null;
-    /** Document subtype, e.g. CNS 'definitive'/'provisional'. */
+    /** Subtipo do documento, como 'definitive' ou 'provisional' no CNS. */
     readonly type: string | null;
-    /** Card brand inferred from the BIN (best-effort). */
+    /** Bandeira do cartão deduzida do BIN (melhor esforço). */
     readonly brand: string | null;
-    /** PIX key type, e.g. 'cpf', 'email', 'phone', 'evp'. */
+    /** Tipo da chave PIX, como 'cpf', 'email', 'phone' ou 'evp'. */
     readonly keyType: string | null;
-    /** CNPJ: whether it is a headquarters (matriz) rather than a branch. */
-    readonly isMatriz: boolean | null;
-    /** CNPJ: whether the number uses the alphanumeric format. */
+    /** CNPJ: se é a matriz, e não uma filial. */
+    readonly isHeadOffice: boolean | null;
+    /** CNPJ: se o número usa o formato alfanumérico. */
     readonly isAlphanumeric: boolean | null;
-    /** Plate layout, e.g. 'mercosul' or 'old'. */
+    /** Layout da placa, como 'mercosul' ou 'old'. */
     readonly pattern: string | null;
 }
 
 /**
- * Builds a {@link DocumentMeta}, filling every unspecified field with `null`.
- * Mirrors the PHP `DocumentMeta` constructor's named-arg defaults, keeping the
- * object shape identical across runtimes.
+ * Monta um {@link DocumentMeta}, preenchendo com `null` todo campo não informado.
+ * Segue os valores padrão do `DocumentMeta` das outras linguagens, para que o objeto
+ * tenha o mesmo formato em todas.
  */
 export function documentMeta(fields: Partial<DocumentMeta>): DocumentMeta {
     return {
@@ -37,21 +37,21 @@ export function documentMeta(fields: Partial<DocumentMeta>): DocumentMeta {
         type: fields.type ?? null,
         brand: fields.brand ?? null,
         keyType: fields.keyType ?? null,
-        isMatriz: fields.isMatriz ?? null,
+        isHeadOffice: fields.isHeadOffice ?? null,
         isAlphanumeric: fields.isAlphanumeric ?? null,
         pattern: fields.pattern ?? null,
     };
 }
 
 /**
- * Rich outcome of a validation.
+ * Resultado detalhado de uma validação.
  *
- * Returned by `ValidatableDocument.validate()`. On success `valid` is true,
- * `reason` is null, and `meta` may carry extracted metadata. On failure `valid`
- * is false and `reason` holds the machine-readable cause. `normalized` always
- * reflects the sanitized canonical form of the input, valid or not.
+ * Devolvido por `ValidatableDocument.validate()`. No sucesso, `valid` é `true`,
+ * `reason` é `null` e `meta` pode trazer metadados extraídos. Na falha, `valid` é
+ * `false` e `reason` traz a causa legível por máquina. `normalized` sempre traz a
+ * forma canônica normalizada da entrada, válida ou não.
  *
- * Mirrors the PHP `ValidationResult` object for parity.
+ * Igual ao `ValidationResult` das outras linguagens, para manter a paridade.
  */
 export interface ValidationResult {
     readonly valid: boolean;

@@ -9,17 +9,17 @@ export type ToolDocument =
     | 'ie'
     | 'cnh'
     | 'renavam'
-    | 'placa'
+    | 'license-plate'
     | 'titulo-eleitor'
     | 'certidao'
     | 'pis'
     | 'cns'
-    | 'cartao'
+    | 'payment-card'
     | 'cep'
     | 'boleto'
     | 'pix-copia-e-cola'
     | 'chave-nfe'
-    | 'telefone'
+    | 'phone'
     | 'rg';
 
 /** O que cada código quer dizer, para qualquer documento. */
@@ -67,7 +67,7 @@ const byDocument: Record<ToolDocument, Partial<Record<string, string>>> = {
         bad_check_digit: 'O dígito verificador não confere.',
         known_invalid: 'Todos os dígitos iguais, como 11111111111: nunca é atribuído.',
     },
-    placa: {
+    'license-plate': {
         invalid_format: 'Não segue o padrão Mercosul (ABC1D23) nem o antigo (ABC-1234).',
         wrong_length: 'Quantidade errada de letras e números: a placa tem 7.',
     },
@@ -91,7 +91,7 @@ const byDocument: Record<ToolDocument, Partial<Record<string, string>>> = {
         wrong_length: 'Quantidade errada de dígitos: o CNS tem 15.',
         bad_check_digit: 'Não segue a regra do tipo de cartão (definitivo ou provisório).',
     },
-    cartao: {
+    'payment-card': {
         wrong_length: 'Quantidade errada de dígitos: o cartão tem de 8 a 19.',
         bad_check_digit: 'Não passa no algoritmo de Luhn.',
         known_invalid: 'Um dígito só, repetido, como 0000 0000 0000 0000: nunca é um cartão.',
@@ -123,7 +123,7 @@ const byDocument: Record<ToolDocument, Partial<Record<string, string>>> = {
             'O dígito verificador da chave não confere, ou o emitente não é um CNPJ nem um CPF válido.',
         unknown_uf: 'Os dois primeiros dígitos não são o código IBGE de uma das 27 UFs.',
     },
-    telefone: {
+    phone: {
         invalid_format:
             'Caractere que não é dígito, primeiro dígito que não cabe no tipo (fixo de 2 a 6, celular de 7 a 9) ou código curto fora da lista da Anatel.',
         wrong_length: 'O número não tem o tamanho de nenhum tipo de telefone.',

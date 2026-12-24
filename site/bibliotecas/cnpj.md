@@ -85,7 +85,7 @@ validate('84.773.274/0001-03');
 //   reason: null,
 //   normalized: '84773274000103',
 //   meta: { uf: null, type: null, brand: null, keyType: null,
-//           isMatriz: true, isAlphanumeric: false, pattern: null }
+//           isHeadOffice: true, isAlphanumeric: false, pattern: null }
 // }
 
 validate('84.773.274/0001-04');
@@ -103,7 +103,7 @@ Cnpj::isValidValue('12.abc.345/01de-35'); // true (minúsculas viram maiúsculas
 $ok = Cnpj::validateValue('84.773.274/0001-03');
 $ok->valid;                 // true
 $ok->normalized;            // '84773274000103'
-$ok->meta?->isMatriz;       // true
+$ok->meta?->isHeadOffice;       // true
 $ok->meta?->isAlphanumeric; // false
 
 $bad = Cnpj::validateValue('84.773.274/0001-04');
@@ -122,7 +122,7 @@ cnpj.is_valid("12.abc.345/01de-35")  # True (minúsculas viram maiúsculas)
 ok = cnpj.validate("84.773.274/0001-03")
 ok.valid                  # True
 ok.normalized             # '84773274000103'
-ok.meta.is_matriz         # True
+ok.meta.is_head_office         # True
 ok.meta.is_alphanumeric   # False
 
 bad = cnpj.validate("84.773.274/0001-04")
@@ -141,7 +141,7 @@ Cnpj.isValid("12.abc.345/01de-35"); // true (minúsculas viram maiúsculas)
 var ok = Cnpj.validate("84.773.274/0001-03");
 ok.valid();                 // true
 ok.normalized();            // "84773274000103"
-ok.meta().isMatriz();       // true
+ok.meta().isHeadOffice();       // true
 ok.meta().isAlphanumeric(); // false
 
 var bad = Cnpj.validate("84.773.274/0001-04");
@@ -245,16 +245,16 @@ Um campo `BIGINT` ou uma máscara que só aceita dígitos não guarda o CNPJ alf
 CNPJ como texto de 14 caracteres (o `normalized`), sem máscara e em maiúsculas.
 :::
 
-## Matriz ou filial (`meta.isMatriz`)
+## Matriz ou filial (`meta.isHeadOffice`)
 
 As posições 9 a 12 são a ordem do estabelecimento: `0001` é a matriz, e as filiais recebem
 `0002`, `0003` e assim por diante (no alfanumérico a ordem também pode ter letras).
 
-| CNPJ                 | Ordem  | `meta.isMatriz` | `meta.isAlphanumeric` |
-| -------------------- | ------ | --------------- | --------------------- |
-| `84.773.274/0001-03` | `0001` | `true`          | `false`               |
-| `10.000.765/4321-31` | `4321` | `false`         | `false`               |
-| `12.ABC.345/01DE-35` | `01DE` | `false`         | `true`                |
+| CNPJ                 | Ordem  | `meta.isHeadOffice` | `meta.isAlphanumeric` |
+| -------------------- | ------ | ------------------- | --------------------- |
+| `84.773.274/0001-03` | `0001` | `true`              | `false`               |
+| `10.000.765/4321-31` | `4321` | `false`             | `false`               |
+| `12.ABC.345/01DE-35` | `01DE` | `false`             | `true`                |
 
 `meta` só vem em CNPJs válidos.
 

@@ -1,15 +1,15 @@
 /**
- * Random helpers shared by document generators.
+ * Funções de sorteio compartilhadas pelos geradores de documento.
  *
- * Intended for producing test fixtures, not a cryptographic source.
+ * Servem para produzir dados de teste, não são uma fonte criptográfica.
  */
 
-/** Returns a random integer in the inclusive range [min, max]. */
+/** Devolve um inteiro aleatório no intervalo fechado [min, max]. */
 export function randomInt(min: number, max: number): number {
     return min + Math.floor(Math.random() * (max - min + 1));
 }
 
-/** Returns a string of `length` random digits, keeping an optional fixed prefix. */
+/** Devolve uma string de `length` dígitos aleatórios, mantendo um prefixo fixo opcional. */
 export function randomDigits(length: number, prefix = ''): string {
     let out = prefix;
     for (let i = prefix.length; i < length; i++) {

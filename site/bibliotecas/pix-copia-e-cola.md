@@ -84,36 +84,36 @@ retorno de carro, NUL e tab vertical, os mesmos do `trim()` do PHP).
 ```ts [TypeScript]
 import { isValid, validate } from '@capibr/pix-copia-e-cola';
 
-const codigo =
+const code =
     '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D';
 
-isValid(codigo); // true
-isValid(codigo.slice(0, -1) + 'E'); // false (CRC errado)
+isValid(code); // true
+isValid(code.slice(0, -1) + 'E'); // false (CRC errado)
 
-validate(codigo);
+validate(code);
 // {
 //   valid: true,
 //   reason: null,
 //   normalized: '00020126580014br.gov.bcb.pix0136123e4567-...63041D3D',
 //   meta: { uf: null, type: 'static', brand: null, keyType: 'evp',
-//           isMatriz: null, isAlphanumeric: null, pattern: null }
+//           isHeadOffice: null, isAlphanumeric: null, pattern: null }
 // }
 
-validate(codigo.slice(0, -1) + 'E').reason; // 'bad_check_digit'
+validate(code.slice(0, -1) + 'E').reason; // 'bad_check_digit'
 ```
 
 ```php [PHP]
 use Capibr\PixCopiaECola\PixCopiaECola;
 
-$codigo = '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D';
+$code = '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D';
 
-PixCopiaECola::isValidValue($codigo); // true
+PixCopiaECola::isValidValue($code); // true
 
-$ok = PixCopiaECola::validateValue($codigo);
+$ok = PixCopiaECola::validateValue($code);
 $ok->meta?->type;    // 'static'
 $ok->meta?->keyType; // 'evp'
 
-$bad = PixCopiaECola::validateValue(substr($codigo, 0, -1) . 'E');
+$bad = PixCopiaECola::validateValue(substr($code, 0, -1) . 'E');
 $bad->valid;          // false
 $bad->reason?->value; // 'bad_check_digit'
 ```
@@ -121,37 +121,37 @@ $bad->reason?->value; // 'bad_check_digit'
 ```python [Python]
 from capibr import pix_copia_e_cola
 
-codigo = (
+code = (
     "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000"
     "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D"
 )
 
-pix_copia_e_cola.is_valid(codigo)             # True
-pix_copia_e_cola.is_valid(codigo[:-1] + "E")  # False (CRC errado)
+pix_copia_e_cola.is_valid(code)             # True
+pix_copia_e_cola.is_valid(code[:-1] + "E")  # False (CRC errado)
 
-ok = pix_copia_e_cola.validate(codigo)
+ok = pix_copia_e_cola.validate(code)
 ok.valid          # True
 ok.meta.type      # 'static'
 ok.meta.key_type  # 'evp'
 
-pix_copia_e_cola.validate(codigo[:-1] + "E").reason  # ReasonCode.BAD_CHECK_DIGIT
+pix_copia_e_cola.validate(code[:-1] + "E").reason  # ReasonCode.BAD_CHECK_DIGIT
 ```
 
 ```java [Java]
 import io.github.capibr.pixcopiaecola.PixCopiaECola;
 
-String codigo = "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000"
+String code = "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000"
         + "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D";
 
-PixCopiaECola.isValid(codigo);                                         // true
-PixCopiaECola.isValid(codigo.substring(0, codigo.length() - 1) + "E"); // false (CRC errado)
+PixCopiaECola.isValid(code);                                         // true
+PixCopiaECola.isValid(code.substring(0, code.length() - 1) + "E"); // false (CRC errado)
 
-var ok = PixCopiaECola.validate(codigo);
+var ok = PixCopiaECola.validate(code);
 ok.valid();          // true
 ok.meta().type();    // "static"
 ok.meta().keyType(); // "evp"
 
-PixCopiaECola.validate(codigo.substring(0, codigo.length() - 1) + "E").reason();
+PixCopiaECola.validate(code.substring(0, code.length() - 1) + "E").reason();
 // ReasonCode.BAD_CHECK_DIGIT
 ```
 
@@ -212,7 +212,7 @@ parse(
 // {
 //   type: 'static', pointOfInitiationMethod: null,
 //   key: '84773274000103', keyType: 'cnpj', url: null,
-//   infoAdicional: null, fss: null, merchantCategoryCode: '0000',
+//   additionalInfo: null, fss: null, merchantCategoryCode: '0000',
 //   transactionCurrency: '986', amount: '1234.56', countryCode: 'BR',
 //   merchantName: 'Loja', merchantCity: 'SAO PAULO', postalCode: null,
 //   txid: 'PEDIDO123', crc: '0563'
@@ -257,13 +257,13 @@ info.merchant_city  # 'SAO PAULO'
 info.txid           # 'PEDIDO123'
 info.crc            # '0563'
 
-dinamico = pix_copia_e_cola.parse(
+dynamic = pix_copia_e_cola.parse(
     "00020101021226700014br.gov.bcb.pix2548pix.example.com/8b3da2f39a4140d1a91abd93113bd441"
     "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630464E4"
 )
-dinamico.type  # 'dynamic'
-dinamico.url   # 'pix.example.com/8b3da2f39a4140d1a91abd93113bd441'
-dinamico.key   # None
+dynamic.type  # 'dynamic'
+dynamic.url   # 'pix.example.com/8b3da2f39a4140d1a91abd93113bd441'
+dynamic.key   # None
 ```
 
 ```java [Java]
@@ -282,12 +282,12 @@ info.merchantCity(); // "SAO PAULO"
 info.txid();         // "PEDIDO123"
 info.crc();          // "0563"
 
-PixCopiaEColaInfo dinamico = PixCopiaECola.parse(
+PixCopiaEColaInfo dynamic = PixCopiaECola.parse(
         "00020101021226700014br.gov.bcb.pix2548pix.example.com/8b3da2f39a4140d1a91abd93113bd441"
                 + "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630464E4").orElseThrow();
-dinamico.type(); // BrCodeType.DYNAMIC
-dinamico.url();  // "pix.example.com/8b3da2f39a4140d1a91abd93113bd441"
-dinamico.key();  // null
+dynamic.type(); // BrCodeType.DYNAMIC
+dynamic.url();  // "pix.example.com/8b3da2f39a4140d1a91abd93113bd441"
+dynamic.key();  // null
 ```
 
 :::
@@ -298,7 +298,7 @@ dinamico.key();  // null
 | `pointOfInitiationMethod` | `01`             | `12` quando o código paga uma vez só, ou `null`                      |
 | `key` e `keyType`         | `26-01`          | a chave Pix e o tipo dela (`cpf`, `cnpj`, `email`, `phone` ou `evp`) |
 | `url`                     | `26-25`          | a URL do payload de um código dinâmico, sem o protocolo              |
-| `infoAdicional`           | `26-02`          | um texto livre para quem paga                                        |
+| `additionalInfo`          | `26-02`          | um texto livre para quem paga                                        |
 | `fss`                     | `26-03`          | o ISPB do facilitador de saque (Pix Saque)                           |
 | `merchantCategoryCode`    | `52`             | o MCC, `0000` quando não informado                                   |
 | `transactionCurrency`     | `53`             | `986`, o real                                                        |
@@ -384,14 +384,14 @@ PixCopiaECola.build(PixCopiaEColaOptions.of("pix@bcb.gov.br", "A".repeat(26), "B
 | `merchantCity`         | sim         | A cidade do recebedor, de 1 a 15 caracteres                               |
 | `amountInCents`        | não         | O valor em centavos (inteiro positivo); sem ele, quem paga digita o valor |
 | `txid`                 | não         | O identificador da transação: letras e dígitos, até 25; `***` por padrão  |
-| `infoAdicional`        | não         | Um texto livre para quem paga (`26-02`)                                   |
+| `additionalInfo`       | não         | Um texto livre para quem paga (`26-02`)                                   |
 | `postalCode`           | não         | O CEP do recebedor (`61`)                                                 |
 | `merchantCategoryCode` | não         | O MCC, 4 dígitos; `0000` por padrão                                       |
 | `unique`               | não         | `true` escreve o campo `01` como `12`: o código paga uma vez só           |
 
 No PHP as opções são argumentos nomeados de `PixCopiaECola::build()`, com os mesmos nomes. No
 Python, `build()` recebe a chave, o nome e a cidade e, por nome, os outros campos em `snake_case`
-(`amount_in_cents`, `txid`, `info_adicional`, `postal_code`, `merchant_category_code`, `unique`).
+(`amount_in_cents`, `txid`, `additional_info`, `postal_code`, `merchant_category_code`, `unique`).
 No Java, `build()` recebe um `PixCopiaEColaOptions`: `of(key, merchantName, merchantCity)` com os
 obrigatórios e `withAmountInCents()`, `withTxid()` e os outros `with...()` para o resto.
 
@@ -454,41 +454,41 @@ em volta. A lista de permissão vence tudo, inclusive o CRC, e um valor aceito p
 ```ts [TypeScript]
 import { PixCopiaECola } from '@capibr/pix-copia-e-cola';
 
-const codigo =
+const code =
     '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D';
 
-new PixCopiaECola(codigo).denyList([codigo]).validate().reason; // 'denied'
+new PixCopiaECola(code).denyList([code]).validate().reason; // 'denied'
 new PixCopiaECola('pix').allowList(['pix']).isValid(); // true
 ```
 
 ```php [PHP]
 use Capibr\PixCopiaECola\PixCopiaECola;
 
-$codigo = '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D';
+$code = '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D';
 
-(new PixCopiaECola($codigo))->denyList([$codigo])->validate()->reason; // ReasonCode::Denied
+(new PixCopiaECola($code))->denyList([$code])->validate()->reason; // ReasonCode::Denied
 (new PixCopiaECola('pix'))->allowList(['pix'])->isValid(); // true
 ```
 
 ```python [Python]
 from capibr.pix_copia_e_cola import PixCopiaECola
 
-codigo = (
+code = (
     "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000"
     "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D"
 )
 
-PixCopiaECola(codigo).deny_list([codigo]).validate().reason  # ReasonCode.DENIED
+PixCopiaECola(code).deny_list([code]).validate().reason  # ReasonCode.DENIED
 PixCopiaECola("pix").allow_list(["pix"]).is_valid()          # True
 ```
 
 ```java [Java]
 import io.github.capibr.pixcopiaecola.PixCopiaECola;
 
-String codigo = "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000"
+String code = "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000"
         + "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D";
 
-new PixCopiaECola(codigo).denyList(codigo).validate().reason(); // ReasonCode.DENIED
+new PixCopiaECola(code).denyList(code).validate().reason(); // ReasonCode.DENIED
 new PixCopiaECola("pix").allowList("pix").isValid();            // true
 ```
 
@@ -560,7 +560,7 @@ pacote `io.github.capibr.core`, que o módulo `io.github.capibr.pixcopiaecola` j
 
 - Banco Central do Brasil,
   [Manual de Padrões para Iniciação do Pix](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/II_ManualdePadroesparaIniciacaodoPix.pdf)
-  (versão 2.11.0): o campo do Pix (`br.gov.bcb.pix`, faixa `26` a `51`), chave, `infoAdicional`,
+  (versão 2.11.0): o campo do Pix (`br.gov.bcb.pix`, faixa `26` a `51`), chave, `additionalInfo`,
   `fss`, URL sem protocolo, txid de até 25 letras e dígitos ou `***`, o CRC com `6304` incluído e
   os exemplos de BR Code estático e dinâmico.
 - Banco Central do Brasil,

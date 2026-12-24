@@ -9,12 +9,12 @@
             "normalized": "03399028270335666124357800201014820460000027371",
             "formatted": "03399.02827 03356.661243 57800.201014 8 20460000027371",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "03398204600000273719028203356661245780020101",
-                "linhaDigitavel": "03399028270335666124357800201014820460000027371",
+                "digitableLine": "03399028270335666124357800201014820460000027371",
                 "bankCode": "033",
                 "currencyCode": "9",
                 "dueFactor": 2046,
@@ -32,12 +32,12 @@
             "normalized": "03399028270335666124357800201014820460000027371",
             "formatted": "03399.02827 03356.661243 57800.201014 8 20460000027371",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "03398204600000273719028203356661245780020101",
-                "linhaDigitavel": "03399028270335666124357800201014820460000027371",
+                "digitableLine": "03399028270335666124357800201014820460000027371",
                 "bankCode": "033",
                 "currencyCode": "9",
                 "dueFactor": 2046,
@@ -55,12 +55,12 @@
             "normalized": "03398204600000273719028203356661245780020101",
             "formatted": "03398204600000273719028203356661245780020101",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "03398204600000273719028203356661245780020101",
-                "linhaDigitavel": "03399028270335666124357800201014820460000027371",
+                "digitableLine": "03399028270335666124357800201014820460000027371",
                 "bankCode": "033",
                 "currencyCode": "9",
                 "dueFactor": 2046,
@@ -78,12 +78,12 @@
             "normalized": "23790031024003177200328009527905710010000000000",
             "formatted": "23790.03102 40031.772003 28009.527905 7 10010000000000",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "23797100100000000000031040031772002800952790",
-                "linhaDigitavel": "23790031024003177200328009527905710010000000000",
+                "digitableLine": "23790031024003177200328009527905710010000000000",
                 "bankCode": "237",
                 "currencyCode": "9",
                 "dueFactor": 1001,
@@ -101,12 +101,12 @@
             "normalized": "23797100100000000000031040031772002800952790",
             "formatted": "23797100100000000000031040031772002800952790",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "23797100100000000000031040031772002800952790",
-                "linhaDigitavel": "23790031024003177200328009527905710010000000000",
+                "digitableLine": "23790031024003177200328009527905710010000000000",
                 "bankCode": "237",
                 "currencyCode": "9",
                 "dueFactor": 1001,
@@ -124,12 +124,12 @@
             "normalized": "03399028270335666124357800201014820460000027371",
             "formatted": "03399.02827 03356.661243 57800.201014 8 20460000027371",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "03398204600000273719028203356661245780020101",
-                "linhaDigitavel": "03399028270335666124357800201014820460000027371",
+                "digitableLine": "03399028270335666124357800201014820460000027371",
                 "bankCode": "033",
                 "currencyCode": "9",
                 "dueFactor": 2046,
@@ -147,12 +147,12 @@
             "normalized": "00191100000000100000000000000000000000000006",
             "formatted": "00191100000000100000000000000000000000000006",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "00191100000000100000000000000000000000000006",
-                "linhaDigitavel": "00190000090000000000000000000067110000000010000",
+                "digitableLine": "00190000090000000000000000000067110000000010000",
                 "bankCode": "001",
                 "currencyCode": "9",
                 "dueFactor": 1000,
@@ -170,12 +170,12 @@
             "normalized": "00191100000000100000000000000000000000000001",
             "formatted": "00191100000000100000000000000000000000000001",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "00191100000000100000000000000000000000000001",
-                "linhaDigitavel": "00190000090000000000000000000018110000000010000",
+                "digitableLine": "00190000090000000000000000000018110000000010000",
                 "bankCode": "001",
                 "currencyCode": "9",
                 "dueFactor": 1000,
@@ -193,12 +193,12 @@
             "normalized": "00191100000000100000000000000000000000000000",
             "formatted": "00191100000000100000000000000000000000000000",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "00191100000000100000000000000000000000000000",
-                "linhaDigitavel": "00190000090000000000000000000000110000000010000",
+                "digitableLine": "00190000090000000000000000000000110000000010000",
                 "bankCode": "001",
                 "currencyCode": "9",
                 "dueFactor": 1000,
@@ -216,12 +216,12 @@
             "normalized": "34199150000000025000000000000000000000000001",
             "formatted": "34199150000000025000000000000000000000000001",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "34199150000000025000000000000000000000000001",
-                "linhaDigitavel": "34190000090000000000000000000018915000000002500",
+                "digitableLine": "34190000090000000000000000000018915000000002500",
                 "bankCode": "341",
                 "currencyCode": "9",
                 "dueFactor": 1500,
@@ -239,12 +239,12 @@
             "normalized": "00190000090000000000000000000067110000000010000",
             "formatted": "00190.00009 00000.000000 00000.000067 1 10000000010000",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "00191100000000100000000000000000000000000006",
-                "linhaDigitavel": "00190000090000000000000000000067110000000010000",
+                "digitableLine": "00190000090000000000000000000067110000000010000",
                 "bankCode": "001",
                 "currencyCode": "9",
                 "dueFactor": 1000,
@@ -262,12 +262,12 @@
             "normalized": "10494000000000000000000000000000000000000001",
             "formatted": "10494000000000000000000000000000000000000001",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "10494000000000000000000000000000000000000001",
-                "linhaDigitavel": "10490000010000000000000000000018400000000000000",
+                "digitableLine": "10490000010000000000000000000018400000000000000",
                 "bankCode": "104",
                 "currencyCode": "9",
                 "dueFactor": 0,
@@ -285,12 +285,12 @@
             "normalized": "10490000010000000000000000000018400000000000000",
             "formatted": "10490.00001 00000.000000 00000.000018 4 00000000000000",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "10494000000000000000000000000000000000000001",
-                "linhaDigitavel": "10490000010000000000000000000018400000000000000",
+                "digitableLine": "10490000010000000000000000000018400000000000000",
                 "bankCode": "104",
                 "currencyCode": "9",
                 "dueFactor": 0,
@@ -308,12 +308,12 @@
             "normalized": "34194999900001234561090000000000000000000000",
             "formatted": "34194999900001234561090000000000000000000000",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "34194999900001234561090000000000000000000000",
-                "linhaDigitavel": "34191090080000000000000000000000499990000123456",
+                "digitableLine": "34191090080000000000000000000000499990000123456",
                 "bankCode": "341",
                 "currencyCode": "9",
                 "dueFactor": 9999,
@@ -331,12 +331,12 @@
             "normalized": "23791099900000050002222222222222222222222222",
             "formatted": "23791099900000050002222222222222222222222222",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "23791099900000050002222222222222222222222222",
-                "linhaDigitavel": "23792222232222222222022222222220109990000005000",
+                "digitableLine": "23792222232222222222022222222220109990000005000",
                 "bankCode": "237",
                 "currencyCode": "9",
                 "dueFactor": 999,
@@ -354,12 +354,12 @@
             "normalized": "00190000090279845600600000000174816690000015099",
             "formatted": "00190.00009 02798.456006 00000.000174 8 16690000015099",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "00198166900000150990000002798456000000000017",
-                "linhaDigitavel": "00190000090279845600600000000174816690000015099",
+                "digitableLine": "00190000090279845600600000000174816690000015099",
                 "bankCode": "001",
                 "currencyCode": "9",
                 "dueFactor": 1669,
@@ -377,12 +377,12 @@
             "normalized": "00190000090279845600600000000174816690000015099",
             "formatted": "00190.00009 02798.456006 00000.000174 8 16690000015099",
             "meta": {
-                "type": "bancario"
+                "type": "bank"
             },
             "details": {
-                "type": "bancario",
+                "type": "bank",
                 "barcode": "00198166900000150990000002798456000000000017",
-                "linhaDigitavel": "00190000090279845600600000000174816690000015099",
+                "digitableLine": "00190000090279845600600000000174816690000015099",
                 "bankCode": "001",
                 "currencyCode": "9",
                 "dueFactor": 1669,
@@ -400,12 +400,12 @@
             "normalized": "86620000123456700010000000000000000000000000",
             "formatted": "86620000123456700010000000000000000000000000",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "86620000123456700010000000000000000000000000",
-                "linhaDigitavel": "866200001232456700010006000000000000000000000000",
+                "digitableLine": "866200001232456700010006000000000000000000000000",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,
@@ -423,12 +423,12 @@
             "normalized": "866200001232456700010006000000000000000000000000",
             "formatted": "86620000123-2 45670001000-6 00000000000-0 00000000000-0",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "86620000123456700010000000000000000000000000",
-                "linhaDigitavel": "866200001232456700010006000000000000000000000000",
+                "digitableLine": "866200001232456700010006000000000000000000000000",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,
@@ -446,12 +446,12 @@
             "normalized": "866200001232456700010006000000000000000000000000",
             "formatted": "86620000123-2 45670001000-6 00000000000-0 00000000000-0",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "86620000123456700010000000000000000000000000",
-                "linhaDigitavel": "866200001232456700010006000000000000000000000000",
+                "digitableLine": "866200001232456700010006000000000000000000000000",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,
@@ -469,12 +469,12 @@
             "normalized": "82820000009999901231234567890123456789012345",
             "formatted": "82820000009999901231234567890123456789012345",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "82820000009999901231234567890123456789012345",
-                "linhaDigitavel": "828200000099999901231238456789012341567890123457",
+                "digitableLine": "828200000099999901231238456789012341567890123457",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,
@@ -492,12 +492,12 @@
             "normalized": "828200000099999901231238456789012341567890123457",
             "formatted": "82820000009-9 99990123123-8 45678901234-1 56789012345-7",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "82820000009999901231234567890123456789012345",
-                "linhaDigitavel": "828200000099999901231238456789012341567890123457",
+                "digitableLine": "828200000099999901231238456789012341567890123457",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,
@@ -515,12 +515,12 @@
             "normalized": "85740000000000012345678901234567890123456789",
             "formatted": "85740000000000012345678901234567890123456789",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "85740000000000012345678901234567890123456789",
-                "linhaDigitavel": "857400000009000012345674890123456786901234567898",
+                "digitableLine": "857400000009000012345674890123456786901234567898",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,
@@ -538,12 +538,12 @@
             "normalized": "857400000009000012345674890123456786901234567898",
             "formatted": "85740000000-9 00001234567-4 89012345678-6 90123456789-8",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "85740000000000012345678901234567890123456789",
-                "linhaDigitavel": "857400000009000012345674890123456786901234567898",
+                "digitableLine": "857400000009000012345674890123456786901234567898",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,
@@ -561,12 +561,12 @@
             "normalized": "89980000000012303410000000000000000000000000",
             "formatted": "89980000000012303410000000000000000000000000",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "89980000000012303410000000000000000000000000",
-                "linhaDigitavel": "899800000005012303410004000000000000000000000000",
+                "digitableLine": "899800000005012303410004000000000000000000000000",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,
@@ -584,12 +584,12 @@
             "normalized": "899800000005012303410004000000000000000000000000",
             "formatted": "89980000000-5 01230341000-4 00000000000-0 00000000000-0",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "89980000000012303410000000000000000000000000",
-                "linhaDigitavel": "899800000005012303410004000000000000000000000000",
+                "digitableLine": "899800000005012303410004000000000000000000000000",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,
@@ -607,12 +607,12 @@
             "normalized": "81610000000425000109876543210987654321098765",
             "formatted": "81610000000425000109876543210987654321098765",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "81610000000425000109876543210987654321098765",
-                "linhaDigitavel": "816100000008425000109875654321098760543210987656",
+                "digitableLine": "816100000008425000109875654321098760543210987656",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,
@@ -630,12 +630,12 @@
             "normalized": "836900000008425000109875654321098760543210987656",
             "formatted": "83690000000-8 42500010987-5 65432109876-0 54321098765-6",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "83690000000425000109876543210987654321098765",
-                "linhaDigitavel": "836900000008425000109875654321098760543210987656",
+                "digitableLine": "836900000008425000109875654321098760543210987656",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,
@@ -653,12 +653,12 @@
             "normalized": "846800000008425000109875654321098760543210987656",
             "formatted": "84680000000-8 42500010987-5 65432109876-0 54321098765-6",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "84680000000425000109876543210987654321098765",
-                "linhaDigitavel": "846800000008425000109875654321098760543210987656",
+                "digitableLine": "846800000008425000109875654321098760543210987656",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,
@@ -676,12 +676,12 @@
             "normalized": "87650000000425000109876543210987654321098765",
             "formatted": "87650000000425000109876543210987654321098765",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "87650000000425000109876543210987654321098765",
-                "linhaDigitavel": "876500000008425000109875654321098760543210987656",
+                "digitableLine": "876500000008425000109875654321098760543210987656",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,
@@ -699,12 +699,12 @@
             "normalized": "816200000007012300678963000000000000000000000000",
             "formatted": "81620000000-7 01230067896-3 00000000000-0 00000000000-0",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "81620000000012300678960000000000000000000000",
-                "linhaDigitavel": "816200000007012300678963000000000000000000000000",
+                "digitableLine": "816200000007012300678963000000000000000000000000",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,
@@ -722,12 +722,12 @@
             "normalized": "818000000004012300678960000000000000000000000000",
             "formatted": "81800000000-4 01230067896-0 00000000000-0 00000000000-0",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "81800000000012300678960000000000000000000000",
-                "linhaDigitavel": "818000000004012300678960000000000000000000000000",
+                "digitableLine": "818000000004012300678960000000000000000000000000",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,
@@ -745,12 +745,12 @@
             "normalized": "828000000001000500000000000000000000000000000000",
             "formatted": "82800000000-1 00050000000-0 00000000000-0 00000000000-0",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "82800000000000500000000000000000000000000000",
-                "linhaDigitavel": "828000000001000500000000000000000000000000000000",
+                "digitableLine": "828000000001000500000000000000000000000000000000",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,
@@ -768,12 +768,12 @@
             "normalized": "828000000010000300000006000000000000000000000000",
             "formatted": "82800000001-0 00030000000-6 00000000000-0 00000000000-0",
             "meta": {
-                "type": "arrecadacao"
+                "type": "collection"
             },
             "details": {
-                "type": "arrecadacao",
+                "type": "collection",
                 "barcode": "82800000001000300000000000000000000000000000",
-                "linhaDigitavel": "828000000010000300000006000000000000000000000000",
+                "digitableLine": "828000000010000300000006000000000000000000000000",
                 "bankCode": null,
                 "currencyCode": null,
                 "dueFactor": null,

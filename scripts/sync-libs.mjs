@@ -14,9 +14,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const vendorDir = join(root, 'vendor', 'capibr');
 
 // Pacotes copiados, na ordem das dependências (pix usa cpf e cnpj; pix-copia-e-cola usa pix;
-// chave-nfe usa cpf e cnpj; rg usa cpf; dias-uteis usa feriados; telefone usa ddd; feriados e
-// extenso não usam nada; gerador usa o core e quinze pacotes de documento, então vem por último;
-// todo outro pacote usa só o core). Cada item é packages/js/<nome>/src.
+// chave-nfe usa cpf e cnpj; rg usa cpf; business-days usa holidays; phone usa ddd; holidays e
+// number-to-words não usam nada; fake-data usa o core e quinze pacotes de documento, então vem
+// por último; todo outro pacote usa só o core). Cada item é packages/js/<nome>/src.
 const packages = [
     'core',
     'cpf',
@@ -25,24 +25,24 @@ const packages = [
     'ie',
     'cnh',
     'renavam',
-    'placa',
+    'license-plate',
     'pis',
     'cns',
     'titulo-eleitor',
     'certidao',
-    'cartao',
+    'payment-card',
     'cep',
     'boleto',
     'pix-copia-e-cola',
     'chave-nfe',
-    'feriados',
-    'dias-uteis',
-    'extenso',
+    'holidays',
+    'business-days',
+    'number-to-words',
     'ddd',
-    'telefone',
+    'phone',
     'rg',
-    'conta-bancaria',
-    'gerador',
+    'bank-account',
+    'fake-data',
 ];
 
 const source = process.env.CAPIBR_BR_PATH;

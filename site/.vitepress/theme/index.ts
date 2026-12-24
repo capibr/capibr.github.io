@@ -70,18 +70,18 @@ export default {
             'PixCodeBuilder',
             defineAsyncComponent(() => import('./components/PixCodeBuilder.vue')),
         );
-        // As ferramentas que não são documentos: feriados, dias úteis, extenso e DDDs.
+        // As ferramentas que não são documentos: feriados, dias úteis, por extenso e DDDs.
         app.component(
-            'FeriadosTool',
-            defineAsyncComponent(() => import('./components/FeriadosTool.vue')),
+            'HolidaysTool',
+            defineAsyncComponent(() => import('./components/HolidaysTool.vue')),
         );
         app.component(
-            'DiasUteisTool',
-            defineAsyncComponent(() => import('./components/DiasUteisTool.vue')),
+            'BusinessDaysTool',
+            defineAsyncComponent(() => import('./components/BusinessDaysTool.vue')),
         );
         app.component(
-            'ExtensoTool',
-            defineAsyncComponent(() => import('./components/ExtensoTool.vue')),
+            'NumberToWordsTool',
+            defineAsyncComponent(() => import('./components/NumberToWordsTool.vue')),
         );
         app.component(
             'DddTool',
@@ -89,12 +89,12 @@ export default {
         );
         // Agência e conta bancária, e o gerador de dados de teste.
         app.component(
-            'ContaBancariaTool',
-            defineAsyncComponent(() => import('./components/ContaBancariaTool.vue')),
+            'BankAccountTool',
+            defineAsyncComponent(() => import('./components/BankAccountTool.vue')),
         );
         app.component(
-            'GeradorTool',
-            defineAsyncComponent(() => import('./components/GeradorTool.vue')),
+            'FakeDataTool',
+            defineAsyncComponent(() => import('./components/FakeDataTool.vue')),
         );
     },
 } satisfies Theme;

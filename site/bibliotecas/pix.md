@@ -91,7 +91,7 @@ validate('+5511987654321');
 //   reason: null,
 //   normalized: '+5511987654321',
 //   meta: { uf: null, type: null, brand: null, keyType: 'phone',
-//           isMatriz: null, isAlphanumeric: null, pattern: null }
+//           isHeadOffice: null, isAlphanumeric: null, pattern: null }
 // }
 
 validate('550e8400-e29b-41d4-a716-446655440000').meta?.keyType; // 'evp'

@@ -29,7 +29,7 @@ instalada hoje. <Badge type="info" text="Em breve" /> planejada, o nome do pacot
 | [ie](/bibliotecas/ie)                                   | <Badge type="warning" text="Pré-lançamento" /> | Inscrição Estadual dos 27 estados, com a regra de cada UF.                                                                                          |
 | [cnh](/bibliotecas/cnh)                                 | <Badge type="warning" text="Pré-lançamento" /> | Número de registro da Carteira Nacional de Habilitação.                                                                                             |
 | [renavam](/bibliotecas/renavam)                         | <Badge type="warning" text="Pré-lançamento" /> | Registro Nacional de Veículos Automotores.                                                                                                          |
-| [placa](/bibliotecas/placa)                             | <Badge type="warning" text="Pré-lançamento" /> | Placa de veículo no padrão Mercosul e no antigo, com o padrão detectado.                                                                            |
+| [license-plate](/bibliotecas/license-plate)             | <Badge type="warning" text="Pré-lançamento" /> | Placa de veículo no padrão Mercosul e no antigo, com o padrão detectado.                                                                            |
 | [titulo-eleitor](/bibliotecas/titulo-eleitor)           | <Badge type="warning" text="Pré-lançamento" /> | Título de eleitor, com o código do estado de emissão (01 a 28).                                                                                     |
 | [rg](/bibliotecas/rg)                                   | <Badge type="warning" text="Pré-lançamento" /> | RG pelo formato (nenhum estado publica o dígito verificador) e a Carteira de Identidade Nacional pelo CPF.                                          |
 | [pis](/bibliotecas/pis)                                 | <Badge type="warning" text="Pré-lançamento" /> | PIS, PASEP, NIS e NIT.                                                                                                                              |
@@ -48,9 +48,9 @@ o SINTEGRA em BA, RS e PE de 14 dígitos, onde a identum divergia.
 | ------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | [pix](/bibliotecas/pix)                           | <Badge type="warning" text="Pré-lançamento" /> | Chaves PIX (CPF, CNPJ, e-mail, telefone e aleatória), com o tipo da chave.                                               |
 | [pix-copia-e-cola](/bibliotecas/pix-copia-e-cola) | <Badge type="warning" text="Pré-lançamento" /> | Pix copia e cola (BR Code): lê os campos, confere a estrutura, a chave e o CRC, e monta o código estático.               |
-| [cartao](/bibliotecas/cartao)                     | <Badge type="warning" text="Pré-lançamento" /> | Número de cartão de pagamento (Luhn), com a bandeira: Visa, Mastercard, Amex, Elo e Hipercard.                           |
+| [payment-card](/bibliotecas/payment-card)         | <Badge type="warning" text="Pré-lançamento" /> | Número de cartão de pagamento (Luhn), com a bandeira: Visa, Mastercard, Amex, Elo e Hipercard.                           |
 | [boleto](/bibliotecas/boleto)                     | <Badge type="warning" text="Pré-lançamento" /> | Linha digitável e código de barras de boletos bancários e de arrecadação, com banco, vencimento e valor.                 |
-| [conta-bancaria](/bibliotecas/conta-bancaria)     | <Badge type="warning" text="Pré-lançamento" /> | Agência e conta com dígito verificador do Banco do Brasil, Santander, Bradesco e Itaú, pelas regras dos próprios bancos. |
+| [bank-account](/bibliotecas/bank-account)         | <Badge type="warning" text="Pré-lançamento" /> | Agência e conta com dígito verificador do Banco do Brasil, Santander, Bradesco e Itaú, pelas regras dos próprios bancos. |
 | bancos                                            | <Badge type="info" text="Em breve" />          | Lista de bancos com código COMPE e ISPB.                                                                                 |
 
 ## Fiscal
@@ -63,20 +63,20 @@ o SINTEGRA em BA, RS e PE de 14 dígitos, onde a identum divergia.
 
 ## Endereço, contato e datas
 
-| Biblioteca                            | Status                                         | O que faz                                                                                            |
-| ------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| [cep](/bibliotecas/cep)               | <Badge type="warning" text="Pré-lançamento" /> | CEP: formato, máscara e geração, sem consultar nenhum serviço.                                       |
-| [telefone](/bibliotecas/telefone)     | <Badge type="warning" text="Pré-lançamento" /> | Telefone fixo, celular, satélite, 0800 e afins e códigos de emergência, pelas regras da Anatel.      |
-| [ddd](/bibliotecas/ddd)               | <Badge type="warning" text="Pré-lançamento" /> | Os 67 DDDs em vigor, com o estado e municípios de cada um, pela tabela da Anatel.                    |
-| [feriados](/bibliotecas/feriados)     | <Badge type="warning" text="Pré-lançamento" /> | Feriados nacionais (incluindo os móveis) e estaduais e pontos facultativos federais, de 1950 a 9999. |
-| [dias-uteis](/bibliotecas/dias-uteis) | <Badge type="warning" text="Pré-lançamento" /> | Confere, soma e conta dias úteis, com os feriados nacionais e os do estado.                          |
+| Biblioteca                                  | Status                                         | O que faz                                                                                            |
+| ------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| [cep](/bibliotecas/cep)                     | <Badge type="warning" text="Pré-lançamento" /> | CEP: formato, máscara e geração, sem consultar nenhum serviço.                                       |
+| [phone](/bibliotecas/phone)                 | <Badge type="warning" text="Pré-lançamento" /> | Telefone fixo, celular, satélite, 0800 e afins e códigos de emergência, pelas regras da Anatel.      |
+| [ddd](/bibliotecas/ddd)                     | <Badge type="warning" text="Pré-lançamento" /> | Os 67 DDDs em vigor, com o estado e municípios de cada um, pela tabela da Anatel.                    |
+| [holidays](/bibliotecas/holidays)           | <Badge type="warning" text="Pré-lançamento" /> | Feriados nacionais (incluindo os móveis) e estaduais e pontos facultativos federais, de 1950 a 9999. |
+| [business-days](/bibliotecas/business-days) | <Badge type="warning" text="Pré-lançamento" /> | Confere, soma e conta dias úteis, com os feriados nacionais e os do estado.                          |
 
 ## Utilidades
 
-| Biblioteca                      | Status                                         | O que faz                                                                                                                                |
-| ------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| [extenso](/bibliotecas/extenso) | <Badge type="warning" text="Pré-lançamento" /> | Números, valores em reais e ordinais por extenso, como num cheque ou contrato.                                                           |
-| [gerador](/bibliotecas/gerador) | <Badge type="warning" text="Pré-lançamento" /> | Pessoas, empresas, veículos e cartões falsos e coerentes entre si, para testes, com o mesmo resultado por semente nas quatro linguagens. |
+| Biblioteca                                      | Status                                         | O que faz                                                                                                                                |
+| ----------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [number-to-words](/bibliotecas/number-to-words) | <Badge type="warning" text="Pré-lançamento" /> | Números, valores em reais e ordinais por extenso, como num cheque ou contrato.                                                           |
+| [fake-data](/bibliotecas/fake-data)             | <Badge type="warning" text="Pré-lançamento" /> | Pessoas, empresas, veículos e cartões falsos e coerentes entre si, para testes, com o mesmo resultado por semente nas quatro linguagens. |
 
 ## Linha de comando e testes
 

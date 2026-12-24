@@ -1,14 +1,14 @@
-// Lógica das ferramentas de feriados e dias úteis de /ferramentas. Roda o @capibr/feriados e o
-// @capibr/dias-uteis a partir do código copiado em vendor, para as ferramentas mostrarem o que os
-// pacotes devolvem. As datas são textos yyyy-mm-dd, como os pacotes recebem e como o <input
+// Lógica das ferramentas de feriados e dias úteis de /ferramentas. Roda o @capibr/holidays e o
+// @capibr/business-days a partir do código copiado em vendor, para as ferramentas mostrarem o que
+// os pacotes devolvem. As datas são textos yyyy-mm-dd, como os pacotes recebem e como o <input
 // type="date"> entrega.
-import { easter, holidays, isHoliday, nextHoliday, type Holiday } from '@capibr/feriados';
+import { easter, holidays, isHoliday, nextHoliday, type Holiday } from '@capibr/holidays';
 import {
     addBusinessDays,
     businessDaysBetween,
     isBusinessDay,
     nextBusinessDay,
-} from '@capibr/dias-uteis';
+} from '@capibr/business-days';
 
 export { easter, holidays, isHoliday, nextHoliday };
 export { addBusinessDays, businessDaysBetween, isBusinessDay, nextBusinessDay };

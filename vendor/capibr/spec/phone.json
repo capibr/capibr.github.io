@@ -1,0 +1,2599 @@
+{
+    "$schema": "./schema/phone.schema.json",
+    "document": "phone",
+    "description": "Brazilian phone numbers by Anatel's numbering plan (Resolução Anatel 749/2022): area code + 8-digit user code starting with 2 to 6 (landline) or + 9-digit user code starting with 7 to 9 (mobile; 700 is satellite), the non-geographic 0300, 0303, 0500, 0800 and 0900 numbers, and the short codes Anatel designates. The country code, the national prefix 0 and a carrier selection code are dropped.",
+    "cases": [
+        {
+            "input": "(11) 98765-4321",
+            "valid": true,
+            "normalized": "11987654321",
+            "formatted": "(11) 98765-4321",
+            "e164": "+5511987654321",
+            "info": {
+                "type": "mobile",
+                "ddd": "11",
+                "uf": "SP"
+            }
+        },
+        {
+            "input": "11987654321",
+            "valid": true,
+            "normalized": "11987654321",
+            "formatted": "(11) 98765-4321",
+            "e164": "+5511987654321",
+            "info": {
+                "type": "mobile",
+                "ddd": "11",
+                "uf": "SP"
+            }
+        },
+        {
+            "input": "+55 11 98765-4321",
+            "valid": true,
+            "normalized": "11987654321",
+            "formatted": "(11) 98765-4321",
+            "e164": "+5511987654321",
+            "info": {
+                "type": "mobile",
+                "ddd": "11",
+                "uf": "SP"
+            }
+        },
+        {
+            "input": "+5511987654321",
+            "valid": true,
+            "normalized": "11987654321",
+            "formatted": "(11) 98765-4321",
+            "e164": "+5511987654321",
+            "info": {
+                "type": "mobile",
+                "ddd": "11",
+                "uf": "SP"
+            }
+        },
+        {
+            "input": "5511987654321",
+            "valid": true,
+            "normalized": "11987654321",
+            "formatted": "(11) 98765-4321",
+            "e164": "+5511987654321",
+            "info": {
+                "type": "mobile",
+                "ddd": "11",
+                "uf": "SP"
+            }
+        },
+        {
+            "input": "011 98765-4321",
+            "valid": true,
+            "normalized": "11987654321",
+            "formatted": "(11) 98765-4321",
+            "e164": "+5511987654321",
+            "info": {
+                "type": "mobile",
+                "ddd": "11",
+                "uf": "SP"
+            }
+        },
+        {
+            "input": "0 21 11 98765-4321",
+            "valid": true,
+            "normalized": "11987654321",
+            "formatted": "(11) 98765-4321",
+            "e164": "+5511987654321",
+            "info": {
+                "type": "mobile",
+                "ddd": "11",
+                "uf": "SP"
+            }
+        },
+        {
+            "input": "(61) 9.8765.4321",
+            "valid": true,
+            "normalized": "61987654321",
+            "formatted": "(61) 98765-4321",
+            "e164": "+5561987654321",
+            "info": {
+                "type": "mobile",
+                "ddd": "61",
+                "uf": "DF"
+            }
+        },
+        {
+            "input": "55 98765 4321",
+            "valid": true,
+            "normalized": "55987654321",
+            "formatted": "(55) 98765-4321",
+            "e164": "+5555987654321",
+            "info": {
+                "type": "mobile",
+                "ddd": "55",
+                "uf": "RS"
+            }
+        },
+        {
+            "input": "555598765 4321",
+            "valid": true,
+            "normalized": "55987654321",
+            "formatted": "(55) 98765-4321",
+            "e164": "+5555987654321",
+            "info": {
+                "type": "mobile",
+                "ddd": "55",
+                "uf": "RS"
+            }
+        },
+        {
+            "input": "99 81234-5678",
+            "valid": true,
+            "normalized": "99812345678",
+            "formatted": "(99) 81234-5678",
+            "e164": "+5599812345678",
+            "info": {
+                "type": "mobile",
+                "ddd": "99",
+                "uf": "MA"
+            }
+        },
+        {
+            "input": "68 71234-5678",
+            "valid": true,
+            "normalized": "68712345678",
+            "formatted": "(68) 71234-5678",
+            "e164": "+5568712345678",
+            "info": {
+                "type": "mobile",
+                "ddd": "68",
+                "uf": "AC"
+            }
+        },
+        {
+            "input": "(85) 70012-3456",
+            "valid": true,
+            "normalized": "85700123456",
+            "formatted": "(85) 70012-3456",
+            "e164": "+5585700123456",
+            "info": {
+                "type": "satellite",
+                "ddd": "85",
+                "uf": "CE"
+            }
+        },
+        {
+            "input": "\t(92)\n99999-0000\r",
+            "valid": true,
+            "normalized": "92999990000",
+            "formatted": "(92) 99999-0000",
+            "e164": "+5592999990000",
+            "info": {
+                "type": "mobile",
+                "ddd": "92",
+                "uf": "AM"
+            }
+        },
+        {
+            "input": "(11) 2345-6789",
+            "valid": true,
+            "normalized": "1123456789",
+            "formatted": "(11) 2345-6789",
+            "e164": "+551123456789",
+            "info": {
+                "type": "landline",
+                "ddd": "11",
+                "uf": "SP"
+            }
+        },
+        {
+            "input": "+55 (48) 3333-4444",
+            "valid": true,
+            "normalized": "4833334444",
+            "formatted": "(48) 3333-4444",
+            "e164": "+554833334444",
+            "info": {
+                "type": "landline",
+                "ddd": "48",
+                "uf": "SC"
+            }
+        },
+        {
+            "input": "065 3624-0000",
+            "valid": true,
+            "normalized": "6536240000",
+            "formatted": "(65) 3624-0000",
+            "e164": "+556536240000",
+            "info": {
+                "type": "landline",
+                "ddd": "65",
+                "uf": "MT"
+            }
+        },
+        {
+            "input": "0 15 65 3624-0000",
+            "valid": true,
+            "normalized": "6536240000",
+            "formatted": "(65) 3624-0000",
+            "e164": "+556536240000",
+            "info": {
+                "type": "landline",
+                "ddd": "65",
+                "uf": "MT"
+            }
+        },
+        {
+            "input": "(31) 6123-4567",
+            "valid": true,
+            "normalized": "3161234567",
+            "formatted": "(31) 6123-4567",
+            "e164": "+553161234567",
+            "info": {
+                "type": "landline",
+                "ddd": "31",
+                "uf": "MG"
+            }
+        },
+        {
+            "input": "51 5123 4567",
+            "valid": true,
+            "normalized": "5151234567",
+            "formatted": "(51) 5123-4567",
+            "e164": "+555151234567",
+            "info": {
+                "type": "landline",
+                "ddd": "51",
+                "uf": "RS"
+            }
+        },
+        {
+            "input": "21.4002.8922",
+            "valid": true,
+            "normalized": "2140028922",
+            "formatted": "(21) 4002-8922",
+            "e164": "+552140028922",
+            "info": {
+                "type": "landline",
+                "ddd": "21",
+                "uf": "RJ"
+            }
+        },
+        {
+            "input": "0800 123 4567",
+            "valid": true,
+            "normalized": "08001234567",
+            "formatted": "0800 123 4567",
+            "e164": "08001234567",
+            "info": {
+                "type": "toll_free",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "0800-123-4567",
+            "valid": true,
+            "normalized": "08001234567",
+            "formatted": "0800 123 4567",
+            "e164": "08001234567",
+            "info": {
+                "type": "toll_free",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "0300 789 0000",
+            "valid": true,
+            "normalized": "03007890000",
+            "formatted": "0300 789 0000",
+            "e164": "03007890000",
+            "info": {
+                "type": "shared_cost",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "0303 111 2222",
+            "valid": true,
+            "normalized": "03031112222",
+            "formatted": "0303 111 2222",
+            "e164": "03031112222",
+            "info": {
+                "type": "shared_cost",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "0500 555 1234",
+            "valid": true,
+            "normalized": "05005551234",
+            "formatted": "0500 555 1234",
+            "e164": "05005551234",
+            "info": {
+                "type": "donation",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "0900 999 8888",
+            "valid": true,
+            "normalized": "09009998888",
+            "formatted": "0900 999 8888",
+            "e164": "09009998888",
+            "info": {
+                "type": "premium_rate",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "190",
+            "valid": true,
+            "normalized": "190",
+            "formatted": "190",
+            "e164": "190",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "192",
+            "valid": true,
+            "normalized": "192",
+            "formatted": "192",
+            "e164": "192",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "911",
+            "valid": true,
+            "normalized": "911",
+            "formatted": "911",
+            "e164": "911",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "112",
+            "valid": true,
+            "normalized": "112",
+            "formatted": "112",
+            "e164": "112",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "100",
+            "valid": true,
+            "normalized": "100",
+            "formatted": "100",
+            "e164": "100",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "156",
+            "valid": true,
+            "normalized": "156",
+            "formatted": "156",
+            "e164": "156",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "102",
+            "valid": true,
+            "normalized": "102",
+            "formatted": "102",
+            "e164": "102",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "133-1",
+            "valid": true,
+            "normalized": "1331",
+            "formatted": "1331",
+            "e164": "1331",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10315",
+            "valid": true,
+            "normalized": "10315",
+            "formatted": "10315",
+            "e164": "10315",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1050",
+            "valid": true,
+            "normalized": "1050",
+            "formatted": "1050",
+            "e164": "1050",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10610",
+            "valid": true,
+            "normalized": "10610",
+            "formatted": "10610",
+            "e164": "10610",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "",
+            "formatted": "",
+            "e164": ""
+        },
+        {
+            "input": "98765-4321",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "987654321",
+            "formatted": "987654321",
+            "e164": "987654321"
+        },
+        {
+            "input": "2345-6789",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "23456789",
+            "formatted": "23456789",
+            "e164": "23456789"
+        },
+        {
+            "input": "(11) 98765-43210",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "119876543210",
+            "formatted": "119876543210",
+            "e164": "119876543210"
+        },
+        {
+            "input": "+55 11 98765-432",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "1198765432",
+            "formatted": "(11) 9876-5432",
+            "e164": "+551198765432"
+        },
+        {
+            "input": "(11) 1234-5678",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "1112345678",
+            "formatted": "(11) 1234-5678",
+            "e164": "+551112345678"
+        },
+        {
+            "input": "(11) 0234-5678",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "1102345678",
+            "formatted": "(11) 0234-5678",
+            "e164": "+551102345678"
+        },
+        {
+            "input": "(11) 7234-5678",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "1172345678",
+            "formatted": "(11) 7234-5678",
+            "e164": "+551172345678"
+        },
+        {
+            "input": "(11) 68765-4321",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "11687654321",
+            "formatted": "(11) 68765-4321",
+            "e164": "+5511687654321"
+        },
+        {
+            "input": "(11) 18765-4321",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "11187654321",
+            "formatted": "(11) 18765-4321",
+            "e164": "+5511187654321"
+        },
+        {
+            "input": "(20) 98765-4321",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "20987654321",
+            "formatted": "(20) 98765-4321",
+            "e164": "+5520987654321"
+        },
+        {
+            "input": "(52) 3333-4444",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "5233334444",
+            "formatted": "(52) 3333-4444",
+            "e164": "+555233334444"
+        },
+        {
+            "input": "(10) 3333-4444",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "1033334444",
+            "formatted": "(10) 3333-4444",
+            "e164": "+551033334444"
+        },
+        {
+            "input": "0800 123 456",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "0800123456",
+            "formatted": "0800123456",
+            "e164": "0800123456"
+        },
+        {
+            "input": "0801 123 4567",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "8011234567",
+            "formatted": "(80) 1123-4567",
+            "e164": "+558011234567"
+        },
+        {
+            "input": "191 1",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "1911",
+            "formatted": "1911",
+            "e164": "1911"
+        },
+        {
+            "input": "199999",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "199999",
+            "formatted": "199999",
+            "e164": "199999"
+        },
+        {
+            "input": "12",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "12",
+            "formatted": "12",
+            "e164": "12"
+        },
+        {
+            "input": "1",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "1",
+            "formatted": "1",
+            "e164": "1"
+        },
+        {
+            "input": "120",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "120",
+            "formatted": "120",
+            "e164": "120"
+        },
+        {
+            "input": "0100",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "0100",
+            "formatted": "0100",
+            "e164": "0100"
+        },
+        {
+            "input": "01331",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "01331",
+            "formatted": "01331",
+            "e164": "01331"
+        },
+        {
+            "input": "(91) 2345-6789",
+            "valid": true,
+            "normalized": "9123456789",
+            "formatted": "(91) 2345-6789",
+            "e164": "+559123456789",
+            "info": {
+                "type": "landline",
+                "ddd": "91",
+                "uf": "PA"
+            }
+        },
+        {
+            "input": "(91) 98765 4321",
+            "valid": true,
+            "normalized": "91987654321",
+            "formatted": "(91) 98765-4321",
+            "e164": "+5591987654321",
+            "info": {
+                "type": "mobile",
+                "ddd": "91",
+                "uf": "PA"
+            }
+        },
+        {
+            "input": "123",
+            "valid": true,
+            "normalized": "123",
+            "formatted": "123",
+            "e164": "123",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1031",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "1031",
+            "formatted": "1031",
+            "e164": "1031"
+        },
+        {
+            "input": "+1 202 555 0100",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "+12025550100",
+            "formatted": "+12025550100",
+            "e164": "+12025550100"
+        },
+        {
+            "input": "+55 11 98765-4321 ramal 2",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "11987654321ramal2",
+            "formatted": "11987654321ramal2",
+            "e164": "11987654321ramal2"
+        },
+        {
+            "input": "(11) 98765_4321",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "1198765_4321",
+            "formatted": "1198765_4321",
+            "e164": "1198765_4321"
+        },
+        {
+            "input": "(11) 9876５-4321",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "119876５4321",
+            "formatted": "119876５4321",
+            "e164": "119876５4321"
+        },
+        {
+            "input": "(11) 98765-4321",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "11 987654321",
+            "formatted": "11 987654321",
+            "e164": "11 987654321"
+        },
+        {
+            "input": "tel: 11 98765-4321",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "tel:11987654321",
+            "formatted": "tel:11987654321",
+            "e164": "tel:11987654321"
+        },
+        {
+            "input": "0 01 11 98765-4321",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "00111987654321",
+            "formatted": "00111987654321",
+            "e164": "00111987654321"
+        },
+        {
+            "input": "00 11 98765-4321",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "0011987654321",
+            "formatted": "0011987654321",
+            "e164": "0011987654321"
+        },
+        {
+            "input": "55 5598765 43210",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "55559876543210",
+            "formatted": "55559876543210",
+            "e164": "55559876543210"
+        },
+        {
+            "input": "0 21 11 98765-4321 0",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "021119876543210",
+            "formatted": "021119876543210",
+            "e164": "021119876543210"
+        },
+        {
+            "input": "111",
+            "valid": true,
+            "normalized": "111",
+            "formatted": "111",
+            "e164": "111",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "125",
+            "valid": true,
+            "normalized": "125",
+            "formatted": "125",
+            "e164": "125",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "128",
+            "valid": true,
+            "normalized": "128",
+            "formatted": "128",
+            "e164": "128",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "132",
+            "valid": true,
+            "normalized": "132",
+            "formatted": "132",
+            "e164": "132",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "153",
+            "valid": true,
+            "normalized": "153",
+            "formatted": "153",
+            "e164": "153",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "180",
+            "valid": true,
+            "normalized": "180",
+            "formatted": "180",
+            "e164": "180",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "181",
+            "valid": true,
+            "normalized": "181",
+            "formatted": "181",
+            "e164": "181",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "185",
+            "valid": true,
+            "normalized": "185",
+            "formatted": "185",
+            "e164": "185",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "188",
+            "valid": true,
+            "normalized": "188",
+            "formatted": "188",
+            "e164": "188",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "191",
+            "valid": true,
+            "normalized": "191",
+            "formatted": "191",
+            "e164": "191",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "193",
+            "valid": true,
+            "normalized": "193",
+            "formatted": "193",
+            "e164": "193",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "194",
+            "valid": true,
+            "normalized": "194",
+            "formatted": "194",
+            "e164": "194",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "195",
+            "valid": true,
+            "normalized": "195",
+            "formatted": "195",
+            "e164": "195",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "196",
+            "valid": true,
+            "normalized": "196",
+            "formatted": "196",
+            "e164": "196",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "197",
+            "valid": true,
+            "normalized": "197",
+            "formatted": "197",
+            "e164": "197",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "198",
+            "valid": true,
+            "normalized": "198",
+            "formatted": "198",
+            "e164": "198",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "199",
+            "valid": true,
+            "normalized": "199",
+            "formatted": "199",
+            "e164": "199",
+            "info": {
+                "type": "emergency",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "103",
+            "valid": true,
+            "normalized": "103",
+            "formatted": "103",
+            "e164": "103",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10312",
+            "valid": true,
+            "normalized": "10312",
+            "formatted": "10312",
+            "e164": "10312",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10313",
+            "valid": true,
+            "normalized": "10313",
+            "formatted": "10313",
+            "e164": "10313",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10314",
+            "valid": true,
+            "normalized": "10314",
+            "formatted": "10314",
+            "e164": "10314",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10317",
+            "valid": true,
+            "normalized": "10317",
+            "formatted": "10317",
+            "e164": "10317",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10319",
+            "valid": true,
+            "normalized": "10319",
+            "formatted": "10319",
+            "e164": "10319",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10321",
+            "valid": true,
+            "normalized": "10321",
+            "formatted": "10321",
+            "e164": "10321",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10323",
+            "valid": true,
+            "normalized": "10323",
+            "formatted": "10323",
+            "e164": "10323",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10324",
+            "valid": true,
+            "normalized": "10324",
+            "formatted": "10324",
+            "e164": "10324",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10325",
+            "valid": true,
+            "normalized": "10325",
+            "formatted": "10325",
+            "e164": "10325",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10326",
+            "valid": true,
+            "normalized": "10326",
+            "formatted": "10326",
+            "e164": "10326",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10327",
+            "valid": true,
+            "normalized": "10327",
+            "formatted": "10327",
+            "e164": "10327",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10328",
+            "valid": true,
+            "normalized": "10328",
+            "formatted": "10328",
+            "e164": "10328",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10329",
+            "valid": true,
+            "normalized": "10329",
+            "formatted": "10329",
+            "e164": "10329",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10331",
+            "valid": true,
+            "normalized": "10331",
+            "formatted": "10331",
+            "e164": "10331",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10332",
+            "valid": true,
+            "normalized": "10332",
+            "formatted": "10332",
+            "e164": "10332",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10334",
+            "valid": true,
+            "normalized": "10334",
+            "formatted": "10334",
+            "e164": "10334",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10335",
+            "valid": true,
+            "normalized": "10335",
+            "formatted": "10335",
+            "e164": "10335",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10336",
+            "valid": true,
+            "normalized": "10336",
+            "formatted": "10336",
+            "e164": "10336",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10337",
+            "valid": true,
+            "normalized": "10337",
+            "formatted": "10337",
+            "e164": "10337",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10338",
+            "valid": true,
+            "normalized": "10338",
+            "formatted": "10338",
+            "e164": "10338",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10339",
+            "valid": true,
+            "normalized": "10339",
+            "formatted": "10339",
+            "e164": "10339",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10341",
+            "valid": true,
+            "normalized": "10341",
+            "formatted": "10341",
+            "e164": "10341",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10342",
+            "valid": true,
+            "normalized": "10342",
+            "formatted": "10342",
+            "e164": "10342",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10343",
+            "valid": true,
+            "normalized": "10343",
+            "formatted": "10343",
+            "e164": "10343",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10345",
+            "valid": true,
+            "normalized": "10345",
+            "formatted": "10345",
+            "e164": "10345",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10347",
+            "valid": true,
+            "normalized": "10347",
+            "formatted": "10347",
+            "e164": "10347",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10348",
+            "valid": true,
+            "normalized": "10348",
+            "formatted": "10348",
+            "e164": "10348",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10351",
+            "valid": true,
+            "normalized": "10351",
+            "formatted": "10351",
+            "e164": "10351",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10352",
+            "valid": true,
+            "normalized": "10352",
+            "formatted": "10352",
+            "e164": "10352",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10353",
+            "valid": true,
+            "normalized": "10353",
+            "formatted": "10353",
+            "e164": "10353",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10354",
+            "valid": true,
+            "normalized": "10354",
+            "formatted": "10354",
+            "e164": "10354",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10356",
+            "valid": true,
+            "normalized": "10356",
+            "formatted": "10356",
+            "e164": "10356",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10358",
+            "valid": true,
+            "normalized": "10358",
+            "formatted": "10358",
+            "e164": "10358",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10361",
+            "valid": true,
+            "normalized": "10361",
+            "formatted": "10361",
+            "e164": "10361",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10363",
+            "valid": true,
+            "normalized": "10363",
+            "formatted": "10363",
+            "e164": "10363",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10369",
+            "valid": true,
+            "normalized": "10369",
+            "formatted": "10369",
+            "e164": "10369",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10381",
+            "valid": true,
+            "normalized": "10381",
+            "formatted": "10381",
+            "e164": "10381",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10384",
+            "valid": true,
+            "normalized": "10384",
+            "formatted": "10384",
+            "e164": "10384",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10389",
+            "valid": true,
+            "normalized": "10389",
+            "formatted": "10389",
+            "e164": "10389",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10391",
+            "valid": true,
+            "normalized": "10391",
+            "formatted": "10391",
+            "e164": "10391",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10396",
+            "valid": true,
+            "normalized": "10396",
+            "formatted": "10396",
+            "e164": "10396",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10398",
+            "valid": true,
+            "normalized": "10398",
+            "formatted": "10398",
+            "e164": "10398",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "104",
+            "valid": true,
+            "normalized": "104",
+            "formatted": "104",
+            "e164": "104",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "105",
+            "valid": true,
+            "normalized": "105",
+            "formatted": "105",
+            "e164": "105",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1051",
+            "valid": true,
+            "normalized": "1051",
+            "formatted": "1051",
+            "e164": "1051",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1052",
+            "valid": true,
+            "normalized": "1052",
+            "formatted": "1052",
+            "e164": "1052",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1053",
+            "valid": true,
+            "normalized": "1053",
+            "formatted": "1053",
+            "e164": "1053",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1055",
+            "valid": true,
+            "normalized": "1055",
+            "formatted": "1055",
+            "e164": "1055",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1056",
+            "valid": true,
+            "normalized": "1056",
+            "formatted": "1056",
+            "e164": "1056",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1057",
+            "valid": true,
+            "normalized": "1057",
+            "formatted": "1057",
+            "e164": "1057",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1058",
+            "valid": true,
+            "normalized": "1058",
+            "formatted": "1058",
+            "e164": "1058",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1059",
+            "valid": true,
+            "normalized": "1059",
+            "formatted": "1059",
+            "e164": "1059",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "106",
+            "valid": true,
+            "normalized": "106",
+            "formatted": "106",
+            "e164": "106",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1060",
+            "valid": true,
+            "normalized": "1060",
+            "formatted": "1060",
+            "e164": "1060",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1061",
+            "valid": true,
+            "normalized": "1061",
+            "formatted": "1061",
+            "e164": "1061",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10611",
+            "valid": true,
+            "normalized": "10611",
+            "formatted": "10611",
+            "e164": "10611",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10612",
+            "valid": true,
+            "normalized": "10612",
+            "formatted": "10612",
+            "e164": "10612",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10613",
+            "valid": true,
+            "normalized": "10613",
+            "formatted": "10613",
+            "e164": "10613",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10615",
+            "valid": true,
+            "normalized": "10615",
+            "formatted": "10615",
+            "e164": "10615",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10616",
+            "valid": true,
+            "normalized": "10616",
+            "formatted": "10616",
+            "e164": "10616",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10617",
+            "valid": true,
+            "normalized": "10617",
+            "formatted": "10617",
+            "e164": "10617",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10618",
+            "valid": true,
+            "normalized": "10618",
+            "formatted": "10618",
+            "e164": "10618",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10620",
+            "valid": true,
+            "normalized": "10620",
+            "formatted": "10620",
+            "e164": "10620",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10621",
+            "valid": true,
+            "normalized": "10621",
+            "formatted": "10621",
+            "e164": "10621",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10624",
+            "valid": true,
+            "normalized": "10624",
+            "formatted": "10624",
+            "e164": "10624",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10625",
+            "valid": true,
+            "normalized": "10625",
+            "formatted": "10625",
+            "e164": "10625",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1063",
+            "valid": true,
+            "normalized": "1063",
+            "formatted": "1063",
+            "e164": "1063",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10630",
+            "valid": true,
+            "normalized": "10630",
+            "formatted": "10630",
+            "e164": "10630",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10631",
+            "valid": true,
+            "normalized": "10631",
+            "formatted": "10631",
+            "e164": "10631",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10633",
+            "valid": true,
+            "normalized": "10633",
+            "formatted": "10633",
+            "e164": "10633",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10637",
+            "valid": true,
+            "normalized": "10637",
+            "formatted": "10637",
+            "e164": "10637",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1064",
+            "valid": true,
+            "normalized": "1064",
+            "formatted": "1064",
+            "e164": "1064",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10643",
+            "valid": true,
+            "normalized": "10643",
+            "formatted": "10643",
+            "e164": "10643",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10647",
+            "valid": true,
+            "normalized": "10647",
+            "formatted": "10647",
+            "e164": "10647",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10648",
+            "valid": true,
+            "normalized": "10648",
+            "formatted": "10648",
+            "e164": "10648",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10649",
+            "valid": true,
+            "normalized": "10649",
+            "formatted": "10649",
+            "e164": "10649",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10650",
+            "valid": true,
+            "normalized": "10650",
+            "formatted": "10650",
+            "e164": "10650",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10651",
+            "valid": true,
+            "normalized": "10651",
+            "formatted": "10651",
+            "e164": "10651",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10652",
+            "valid": true,
+            "normalized": "10652",
+            "formatted": "10652",
+            "e164": "10652",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10653",
+            "valid": true,
+            "normalized": "10653",
+            "formatted": "10653",
+            "e164": "10653",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10655",
+            "valid": true,
+            "normalized": "10655",
+            "formatted": "10655",
+            "e164": "10655",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1066",
+            "valid": true,
+            "normalized": "1066",
+            "formatted": "1066",
+            "e164": "1066",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10660",
+            "valid": true,
+            "normalized": "10660",
+            "formatted": "10660",
+            "e164": "10660",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10661",
+            "valid": true,
+            "normalized": "10661",
+            "formatted": "10661",
+            "e164": "10661",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10666",
+            "valid": true,
+            "normalized": "10666",
+            "formatted": "10666",
+            "e164": "10666",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1067",
+            "valid": true,
+            "normalized": "1067",
+            "formatted": "1067",
+            "e164": "1067",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10671",
+            "valid": true,
+            "normalized": "10671",
+            "formatted": "10671",
+            "e164": "10671",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10673",
+            "valid": true,
+            "normalized": "10673",
+            "formatted": "10673",
+            "e164": "10673",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10677",
+            "valid": true,
+            "normalized": "10677",
+            "formatted": "10677",
+            "e164": "10677",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10685",
+            "valid": true,
+            "normalized": "10685",
+            "formatted": "10685",
+            "e164": "10685",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10686",
+            "valid": true,
+            "normalized": "10686",
+            "formatted": "10686",
+            "e164": "10686",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10687",
+            "valid": true,
+            "normalized": "10687",
+            "formatted": "10687",
+            "e164": "10687",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10688",
+            "valid": true,
+            "normalized": "10688",
+            "formatted": "10688",
+            "e164": "10688",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10691",
+            "valid": true,
+            "normalized": "10691",
+            "formatted": "10691",
+            "e164": "10691",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10693",
+            "valid": true,
+            "normalized": "10693",
+            "formatted": "10693",
+            "e164": "10693",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10695",
+            "valid": true,
+            "normalized": "10695",
+            "formatted": "10695",
+            "e164": "10695",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "10699",
+            "valid": true,
+            "normalized": "10699",
+            "formatted": "10699",
+            "e164": "10699",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "115",
+            "valid": true,
+            "normalized": "115",
+            "formatted": "115",
+            "e164": "115",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "116",
+            "valid": true,
+            "normalized": "116",
+            "formatted": "116",
+            "e164": "116",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "117",
+            "valid": true,
+            "normalized": "117",
+            "formatted": "117",
+            "e164": "117",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "118",
+            "valid": true,
+            "normalized": "118",
+            "formatted": "118",
+            "e164": "118",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "121",
+            "valid": true,
+            "normalized": "121",
+            "formatted": "121",
+            "e164": "121",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "127",
+            "valid": true,
+            "normalized": "127",
+            "formatted": "127",
+            "e164": "127",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "129",
+            "valid": true,
+            "normalized": "129",
+            "formatted": "129",
+            "e164": "129",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "130",
+            "valid": true,
+            "normalized": "130",
+            "formatted": "130",
+            "e164": "130",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1331",
+            "valid": true,
+            "normalized": "1331",
+            "formatted": "1331",
+            "e164": "1331",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1332",
+            "valid": true,
+            "normalized": "1332",
+            "formatted": "1332",
+            "e164": "1332",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "134",
+            "valid": true,
+            "normalized": "134",
+            "formatted": "134",
+            "e164": "134",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "135",
+            "valid": true,
+            "normalized": "135",
+            "formatted": "135",
+            "e164": "135",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1358",
+            "valid": true,
+            "normalized": "1358",
+            "formatted": "1358",
+            "e164": "1358",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "136",
+            "valid": true,
+            "normalized": "136",
+            "formatted": "136",
+            "e164": "136",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "138",
+            "valid": true,
+            "normalized": "138",
+            "formatted": "138",
+            "e164": "138",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "142",
+            "valid": true,
+            "normalized": "142",
+            "formatted": "142",
+            "e164": "142",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "145",
+            "valid": true,
+            "normalized": "145",
+            "formatted": "145",
+            "e164": "145",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "146",
+            "valid": true,
+            "normalized": "146",
+            "formatted": "146",
+            "e164": "146",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "147",
+            "valid": true,
+            "normalized": "147",
+            "formatted": "147",
+            "e164": "147",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "148",
+            "valid": true,
+            "normalized": "148",
+            "formatted": "148",
+            "e164": "148",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "150",
+            "valid": true,
+            "normalized": "150",
+            "formatted": "150",
+            "e164": "150",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "151",
+            "valid": true,
+            "normalized": "151",
+            "formatted": "151",
+            "e164": "151",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "152",
+            "valid": true,
+            "normalized": "152",
+            "formatted": "152",
+            "e164": "152",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "154",
+            "valid": true,
+            "normalized": "154",
+            "formatted": "154",
+            "e164": "154",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "155",
+            "valid": true,
+            "normalized": "155",
+            "formatted": "155",
+            "e164": "155",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "157",
+            "valid": true,
+            "normalized": "157",
+            "formatted": "157",
+            "e164": "157",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "158",
+            "valid": true,
+            "normalized": "158",
+            "formatted": "158",
+            "e164": "158",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "159",
+            "valid": true,
+            "normalized": "159",
+            "formatted": "159",
+            "e164": "159",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "160",
+            "valid": true,
+            "normalized": "160",
+            "formatted": "160",
+            "e164": "160",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "161",
+            "valid": true,
+            "normalized": "161",
+            "formatted": "161",
+            "e164": "161",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "162",
+            "valid": true,
+            "normalized": "162",
+            "formatted": "162",
+            "e164": "162",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "163",
+            "valid": true,
+            "normalized": "163",
+            "formatted": "163",
+            "e164": "163",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "164",
+            "valid": true,
+            "normalized": "164",
+            "formatted": "164",
+            "e164": "164",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "165",
+            "valid": true,
+            "normalized": "165",
+            "formatted": "165",
+            "e164": "165",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "166",
+            "valid": true,
+            "normalized": "166",
+            "formatted": "166",
+            "e164": "166",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "167",
+            "valid": true,
+            "normalized": "167",
+            "formatted": "167",
+            "e164": "167",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "168",
+            "valid": true,
+            "normalized": "168",
+            "formatted": "168",
+            "e164": "168",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        },
+        {
+            "input": "1746",
+            "valid": true,
+            "normalized": "1746",
+            "formatted": "1746",
+            "e164": "1746",
+            "info": {
+                "type": "public_utility",
+                "ddd": null,
+                "uf": null
+            }
+        }
+    ]
+}

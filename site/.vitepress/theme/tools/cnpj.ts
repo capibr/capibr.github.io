@@ -11,8 +11,8 @@ export interface CnpjInspection {
     normalized: string;
     formatted: string;
     stripped: string;
-    /** meta.isMatriz: true para a matriz (ordem 0001), null quando inválido. */
-    isMatriz: boolean | null;
+    /** meta.isHeadOffice: true para a matriz (ordem 0001), null quando inválido. */
+    isHeadOffice: boolean | null;
     /** meta.isAlphanumeric: true quando o CNPJ tem letra, null quando inválido. */
     isAlphanumeric: boolean | null;
     meta: Record<string, unknown> | null;
@@ -28,7 +28,7 @@ export function inspectCnpj(value: string): CnpjInspection {
         normalized: result.normalized,
         formatted: format(value),
         stripped: strip(value),
-        isMatriz: result.meta?.isMatriz ?? null,
+        isHeadOffice: result.meta?.isHeadOffice ?? null,
         isAlphanumeric: result.meta?.isAlphanumeric ?? null,
         meta: compactMeta(result.meta),
     };

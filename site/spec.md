@@ -38,14 +38,14 @@ motivo](/bibliotecas/core#codigos-de-motivo) esperado.
 - A IE tem também o campo `state`, com a UF, e o RG os campos `uf` e `cin`.
 - Os pacotes que leem um documento e devolvem os campos dele (boleto, Pix copia e cola, chave de
   NF-e, telefone) trazem em cada caso também o que `parse()` ou `info()` precisa devolver.
-- Os pacotes que não são documentos ([feriados](/bibliotecas/feriados),
-  [dias úteis](/bibliotecas/dias-uteis) e [extenso](/bibliotecas/extenso)) usam outra forma: cada
-  caso tem `function`, `args` (os argumentos nomeados da chamada) e `expected`, ou `error: true`
-  quando a chamada precisa lançar exceção. O [DDD](/bibliotecas/ddd) tem os casos de `info()` e
-  os de `byUf()`.
-- A [conta bancária](/bibliotecas/conta-bancaria) tem `bank`, `agencia` e `conta` em cada caso, com
+- Os pacotes que não são documentos ([feriados](/bibliotecas/holidays),
+  [dias úteis](/bibliotecas/business-days) e [extenso](/bibliotecas/number-to-words)) usam outra
+  forma: cada caso tem `function`, `args` (os argumentos nomeados da chamada) e `expected`, ou
+  `error: true` quando a chamada precisa lançar exceção. O [DDD](/bibliotecas/ddd) tem os casos de
+  `info()` e os de `byUf()`.
+- A [conta bancária](/bibliotecas/bank-account) tem `bank`, `branch` e `account` em cada caso, com
   o `field` do motivo e o que `validate()` e `format()` precisam devolver.
-- O [gerador](/bibliotecas/gerador) fixa as listas de onde sorteia, os primeiros números da
+- O [gerador](/bibliotecas/fake-data) fixa as listas de onde sorteia, os primeiros números da
   sequência de cada semente, os registros que cada chamada com semente precisa devolver, byte a
   byte, as sequências de `withSeed()` e as opções que precisam ser recusadas.
 

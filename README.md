@@ -39,24 +39,24 @@ primeira versão ainda não foi publicada nos registros.
 | [pix](https://capibr.github.io/bibliotecas/pix)                           | Chaves PIX dos cinco tipos, com o tipo detectado.                                                                        |
 | [cnh](https://capibr.github.io/bibliotecas/cnh)                           | Número de registro da CNH.                                                                                               |
 | [renavam](https://capibr.github.io/bibliotecas/renavam)                   | RENAVAM de 11 dígitos.                                                                                                   |
-| [placa](https://capibr.github.io/bibliotecas/placa)                       | Placa Mercosul e antiga, com o padrão detectado.                                                                         |
+| [license-plate](https://capibr.github.io/bibliotecas/license-plate)       | Placa Mercosul e antiga, com o padrão detectado.                                                                         |
 | [titulo-eleitor](https://capibr.github.io/bibliotecas/titulo-eleitor)     | Título de eleitor, com o código do estado de 01 a 28.                                                                    |
 | [certidao](https://capibr.github.io/bibliotecas/certidao)                 | Matrícula das certidões de nascimento, casamento e óbito.                                                                |
 | [pis](https://capibr.github.io/bibliotecas/pis)                           | PIS, PASEP, NIS e NIT.                                                                                                   |
 | [cns](https://capibr.github.io/bibliotecas/cns)                           | Cartão Nacional de Saúde, definitivo ou provisório.                                                                      |
-| [cartao](https://capibr.github.io/bibliotecas/cartao)                     | Número de cartão pelo Luhn, com a bandeira.                                                                              |
+| [payment-card](https://capibr.github.io/bibliotecas/payment-card)         | Número de cartão pelo Luhn, com a bandeira.                                                                              |
 | [cep](https://capibr.github.io/bibliotecas/cep)                           | CEP: formato, máscara e geração.                                                                                         |
 | [rg](https://capibr.github.io/bibliotecas/rg)                             | RG pelo formato e a CIN pelo CPF.                                                                                        |
 | [boleto](https://capibr.github.io/bibliotecas/boleto)                     | Boleto bancário e de arrecadação, com banco, vencimento e valor.                                                         |
-| [conta-bancaria](https://capibr.github.io/bibliotecas/conta-bancaria)     | Agência e conta do Banco do Brasil, Santander, Bradesco e Itaú.                                                          |
+| [bank-account](https://capibr.github.io/bibliotecas/bank-account)         | Agência e conta do Banco do Brasil, Santander, Bradesco e Itaú.                                                          |
 | [pix-copia-e-cola](https://capibr.github.io/bibliotecas/pix-copia-e-cola) | Pix copia e cola (BR Code): leitura, validação e montagem.                                                               |
 | [chave-nfe](https://capibr.github.io/bibliotecas/chave-nfe)               | Chave de acesso de 44 posições de NF-e, NFC-e, CT-e e outros.                                                            |
-| [telefone](https://capibr.github.io/bibliotecas/telefone)                 | Telefones pelas regras de numeração da Anatel.                                                                           |
+| [phone](https://capibr.github.io/bibliotecas/phone)                       | Telefones pelas regras de numeração da Anatel.                                                                           |
 | [ddd](https://capibr.github.io/bibliotecas/ddd)                           | Os 67 DDDs em vigor, com estado e municípios.                                                                            |
-| [feriados](https://capibr.github.io/bibliotecas/feriados)                 | Feriados nacionais e estaduais e pontos facultativos.                                                                    |
-| [dias-uteis](https://capibr.github.io/bibliotecas/dias-uteis)             | Confere, soma e conta dias úteis.                                                                                        |
-| [extenso](https://capibr.github.io/bibliotecas/extenso)                   | Números, valores em reais e ordinais por extenso.                                                                        |
-| [gerador](https://capibr.github.io/bibliotecas/gerador)                   | Pessoa, empresa, veículo e cartão falsos e coerentes, para testes.                                                       |
+| [holidays](https://capibr.github.io/bibliotecas/holidays)                 | Feriados nacionais e estaduais e pontos facultativos.                                                                    |
+| [business-days](https://capibr.github.io/bibliotecas/business-days)       | Confere, soma e conta dias úteis.                                                                                        |
+| [number-to-words](https://capibr.github.io/bibliotecas/number-to-words)   | Números, valores em reais e ordinais por extenso.                                                                        |
+| [fake-data](https://capibr.github.io/bibliotecas/fake-data)               | Pessoa, empresa, veículo e cartão falsos e coerentes, para testes.                                                       |
 | [cli](https://capibr.github.io/bibliotecas/cli)                           | A linha de comando `capibr`.                                                                                             |
 | [faker](https://capibr.github.io/bibliotecas/faker)                       | O plugin do Faker, em JavaScript e PHP.                                                                                  |
 | [Ferramentas](https://capibr.github.io/ferramentas/)                      | Validadores e geradores de 19 documentos, DDD, feriados, dias úteis, extenso e o gerador de dados de teste no navegador. |

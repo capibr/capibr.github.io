@@ -1,0 +1,797 @@
+{
+    "$schema": "./schema/bank-account.schema.json",
+    "document": "bank-account",
+    "description": "Branch and account check digits of the supported banks (Banco do Brasil 001, Santander 033, Bradesco 237, Itaú 341). Read by packages/js/bank-account/tests/parity.test.ts and packages/php/bank-account/tests/Unit/ParityTest.php.",
+    "supportedBanks": ["001", "033", "237", "341"],
+    "cases": [
+        {
+            "bank": "001",
+            "branch": "1234-3",
+            "account": "12345678-9",
+            "valid": true,
+            "normalized": {
+                "bank": "001",
+                "branch": "12343",
+                "account": "123456789"
+            },
+            "formatted": {
+                "branch": "1234-3",
+                "account": "12345678-9"
+            }
+        },
+        {
+            "bank": 1,
+            "branch": "0001-9",
+            "account": "1-9",
+            "valid": true,
+            "normalized": {
+                "bank": "001",
+                "branch": "00019",
+                "account": "19"
+            },
+            "formatted": {
+                "branch": "0001-9",
+                "account": "00000001-9"
+            }
+        },
+        {
+            "bank": "1",
+            "branch": "3793-1",
+            "account": "12345-5",
+            "valid": true,
+            "normalized": {
+                "bank": "001",
+                "branch": "37931",
+                "account": "123455"
+            },
+            "formatted": {
+                "branch": "3793-1",
+                "account": "00012345-5"
+            }
+        },
+        {
+            "bank": "001",
+            "branch": "0006-X",
+            "account": "01000002-x",
+            "valid": true,
+            "normalized": {
+                "bank": "001",
+                "branch": "0006X",
+                "account": "01000002X"
+            },
+            "formatted": {
+                "branch": "0006-X",
+                "account": "01000002-X"
+            }
+        },
+        {
+            "bank": "001",
+            "branch": "1234-3",
+            "account": "01000007-0",
+            "valid": true,
+            "normalized": {
+                "bank": "001",
+                "branch": "12343",
+                "account": "010000070"
+            },
+            "formatted": {
+                "branch": "1234-3",
+                "account": "01000007-0"
+            }
+        },
+        {
+            "bank": "001",
+            "branch": "1234-3",
+            "account": "12345678-0",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "field": "account",
+            "normalized": {
+                "bank": "001",
+                "branch": "12343",
+                "account": "123456780"
+            },
+            "formatted": {
+                "branch": "1234-3",
+                "account": "12345678-0"
+            }
+        },
+        {
+            "bank": "001",
+            "branch": "1234-4",
+            "account": "12345678-9",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "field": "branch",
+            "normalized": {
+                "bank": "001",
+                "branch": "12344",
+                "account": "123456789"
+            },
+            "formatted": {
+                "branch": "1234-4",
+                "account": "12345678-9"
+            }
+        },
+        {
+            "bank": "001",
+            "branch": "1234-P",
+            "account": "12345678-9",
+            "valid": false,
+            "reason": "invalid_format",
+            "field": "branch",
+            "normalized": {
+                "bank": "001",
+                "branch": "1234P",
+                "account": "123456789"
+            },
+            "formatted": {
+                "branch": "1234P",
+                "account": "12345678-9"
+            }
+        },
+        {
+            "bank": "001",
+            "branch": "1234",
+            "account": "12345678-9",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "branch",
+            "normalized": {
+                "bank": "001",
+                "branch": "1234",
+                "account": "123456789"
+            },
+            "formatted": {
+                "branch": "1234",
+                "account": "12345678-9"
+            }
+        },
+        {
+            "bank": "001",
+            "branch": "123-4",
+            "account": "12345678-9",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "branch",
+            "normalized": {
+                "bank": "001",
+                "branch": "1234",
+                "account": "123456789"
+            },
+            "formatted": {
+                "branch": "1234",
+                "account": "12345678-9"
+            }
+        },
+        {
+            "bank": "001",
+            "branch": "1234-3",
+            "account": "123456789-0",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "account",
+            "normalized": {
+                "bank": "001",
+                "branch": "12343",
+                "account": "1234567890"
+            },
+            "formatted": {
+                "branch": "1234-3",
+                "account": "1234567890"
+            }
+        },
+        {
+            "bank": "001",
+            "branch": "1234-3",
+            "account": "",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "account",
+            "normalized": {
+                "bank": "001",
+                "branch": "12343",
+                "account": ""
+            },
+            "formatted": {
+                "branch": "1234-3",
+                "account": ""
+            }
+        },
+        {
+            "bank": "001",
+            "branch": "1234-3",
+            "account": "12A45-6",
+            "valid": false,
+            "reason": "invalid_format",
+            "field": "account",
+            "normalized": {
+                "bank": "001",
+                "branch": "12343",
+                "account": "12A456"
+            },
+            "formatted": {
+                "branch": "1234-3",
+                "account": "12A456"
+            }
+        },
+        {
+            "bank": "001",
+            "branch": " 1234 - 3",
+            "account": "12345678-9",
+            "valid": true,
+            "normalized": {
+                "bank": "001",
+                "branch": "12343",
+                "account": "123456789"
+            },
+            "formatted": {
+                "branch": "1234-3",
+                "account": "12345678-9"
+            }
+        },
+        {
+            "bank": "033",
+            "branch": "2001",
+            "account": "01038237-7",
+            "valid": true,
+            "normalized": {
+                "bank": "033",
+                "branch": "2001",
+                "account": "010382377"
+            },
+            "formatted": {
+                "branch": "2001",
+                "account": "01038237-7"
+            }
+        },
+        {
+            "bank": 33,
+            "branch": "2001",
+            "account": "1038237-7",
+            "valid": true,
+            "normalized": {
+                "bank": "033",
+                "branch": "2001",
+                "account": "10382377"
+            },
+            "formatted": {
+                "branch": "2001",
+                "account": "01038237-7"
+            }
+        },
+        {
+            "bank": "033",
+            "branch": "2001",
+            "account": "01038237-8",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "field": "account",
+            "normalized": {
+                "bank": "033",
+                "branch": "2001",
+                "account": "010382378"
+            },
+            "formatted": {
+                "branch": "2001",
+                "account": "01038237-8"
+            }
+        },
+        {
+            "bank": "033",
+            "branch": "0019",
+            "account": "13000123-6",
+            "valid": true,
+            "normalized": {
+                "bank": "033",
+                "branch": "0019",
+                "account": "130001236"
+            },
+            "formatted": {
+                "branch": "0019",
+                "account": "13000123-6"
+            }
+        },
+        {
+            "bank": "033",
+            "branch": "2001-7",
+            "account": "01038237-7",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "branch",
+            "normalized": {
+                "bank": "033",
+                "branch": "20017",
+                "account": "010382377"
+            },
+            "formatted": {
+                "branch": "20017",
+                "account": "01038237-7"
+            }
+        },
+        {
+            "bank": "033",
+            "branch": "2001",
+            "account": "01038237-X",
+            "valid": false,
+            "reason": "invalid_format",
+            "field": "account",
+            "normalized": {
+                "bank": "033",
+                "branch": "2001",
+                "account": "01038237X"
+            },
+            "formatted": {
+                "branch": "2001",
+                "account": "01038237X"
+            }
+        },
+        {
+            "bank": "33",
+            "branch": "4321",
+            "account": "1-3",
+            "valid": true,
+            "normalized": {
+                "bank": "033",
+                "branch": "4321",
+                "account": "13"
+            },
+            "formatted": {
+                "branch": "4321",
+                "account": "00000001-3"
+            }
+        },
+        {
+            "bank": "237",
+            "branch": "9999-6",
+            "account": "1234567-4",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "branch": "99996",
+                "account": "12345674"
+            },
+            "formatted": {
+                "branch": "9999-6",
+                "account": "1234567-4"
+            }
+        },
+        {
+            "bank": "237",
+            "branch": "0001-9",
+            "account": "0000001-9",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "branch": "00019",
+                "account": "00000019"
+            },
+            "formatted": {
+                "branch": "0001-9",
+                "account": "0000001-9"
+            }
+        },
+        {
+            "bank": "237",
+            "branch": "9999-6",
+            "account": "0000006-P",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "branch": "99996",
+                "account": "0000006P"
+            },
+            "formatted": {
+                "branch": "9999-6",
+                "account": "0000006-P"
+            }
+        },
+        {
+            "bank": "237",
+            "branch": "9999-6",
+            "account": "0000006-0",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "branch": "99996",
+                "account": "00000060"
+            },
+            "formatted": {
+                "branch": "9999-6",
+                "account": "0000006-0"
+            }
+        },
+        {
+            "bank": "237",
+            "branch": "9999-6",
+            "account": "0000006-p",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "branch": "99996",
+                "account": "0000006P"
+            },
+            "formatted": {
+                "branch": "9999-6",
+                "account": "0000006-P"
+            }
+        },
+        {
+            "bank": "237",
+            "branch": "0006-P",
+            "account": "1234567-4",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "branch": "0006P",
+                "account": "12345674"
+            },
+            "formatted": {
+                "branch": "0006-P",
+                "account": "1234567-4"
+            }
+        },
+        {
+            "bank": "237",
+            "branch": "0006-0",
+            "account": "1234567-4",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "branch": "00060",
+                "account": "12345674"
+            },
+            "formatted": {
+                "branch": "0006-0",
+                "account": "1234567-4"
+            }
+        },
+        {
+            "bank": "237",
+            "branch": "9999-5",
+            "account": "1234567-4",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "field": "branch",
+            "normalized": {
+                "bank": "237",
+                "branch": "99995",
+                "account": "12345674"
+            },
+            "formatted": {
+                "branch": "9999-5",
+                "account": "1234567-4"
+            }
+        },
+        {
+            "bank": "237",
+            "branch": "9999-6",
+            "account": "1234567-X",
+            "valid": false,
+            "reason": "invalid_format",
+            "field": "account",
+            "normalized": {
+                "bank": "237",
+                "branch": "99996",
+                "account": "1234567X"
+            },
+            "formatted": {
+                "branch": "9999-6",
+                "account": "1234567X"
+            }
+        },
+        {
+            "bank": "237",
+            "branch": "9999-6",
+            "account": "12345678-9",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "account",
+            "normalized": {
+                "bank": "237",
+                "branch": "99996",
+                "account": "123456789"
+            },
+            "formatted": {
+                "branch": "9999-6",
+                "account": "123456789"
+            }
+        },
+        {
+            "bank": "237",
+            "branch": "9999-6",
+            "account": "0000014-0",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "branch": "99996",
+                "account": "00000140"
+            },
+            "formatted": {
+                "branch": "9999-6",
+                "account": "0000014-0"
+            }
+        },
+        {
+            "bank": "237",
+            "branch": "9999-6",
+            "account": "0000014-P",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "field": "account",
+            "normalized": {
+                "bank": "237",
+                "branch": "99996",
+                "account": "0000014P"
+            },
+            "formatted": {
+                "branch": "9999-6",
+                "account": "0000014-P"
+            }
+        },
+        {
+            "bank": "341",
+            "branch": "0057",
+            "account": "72192-0",
+            "valid": true,
+            "normalized": {
+                "bank": "341",
+                "branch": "0057",
+                "account": "721920"
+            },
+            "formatted": {
+                "branch": "0057",
+                "account": "72192-0"
+            }
+        },
+        {
+            "bank": "341",
+            "branch": "1500",
+            "account": "5-2",
+            "valid": true,
+            "normalized": {
+                "bank": "341",
+                "branch": "1500",
+                "account": "52"
+            },
+            "formatted": {
+                "branch": "1500",
+                "account": "00005-2"
+            }
+        },
+        {
+            "bank": "341",
+            "branch": "0057",
+            "account": "72192-1",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "field": "account",
+            "normalized": {
+                "bank": "341",
+                "branch": "0057",
+                "account": "721921"
+            },
+            "formatted": {
+                "branch": "0057",
+                "account": "72192-1"
+            }
+        },
+        {
+            "bank": "341",
+            "branch": "0057-1",
+            "account": "72192-0",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "branch",
+            "normalized": {
+                "bank": "341",
+                "branch": "00571",
+                "account": "721920"
+            },
+            "formatted": {
+                "branch": "00571",
+                "account": "72192-0"
+            }
+        },
+        {
+            "bank": "341",
+            "branch": "57",
+            "account": "72192-0",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "branch",
+            "normalized": {
+                "bank": "341",
+                "branch": "57",
+                "account": "721920"
+            },
+            "formatted": {
+                "branch": "57",
+                "account": "72192-0"
+            }
+        },
+        {
+            "bank": "341",
+            "branch": "0057",
+            "account": "123456-7",
+            "valid": false,
+            "reason": "wrong_length",
+            "field": "account",
+            "normalized": {
+                "bank": "341",
+                "branch": "0057",
+                "account": "1234567"
+            },
+            "formatted": {
+                "branch": "0057",
+                "account": "1234567"
+            }
+        },
+        {
+            "bank": 341,
+            "branch": "0057",
+            "account": "721920",
+            "valid": true,
+            "normalized": {
+                "bank": "341",
+                "branch": "0057",
+                "account": "721920"
+            },
+            "formatted": {
+                "branch": "0057",
+                "account": "72192-0"
+            }
+        },
+        {
+            "bank": "104",
+            "branch": "1234",
+            "account": "00100005123-0",
+            "valid": false,
+            "reason": "unsupported_bank",
+            "field": "bank",
+            "normalized": {
+                "bank": "104",
+                "branch": "1234",
+                "account": "001000051230"
+            },
+            "formatted": {
+                "branch": "1234",
+                "account": "001000051230"
+            }
+        },
+        {
+            "bank": "260",
+            "branch": "0001",
+            "account": "1234567-8",
+            "valid": false,
+            "reason": "unsupported_bank",
+            "field": "bank",
+            "normalized": {
+                "bank": "260",
+                "branch": "0001",
+                "account": "12345678"
+            },
+            "formatted": {
+                "branch": "0001",
+                "account": "12345678"
+            }
+        },
+        {
+            "bank": "",
+            "branch": "1234",
+            "account": "1",
+            "valid": false,
+            "reason": "unsupported_bank",
+            "field": "bank",
+            "normalized": {
+                "bank": null,
+                "branch": "1234",
+                "account": "1"
+            },
+            "formatted": {
+                "branch": "1234",
+                "account": "1"
+            }
+        },
+        {
+            "bank": "abc",
+            "branch": "1234",
+            "account": "1",
+            "valid": false,
+            "reason": "unsupported_bank",
+            "field": "bank",
+            "normalized": {
+                "bank": null,
+                "branch": "1234",
+                "account": "1"
+            },
+            "formatted": {
+                "branch": "1234",
+                "account": "1"
+            }
+        },
+        {
+            "bank": "0001",
+            "branch": "1234",
+            "account": "1",
+            "valid": false,
+            "reason": "unsupported_bank",
+            "field": "bank",
+            "normalized": {
+                "bank": null,
+                "branch": "1234",
+                "account": "1"
+            },
+            "formatted": {
+                "branch": "1234",
+                "account": "1"
+            }
+        },
+        {
+            "bank": 1000,
+            "branch": "1234",
+            "account": "1",
+            "valid": false,
+            "reason": "unsupported_bank",
+            "field": "bank",
+            "normalized": {
+                "bank": null,
+                "branch": "1234",
+                "account": "1"
+            },
+            "formatted": {
+                "branch": "1234",
+                "account": "1"
+            }
+        },
+        {
+            "bank": -1,
+            "branch": "1234",
+            "account": "1",
+            "valid": false,
+            "reason": "unsupported_bank",
+            "field": "bank",
+            "normalized": {
+                "bank": null,
+                "branch": "1234",
+                "account": "1"
+            },
+            "formatted": {
+                "branch": "1234",
+                "account": "1"
+            }
+        },
+        {
+            "bank": " 237 ",
+            "branch": "9999-6",
+            "account": "1234567-4",
+            "valid": true,
+            "normalized": {
+                "bank": "237",
+                "branch": "99996",
+                "account": "12345674"
+            },
+            "formatted": {
+                "branch": "9999-6",
+                "account": "1234567-4"
+            }
+        },
+        {
+            "bank": "001",
+            "branch": "1234/5",
+            "account": "1",
+            "valid": false,
+            "reason": "invalid_format",
+            "field": "branch",
+            "normalized": {
+                "bank": "001",
+                "branch": "1234/5",
+                "account": "1"
+            },
+            "formatted": {
+                "branch": "1234/5",
+                "account": "1"
+            }
+        }
+    ]
+}

@@ -1,11 +1,11 @@
 import { ReasonCode, ValidationException } from '@capibr/core';
 
 /**
- * Thrown by {@link Ie} (constructor and `generate()`) when the state does not
- * name a Brazilian UF. Always carries the reason `unknown_uf`.
+ * Lançada por {@link Ie} (no construtor e em `generate()`) quando o estado não é uma
+ * UF brasileira. Sempre traz o motivo `unknown_uf`.
  *
- * It extends {@link ValidationException}, so a single `catch` handles it with
- * every other validation error.
+ * Estende {@link ValidationException}, então um único `catch` a trata junto com
+ * qualquer outro erro de validação.
  */
 export class InvalidStateRuleException extends ValidationException {
     constructor(document = 'ie', normalized = '') {

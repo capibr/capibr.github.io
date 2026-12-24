@@ -11,7 +11,7 @@ const input = ref<PixCodeInput>({
     merchantCity: 'BRASILIA',
     amount: '100,50',
     txid: 'abc123',
-    infoAdicional: '',
+    additionalInfo: '',
 });
 const outcome = computed(() => buildPixCode(input.value));
 const facts = computed(() =>
@@ -44,7 +44,7 @@ const facts = computed(() =>
             </label>
             <label class="capi-field">
                 <span>Mensagem (opcional)</span>
-                <input v-model="input.infoAdicional" type="text" autocomplete="off" />
+                <input v-model="input.additionalInfo" type="text" autocomplete="off" />
             </label>
         </div>
 

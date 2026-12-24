@@ -1,8 +1,8 @@
 /**
- * Every Brazilian state by its IBGE code.
+ * Todos os estados brasileiros pelo código IBGE.
  *
- * The UF abbreviation is the key and the IBGE code the value. {@link Ie} takes
- * either form, and echoes the abbreviation back as `meta.uf`.
+ * A sigla da UF é a chave e o código IBGE é o valor. {@link Ie} aceita as duas formas e
+ * devolve a sigla em `meta.uf`.
  */
 export const StateEnum = {
     RO: 11,
@@ -34,29 +34,55 @@ export const StateEnum = {
     DF: 53,
 } as const;
 
-/** IBGE code of a Brazilian state (e.g., `35` for SP). */
+/** Código IBGE de um estado brasileiro (por exemplo `35` para SP). */
 export type StateCode = (typeof StateEnum)[keyof typeof StateEnum];
 
-/** Two-letter UF abbreviation of a Brazilian state (e.g., `'SP'`). */
+/** Sigla de duas letras de um estado brasileiro (por exemplo `'SP'`). */
 export type StateUf = keyof typeof StateEnum;
 
 /**
- * A state as {@link Ie} accepts it: the IBGE code (`35`, `StateEnum.SP`, `'35'`)
- * or the UF abbreviation in any case (`'SP'`, `'sp'`, `' Sp '`).
+ * Um estado como {@link Ie} o aceita: o código IBGE (`35`, `StateEnum.SP`, `'35'`) ou a
+ * sigla da UF em qualquer caixa (`'SP'`, `'sp'`, `' Sp '`).
  */
-// `string & {}` keeps editor suggestions for the UF literals while still
-// accepting lower-case or padded input at runtime.
+// `string & {}` mantém as sugestões do editor para as siglas e ainda aceita, em tempo de
+// execução, entrada em minúsculas ou com espaços nas pontas.
 export type StateInput = StateCode | StateUf | number | (string & {});
 
 const UFS = Object.keys(StateEnum) as StateUf[];
 
 /**
- * Resolves a {@link StateInput} to its UF abbreviation, or `null` when it names
- * no Brazilian state.
+ * O que o trim() do PHP remove: espaço, tabulação, quebra de linha, retorno de carro, NUL e
+ * tabulação vertical.
+ */
+const TRIMMED = new Set([' ', '\t', '\n', '\r', '\0', '\v']);
+
+/**
+ * Apara `value` como o trim() do PHP: só os seis caracteres de {@link TRIMMED}, e não o
+ * espaço em branco Unicode que o `String.prototype.trim()` também remove, para que todas
+ * as linguagens leiam o mesmo estado e o mesmo produtor rural de São Paulo.
  *
- * A number is read as the IBGE code. A string is trimmed; a string of digits is
- * read as the IBGE code (`'031'` is MG), anything else as a UF abbreviation in
- * any case. Any other value (plain JavaScript callers only) names no state.
+ * @internal
+ */
+export function phpTrim(value: string): string {
+    let start = 0;
+    while (TRIMMED.has(value.charAt(start))) {
+        start++;
+    }
+    let end = value.length;
+    while (TRIMMED.has(value.charAt(end - 1))) {
+        end--;
+    }
+    return value.slice(start, end);
+}
+
+/**
+ * Converte um {@link StateInput} na sigla da UF, ou em `null` quando ele não indica
+ * nenhum estado brasileiro.
+ *
+ * Um número é lido como código IBGE. Uma string é aparada como no trim() do PHP
+ * ({@link phpTrim}); uma string de dígitos é lida como código IBGE (`'031'` é MG) e
+ * qualquer outra como sigla, em qualquer caixa (só as letras ASCII, como no strtoupper()
+ * do PHP). Qualquer outro valor (só em JavaScript puro) não indica estado.
  *
  * @internal
  */
@@ -64,8 +90,8 @@ export function resolveUf(state: StateInput): StateUf | null {
     let code: unknown = state;
 
     if (typeof state === 'string') {
-        const value = state.trim();
-        const uf = value.toUpperCase();
+        const value = phpTrim(state);
+        const uf = value.replace(/[a-z]/g, (c) => c.toUpperCase());
         code = /^[0-9]+$/.test(value)
             ? Number(value)
             : UFS.includes(uf as StateUf)

@@ -7,7 +7,7 @@ description: '@capibr/faker e capibr/faker-provider: documentos brasileiros vál
 Plugin do Faker com documentos brasileiros que passam na validação dos pacotes Capibr: CPF, CNPJ
 (numérico e alfanumérico), Inscrição Estadual, CNH, RENAVAM, placa, PIS, CNS, título de eleitor,
 CEP, telefone, boleto, chave PIX, chave de acesso da NF-e e agência e conta, além de pessoa,
-empresa e veículo coerentes, do [gerador](/bibliotecas/gerador). Os valores saem do gerador do
+empresa e veículo coerentes, do [`fake-data`](/bibliotecas/fake-data). Os valores saem do gerador do
 próprio Faker, então a semente do Faker os torna reproduzíveis. Funciona offline.
 
 | Linguagem               | Pacote                                                                          | Requisito                         | Código-fonte                                                                                      |
@@ -16,7 +16,8 @@ próprio Faker, então a semente do Faker os torna reproduzíveis. Funciona offl
 | PHP                     | [`capibr/faker-provider`](https://packagist.org/packages/capibr/faker-provider) | PHP 8.3 e `fakerphp/faker` 1.24   | [packages/php/faker-provider](https://github.com/capibr/br/tree/main/packages/php/faker-provider) |
 
 Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada. Python e
-Java não têm este pacote: neles, use o [gerador](/bibliotecas/gerador), que tem semente própria.
+Java não têm este pacote: neles, use o [`fake-data`](/bibliotecas/fake-data), que tem semente
+própria.
 
 ::: warning Só para testes
 Os dados são fictícios e servem só para testes, exemplos e desenvolvimento. Um número gerado pode
@@ -56,8 +57,8 @@ br.cpf({ formatted: true }); // '397.511.086-40'
 br.cnpj({ formatted: true }); // '70.982.113/5426-00'
 br.cnpj({ alphanumeric: true }); // '5ADGS7IL1L6242', um CNPJ alfanumérico
 br.ie({ uf: 'MT' }); // '35519798590', uma IE válida para MT
-br.placa(); // 'FBI3H83'
-br.telefone({ type: 'landline', ddd: 65, formatted: true }); // '(65) 3518-0971'
+br.licensePlate(); // 'FBI3H83'
+br.phone({ type: 'landline', ddd: 65, formatted: true }); // '(65) 3518-0971'
 
 faker.seed(42);
 br.cpf({ formatted: true }); // '397.511.086-40' de novo
@@ -73,8 +74,8 @@ $faker->addProvider(new CapibrProvider($faker));
 $faker->seed(42);
 $faker->cpf(formatted: true);                      // '276.465.040-09'
 $faker->cnpj(formatted: true);                     // '38.404.125/5769-65'
-$faker->placa();                                   // 'OXB9F19'
-$faker->telefone('landline', 65, formatted: true); // '(65) 5920-5934'
+$faker->licensePlate();                         // 'OXB9F19'
+$faker->phone('landline', 65, formatted: true); // '(65) 5920-5934'
 
 $faker->seed(42);
 $faker->cpf(formatted: true);                      // '276.465.040-09' de novo
@@ -104,39 +105,39 @@ class BrFaker extends Faker {
 export const faker = new BrFaker({ locale: [pt_BR, en, base] });
 
 faker.seed(1);
-faker.br.pessoa({ uf: 'SP' });
+faker.br.person({ uf: 'SP' });
 ```
 
 ## Métodos
 
-| Método            | Opções                                                                | Devolve                                                  |
-| ----------------- | --------------------------------------------------------------------- | -------------------------------------------------------- |
-| `cpf()`           | `formatted`                                                           | CPF                                                      |
-| `cnpj()`          | `formatted`, `alphanumeric`                                           | CNPJ                                                     |
-| `ie()`            | `uf` (sigla, qualquer caixa, ou código do IBGE; sorteada entre as 27) | Inscrição Estadual, só dígitos                           |
-| `cnh()`           |                                                                       | Número de registro da CNH, 11 dígitos                    |
-| `renavam()`       |                                                                       | RENAVAM, 11 dígitos                                      |
-| `placa()`         | `formatted`, `old` (padrão antigo em vez do Mercosul)                 | Placa                                                    |
-| `pis()`           | `formatted`                                                           | PIS/PASEP/NIT                                            |
-| `cns()`           | `formatted`                                                           | CNS (cartão do SUS)                                      |
-| `tituloEleitor()` |                                                                       | Título de eleitor, 12 dígitos                            |
-| `cep()`           | `formatted`                                                           | CEP                                                      |
-| `telefone()`      | `type` (`'mobile'` por padrão), `ddd`, `formatted`                    | Telefone do tipo pedido                                  |
-| `boleto()`        | `type` (`'bancario'` ou `'arrecadacao'`), `formatted`                 | Linha digitável                                          |
-| `pixKey()`        | `type` (`'cpf'`, `'cnpj'`, `'email'`, `'phone'` ou `'evp'`, o padrão) | Chave PIX                                                |
-| `chaveNfe()`      | `model` (`'55'` por padrão), `formatted`, `alphanumeric`              | Chave de acesso de 44 posições                           |
-| `contaBancaria()` | `bank` (código COMPE; sorteado entre os suportados), `formatted`      | `{ bank, agencia, conta }`, com os dígitos verificadores |
-| `pessoa()`        | as do `pessoa()` do [gerador](/bibliotecas/gerador), menos `seed`     | Pessoa com documentos coerentes entre si e com a UF      |
-| `empresa()`       | as do `empresa()` do gerador, menos `seed`                            | Empresa com CNPJ, IE da UF, CEP e telefone               |
-| `veiculo()`       | as do `veiculo()` do gerador, menos `seed`                            | `{ placa, renavam, modelYear }`                          |
+| Método            | Opções                                                                  | Devolve                                                   |
+| ----------------- | ----------------------------------------------------------------------- | --------------------------------------------------------- |
+| `cpf()`           | `formatted`                                                             | CPF                                                       |
+| `cnpj()`          | `formatted`, `alphanumeric`                                             | CNPJ                                                      |
+| `ie()`            | `uf` (sigla, qualquer caixa, ou código do IBGE; sorteada entre as 27)   | Inscrição Estadual, só dígitos                            |
+| `cnh()`           |                                                                         | Número de registro da CNH, 11 dígitos                     |
+| `renavam()`       |                                                                         | RENAVAM, 11 dígitos                                       |
+| `licensePlate()`  | `formatted`, `old` (padrão antigo em vez do Mercosul)                   | Placa                                                     |
+| `pis()`           | `formatted`                                                             | PIS/PASEP/NIT                                             |
+| `cns()`           | `formatted`                                                             | CNS (cartão do SUS)                                       |
+| `tituloEleitor()` |                                                                         | Título de eleitor, 12 dígitos                             |
+| `cep()`           | `formatted`                                                             | CEP                                                       |
+| `phone()`         | `type` (`'mobile'` por padrão), `ddd`, `formatted`                      | Telefone do tipo pedido                                   |
+| `boleto()`        | `type` (`'bank'` ou `'collection'`), `formatted`                        | Linha digitável                                           |
+| `pixKey()`        | `type` (`'cpf'`, `'cnpj'`, `'email'`, `'phone'` ou `'evp'`, o padrão)   | Chave PIX                                                 |
+| `chaveNfe()`      | `model` (`'55'` por padrão), `formatted`, `alphanumeric`                | Chave de acesso de 44 posições                            |
+| `bankAccount()`   | `bank` (código COMPE; sorteado entre os suportados), `formatted`        | `{ bank, branch, account }`, com os dígitos verificadores |
+| `person()`        | as do `person()` do [`fake-data`](/bibliotecas/fake-data), menos `seed` | Pessoa com documentos coerentes entre si e com a UF       |
+| `company()`       | as do `company()` do `fake-data`, menos `seed`                          | Empresa com CNPJ, IE da UF, CEP e telefone                |
+| `vehicle()`       | as do `vehicle()` do `fake-data`, menos `seed`                          | `{ licensePlate, renavam, modelYear }`                    |
 
 Todas as opções são opcionais, e `formatted` é `false` por padrão. No TypeScript elas vão num
 objeto; no PHP, por posição ou por nome. Cada método usa o `generate()` do pacote do documento, e
 os erros também são os dele: uma UF que não existe em `ie()` lança `InvalidStateRuleException`, um
-banco sem regra em `contaBancaria()` lança `RangeError` no TypeScript e
+banco sem regra em `bankAccount()` lança `RangeError` no TypeScript e
 `InvalidArgumentException` no PHP.
 
-Em `pessoa()`, `empresa()` e `veiculo()`, as idades e as datas contam a partir de `referenceDate`
+Em `person()`, `company()` e `vehicle()`, as idades e as datas contam a partir de `referenceDate`
 ou, sem ela, do dia de referência do Faker no JavaScript (`faker.setDefaultRefDate()`) e de hoje
 (UTC) no PHP. Para dados que não mudam com o passar dos dias, fixe a data junto com a semente.
 
@@ -147,7 +148,7 @@ instância do Faker e, no fim, volta a ser a que era, mesmo se a chamada lançar
 semente do Faker torna reproduzíveis tanto os valores do Faker quanto os daqui, na ordem em que as
 chamadas acontecem, e cada instância usa o próprio gerador.
 
-Para usar o gerador do Faker com outro pacote Capibr (`rg`, `cartao`, `certidao`), use
+Para usar o gerador do Faker com outro pacote Capibr (`rg`, `payment-card`, `certidao`), use
 `withFaker()`:
 
 ::: code-group
@@ -171,5 +172,5 @@ $faker->withFaker(fn () => Rg::generate()); // '687700051', sempre o mesmo RG pa
 
 A função precisa ser síncrona, porque a troca termina quando ela retorna. O gerador do Faker não é
 criptográfico: serve para dados de teste, não para segredos. A semente do Faker também não é a
-semente do [gerador](/bibliotecas/gerador): `pessoa({ seed: 42 })` do gerador dá o mesmo
+semente do [`fake-data`](/bibliotecas/fake-data): `person({ seed: 42 })` do `fake-data` dá o mesmo
 resultado nas quatro linguagens, enquanto aqui cada linguagem segue o gerador do seu Faker.

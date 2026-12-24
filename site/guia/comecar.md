@@ -10,7 +10,7 @@ primeira as outras ficam óbvias.
 
 ::: warning Pré-lançamento
 Os pacotes de documentos e utilidades, do [`cpf`](/bibliotecas/cpf) ao
-[`gerador`](/bibliotecas/gerador), e a base `core` estão prontos no
+[`fake-data`](/bibliotecas/fake-data), e a base `core` estão prontos no
 [repositório br](https://github.com/capibr/br) em TypeScript, PHP, Python e Java, assim como a
 [linha de comando](/bibliotecas/cli) e o [plugin do Faker](/bibliotecas/faker), com 100% de
 cobertura e teste de mutação. A primeira versão ainda não foi publicada no npm, no Packagist, no

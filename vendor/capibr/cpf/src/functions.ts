@@ -1,27 +1,27 @@
 import type { ValidationResult } from '@capibr/core';
 import { Cpf } from './cpf.js';
 
-/** True when `value` is a valid CPF, masked or not. */
+/** `true` quando `value` é um CPF válido, com ou sem máscara. */
 export function isValid(value: string): boolean {
     return new Cpf(value).isValid();
 }
 
-/** Validates `value` and returns the rich result (valid, reason, normalized, meta). */
+/** Valida `value` e devolve o resultado detalhado (valid, reason, normalized, meta). */
 export function validate(value: string): ValidationResult {
     return new Cpf(value).validate();
 }
 
-/** Applies the mask 000.000.000-00 (best-effort: a value that does not fit is returned stripped). */
+/** Aplica a máscara 000.000.000-00 (melhor esforço: um valor que não cabe volta limpo). */
 export function format(value: string): string {
     return new Cpf(value).format();
 }
 
-/** Removes every character that is not a digit. */
+/** Remove todo caractere que não é dígito. */
 export function strip(value: string): string {
     return new Cpf(value).strip();
 }
 
-/** Generates a valid CPF, masked when `formatted` is true. */
+/** Gera um CPF válido, com máscara quando `formatted` é `true`. */
 export function generate(formatted = false): string {
     return Cpf.generate(formatted);
 }

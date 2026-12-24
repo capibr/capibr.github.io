@@ -7,7 +7,7 @@ import {
     type DocumentMeta,
 } from '@capibr/core';
 
-/** Book-type digit (position 15) to certificate kind. */
+/** Dígito do tipo de livro (posição 15) para o tipo de certidão. */
 const BOOK_TYPES: Readonly<Record<string, string>> = {
     '1': 'birth', // Livro A
     '2': 'marriage', // Livro B
@@ -18,16 +18,16 @@ const BOOK_TYPES: Readonly<Record<string, string>> = {
 };
 
 /**
- * Validates the matrícula of Brazilian civil registry certificates (birth, marriage and
- * death), the nationwide 32-digit number of CNJ Provimento 63/2017, consolidated by
- * Provimento 149/2023.
+ * Valida a matrícula das certidões do registro civil (nascimento, casamento e óbito), o
+ * número nacional de 32 dígitos do Provimento CNJ 63/2017, consolidado pelo Provimento
+ * 149/2023.
  *
- * Layout (32 digits): CNS of the registry office (6), acervo (2), RCPN (2), year (4),
- * book type (1), book (5), sheet (3), term (7), D1 (1), D2 (1).
+ * Layout (32 dígitos): CNS da serventia (6), acervo (2), RCPN (2), ano (4), tipo de
+ * livro (1), livro (5), folha (3), termo (7), D1 (1), D2 (1).
  *
- * Check digits use Mod-11 with a x10 step: each digit is (weighted sum x 10) % 11, where a
- * remainder of 10 gives 1. Not to be confused with the 20-digit judicial process number or
- * the real-estate CNM, which use Mod-97.
+ * Os dígitos verificadores usam módulo 11 com um passo x10: cada dígito é
+ * (soma ponderada x 10) % 11, e resto 10 dá 1. Não confundir com o número de processo
+ * judicial de 20 dígitos nem com o CNM dos imóveis, que usam módulo 97.
  */
 export class Certidao extends AbstractValidatableDocument {
     protected documentName(): string {
@@ -35,11 +35,12 @@ export class Certidao extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid 32-digit matrícula: a random registry office code, acervo 01,
-     * RCPN 55, a year from 1976 to 2025, one of the known book types, a random book, sheet
-     * and term, then both check digits. For fixtures only: it does not point to a real record.
+     * Gera uma matrícula válida de 32 dígitos: um código de serventia aleatório, acervo 01,
+     * RCPN 55, um ano de 1976 a 2025, um dos tipos de livro conhecidos, livro, folha e termo
+     * aleatórios e os dois dígitos verificadores. Só para dados de teste: não aponta para um
+     * registro real.
      *
-     * @returns A number that always passes {@link validate}.
+     * @returns Um número que sempre passa em {@link validate}.
      */
     static generate(): string {
         const bookTypes = Object.keys(BOOK_TYPES);
@@ -61,7 +62,6 @@ export class Certidao extends AbstractValidatableDocument {
     protected doValidate(): ReasonCode | null {
         const digits = this.sanitize(this._raw);
 
-        // A matrícula has exactly 32 digits.
         if (digits.length !== 32) {
             return ReasonCode.WrongLength;
         }
@@ -77,8 +77,8 @@ export class Certidao extends AbstractValidatableDocument {
     }
 
     /**
-     * Mod-11 x10 check digit: weighted sum of `digits` with descending weights from
-     * `startWeight` down to 2, then (sum x 10) % 11; a remainder of 10 gives 1.
+     * Dígito verificador de módulo 11 x10: soma ponderada de `digits` com pesos decrescentes
+     * de `startWeight` até 2, depois (soma x 10) % 11; resto 10 dá 1.
      */
     private static checkDigit(digits: string, startWeight: number): number {
         let sum = 0;
@@ -89,7 +89,10 @@ export class Certidao extends AbstractValidatableDocument {
         return dv === 10 ? 1 : dv;
     }
 
-    /** Certificate kind from the book-type digit (position 15); null for an unmapped digit. */
+    /**
+     * Tipo de certidão pelo dígito do tipo de livro (posição 15); `null` para um dígito sem
+     * correspondência.
+     */
     protected extractMeta(normalized: string): DocumentMeta {
         return documentMeta({ type: BOOK_TYPES[normalized.charAt(14)] });
     }

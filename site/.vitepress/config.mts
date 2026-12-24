@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type HeadConfig } from 'vitepress';
+import { movedLibraries } from './moved';
 
 const siteUrl = 'https://capibr.github.io';
 const org = 'https://github.com/capibr';
@@ -49,7 +50,17 @@ export default defineConfig({
     lang: 'pt-BR',
     cleanUrls: true,
     lastUpdated: true,
-    sitemap: { hostname: `${siteUrl}/` },
+    sitemap: {
+        hostname: `${siteUrl}/`,
+        // Os endereços antigos das bibliotecas só redirecionam, então ficam fora do sitemap.
+        transformItems: (items) =>
+            items.filter(
+                (item) =>
+                    !Object.keys(movedLibraries).some(
+                        (old) => item.url.replace(/\.html$/, '') === `bibliotecas/${old}`,
+                    ),
+            ),
+    },
     head: [
         ...icons,
         ['meta', { name: 'theme-color', content: '#1f9d55' }],
@@ -74,8 +85,19 @@ export default defineConfig({
               ] as HeadConfig[])
             : []),
     ],
-    // Título, descrição e URL do Open Graph de cada página.
+    // Título, descrição e URL do Open Graph de cada página. Os endereços antigos das bibliotecas
+    // (bibliotecas/[old].md) levam ao novo, com a âncora, e apontam para ele como canônico.
     transformHead({ pageData, title: pageTitle, description: pageDescription }) {
+        const moved = pageData.params?.name as string | undefined;
+        if (moved) {
+            const target = `/bibliotecas/${moved}`;
+            return [
+                ['link', { rel: 'canonical', href: `${siteUrl}${target}` }],
+                ['meta', { name: 'robots', content: 'noindex' }],
+                ['meta', { 'http-equiv': 'refresh', content: `0; url=${target}` }],
+                ['script', {}, `location.replace(${JSON.stringify(target)} + location.hash);`],
+            ];
+        }
         const path = pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '');
         const url = `${siteUrl}/${path}`;
         return [
@@ -100,24 +122,24 @@ export default defineConfig({
                 '@capibr/ie': vendor('ie/src/index.ts'),
                 '@capibr/cnh': vendor('cnh/src/index.ts'),
                 '@capibr/renavam': vendor('renavam/src/index.ts'),
-                '@capibr/placa': vendor('placa/src/index.ts'),
+                '@capibr/license-plate': vendor('license-plate/src/index.ts'),
                 '@capibr/pis': vendor('pis/src/index.ts'),
                 '@capibr/cns': vendor('cns/src/index.ts'),
                 '@capibr/titulo-eleitor': vendor('titulo-eleitor/src/index.ts'),
                 '@capibr/certidao': vendor('certidao/src/index.ts'),
-                '@capibr/cartao': vendor('cartao/src/index.ts'),
+                '@capibr/payment-card': vendor('payment-card/src/index.ts'),
                 '@capibr/cep': vendor('cep/src/index.ts'),
                 '@capibr/boleto': vendor('boleto/src/index.ts'),
                 '@capibr/pix-copia-e-cola': vendor('pix-copia-e-cola/src/index.ts'),
                 '@capibr/chave-nfe': vendor('chave-nfe/src/index.ts'),
-                '@capibr/feriados': vendor('feriados/src/index.ts'),
-                '@capibr/dias-uteis': vendor('dias-uteis/src/index.ts'),
-                '@capibr/extenso': vendor('extenso/src/index.ts'),
+                '@capibr/holidays': vendor('holidays/src/index.ts'),
+                '@capibr/business-days': vendor('business-days/src/index.ts'),
+                '@capibr/number-to-words': vendor('number-to-words/src/index.ts'),
                 '@capibr/ddd': vendor('ddd/src/index.ts'),
-                '@capibr/telefone': vendor('telefone/src/index.ts'),
+                '@capibr/phone': vendor('phone/src/index.ts'),
                 '@capibr/rg': vendor('rg/src/index.ts'),
-                '@capibr/conta-bancaria': vendor('conta-bancaria/src/index.ts'),
-                '@capibr/gerador': vendor('gerador/src/index.ts'),
+                '@capibr/bank-account': vendor('bank-account/src/index.ts'),
+                '@capibr/fake-data': vendor('fake-data/src/index.ts'),
             },
         },
     },
@@ -201,23 +223,23 @@ function sidebar() {
                 { text: 'pix-copia-e-cola', link: '/bibliotecas/pix-copia-e-cola' },
                 { text: 'cnh', link: '/bibliotecas/cnh' },
                 { text: 'renavam', link: '/bibliotecas/renavam' },
-                { text: 'placa', link: '/bibliotecas/placa' },
+                { text: 'license-plate', link: '/bibliotecas/license-plate' },
                 { text: 'titulo-eleitor', link: '/bibliotecas/titulo-eleitor' },
                 { text: 'certidao', link: '/bibliotecas/certidao' },
                 { text: 'rg', link: '/bibliotecas/rg' },
                 { text: 'pis', link: '/bibliotecas/pis' },
                 { text: 'cns', link: '/bibliotecas/cns' },
-                { text: 'cartao', link: '/bibliotecas/cartao' },
+                { text: 'payment-card', link: '/bibliotecas/payment-card' },
                 { text: 'boleto', link: '/bibliotecas/boleto' },
-                { text: 'conta-bancaria', link: '/bibliotecas/conta-bancaria' },
+                { text: 'bank-account', link: '/bibliotecas/bank-account' },
                 { text: 'chave-nfe', link: '/bibliotecas/chave-nfe' },
                 { text: 'cep', link: '/bibliotecas/cep' },
-                { text: 'telefone', link: '/bibliotecas/telefone' },
+                { text: 'phone', link: '/bibliotecas/phone' },
                 { text: 'ddd', link: '/bibliotecas/ddd' },
-                { text: 'feriados', link: '/bibliotecas/feriados' },
-                { text: 'dias-uteis', link: '/bibliotecas/dias-uteis' },
-                { text: 'extenso', link: '/bibliotecas/extenso' },
-                { text: 'gerador', link: '/bibliotecas/gerador' },
+                { text: 'holidays', link: '/bibliotecas/holidays' },
+                { text: 'business-days', link: '/bibliotecas/business-days' },
+                { text: 'number-to-words', link: '/bibliotecas/number-to-words' },
+                { text: 'fake-data', link: '/bibliotecas/fake-data' },
             ],
         },
         {
