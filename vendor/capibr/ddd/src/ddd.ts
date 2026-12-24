@@ -1,3 +1,4 @@
+import { normalizeUf } from '@capibr/core';
 import { CODES } from './codes.js';
 import type { DddInfo } from './types.js';
 
@@ -43,15 +44,17 @@ export function isValid(ddd: string | number): boolean {
  * Os códigos usados num estado, em ordem crescente: todo código com algum município do estado
  * na tabela da Anatel (`byUf('GO')` inclui `'61'`). Um estado desconhecido dá `[]`.
  *
- * @param uf A sigla da UF em qualquer caixa; os espaços em branco ASCII são ignorados.
+ * @param uf A sigla da UF, lida pelo `normalizeUf()` do `@capibr/core`: só os caracteres do
+ *     trim() do PHP saem das pontas e só as letras ASCII mudam de caixa (`' sp '` é SP, `'S P'`
+ *     não é estado).
  */
 export function byUf(uf: string): string[] {
     if (typeof uf !== 'string') {
         return [];
     }
-    // Maiúscula só nas letras ASCII, como faz o strtoupper() do PHP ('ſ' não pode virar 'S').
-    const target = uf.replace(/[\t\n\v\f\r ]/g, '').replace(/[a-z]/g, (c) => c.toUpperCase());
-    return CODES.filter((c) => c.ufs.includes(target)).map((c) => c.ddd);
+    const target = normalizeUf(uf);
+    // Um estado desconhecido vira null, que não é a sigla de nenhum código: a lista sai vazia.
+    return CODES.filter((c) => c.ufs.some((u) => u === target)).map((c) => c.ddd);
 }
 
 /** Todos os Códigos Nacionais em vigor, em ordem crescente do código. */

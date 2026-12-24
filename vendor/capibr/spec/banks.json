@@ -1,0 +1,645 @@
+{
+    "$schema": "./schema/banks.schema.json",
+    "document": "banks",
+    "description": "Participants of the STR (Banco Central's Lista de Participantes do STR, ParticipantesSTR.csv, reference date 2026-12-24). count is how many all() returns, in ascending ISPB order; withCode how many of them have a three-digit code. A code is a number or a string of 1 to 3 ASCII digits, an ISPB a number or a string of 1 to 8 ASCII digits, both with ASCII whitespace removed anywhere and zero-padded on the left. Participants without a code (n/a or 0 in the list: Selic, Bacen, CIP, CERC, CSD BR and the B3 clearing houses) have code null and are found by ISPB only. Update count, withCode and the rows when the table is regenerated.",
+    "count": 473,
+    "withCode": 463,
+    "first": {
+        "ispb": "00000000",
+        "shortName": "BCO DO BRASIL S.A.",
+        "code": "001",
+        "compe": true,
+        "mainAccess": "RSFN",
+        "fullName": "Banco do Brasil S.A.",
+        "startDate": "2002-04-22"
+    },
+    "last": {
+        "ispb": "94968518",
+        "shortName": "EFX CC LTDA.",
+        "code": "289",
+        "compe": false,
+        "mainAccess": "Internet",
+        "fullName": "EFX CORRETORA DE CÂMBIO LTDA.",
+        "startDate": "2019-03-14"
+    },
+    "codeCases": [
+        {
+            "input": "001",
+            "bank": {
+                "ispb": "00000000",
+                "shortName": "BCO DO BRASIL S.A.",
+                "code": "001",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "Banco do Brasil S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": 1,
+            "bank": {
+                "ispb": "00000000",
+                "shortName": "BCO DO BRASIL S.A.",
+                "code": "001",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "Banco do Brasil S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "1",
+            "bank": {
+                "ispb": "00000000",
+                "shortName": "BCO DO BRASIL S.A.",
+                "code": "001",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "Banco do Brasil S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "01",
+            "bank": {
+                "ispb": "00000000",
+                "shortName": "BCO DO BRASIL S.A.",
+                "code": "001",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "Banco do Brasil S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": " 1 ",
+            "bank": {
+                "ispb": "00000000",
+                "shortName": "BCO DO BRASIL S.A.",
+                "code": "001",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "Banco do Brasil S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "\t0\n0\r1\f\u000b",
+            "bank": {
+                "ispb": "00000000",
+                "shortName": "BCO DO BRASIL S.A.",
+                "code": "001",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "Banco do Brasil S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "3 4 1",
+            "bank": {
+                "ispb": "60701190",
+                "shortName": "ITAÚ UNIBANCO S.A.",
+                "code": "341",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "ITAÚ UNIBANCO S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": 341,
+            "bank": {
+                "ispb": "60701190",
+                "shortName": "ITAÚ UNIBANCO S.A.",
+                "code": "341",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "ITAÚ UNIBANCO S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "237",
+            "bank": {
+                "ispb": "60746948",
+                "shortName": "BCO BRADESCO S.A.",
+                "code": "237",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "Banco Bradesco S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "104",
+            "bank": {
+                "ispb": "00360305",
+                "shortName": "CAIXA ECONOMICA FEDERAL",
+                "code": "104",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "CAIXA ECONOMICA FEDERAL",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "033",
+            "bank": {
+                "ispb": "90400888",
+                "shortName": "BCO SANTANDER (BRASIL) S.A.",
+                "code": "033",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "BANCO SANTANDER (BRASIL) S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": 33,
+            "bank": {
+                "ispb": "90400888",
+                "shortName": "BCO SANTANDER (BRASIL) S.A.",
+                "code": "033",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "BANCO SANTANDER (BRASIL) S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "070",
+            "bank": {
+                "ispb": "00000208",
+                "shortName": "BRB - BCO DE BRASILIA S.A.",
+                "code": "070",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "BRB - BANCO DE BRASILIA S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "077",
+            "bank": {
+                "ispb": "00416968",
+                "shortName": "BANCO INTER",
+                "code": "077",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "Banco Inter S.A.",
+                "startDate": "2008-08-15"
+            }
+        },
+        {
+            "input": "260",
+            "bank": {
+                "ispb": "18236120",
+                "shortName": "NU PAGAMENTOS - IP",
+                "code": "260",
+                "compe": false,
+                "mainAccess": "RSFN",
+                "fullName": "NU PAGAMENTOS S.A. - INSTITUIÇÃO DE PAGAMENTO",
+                "startDate": "2017-10-10"
+            }
+        },
+        {
+            "input": "336",
+            "bank": {
+                "ispb": "31872495",
+                "shortName": "BCO C6 S.A.",
+                "code": "336",
+                "compe": false,
+                "mainAccess": "RSFN",
+                "fullName": "Banco C6 S.A.",
+                "startDate": "2019-01-31"
+            }
+        },
+        {
+            "input": "380",
+            "bank": {
+                "ispb": "22896431",
+                "shortName": "PICPAY",
+                "code": "380",
+                "compe": false,
+                "mainAccess": "RSFN",
+                "fullName": "PICPAY INSTITUIçãO DE PAGAMENTO S.A.",
+                "startDate": "2020-10-15"
+            }
+        },
+        {
+            "input": "756",
+            "bank": {
+                "ispb": "02038232",
+                "shortName": "BANCO SICOOB S.A.",
+                "code": "756",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "BANCO COOPERATIVO SICOOB S.A. - BANCO SICOOB",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "093",
+            "bank": {
+                "ispb": "07945233",
+                "shortName": "POLOCRED SCMEPP LTDA.",
+                "code": "093",
+                "compe": false,
+                "mainAccess": "RSFN",
+                "fullName": "PÓLOCRED   SOCIEDADE DE CRÉDITO AO MICROEMPREENDEDOR E À EMPRESA DE PEQUENO PORTE LTDA.",
+                "startDate": "2010-11-09"
+            }
+        },
+        {
+            "input": "395",
+            "bank": {
+                "ispb": "08673569",
+                "shortName": "F D GOLD DTVM LTDA",
+                "code": "395",
+                "compe": false,
+                "mainAccess": "RSFN",
+                "fullName": "F.D'GOLD - DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA.",
+                "startDate": "2020-12-01"
+            }
+        },
+        {
+            "input": 289,
+            "bank": {
+                "ispb": "94968518",
+                "shortName": "EFX CC LTDA.",
+                "code": "289",
+                "compe": false,
+                "mainAccess": "Internet",
+                "fullName": "EFX CORRETORA DE CÂMBIO LTDA.",
+                "startDate": "2019-03-14"
+            }
+        },
+        {
+            "input": "0",
+            "bank": null
+        },
+        {
+            "input": 0,
+            "bank": null
+        },
+        {
+            "input": "000",
+            "bank": null
+        },
+        {
+            "input": "999",
+            "bank": null
+        },
+        {
+            "input": "n/a",
+            "bank": null
+        },
+        {
+            "input": "",
+            "bank": null
+        },
+        {
+            "input": "   ",
+            "bank": null
+        },
+        {
+            "input": "abc",
+            "bank": null
+        },
+        {
+            "input": "1a",
+            "bank": null
+        },
+        {
+            "input": "a1",
+            "bank": null
+        },
+        {
+            "input": "0001",
+            "bank": null
+        },
+        {
+            "input": "0011",
+            "bank": null
+        },
+        {
+            "input": "x001",
+            "bank": null
+        },
+        {
+            "input": "1234",
+            "bank": null
+        },
+        {
+            "input": 1000,
+            "bank": null
+        },
+        {
+            "input": -1,
+            "bank": null
+        },
+        {
+            "input": "-1",
+            "bank": null
+        },
+        {
+            "input": "+1",
+            "bank": null
+        },
+        {
+            "input": "1.0",
+            "bank": null
+        },
+        {
+            "input": " 341",
+            "bank": null
+        },
+        {
+            "input": "３４１",
+            "bank": null
+        },
+        {
+            "input": "٣٤١",
+            "bank": null
+        }
+    ],
+    "ispbCases": [
+        {
+            "input": "00000000",
+            "bank": {
+                "ispb": "00000000",
+                "shortName": "BCO DO BRASIL S.A.",
+                "code": "001",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "Banco do Brasil S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": 0,
+            "bank": {
+                "ispb": "00000000",
+                "shortName": "BCO DO BRASIL S.A.",
+                "code": "001",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "Banco do Brasil S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "0",
+            "bank": {
+                "ispb": "00000000",
+                "shortName": "BCO DO BRASIL S.A.",
+                "code": "001",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "Banco do Brasil S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": " 00000000 ",
+            "bank": {
+                "ispb": "00000000",
+                "shortName": "BCO DO BRASIL S.A.",
+                "code": "001",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "Banco do Brasil S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "208",
+            "bank": {
+                "ispb": "00000208",
+                "shortName": "BRB - BCO DE BRASILIA S.A.",
+                "code": "070",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "BRB - BANCO DE BRASILIA S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": 208,
+            "bank": {
+                "ispb": "00000208",
+                "shortName": "BRB - BCO DE BRASILIA S.A.",
+                "code": "070",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "BRB - BANCO DE BRASILIA S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "60701190",
+            "bank": {
+                "ispb": "60701190",
+                "shortName": "ITAÚ UNIBANCO S.A.",
+                "code": "341",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "ITAÚ UNIBANCO S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": 60701190,
+            "bank": {
+                "ispb": "60701190",
+                "shortName": "ITAÚ UNIBANCO S.A.",
+                "code": "341",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "ITAÚ UNIBANCO S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "6070 1190",
+            "bank": {
+                "ispb": "60701190",
+                "shortName": "ITAÚ UNIBANCO S.A.",
+                "code": "341",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "ITAÚ UNIBANCO S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "\t60701190\n",
+            "bank": {
+                "ispb": "60701190",
+                "shortName": "ITAÚ UNIBANCO S.A.",
+                "code": "341",
+                "compe": true,
+                "mainAccess": "RSFN",
+                "fullName": "ITAÚ UNIBANCO S.A.",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "00038121",
+            "bank": {
+                "ispb": "00038121",
+                "shortName": "Selic",
+                "code": null,
+                "compe": false,
+                "mainAccess": "RSFN",
+                "fullName": "Banco Central do Brasil - Selic",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "00038166",
+            "bank": {
+                "ispb": "00038166",
+                "shortName": "Bacen",
+                "code": null,
+                "compe": false,
+                "mainAccess": "RSFN",
+                "fullName": "Banco Central do Brasil",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "28719664",
+            "bank": {
+                "ispb": "28719664",
+                "shortName": "Balcão B3",
+                "code": null,
+                "compe": false,
+                "mainAccess": "RSFN",
+                "fullName": "Sistema do Balcão B3",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "54641030",
+            "bank": {
+                "ispb": "54641030",
+                "shortName": "Câmara B3",
+                "code": null,
+                "compe": false,
+                "mainAccess": "RSFN",
+                "fullName": "Câmara B3",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "60934221",
+            "bank": {
+                "ispb": "60934221",
+                "shortName": "Câmbio B3",
+                "code": null,
+                "compe": false,
+                "mainAccess": "RSFN",
+                "fullName": "Câmara de Câmbio B3",
+                "startDate": "2002-04-22"
+            }
+        },
+        {
+            "input": "02992335",
+            "bank": {
+                "ispb": "02992335",
+                "shortName": "CIP SA Siloc",
+                "code": null,
+                "compe": false,
+                "mainAccess": "RSFN",
+                "fullName": "CIP S.A",
+                "startDate": "2004-02-13"
+            }
+        },
+        {
+            "input": "94968518",
+            "bank": {
+                "ispb": "94968518",
+                "shortName": "EFX CC LTDA.",
+                "code": "289",
+                "compe": false,
+                "mainAccess": "Internet",
+                "fullName": "EFX CORRETORA DE CÂMBIO LTDA.",
+                "startDate": "2019-03-14"
+            }
+        },
+        {
+            "input": "07945233",
+            "bank": {
+                "ispb": "07945233",
+                "shortName": "POLOCRED SCMEPP LTDA.",
+                "code": "093",
+                "compe": false,
+                "mainAccess": "RSFN",
+                "fullName": "PÓLOCRED   SOCIEDADE DE CRÉDITO AO MICROEMPREENDEDOR E À EMPRESA DE PEQUENO PORTE LTDA.",
+                "startDate": "2010-11-09"
+            }
+        },
+        {
+            "input": "99999999",
+            "bank": null
+        },
+        {
+            "input": "",
+            "bank": null
+        },
+        {
+            "input": "abc",
+            "bank": null
+        },
+        {
+            "input": "6070119a",
+            "bank": null
+        },
+        {
+            "input": "a6070119",
+            "bank": null
+        },
+        {
+            "input": "123456789",
+            "bank": null
+        },
+        {
+            "input": 123456789,
+            "bank": null
+        },
+        {
+            "input": "000000000",
+            "bank": null
+        },
+        {
+            "input": "000000001",
+            "bank": null
+        },
+        {
+            "input": "x00000000",
+            "bank": null
+        },
+        {
+            "input": -1,
+            "bank": null
+        },
+        {
+            "input": "60.701.190",
+            "bank": null
+        },
+        {
+            "input": "60701190-0",
+            "bank": null
+        },
+        {
+            "input": " 60701190",
+            "bank": null
+        },
+        {
+            "input": "６０７０１１９０",
+            "bank": null
+        }
+    ]
+}

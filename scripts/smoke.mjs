@@ -1258,7 +1258,7 @@ check('os números de qualidade somam certo e batem com os arquivos do spec', ()
         totalSpecCases,
         specCases.reduce((sum, item) => sum + item.cases, 0),
     );
-    assert.equal(totalSpecCases, 1991);
+    assert.equal(totalSpecCases, 2094);
     assert.equal(specCases.length, 24);
 });
 

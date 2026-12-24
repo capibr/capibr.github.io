@@ -1,7 +1,7 @@
 {
     "$schema": "./schema/boleto.schema.json",
     "document": "boleto",
-    "description": "Boletos: bancário (Carta-Circular 2.926, barcode of 44 digits or typeable line of 47) and arrecadação (FEBRABAN layout, barcode of 44 digits starting with 8 or typeable line of 48). details is what parse() returns (null when invalid); the barcode and the typeable line of a valid boleto are details.barcode and details.linhaDigitavel.",
+    "description": "Boletos of type bank (bancário: Carta-Circular 2.926, barcode of 44 digits or digitable line of 47) and collection (arrecadação: FEBRABAN layout, barcode of 44 digits starting with 8 or digitable line of 48). details is what parse() returns (null when invalid); the barcode and the digitable line of a valid boleto are details.barcode and details.digitableLine.",
     "cases": [
         {
             "input": "033990282.7 0335666124.3 5780020101.4 8 20460000027371",
@@ -1023,6 +1023,92 @@
             "reason": "bad_check_digit",
             "normalized": "82820000009999901231334567890123456789012345",
             "formatted": "82820000009999901231334567890123456789012345",
+            "details": null
+        },
+        {
+            "input": "34101150000000123451090000000000000000000001",
+            "valid": true,
+            "normalized": "34101150000000123451090000000000000000000001",
+            "formatted": "34101150000000123451090000000000000000000001",
+            "meta": {
+                "type": "bank"
+            },
+            "details": {
+                "type": "bank",
+                "barcode": "34101150000000123451090000000000000000000001",
+                "digitableLine": "34101090070000000000000000000018115000000012345",
+                "bankCode": "341",
+                "currencyCode": "0",
+                "dueFactor": 1500,
+                "dueDate": "2026-07-07",
+                "amountInCents": 12345,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "1090000000000000000000001"
+            }
+        },
+        {
+            "input": "34101.09007 00000.000000 00000.000018 1 15000000012345",
+            "valid": true,
+            "normalized": "34101090070000000000000000000018115000000012345",
+            "formatted": "34101.09007 00000.000000 00000.000018 1 15000000012345",
+            "meta": {
+                "type": "bank"
+            },
+            "details": {
+                "type": "bank",
+                "barcode": "34101150000000123451090000000000000000000001",
+                "digitableLine": "34101090070000000000000000000018115000000012345",
+                "bankCode": "341",
+                "currencyCode": "0",
+                "dueFactor": 1500,
+                "dueDate": "2026-07-07",
+                "amountInCents": 12345,
+                "segment": null,
+                "segmentName": null,
+                "valueIdentifier": null,
+                "freeField": "1090000000000000000000001"
+            }
+        },
+        {
+            "input": "23719204600000273719028203356661245780020101",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "23719204600000273719028203356661245780020101",
+            "formatted": "23719204600000273719028203356661245780020101",
+            "details": null
+        },
+        {
+            "input": "23739028200335666124357800201014220460000027371",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "23739028200335666124357800201014220460000027371",
+            "formatted": "23739.02820 03356.661243 57800.201014 2 20460000027371",
+            "details": null
+        },
+        {
+            "input": "23756204600000273719028203356661245780020101",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "23756204600000273719028203356661245780020101",
+            "formatted": "23756204600000273719028203356661245780020101",
+            "details": null
+        },
+        {
+            "input": "23789028250335666124357800201014120460000027371",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "23789028250335666124357800201014120460000027371",
+            "formatted": "23789.02825 03356.661243 57800.201014 1 20460000027371",
+            "details": null
+        },
+        {
+            "input": "34102150000000123451090000000000000000000001",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "34102150000000123451090000000000000000000001",
+            "formatted": "34102150000000123451090000000000000000000001",
             "details": null
         }
     ]

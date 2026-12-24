@@ -206,7 +206,7 @@ export function format(bank: string | number, branch: string, account: string): 
 export function generate(bank: string | number, formatted = false): BranchAndAccount {
     const rule = ruleOf(bank);
     if (rule === undefined) {
-        throw new RangeError(`conta-bancaria: unsupported bank ${JSON.stringify(bank)}`);
+        throw new RangeError(`bank-account: unsupported bank ${JSON.stringify(bank)}`);
     }
     const branchNumber = randomDigits(4);
     const accountNumber = randomDigits(rule.accountLength);

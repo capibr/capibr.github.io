@@ -3994,6 +3994,61 @@
             "input": "7908930932562",
             "state": "mg﻿",
             "uf": null
+        },
+        {
+            "input": "343173196450",
+            "state": "\t sp\n",
+            "uf": "SP"
+        },
+        {
+            "input": "343173196450",
+            "state": "\u000bSP\r",
+            "uf": "SP"
+        },
+        {
+            "input": "343173196450",
+            "state": "\fSP",
+            "uf": null
+        },
+        {
+            "input": "343173196450",
+            "state": "S P",
+            "uf": null
+        },
+        {
+            "input": "343173196450",
+            "state": "ＳＰ",
+            "uf": null
+        },
+        {
+            "input": "343173196450",
+            "state": " \t\n",
+            "uf": null
+        },
+        {
+            "input": "343173196450",
+            "state": "São Paulo",
+            "uf": null
+        },
+        {
+            "input": "343173196450",
+            "state": "\t35 ",
+            "uf": "SP"
+        },
+        {
+            "input": "343173196450",
+            "state": "\u000035\u000b",
+            "uf": "SP"
+        },
+        {
+            "input": "343173196450",
+            "state": "3 5",
+            "uf": null
+        },
+        {
+            "input": "343173196450",
+            "state": "\f35",
+            "uf": null
         }
     ]
 }

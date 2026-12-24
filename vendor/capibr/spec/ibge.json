@@ -1,0 +1,1369 @@
+{
+    "$schema": "./schema/ibge.schema.json",
+    "document": "ibge",
+    "description": "Divisão Territorial Brasileira (DTB) 2025 do IBGE, data base 31/12/2025: the 27 UFs (IBGE code, abbreviation, name, macro-region) and the 5571 municipalities (7-digit IBGE code, name, UF, intermediate and immediate geographic regions). A UF is read by its IBGE code (integer or string) or by its abbreviation through core's UF rule; a municipality code is seven ASCII digits, given as an integer or a string, with only what PHP's trim() trims removed from the ends. The 7th digit is a check digit (weights 1 and 2 over the first six digits, the digits of a two-digit product summed, the complement to the next ten); the nine codes in checkDigitExceptions are in the official table with a digit outside that rule. Search folds accents (combining marks dropped, accented Latin letters to their base letter), lowercases ASCII only and turns each run of other characters into one space; it matches by substring, exact names first, then prefixes, then the rest, each group in code order.",
+    "source": "IBGE, Divisão Territorial Brasileira (DTB) 2025, RELATORIO_DTB_BRASIL_2025_MUNICIPIOS.xls, data base 31/12/2025",
+    "stateCount": 27,
+    "municipalityCount": 5571,
+    "statesSha256": "409eed8e08b13b10320cf75edbda28fd8616253369f24ec241de81ebbde1b6f3",
+    "municipalitiesSha256": "c323d0940f79b0425658972096606e034752598b7d18c97e067ddf41020b8331",
+    "checkDigitExceptions": [
+        2201919, 2201988, 2202251, 2611533, 3117836, 3152131, 4305871, 5203939, 5203962
+    ],
+    "states": [
+        {
+            "code": 11,
+            "uf": "RO",
+            "name": "Rondônia",
+            "region": "Norte"
+        },
+        {
+            "code": 12,
+            "uf": "AC",
+            "name": "Acre",
+            "region": "Norte"
+        },
+        {
+            "code": 13,
+            "uf": "AM",
+            "name": "Amazonas",
+            "region": "Norte"
+        },
+        {
+            "code": 14,
+            "uf": "RR",
+            "name": "Roraima",
+            "region": "Norte"
+        },
+        {
+            "code": 15,
+            "uf": "PA",
+            "name": "Pará",
+            "region": "Norte"
+        },
+        {
+            "code": 16,
+            "uf": "AP",
+            "name": "Amapá",
+            "region": "Norte"
+        },
+        {
+            "code": 17,
+            "uf": "TO",
+            "name": "Tocantins",
+            "region": "Norte"
+        },
+        {
+            "code": 21,
+            "uf": "MA",
+            "name": "Maranhão",
+            "region": "Nordeste"
+        },
+        {
+            "code": 22,
+            "uf": "PI",
+            "name": "Piauí",
+            "region": "Nordeste"
+        },
+        {
+            "code": 23,
+            "uf": "CE",
+            "name": "Ceará",
+            "region": "Nordeste"
+        },
+        {
+            "code": 24,
+            "uf": "RN",
+            "name": "Rio Grande do Norte",
+            "region": "Nordeste"
+        },
+        {
+            "code": 25,
+            "uf": "PB",
+            "name": "Paraíba",
+            "region": "Nordeste"
+        },
+        {
+            "code": 26,
+            "uf": "PE",
+            "name": "Pernambuco",
+            "region": "Nordeste"
+        },
+        {
+            "code": 27,
+            "uf": "AL",
+            "name": "Alagoas",
+            "region": "Nordeste"
+        },
+        {
+            "code": 28,
+            "uf": "SE",
+            "name": "Sergipe",
+            "region": "Nordeste"
+        },
+        {
+            "code": 29,
+            "uf": "BA",
+            "name": "Bahia",
+            "region": "Nordeste"
+        },
+        {
+            "code": 31,
+            "uf": "MG",
+            "name": "Minas Gerais",
+            "region": "Sudeste"
+        },
+        {
+            "code": 32,
+            "uf": "ES",
+            "name": "Espírito Santo",
+            "region": "Sudeste"
+        },
+        {
+            "code": 33,
+            "uf": "RJ",
+            "name": "Rio de Janeiro",
+            "region": "Sudeste"
+        },
+        {
+            "code": 35,
+            "uf": "SP",
+            "name": "São Paulo",
+            "region": "Sudeste"
+        },
+        {
+            "code": 41,
+            "uf": "PR",
+            "name": "Paraná",
+            "region": "Sul"
+        },
+        {
+            "code": 42,
+            "uf": "SC",
+            "name": "Santa Catarina",
+            "region": "Sul"
+        },
+        {
+            "code": 43,
+            "uf": "RS",
+            "name": "Rio Grande do Sul",
+            "region": "Sul"
+        },
+        {
+            "code": 50,
+            "uf": "MS",
+            "name": "Mato Grosso do Sul",
+            "region": "Centro-Oeste"
+        },
+        {
+            "code": 51,
+            "uf": "MT",
+            "name": "Mato Grosso",
+            "region": "Centro-Oeste"
+        },
+        {
+            "code": 52,
+            "uf": "GO",
+            "name": "Goiás",
+            "region": "Centro-Oeste"
+        },
+        {
+            "code": 53,
+            "uf": "DF",
+            "name": "Distrito Federal",
+            "region": "Centro-Oeste"
+        }
+    ],
+    "findState": [
+        {
+            "input": "MT",
+            "state": {
+                "code": 51,
+                "uf": "MT",
+                "name": "Mato Grosso",
+                "region": "Centro-Oeste"
+            }
+        },
+        {
+            "input": " mt ",
+            "state": {
+                "code": 51,
+                "uf": "MT",
+                "name": "Mato Grosso",
+                "region": "Centro-Oeste"
+            }
+        },
+        {
+            "input": "\tmt\n",
+            "state": {
+                "code": 51,
+                "uf": "MT",
+                "name": "Mato Grosso",
+                "region": "Centro-Oeste"
+            }
+        },
+        {
+            "input": "Mt",
+            "state": {
+                "code": 51,
+                "uf": "MT",
+                "name": "Mato Grosso",
+                "region": "Centro-Oeste"
+            }
+        },
+        {
+            "input": "mT",
+            "state": {
+                "code": 51,
+                "uf": "MT",
+                "name": "Mato Grosso",
+                "region": "Centro-Oeste"
+            }
+        },
+        {
+            "input": 51,
+            "state": {
+                "code": 51,
+                "uf": "MT",
+                "name": "Mato Grosso",
+                "region": "Centro-Oeste"
+            }
+        },
+        {
+            "input": "51",
+            "state": {
+                "code": 51,
+                "uf": "MT",
+                "name": "Mato Grosso",
+                "region": "Centro-Oeste"
+            }
+        },
+        {
+            "input": " 51 ",
+            "state": {
+                "code": 51,
+                "uf": "MT",
+                "name": "Mato Grosso",
+                "region": "Centro-Oeste"
+            }
+        },
+        {
+            "input": "\u000b51\u0000",
+            "state": {
+                "code": 51,
+                "uf": "MT",
+                "name": "Mato Grosso",
+                "region": "Centro-Oeste"
+            }
+        },
+        {
+            "input": 11,
+            "state": {
+                "code": 11,
+                "uf": "RO",
+                "name": "Rondônia",
+                "region": "Norte"
+            }
+        },
+        {
+            "input": "11",
+            "state": {
+                "code": 11,
+                "uf": "RO",
+                "name": "Rondônia",
+                "region": "Norte"
+            }
+        },
+        {
+            "input": "RO",
+            "state": {
+                "code": 11,
+                "uf": "RO",
+                "name": "Rondônia",
+                "region": "Norte"
+            }
+        },
+        {
+            "input": 53,
+            "state": {
+                "code": 53,
+                "uf": "DF",
+                "name": "Distrito Federal",
+                "region": "Centro-Oeste"
+            }
+        },
+        {
+            "input": "53",
+            "state": {
+                "code": 53,
+                "uf": "DF",
+                "name": "Distrito Federal",
+                "region": "Centro-Oeste"
+            }
+        },
+        {
+            "input": "df",
+            "state": {
+                "code": 53,
+                "uf": "DF",
+                "name": "Distrito Federal",
+                "region": "Centro-Oeste"
+            }
+        },
+        {
+            "input": "SP",
+            "state": {
+                "code": 35,
+                "uf": "SP",
+                "name": "São Paulo",
+                "region": "Sudeste"
+            }
+        },
+        {
+            "input": 35,
+            "state": {
+                "code": 35,
+                "uf": "SP",
+                "name": "São Paulo",
+                "region": "Sudeste"
+            }
+        },
+        {
+            "input": "35",
+            "state": {
+                "code": 35,
+                "uf": "SP",
+                "name": "São Paulo",
+                "region": "Sudeste"
+            }
+        },
+        {
+            "input": "rs",
+            "state": {
+                "code": 43,
+                "uf": "RS",
+                "name": "Rio Grande do Sul",
+                "region": "Sul"
+            }
+        },
+        {
+            "input": "XX",
+            "state": null
+        },
+        {
+            "input": "",
+            "state": null
+        },
+        {
+            "input": "   ",
+            "state": null
+        },
+        {
+            "input": "M T",
+            "state": null
+        },
+        {
+            "input": "\u00a0MT",
+            "state": null
+        },
+        {
+            "input": "MT\u00a0",
+            "state": null
+        },
+        {
+            "input": "\uff2d\uff34",
+            "state": null
+        },
+        {
+            "input": "Mato Grosso",
+            "state": null
+        },
+        {
+            "input": "051",
+            "state": null
+        },
+        {
+            "input": "5",
+            "state": null
+        },
+        {
+            "input": 5,
+            "state": null
+        },
+        {
+            "input": 10,
+            "state": null
+        },
+        {
+            "input": "10",
+            "state": null
+        },
+        {
+            "input": 99,
+            "state": null
+        },
+        {
+            "input": 0,
+            "state": null
+        },
+        {
+            "input": "00",
+            "state": null
+        },
+        {
+            "input": "5 1",
+            "state": null
+        },
+        {
+            "input": "51x",
+            "state": null
+        },
+        {
+            "input": "x51",
+            "state": null
+        },
+        {
+            "input": "mt.",
+            "state": null
+        },
+        {
+            "input": "34",
+            "state": null
+        },
+        {
+            "input": 34,
+            "state": null
+        }
+    ],
+    "findMunicipality": [
+        {
+            "input": "5103403",
+            "municipality": {
+                "code": 5103403,
+                "name": "Cuiabá",
+                "uf": "MT",
+                "intermediateRegionCode": 5101,
+                "intermediateRegionName": "Cuiabá",
+                "immediateRegionCode": 510001,
+                "immediateRegionName": "Cuiabá"
+            }
+        },
+        {
+            "input": 5103403,
+            "municipality": {
+                "code": 5103403,
+                "name": "Cuiabá",
+                "uf": "MT",
+                "intermediateRegionCode": 5101,
+                "intermediateRegionName": "Cuiabá",
+                "immediateRegionCode": 510001,
+                "immediateRegionName": "Cuiabá"
+            }
+        },
+        {
+            "input": " 5103403\n",
+            "municipality": {
+                "code": 5103403,
+                "name": "Cuiabá",
+                "uf": "MT",
+                "intermediateRegionCode": 5101,
+                "intermediateRegionName": "Cuiabá",
+                "immediateRegionCode": 510001,
+                "immediateRegionName": "Cuiabá"
+            }
+        },
+        {
+            "input": "\t5103403\u000b",
+            "municipality": {
+                "code": 5103403,
+                "name": "Cuiabá",
+                "uf": "MT",
+                "intermediateRegionCode": 5101,
+                "intermediateRegionName": "Cuiabá",
+                "immediateRegionCode": 510001,
+                "immediateRegionName": "Cuiabá"
+            }
+        },
+        {
+            "input": "1100015",
+            "municipality": {
+                "code": 1100015,
+                "name": "Alta Floresta D'Oeste",
+                "uf": "RO",
+                "intermediateRegionCode": 1102,
+                "intermediateRegionName": "Ji-Paraná",
+                "immediateRegionCode": 110005,
+                "immediateRegionName": "Cacoal"
+            }
+        },
+        {
+            "input": 1100015,
+            "municipality": {
+                "code": 1100015,
+                "name": "Alta Floresta D'Oeste",
+                "uf": "RO",
+                "intermediateRegionCode": 1102,
+                "intermediateRegionName": "Ji-Paraná",
+                "immediateRegionCode": 110005,
+                "immediateRegionName": "Cacoal"
+            }
+        },
+        {
+            "input": "5300108",
+            "municipality": {
+                "code": 5300108,
+                "name": "Brasília",
+                "uf": "DF",
+                "intermediateRegionCode": 5301,
+                "intermediateRegionName": "Distrito Federal",
+                "immediateRegionCode": 530001,
+                "immediateRegionName": "Distrito Federal"
+            }
+        },
+        {
+            "input": "3550308",
+            "municipality": {
+                "code": 3550308,
+                "name": "São Paulo",
+                "uf": "SP",
+                "intermediateRegionCode": 3501,
+                "intermediateRegionName": "São Paulo",
+                "immediateRegionCode": 350001,
+                "immediateRegionName": "São Paulo"
+            }
+        },
+        {
+            "input": "2201919",
+            "municipality": {
+                "code": 2201919,
+                "name": "Bom Princípio do Piauí",
+                "uf": "PI",
+                "intermediateRegionCode": 2202,
+                "intermediateRegionName": "Parnaíba",
+                "immediateRegionCode": 220006,
+                "immediateRegionName": "Parnaíba"
+            }
+        },
+        {
+            "input": 2201919,
+            "municipality": {
+                "code": 2201919,
+                "name": "Bom Princípio do Piauí",
+                "uf": "PI",
+                "intermediateRegionCode": 2202,
+                "intermediateRegionName": "Parnaíba",
+                "immediateRegionCode": 220006,
+                "immediateRegionName": "Parnaíba"
+            }
+        },
+        {
+            "input": "4305871",
+            "municipality": {
+                "code": 4305871,
+                "name": "Coronel Barros",
+                "uf": "RS",
+                "intermediateRegionCode": 4305,
+                "intermediateRegionName": "Ijuí",
+                "immediateRegionCode": 430018,
+                "immediateRegionName": "Ijuí"
+            }
+        },
+        {
+            "input": "5222302",
+            "municipality": {
+                "code": 5222302,
+                "name": "Vila Propício",
+                "uf": "GO",
+                "intermediateRegionCode": 5205,
+                "intermediateRegionName": "Porangatu - Uruaçu",
+                "immediateRegionCode": 520018,
+                "immediateRegionName": "Ceres - Rialma - Goianésia"
+            }
+        },
+        {
+            "input": "5103404",
+            "municipality": null
+        },
+        {
+            "input": "510340",
+            "municipality": null
+        },
+        {
+            "input": "51034030",
+            "municipality": null
+        },
+        {
+            "input": "51034039",
+            "municipality": null
+        },
+        {
+            "input": "5103403x",
+            "municipality": null
+        },
+        {
+            "input": "x5103403",
+            "municipality": null
+        },
+        {
+            "input": "5103 403",
+            "municipality": null
+        },
+        {
+            "input": "",
+            "municipality": null
+        },
+        {
+            "input": "0000000",
+            "municipality": null
+        },
+        {
+            "input": 0,
+            "municipality": null
+        },
+        {
+            "input": 1234567,
+            "municipality": null
+        },
+        {
+            "input": "1234567",
+            "municipality": null
+        },
+        {
+            "input": "-5103403",
+            "municipality": null
+        },
+        {
+            "input": -5103403,
+            "municipality": null
+        },
+        {
+            "input": "5.103.403",
+            "municipality": null
+        },
+        {
+            "input": "\uff15\uff11\uff10\uff13\uff14\uff10\uff13",
+            "municipality": null
+        },
+        {
+            "input": "\u00a05103403",
+            "municipality": null
+        },
+        {
+            "input": "2201911",
+            "municipality": null
+        },
+        {
+            "input": "5103403.0",
+            "municipality": null
+        },
+        {
+            "input": "05103403",
+            "municipality": null
+        }
+    ],
+    "isValidMunicipalityCode": [
+        {
+            "input": "5103403",
+            "valid": true
+        },
+        {
+            "input": 5103403,
+            "valid": true
+        },
+        {
+            "input": "1100015",
+            "valid": true
+        },
+        {
+            "input": "5300108",
+            "valid": true
+        },
+        {
+            "input": "2201919",
+            "valid": true
+        },
+        {
+            "input": "2201988",
+            "valid": true
+        },
+        {
+            "input": "2202251",
+            "valid": true
+        },
+        {
+            "input": "2611533",
+            "valid": true
+        },
+        {
+            "input": "3117836",
+            "valid": true
+        },
+        {
+            "input": "3152131",
+            "valid": true
+        },
+        {
+            "input": "4305871",
+            "valid": true
+        },
+        {
+            "input": "5203939",
+            "valid": true
+        },
+        {
+            "input": "5203962",
+            "valid": true
+        },
+        {
+            "input": "2201911",
+            "valid": true
+        },
+        {
+            "input": "2201912",
+            "valid": false
+        },
+        {
+            "input": "2201910",
+            "valid": false
+        },
+        {
+            "input": "5103404",
+            "valid": false
+        },
+        {
+            "input": "5103400",
+            "valid": false
+        },
+        {
+            "input": "5103409",
+            "valid": false
+        },
+        {
+            "input": "1100014",
+            "valid": false
+        },
+        {
+            "input": "1100016",
+            "valid": false
+        },
+        {
+            "input": "5100001",
+            "valid": false
+        },
+        {
+            "input": "5100002",
+            "valid": false
+        },
+        {
+            "input": "1000002",
+            "valid": false
+        },
+        {
+            "input": "9900008",
+            "valid": false
+        },
+        {
+            "input": "3400000",
+            "valid": false
+        },
+        {
+            "input": "3400007",
+            "valid": false
+        },
+        {
+            "input": "0000000",
+            "valid": false
+        },
+        {
+            "input": 0,
+            "valid": false
+        },
+        {
+            "input": "510340",
+            "valid": false
+        },
+        {
+            "input": "51034030",
+            "valid": false
+        },
+        {
+            "input": "51034039",
+            "valid": false
+        },
+        {
+            "input": "5103403x",
+            "valid": false
+        },
+        {
+            "input": "x5103403",
+            "valid": false
+        },
+        {
+            "input": "5103 403",
+            "valid": false
+        },
+        {
+            "input": " 5103403 ",
+            "valid": true
+        },
+        {
+            "input": "\u00a05103403",
+            "valid": false
+        },
+        {
+            "input": "\uff15\uff11\uff10\uff13\uff14\uff10\uff13",
+            "valid": false
+        },
+        {
+            "input": "",
+            "valid": false
+        },
+        {
+            "input": "-510340",
+            "valid": false
+        },
+        {
+            "input": 1234567,
+            "valid": false
+        },
+        {
+            "input": "1234567",
+            "valid": false
+        },
+        {
+            "input": "1234565",
+            "valid": false
+        },
+        {
+            "input": 9999999,
+            "valid": false
+        },
+        {
+            "input": "2209991",
+            "valid": false
+        },
+        {
+            "input": "2999990",
+            "valid": false
+        },
+        {
+            "input": "1199997",
+            "valid": false
+        },
+        {
+            "input": "5399990",
+            "valid": false
+        },
+        {
+            "input": "3594590",
+            "valid": false
+        },
+        {
+            "input": "4390905",
+            "valid": false
+        },
+        {
+            "input": "2909095",
+            "valid": false
+        },
+        {
+            "input": "1909098",
+            "valid": false
+        }
+    ],
+    "municipalities": [
+        {
+            "count": 5571,
+            "first": 1100015,
+            "last": 5300108
+        },
+        {
+            "uf": null,
+            "count": 5571,
+            "first": 1100015,
+            "last": 5300108
+        },
+        {
+            "uf": "MT",
+            "count": 142,
+            "first": 5100102,
+            "last": 5108956
+        },
+        {
+            "uf": 51,
+            "count": 142,
+            "first": 5100102,
+            "last": 5108956
+        },
+        {
+            "uf": "51",
+            "count": 142,
+            "first": 5100102,
+            "last": 5108956
+        },
+        {
+            "uf": " df ",
+            "count": 1,
+            "first": 5300108,
+            "last": 5300108
+        },
+        {
+            "uf": "53",
+            "count": 1,
+            "first": 5300108,
+            "last": 5300108
+        },
+        {
+            "uf": "SP",
+            "count": 645,
+            "first": 3500105,
+            "last": 3557303
+        },
+        {
+            "uf": "RR",
+            "count": 15,
+            "first": 1400027,
+            "last": 1400704
+        },
+        {
+            "uf": "XX",
+            "count": 0
+        },
+        {
+            "uf": "",
+            "count": 0
+        },
+        {
+            "uf": 99,
+            "count": 0
+        },
+        {
+            "uf": "M T",
+            "count": 0
+        },
+        {
+            "uf": "5",
+            "count": 0
+        }
+    ],
+    "searchMunicipalities": [
+        {
+            "name": "São Paulo",
+            "codes": [3550308, 1303908, 2412609, 4319307]
+        },
+        {
+            "name": "sao paulo",
+            "codes": [3550308, 1303908, 2412609, 4319307]
+        },
+        {
+            "name": "SAO PAULO",
+            "codes": [3550308, 1303908, 2412609, 4319307]
+        },
+        {
+            "name": "  são   paulo!  ",
+            "codes": [3550308, 1303908, 2412609, 4319307]
+        },
+        {
+            "name": "Sa\u0303o Paulo",
+            "codes": [3550308, 1303908, 2412609, 4319307]
+        },
+        {
+            "name": "paulo",
+            "codes": [
+                2108108, 2706604, 2924009, 3536604, 4118709, 4212304, 4314134, 1303908, 2412609,
+                2802304, 3142601, 3301801, 3550308, 4319307
+            ]
+        },
+        {
+            "name": "cuiaba",
+            "codes": [5103403]
+        },
+        {
+            "name": "CUIABÁ",
+            "codes": [5103403]
+        },
+        {
+            "name": "d'oeste",
+            "uf": "RO",
+            "codes": [1100015, 1100098, 1100130, 1100148, 1100296, 1100346, 1101484]
+        },
+        {
+            "name": "D OESTE",
+            "codes": [
+                1100015, 1100098, 1100130, 1100148, 1100296, 1100346, 1101484, 3502606, 3515202,
+                3518008, 3535200, 3545803, 3546108, 3547403, 4107157, 4111209, 4119004, 4121356,
+                4125209, 4206702, 5103361, 5103809, 5103957, 5105234, 5105622
+            ]
+        },
+        {
+            "name": "Embu Guacu",
+            "codes": [3515103]
+        },
+        {
+            "name": "embu-guaçu",
+            "codes": [3515103]
+        },
+        {
+            "name": "bom jesus",
+            "uf": "PI",
+            "codes": [2201903]
+        },
+        {
+            "name": "bom jesus",
+            "uf": 22,
+            "codes": [2201903]
+        },
+        {
+            "name": "bom jesus",
+            "uf": "22",
+            "codes": [2201903]
+        },
+        {
+            "name": "Bom Jesus",
+            "uf": "GO",
+            "codes": [5203500]
+        },
+        {
+            "name": "brasilia",
+            "codes": [5300108, 3108602]
+        },
+        {
+            "name": "brasilia",
+            "uf": null,
+            "codes": [5300108, 3108602]
+        },
+        {
+            "name": "Brasília",
+            "uf": 53,
+            "codes": [5300108]
+        },
+        {
+            "name": "brasilia",
+            "uf": "DF",
+            "codes": [5300108]
+        },
+        {
+            "name": "mirim",
+            "uf": "RN",
+            "codes": [2402600, 2403251]
+        },
+        {
+            "name": "são paulo",
+            "uf": "XX",
+            "codes": []
+        },
+        {
+            "name": "são paulo",
+            "uf": "",
+            "codes": []
+        },
+        {
+            "name": "",
+            "uf": "SP",
+            "codes": []
+        },
+        {
+            "name": "",
+            "codes": []
+        },
+        {
+            "name": "   ",
+            "codes": []
+        },
+        {
+            "name": "!!!",
+            "codes": []
+        },
+        {
+            "name": "×",
+            "codes": []
+        },
+        {
+            "name": "\uff43\uff55\uff49\uff41\uff42\uff41",
+            "codes": []
+        },
+        {
+            "name": "xyz123",
+            "codes": []
+        },
+        {
+            "name": "ÀÁÂÃÄÅ",
+            "codes": []
+        },
+        {
+            "name": "açailândia",
+            "codes": [2100055]
+        },
+        {
+            "name": "ACAILANDIA",
+            "codes": [2100055]
+        },
+        {
+            "name": "joão",
+            "uf": "PB",
+            "codes": [2507507, 2500700, 2514008, 2514107]
+        },
+        {
+            "name": "santo antônio do",
+            "uf": "SP",
+            "codes": [3548054, 3548104, 3548203]
+        },
+        {
+            "name": "guaçu",
+            "codes": [
+                3202306, 1702000, 2404705, 2904852, 2915353, 3147204, 3202702, 3303500, 3515103,
+                3530706, 3535507, 4103024, 4106571, 4107546, 4108304, 4114104, 4117255, 4120903,
+                4121752, 4122156, 4125704, 4125753, 4126272, 4126355, 4202305, 5103379, 5214879
+            ]
+        },
+        {
+            "name": "ÇÑÜÝ",
+            "codes": []
+        },
+        {
+            "name": "xique",
+            "codes": [2933604]
+        },
+        {
+            "name": "piri",
+            "codes": [
+                2208403, 2924702, 2924801, 1501956, 1504950, 2403509, 2504900, 2511806, 3124401,
+                3515186, 3515194
+            ]
+        },
+        {
+            "name": "sete",
+            "codes": [3167202, 3551801, 4320578, 5007703, 4314068]
+        },
+        {
+            "name": "abadia",
+            "uf": "GO",
+            "codes": [5200050, 5200100, 5220702]
+        },
+        {
+            "name": "acegua",
+            "uf": 43,
+            "codes": [4300034]
+        },
+        {
+            "name": "cuiabÀ",
+            "codes": [5103403]
+        },
+        {
+            "name": "cuiabÁ",
+            "codes": [5103403]
+        },
+        {
+            "name": "cuiabÂ",
+            "codes": [5103403]
+        },
+        {
+            "name": "cuiabÃ",
+            "codes": [5103403]
+        },
+        {
+            "name": "cuiabÄ",
+            "codes": [5103403]
+        },
+        {
+            "name": "cuiabÅ",
+            "codes": [5103403]
+        },
+        {
+            "name": "cuiabà",
+            "codes": [5103403]
+        },
+        {
+            "name": "cuiabá",
+            "codes": [5103403]
+        },
+        {
+            "name": "cuiabâ",
+            "codes": [5103403]
+        },
+        {
+            "name": "cuiabã",
+            "codes": [5103403]
+        },
+        {
+            "name": "cuiabä",
+            "codes": [5103403]
+        },
+        {
+            "name": "cuiabå",
+            "codes": [5103403]
+        },
+        {
+            "name": "aÇailandia",
+            "codes": [2100055]
+        },
+        {
+            "name": "açailandia",
+            "codes": [2100055]
+        },
+        {
+            "name": "belÈm",
+            "uf": "PA",
+            "codes": [1501402]
+        },
+        {
+            "name": "belÉm",
+            "uf": "PA",
+            "codes": [1501402]
+        },
+        {
+            "name": "belÊm",
+            "uf": "PA",
+            "codes": [1501402]
+        },
+        {
+            "name": "belËm",
+            "uf": "PA",
+            "codes": [1501402]
+        },
+        {
+            "name": "belèm",
+            "uf": "PA",
+            "codes": [1501402]
+        },
+        {
+            "name": "belém",
+            "uf": "PA",
+            "codes": [1501402]
+        },
+        {
+            "name": "belêm",
+            "uf": "PA",
+            "codes": [1501402]
+        },
+        {
+            "name": "belëm",
+            "uf": "PA",
+            "codes": [1501402]
+        },
+        {
+            "name": "macaÌba",
+            "codes": [2407104]
+        },
+        {
+            "name": "macaÍba",
+            "codes": [2407104]
+        },
+        {
+            "name": "macaÎba",
+            "codes": [2407104]
+        },
+        {
+            "name": "macaÏba",
+            "codes": [2407104]
+        },
+        {
+            "name": "macaìba",
+            "codes": [2407104]
+        },
+        {
+            "name": "macaíba",
+            "codes": [2407104]
+        },
+        {
+            "name": "macaîba",
+            "codes": [2407104]
+        },
+        {
+            "name": "macaïba",
+            "codes": [2407104]
+        },
+        {
+            "name": "Ñova xavantina",
+            "codes": [5106257]
+        },
+        {
+            "name": "ñova xavantina",
+            "codes": [5106257]
+        },
+        {
+            "name": "mossorÒ",
+            "codes": [2408003]
+        },
+        {
+            "name": "mossorÓ",
+            "codes": [2408003]
+        },
+        {
+            "name": "mossorÔ",
+            "codes": [2408003]
+        },
+        {
+            "name": "mossorÕ",
+            "codes": [2408003]
+        },
+        {
+            "name": "mossorÖ",
+            "codes": [2408003]
+        },
+        {
+            "name": "mossorò",
+            "codes": [2408003]
+        },
+        {
+            "name": "mossoró",
+            "codes": [2408003]
+        },
+        {
+            "name": "mossorô",
+            "codes": [2408003]
+        },
+        {
+            "name": "mossorõ",
+            "codes": [2408003]
+        },
+        {
+            "name": "mossorö",
+            "codes": [2408003]
+        },
+        {
+            "name": "cÙiaba",
+            "codes": [5103403]
+        },
+        {
+            "name": "cÚiaba",
+            "codes": [5103403]
+        },
+        {
+            "name": "cÛiaba",
+            "codes": [5103403]
+        },
+        {
+            "name": "cÜiaba",
+            "codes": [5103403]
+        },
+        {
+            "name": "cùiaba",
+            "codes": [5103403]
+        },
+        {
+            "name": "cúiaba",
+            "codes": [5103403]
+        },
+        {
+            "name": "cûiaba",
+            "codes": [5103403]
+        },
+        {
+            "name": "cüiaba",
+            "codes": [5103403]
+        },
+        {
+            "name": "goÝtacazes",
+            "codes": [3301009]
+        },
+        {
+            "name": "goýtacazes",
+            "codes": [3301009]
+        },
+        {
+            "name": "goÿtacazes",
+            "codes": [3301009]
+        }
+    ]
+}

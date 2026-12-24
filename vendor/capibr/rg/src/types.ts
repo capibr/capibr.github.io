@@ -1,8 +1,9 @@
 /** Como ler um RG. */
 export interface RgOptions {
     /**
-     * O estado emissor (sigla da UF, em qualquer caixa, espaços em branco ASCII permitidos).
-     * Volta em `meta.uf`; um valor que não indica estado torna o número `unknown_uf`.
+     * O estado emissor: a sigla da UF em qualquer caixa (só as letras ASCII), com os caracteres
+     * do trim() do PHP permitidos nas pontas (`' sp '`), e nenhum outro espaço (`'S P'` não é
+     * estado). Volta em `meta.uf`; um valor que não indica estado torna o número `unknown_uf`.
      */
     readonly uf?: string | null;
     /**

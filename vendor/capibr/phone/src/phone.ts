@@ -71,7 +71,7 @@ export class Phone extends AbstractValidatableDocument {
         }
 
         if (type !== 'mobile' && type !== 'landline' && type !== 'satellite') {
-            throw new RangeError(`telefone: unknown type ${JSON.stringify(type)}`);
+            throw new RangeError(`phone: unknown type ${JSON.stringify(type)}`);
         }
 
         const area = Phone.areaCode(ddd);

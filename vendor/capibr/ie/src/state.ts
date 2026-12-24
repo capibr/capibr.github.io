@@ -1,3 +1,5 @@
+import { normalizeUf } from '@capibr/core';
+
 /**
  * Todos os estados brasileiros pelo código IBGE.
  *
@@ -81,8 +83,8 @@ export function phpTrim(value: string): string {
  *
  * Um número é lido como código IBGE. Uma string é aparada como no trim() do PHP
  * ({@link phpTrim}); uma string de dígitos é lida como código IBGE (`'031'` é MG) e
- * qualquer outra como sigla, em qualquer caixa (só as letras ASCII, como no strtoupper()
- * do PHP). Qualquer outro valor (só em JavaScript puro) não indica estado.
+ * qualquer outra como sigla, pelo `normalizeUf()` do `@capibr/core` (a regra de UF de todos
+ * os pacotes). Qualquer outro valor (só em JavaScript puro) não indica estado.
  *
  * @internal
  */
@@ -91,12 +93,11 @@ export function resolveUf(state: StateInput): StateUf | null {
 
     if (typeof state === 'string') {
         const value = phpTrim(state);
-        const uf = value.replace(/[a-z]/g, (c) => c.toUpperCase());
-        code = /^[0-9]+$/.test(value)
-            ? Number(value)
-            : UFS.includes(uf as StateUf)
-              ? StateEnum[uf as StateUf]
-              : null;
+        if (!/^[0-9]+$/.test(value)) {
+            // As 27 siglas de normalizeUf() são as chaves de StateEnum.
+            return normalizeUf(state) as StateUf | null;
+        }
+        code = Number(value);
     }
 
     return UFS.find((uf) => StateEnum[uf] === code) ?? null;

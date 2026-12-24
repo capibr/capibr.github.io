@@ -26,7 +26,10 @@ export interface BoletoInfo {
      * arrecadação.
      */
     readonly bankCode: string | null;
-    /** Bancário: o código da moeda (posição 4; 9 é o real). `null` na arrecadação. */
+    /**
+     * Bancário: o código da moeda (posição 4): `'9'` é o real e `'0'`, outra moeda; nenhum outro
+     * é válido. `null` na arrecadação.
+     */
     readonly currencyCode: string | null;
     /** Bancário: o fator de vencimento (posições 6 a 9). `null` na arrecadação. */
     readonly dueFactor: number | null;
@@ -68,6 +71,12 @@ const SEGMENT_CODES = '12345679';
 
 /** Identificadores de valor (posição 3): 6 e 7 usam módulo 10, 8 e 9 usam módulo 11. */
 const VALUE_IDENTIFIERS = '6789';
+
+/**
+ * Os códigos de moeda (posição 4) do bancário na FEBRABAN: 9 é o real e 0 é outra moeda (com o
+ * valor em outra moeda, ou sem valor). Os demais dígitos não são definidos.
+ */
+const BANK_CURRENCIES = '90';
 
 /**
  * Primeiros dígitos que o gerador sorteia para o código do banco: qualquer um menos 8, que marca a
@@ -124,8 +133,9 @@ function mod11Bank(digits: string): number {
  * Valida, converte e decodifica boletos.
  *
  * Bancário (cobrança bancária, Carta-Circular 2.926 do Banco Central): código de barras de
- * 44 dígitos ou linha digitável de 47 dígitos, com três dígitos verificadores de campo em
- * módulo 10 e um dígito verificador geral em módulo 11. Arrecadação (leiaute de
+ * 44 dígitos ou linha digitável de 47 dígitos, com o código da moeda 9 (real) ou 0 (outra
+ * moeda) na posição 4, três dígitos verificadores de campo em módulo 10 e um dígito
+ * verificador geral em módulo 11. Arrecadação (leiaute de
  * arrecadação da FEBRABAN): código de barras de 44 dígitos começando com 8 ou linha
  * digitável de 48 dígitos, com dígitos verificadores em módulo 10 ou 11 conforme o
  * identificador de valor.
@@ -189,6 +199,9 @@ export class Boleto extends AbstractValidatableDocument {
                     }
                 }
             }
+        } else if (!BANK_CURRENCIES.includes(value[3] as string)) {
+            // A posição 4 do código de barras (e da linha digitável) é o código da moeda.
+            return ReasonCode.InvalidFormat;
         } else if (length === 47) {
             for (const [start, end] of [
                 [0, 9],

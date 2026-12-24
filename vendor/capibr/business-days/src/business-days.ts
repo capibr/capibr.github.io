@@ -1,4 +1,4 @@
-import { isHoliday } from '@capibr/holidays';
+import { holidays } from '@capibr/holidays';
 import { toDayNumber, toIsoDate, weekday } from './dates.js';
 
 /** Opções comuns a todas as funções. */
@@ -17,7 +17,7 @@ export interface BusinessDayOptions {
  * com `options.optional`, não é ponto facultativo federal.
  */
 export function isBusinessDay(date: string | Date, options: BusinessDayOptions = {}): boolean {
-    return isOpen(toDayNumber(date), options);
+    return calendar(options)(toDayNumber(date));
 }
 
 /**
@@ -34,9 +34,10 @@ export function addBusinessDays(
     }
     let day = toDayNumber(date);
     const step = Math.sign(amount);
+    const isOpen = calendar(options);
     for (let left = Math.abs(amount); left > 0;) {
         day += step;
-        if (isOpen(day, options)) {
+        if (isOpen(day)) {
             left--;
         }
     }
@@ -56,10 +57,11 @@ export function businessDaysBetween(
     const last = toDayNumber(end);
     let day = toDayNumber(start);
     const step = Math.sign(last - day);
+    const isOpen = calendar(options);
     let count = 0;
     while (day !== last) {
         day += step;
-        if (isOpen(day, options)) {
+        if (isOpen(day)) {
             count += step;
         }
     }
@@ -71,13 +73,34 @@ export function nextBusinessDay(date: string | Date, options: BusinessDayOptions
     return addBusinessDays(date, 1, options);
 }
 
-function isOpen(day: number, options: BusinessDayOptions): boolean {
-    const dayOfWeek = weekday(day);
-    if (dayOfWeek === 0 || dayOfWeek === 6) {
-        return false;
-    }
-    return !isHoliday(toIsoDate(day), {
-        uf: options.uf ?? null,
-        optional: options.optional === true,
-    });
+/**
+ * Diz se um número de dia é dia útil sob `options`. Os dias fechados de cada ano saem de uma só
+ * chamada a `holidays()` por ano, guardada enquanto a função vive (uma chamada de
+ * `addBusinessDays()` ou `businessDaysBetween()`), para que intervalos de milhares de anos não
+ * recalculem as regras de feriado a cada dia. Fora do intervalo de anos do `@capibr/holidays`,
+ * `holidays()` lança o erro, como antes.
+ */
+function calendar(options: BusinessDayOptions): (day: number) => boolean {
+    const uf = options.uf ?? null;
+    const optional = options.optional === true;
+    const closed = new Map<string, ReadonlySet<string>>();
+    return (day) => {
+        const dayOfWeek = weekday(day);
+        if (dayOfWeek === 0 || dayOfWeek === 6) {
+            return false;
+        }
+        const date = toIsoDate(day);
+        // O ano é tudo antes do último '-mm-dd' (o ano 10000 tem cinco dígitos).
+        const year = date.slice(0, -6);
+        let dates = closed.get(year);
+        if (dates === undefined) {
+            dates = new Set(
+                holidays(Number(year), { uf })
+                    .filter((holiday) => optional || holiday.type !== 'optional')
+                    .map((holiday) => holiday.date),
+            );
+            closed.set(year, dates);
+        }
+        return !dates.has(date);
+    };
 }

@@ -1,0 +1,978 @@
+{
+    "$schema": "./schema/ncm.schema.json",
+    "document": "ncm",
+    "description": "Nomenclatura Comum do Mercosul (NCM), the Tabela NCM in force on 2026-12-24 (Resolução Gecex nº 948/2026), exported from the Portal Único Siscomex, plus the periods that ended since 2022-04-01. A code is its digits (2 for a chapter, 4 to 8 for the levels below) or the table's dotted mask, with the characters of PHP's trim() at the ends. isValid() accepts only an 8-digit code in the table; find() returns an item of any level; format() only checks the shape; chapter() reads the first two digits of a well-formed code; search() folds case and accents and matches every word against the description of an 8-digit code plus those above it, the chapter's left out; isValidOn() reads the current table and the ended periods, and a date before 2022-04-01 is an error.",
+    "source": {
+        "name": "Tabela NCM, Portal Único Siscomex",
+        "act": "Resolução Gecex nº 948/2026",
+        "referenceDate": "2026-12-24",
+        "url": "https://portalunico.siscomex.gov.br/classif/#/nomenclatura/tabela"
+    },
+    "counts": {
+        "items": 15157,
+        "codes": 10516,
+        "chapters": 96,
+        "endedPeriods": 72
+    },
+    "cases": [
+        {
+            "input": "01012100",
+            "valid": true,
+            "find": {
+                "code": "01012100",
+                "formatted": "0101.21.00",
+                "description": "Reprodutores de raça pura",
+                "startDate": "2022-04-01",
+                "hierarchy": [
+                    {
+                        "code": "01",
+                        "formatted": "01",
+                        "description": "Animais vivos."
+                    },
+                    {
+                        "code": "0101",
+                        "formatted": "0101",
+                        "description": "Cavalos, asininos e muares, vivos."
+                    },
+                    {
+                        "code": "01012",
+                        "formatted": "0101.2",
+                        "description": "Cavalos:"
+                    }
+                ]
+            }
+        },
+        {
+            "input": "0101.21.00",
+            "valid": true,
+            "find": {
+                "code": "01012100",
+                "formatted": "0101.21.00",
+                "description": "Reprodutores de raça pura",
+                "startDate": "2022-04-01",
+                "hierarchy": [
+                    {
+                        "code": "01",
+                        "formatted": "01",
+                        "description": "Animais vivos."
+                    },
+                    {
+                        "code": "0101",
+                        "formatted": "0101",
+                        "description": "Cavalos, asininos e muares, vivos."
+                    },
+                    {
+                        "code": "01012",
+                        "formatted": "0101.2",
+                        "description": "Cavalos:"
+                    }
+                ]
+            }
+        },
+        {
+            "input": " \t0101.21.00\n\r\u0000\u000b",
+            "valid": true,
+            "find": {
+                "code": "01012100",
+                "formatted": "0101.21.00",
+                "description": "Reprodutores de raça pura",
+                "startDate": "2022-04-01",
+                "hierarchy": [
+                    {
+                        "code": "01",
+                        "formatted": "01",
+                        "description": "Animais vivos."
+                    },
+                    {
+                        "code": "0101",
+                        "formatted": "0101",
+                        "description": "Cavalos, asininos e muares, vivos."
+                    },
+                    {
+                        "code": "01012",
+                        "formatted": "0101.2",
+                        "description": "Cavalos:"
+                    }
+                ]
+            }
+        },
+        {
+            "input": "04090000",
+            "valid": true,
+            "find": {
+                "code": "04090000",
+                "formatted": "0409.00.00",
+                "description": "Mel natural.",
+                "startDate": "2022-04-01",
+                "hierarchy": [
+                    {
+                        "code": "04",
+                        "formatted": "04",
+                        "description": "Leite e laticínios; ovos de aves; mel natural; produtos comestíveis de origem animal, não especificados nem compreendidos noutros Capítulos."
+                    }
+                ]
+            }
+        },
+        {
+            "input": "0207.12.10",
+            "valid": true,
+            "find": {
+                "code": "02071210",
+                "formatted": "0207.12.10",
+                "description": "Com miudezas",
+                "startDate": "2023-04-01",
+                "hierarchy": [
+                    {
+                        "code": "02",
+                        "formatted": "02",
+                        "description": "Carnes e miudezas, comestíveis."
+                    },
+                    {
+                        "code": "0207",
+                        "formatted": "0207",
+                        "description": "Carnes e miudezas, comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 01.05."
+                    },
+                    {
+                        "code": "02071",
+                        "formatted": "0207.1",
+                        "description": "De aves da espécie Gallus domesticus:"
+                    },
+                    {
+                        "code": "020712",
+                        "formatted": "0207.12",
+                        "description": "Não cortadas em pedaços, congeladas"
+                    }
+                ]
+            }
+        },
+        {
+            "input": "3824.99.83",
+            "valid": true,
+            "find": {
+                "code": "38249983",
+                "formatted": "3824.99.83",
+                "description": "Triisocianato de tiofosfato de fenila ou de trifenilmetano, em solução de cloreto de metileno ou de acetato de etila; preparações à base de tetraacetiletilenodiamina (TAED), em grânulos; preparações com propriedades de absorção de raios ultravioleta, para a elaboração de produtos da partida 33.04",
+                "startDate": "2026-11-01",
+                "hierarchy": [
+                    {
+                        "code": "38",
+                        "formatted": "38",
+                        "description": "Produtos diversos das indústrias químicas."
+                    },
+                    {
+                        "code": "3824",
+                        "formatted": "3824",
+                        "description": "Aglutinantes preparados para moldes ou para núcleos de fundição; produtos químicos e preparações das indústrias químicas ou das indústrias conexas (incluindo os constituídos por misturas de produtos naturais), não especificados nem compreendidos noutras posições."
+                    },
+                    {
+                        "code": "38249",
+                        "formatted": "3824.9",
+                        "description": "Outros:"
+                    },
+                    {
+                        "code": "382499",
+                        "formatted": "3824.99",
+                        "description": "Outros"
+                    },
+                    {
+                        "code": "3824998",
+                        "formatted": "3824.99.8",
+                        "description": "Produtos e preparações à base de compostos orgânicos, não especificados nem compreendidos noutras posições"
+                    }
+                ]
+            }
+        },
+        {
+            "input": "2203.00.00",
+            "valid": true,
+            "find": {
+                "code": "22030000",
+                "formatted": "2203.00.00",
+                "description": "Cervejas de malte.",
+                "startDate": "2022-04-01",
+                "hierarchy": [
+                    {
+                        "code": "22",
+                        "formatted": "22",
+                        "description": "Bebidas, líquidos alcoólicos e vinagres."
+                    }
+                ]
+            }
+        },
+        {
+            "input": "8471.30.12",
+            "valid": true,
+            "find": {
+                "code": "84713012",
+                "formatted": "8471.30.12",
+                "description": "De peso inferior a 3,5 kg, com tela de área superior a 140 cm2, mas inferior a 560 cm2",
+                "startDate": "2022-04-01",
+                "hierarchy": [
+                    {
+                        "code": "84",
+                        "formatted": "84",
+                        "description": "Reatores nucleares, caldeiras, máquinas, aparelhos e instrumentos mecânicos, e suas partes."
+                    },
+                    {
+                        "code": "8471",
+                        "formatted": "8471",
+                        "description": "Máquinas automáticas para processamento de dados e suas unidades; leitores magnéticos ou ópticos, máquinas para registrar dados em suporte sob forma codificada, e máquinas para processamento desses dados, não especificadas nem compreendidas noutras posições."
+                    },
+                    {
+                        "code": "847130",
+                        "formatted": "8471.30",
+                        "description": "Máquinas automáticas para processamento de dados, portáteis, de peso não superior a 10 kg, que contenham pelo menos uma unidade central de processamento, um teclado e uma tela (ecrã*)"
+                    },
+                    {
+                        "code": "8471301",
+                        "formatted": "8471.30.1",
+                        "description": "Capazes de funcionar sem fonte externa de energia"
+                    }
+                ]
+            }
+        },
+        {
+            "input": "01",
+            "valid": false,
+            "find": {
+                "code": "01",
+                "formatted": "01",
+                "description": "Animais vivos.",
+                "startDate": "2022-04-01",
+                "hierarchy": []
+            }
+        },
+        {
+            "input": "0101",
+            "valid": false,
+            "find": {
+                "code": "0101",
+                "formatted": "0101",
+                "description": "Cavalos, asininos e muares, vivos.",
+                "startDate": "2022-04-01",
+                "hierarchy": [
+                    {
+                        "code": "01",
+                        "formatted": "01",
+                        "description": "Animais vivos."
+                    }
+                ]
+            }
+        },
+        {
+            "input": "0101.2",
+            "valid": false,
+            "find": {
+                "code": "01012",
+                "formatted": "0101.2",
+                "description": "Cavalos:",
+                "startDate": "2022-04-01",
+                "hierarchy": [
+                    {
+                        "code": "01",
+                        "formatted": "01",
+                        "description": "Animais vivos."
+                    },
+                    {
+                        "code": "0101",
+                        "formatted": "0101",
+                        "description": "Cavalos, asininos e muares, vivos."
+                    }
+                ]
+            }
+        },
+        {
+            "input": "01012",
+            "valid": false,
+            "find": {
+                "code": "01012",
+                "formatted": "0101.2",
+                "description": "Cavalos:",
+                "startDate": "2022-04-01",
+                "hierarchy": [
+                    {
+                        "code": "01",
+                        "formatted": "01",
+                        "description": "Animais vivos."
+                    },
+                    {
+                        "code": "0101",
+                        "formatted": "0101",
+                        "description": "Cavalos, asininos e muares, vivos."
+                    }
+                ]
+            }
+        },
+        {
+            "input": "0102.29.1",
+            "valid": false,
+            "find": {
+                "code": "0102291",
+                "formatted": "0102.29.1",
+                "description": "Para reprodução",
+                "startDate": "2022-04-01",
+                "hierarchy": [
+                    {
+                        "code": "01",
+                        "formatted": "01",
+                        "description": "Animais vivos."
+                    },
+                    {
+                        "code": "0102",
+                        "formatted": "0102",
+                        "description": "Animais vivos da espécie bovina."
+                    },
+                    {
+                        "code": "01022",
+                        "formatted": "0102.2",
+                        "description": "Bovinos domésticos:"
+                    },
+                    {
+                        "code": "010229",
+                        "formatted": "0102.29",
+                        "description": "Outros"
+                    }
+                ]
+            }
+        },
+        {
+            "input": "0102291",
+            "valid": false,
+            "find": {
+                "code": "0102291",
+                "formatted": "0102.29.1",
+                "description": "Para reprodução",
+                "startDate": "2022-04-01",
+                "hierarchy": [
+                    {
+                        "code": "01",
+                        "formatted": "01",
+                        "description": "Animais vivos."
+                    },
+                    {
+                        "code": "0102",
+                        "formatted": "0102",
+                        "description": "Animais vivos da espécie bovina."
+                    },
+                    {
+                        "code": "01022",
+                        "formatted": "0102.2",
+                        "description": "Bovinos domésticos:"
+                    },
+                    {
+                        "code": "010229",
+                        "formatted": "0102.29",
+                        "description": "Outros"
+                    }
+                ]
+            }
+        },
+        {
+            "input": "010229",
+            "valid": false,
+            "find": {
+                "code": "010229",
+                "formatted": "0102.29",
+                "description": "Outros",
+                "startDate": "2022-04-01",
+                "hierarchy": [
+                    {
+                        "code": "01",
+                        "formatted": "01",
+                        "description": "Animais vivos."
+                    },
+                    {
+                        "code": "0102",
+                        "formatted": "0102",
+                        "description": "Animais vivos da espécie bovina."
+                    },
+                    {
+                        "code": "01022",
+                        "formatted": "0102.2",
+                        "description": "Bovinos domésticos:"
+                    }
+                ]
+            }
+        },
+        {
+            "input": "0101.21",
+            "valid": false
+        },
+        {
+            "input": "0101.21.01",
+            "valid": false
+        },
+        {
+            "input": "02071200",
+            "valid": false
+        },
+        {
+            "input": "7701.00.00",
+            "valid": false
+        },
+        {
+            "input": "77",
+            "valid": false
+        },
+        {
+            "input": "99",
+            "valid": false
+        },
+        {
+            "input": "0101.2100",
+            "valid": false
+        },
+        {
+            "input": "01.01.21.00",
+            "valid": false
+        },
+        {
+            "input": "0101.21.00.",
+            "valid": false
+        },
+        {
+            "input": ".0101.21.00",
+            "valid": false
+        },
+        {
+            "input": "01012100 ",
+            "valid": true,
+            "find": {
+                "code": "01012100",
+                "formatted": "0101.21.00",
+                "description": "Reprodutores de raça pura",
+                "startDate": "2022-04-01",
+                "hierarchy": [
+                    {
+                        "code": "01",
+                        "formatted": "01",
+                        "description": "Animais vivos."
+                    },
+                    {
+                        "code": "0101",
+                        "formatted": "0101",
+                        "description": "Cavalos, asininos e muares, vivos."
+                    },
+                    {
+                        "code": "01012",
+                        "formatted": "0101.2",
+                        "description": "Cavalos:"
+                    }
+                ]
+            }
+        },
+        {
+            "input": "0101 2100",
+            "valid": false
+        },
+        {
+            "input": "010121000",
+            "valid": false
+        },
+        {
+            "input": "010",
+            "valid": false
+        },
+        {
+            "input": "0",
+            "valid": false
+        },
+        {
+            "input": "",
+            "valid": false
+        },
+        {
+            "input": " ",
+            "valid": false
+        },
+        {
+            "input": "abc",
+            "valid": false
+        },
+        {
+            "input": "0101-21-00",
+            "valid": false
+        },
+        {
+            "input": "0101/21/00",
+            "valid": false
+        },
+        {
+            "input": "０１０１２１００",
+            "valid": false
+        },
+        {
+            "input": "٠١٠١٢١٠٠",
+            "valid": false
+        },
+        {
+            "input": " 01012100",
+            "valid": false
+        },
+        {
+            "input": "01012100\f",
+            "valid": false
+        },
+        {
+            "input": "0101.21.0.0",
+            "valid": false
+        },
+        {
+            "input": "0101..2100",
+            "valid": false
+        }
+    ],
+    "format": [
+        {
+            "input": "01012100",
+            "formatted": "0101.21.00"
+        },
+        {
+            "input": "0101.21.00",
+            "formatted": "0101.21.00"
+        },
+        {
+            "input": "0101211",
+            "formatted": "0101.21.1"
+        },
+        {
+            "input": "0101.21.1",
+            "formatted": "0101.21.1"
+        },
+        {
+            "input": "010121",
+            "formatted": "0101.21"
+        },
+        {
+            "input": "0101.21",
+            "formatted": "0101.21"
+        },
+        {
+            "input": "01012",
+            "formatted": "0101.2"
+        },
+        {
+            "input": "0101.2",
+            "formatted": "0101.2"
+        },
+        {
+            "input": "0101",
+            "formatted": "0101"
+        },
+        {
+            "input": "01",
+            "formatted": "01"
+        },
+        {
+            "input": "99999999",
+            "formatted": "9999.99.99"
+        },
+        {
+            "input": " 0101.21.00\t",
+            "formatted": "0101.21.00"
+        },
+        {
+            "input": "010",
+            "formatted": null
+        },
+        {
+            "input": "0",
+            "formatted": null
+        },
+        {
+            "input": "",
+            "formatted": null
+        },
+        {
+            "input": "010121000",
+            "formatted": null
+        },
+        {
+            "input": "0101.2100",
+            "formatted": null
+        },
+        {
+            "input": "0101.21.00.",
+            "formatted": null
+        },
+        {
+            "input": "abc",
+            "formatted": null
+        },
+        {
+            "input": "0101 2100",
+            "formatted": null
+        }
+    ],
+    "chapter": [
+        {
+            "input": "0101.21.00",
+            "chapter": {
+                "code": "01",
+                "formatted": "01",
+                "description": "Animais vivos."
+            }
+        },
+        {
+            "input": "01",
+            "chapter": {
+                "code": "01",
+                "formatted": "01",
+                "description": "Animais vivos."
+            }
+        },
+        {
+            "input": "0101.21.99",
+            "chapter": {
+                "code": "01",
+                "formatted": "01",
+                "description": "Animais vivos."
+            }
+        },
+        {
+            "input": "2203",
+            "chapter": {
+                "code": "22",
+                "formatted": "22",
+                "description": "Bebidas, líquidos alcoólicos e vinagres."
+            }
+        },
+        {
+            "input": "97019100",
+            "chapter": {
+                "code": "97",
+                "formatted": "97",
+                "description": "Objetos de arte, de coleção e antiguidades."
+            }
+        },
+        {
+            "input": "7701",
+            "chapter": null
+        },
+        {
+            "input": "77",
+            "chapter": null
+        },
+        {
+            "input": "99",
+            "chapter": null
+        },
+        {
+            "input": "98",
+            "chapter": null
+        },
+        {
+            "input": "abc",
+            "chapter": null
+        },
+        {
+            "input": "0",
+            "chapter": null
+        },
+        {
+            "input": "010",
+            "chapter": null
+        },
+        {
+            "input": " 22 ",
+            "chapter": {
+                "code": "22",
+                "formatted": "22",
+                "description": "Bebidas, líquidos alcoólicos e vinagres."
+            }
+        }
+    ],
+    "search": [
+        {
+            "text": "cavalos",
+            "codes": ["01012100", "01012900", "01013000", "01019000"]
+        },
+        {
+            "text": "CAVALOS",
+            "codes": ["01012100", "01012900", "01013000", "01019000"]
+        },
+        {
+            "text": "cavalos",
+            "limit": 1,
+            "codes": ["01012100"]
+        },
+        {
+            "text": "cafe torrado",
+            "codes": [
+                "09011110",
+                "09011190",
+                "09011200",
+                "09012100",
+                "09012200",
+                "09019000",
+                "21011110",
+                "21011190",
+                "21011200",
+                "21012010",
+                "21012020",
+                "21013000"
+            ]
+        },
+        {
+            "text": "  CAFÉ \t Torrado\n",
+            "codes": [
+                "09011110",
+                "09011190",
+                "09011200",
+                "09012100",
+                "09012200",
+                "09019000",
+                "21011110",
+                "21011190",
+                "21011200",
+                "21012010",
+                "21012020",
+                "21013000"
+            ]
+        },
+        {
+            "text": "café torrado",
+            "codes": [
+                "09011110",
+                "09011190",
+                "09011200",
+                "09012100",
+                "09012200",
+                "09019000",
+                "21011110",
+                "21011190",
+                "21011200",
+                "21012010",
+                "21012020",
+                "21013000"
+            ]
+        },
+        {
+            "text": "café torrado",
+            "limit": 3,
+            "codes": ["09011110", "09011190", "09011200"]
+        },
+        {
+            "text": "outros",
+            "limit": 5,
+            "codes": ["01012900", "01019000", "01022190", "01022911", "01022919"]
+        },
+        {
+            "text": "reprodutores raca pura",
+            "limit": 50,
+            "codes": [
+                "01012100",
+                "01022110",
+                "01022190",
+                "01023110",
+                "01023190",
+                "01031000",
+                "01041011",
+                "01041019",
+                "01042010"
+            ]
+        },
+        {
+            "text": "mel natural",
+            "codes": [
+                "04090000",
+                "17021100",
+                "17021900",
+                "17022000",
+                "17023011",
+                "17023019",
+                "17023020",
+                "17024010",
+                "17024020",
+                "17025000",
+                "17026010",
+                "17026020",
+                "17029000",
+                "42010010",
+                "42021100",
+                "42021210",
+                "42021220",
+                "42021900",
+                "42022100",
+                "42022210"
+            ]
+        },
+        {
+            "text": "floricultura",
+            "codes": []
+        },
+        {
+            "text": "zzzz",
+            "codes": []
+        },
+        {
+            "text": "",
+            "codes": []
+        },
+        {
+            "text": "   ",
+            "codes": []
+        },
+        {
+            "text": "́",
+            "codes": []
+        },
+        {
+            "text": "0101",
+            "codes": []
+        },
+        {
+            "text": "ẽ",
+            "codes": [
+                "01012100",
+                "01012900",
+                "01013000",
+                "01019000",
+                "01022110",
+                "01022190",
+                "01022911",
+                "01022919",
+                "01022990",
+                "01023110",
+                "01023190",
+                "01023911",
+                "01023919",
+                "01023990",
+                "01029000",
+                "01031000",
+                "01039100",
+                "01039200",
+                "01041011",
+                "01041019"
+            ]
+        },
+        {
+            "text": "peitos",
+            "limit": 2,
+            "codes": ["02071411", "02071421"]
+        }
+    ],
+    "searchLimitErrors": [0, -1],
+    "isValidOn": [
+        {
+            "input": "01012100",
+            "date": "2022-04-01",
+            "valid": true
+        },
+        {
+            "input": "0101.21.00",
+            "date": "2030-01-01",
+            "valid": true
+        },
+        {
+            "input": "02071200",
+            "date": "2022-04-01",
+            "valid": true
+        },
+        {
+            "input": "02071200",
+            "date": "2023-03-31",
+            "valid": true
+        },
+        {
+            "input": "02071200",
+            "date": "2023-04-01",
+            "valid": false
+        },
+        {
+            "input": "02071210",
+            "date": "2023-03-31",
+            "valid": false
+        },
+        {
+            "input": "02071210",
+            "date": "2023-04-01",
+            "valid": true
+        },
+        {
+            "input": "29309051",
+            "date": "2022-04-01",
+            "valid": true
+        },
+        {
+            "input": "29309051",
+            "date": "2024-03-31",
+            "valid": true
+        },
+        {
+            "input": "29309051",
+            "date": "2024-04-01",
+            "valid": true
+        },
+        {
+            "input": "29309051",
+            "date": "2026-01-31",
+            "valid": true
+        },
+        {
+            "input": "29309051",
+            "date": "2026-02-01",
+            "valid": true
+        },
+        {
+            "input": "38249983",
+            "date": "2026-10-31",
+            "valid": true
+        },
+        {
+            "input": "38249983",
+            "date": "2026-11-01",
+            "valid": true
+        },
+        {
+            "input": "01012101",
+            "date": "2024-01-01",
+            "valid": false
+        },
+        {
+            "input": "0101",
+            "date": "2024-01-01",
+            "valid": false
+        },
+        {
+            "input": "01",
+            "date": "2024-01-01",
+            "valid": false
+        },
+        {
+            "input": "abc",
+            "date": "2024-01-01",
+            "valid": false
+        },
+        {
+            "input": "",
+            "date": "2024-01-01",
+            "valid": false
+        },
+        {
+            "input": " 0207.12.00 ",
+            "date": "2023-01-15",
+            "valid": true
+        }
+    ],
+    "dateErrors": [
+        "2022-03-31",
+        "2021-12-31",
+        "1999-01-01",
+        "0000-01-01",
+        "2023-02-29",
+        "2100-02-29",
+        "2024-04-31",
+        "2024-13-01",
+        "2024-00-10",
+        "2024-01-00",
+        "2024-01-32",
+        "2024-1-01",
+        "24/12/2026",
+        "2024-01-01T00:00:00",
+        " 2024-01-01",
+        "",
+        "20240101",
+        "١٢٣٤-01-01"
+    ]
+}

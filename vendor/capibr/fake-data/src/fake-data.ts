@@ -1,4 +1,10 @@
-import { randomDigits, randomInt, ReasonCode, ValidationException } from '@capibr/core';
+import {
+    normalizeUf,
+    randomDigits,
+    randomInt,
+    ReasonCode,
+    ValidationException,
+} from '@capibr/core';
 import { PaymentCard, type CardBrand } from '@capibr/payment-card';
 import { format as formatCep } from '@capibr/cep';
 import { Cnh } from '@capibr/cnh';
@@ -63,13 +69,15 @@ function resolveUf(uf: unknown): string {
     if (uf === undefined) {
         return pick(UFS);
     }
-    // Maiúscula só nas letras ASCII, como faz o strtoupper() do PHP.
-    const value =
-        typeof uf === 'string' ? uf.replace(/[a-z]/g, (c) => c.toUpperCase()) : String(uf);
-    if (!UFS.includes(value)) {
-        throw new ValidationException('fake-data', ReasonCode.UnknownUf, value);
+    // A regra de UF de todos os pacotes: normalizeUf() do @capibr/core.
+    const value = String(uf);
+    const code = normalizeUf(value);
+    if (code === null) {
+        // O erro traz o valor dado com as letras ASCII em maiúscula, como o strtoupper() do PHP.
+        const shown = value.replace(/[a-z]/g, (c) => c.toUpperCase());
+        throw new ValidationException('fake-data', ReasonCode.UnknownUf, shown);
     }
-    return value;
+    return code;
 }
 
 /** Forma ASCII em minúsculas de um nome das tabelas, para os endereços de e-mail. */
@@ -113,7 +121,7 @@ function voterIdFor(uf: string): string {
 
 function checkSex(sex: unknown): Sex | undefined {
     if (sex !== undefined && sex !== 'F' && sex !== 'M') {
-        throw new RangeError(`gerador: sex must be 'F' or 'M', got ${JSON.stringify(sex)}`);
+        throw new RangeError(`fake-data: sex must be 'F' or 'M', got ${JSON.stringify(sex)}`);
     }
     return sex;
 }
@@ -122,7 +130,7 @@ function checkAge(age: unknown, fallback: number): number {
     const value = (age === undefined ? fallback : age) as number;
     if (!Number.isInteger(value) || value < 18 || value > 100) {
         throw new RangeError(
-            `gerador: ages must be integers from 18 to 100, got ${JSON.stringify(value)}`,
+            `fake-data: ages must be integers from 18 to 100, got ${JSON.stringify(value)}`,
         );
     }
     return value;
@@ -134,7 +142,7 @@ function checkPix(pix: unknown): PersonPixType | null {
     }
     if (!PERSON_PIX_TYPES.includes(pix as string)) {
         throw new RangeError(
-            `gerador: pix must be 'cpf', 'email', 'phone' or 'evp', got ${JSON.stringify(pix)}`,
+            `fake-data: pix must be 'cpf', 'email', 'phone' or 'evp', got ${JSON.stringify(pix)}`,
         );
     }
     return pix as PersonPixType;
@@ -154,7 +162,7 @@ export function person(options: PersonOptions = {}): Person {
     const minAge = checkAge(options.minAge, 18);
     const maxAge = checkAge(options.maxAge, 80);
     if (minAge > maxAge) {
-        throw new RangeError(`gerador: minAge (${minAge}) is above maxAge (${maxAge})`);
+        throw new RangeError(`fake-data: minAge (${minAge}) is above maxAge (${maxAge})`);
     }
     const pixType = checkPix(options.pix);
     const reference = referenceDay(options.referenceDate);

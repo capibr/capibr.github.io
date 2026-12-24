@@ -2728,6 +2728,98 @@
                 "brand": "visa",
                 "expiry": "09/27"
             }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": " Sp ",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "236835180116",
+                "pis": "09860657926",
+                "cns": "968681955132888",
+                "uf": "SP",
+                "cep": "14982696",
+                "phone": "1754257815",
+                "mobile": "17945124410",
+                "email": "juliana.machado25@example.com",
+                "pix": null
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "\t sp\n",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "834042501184",
+                "uf": "SP",
+                "openingDate": "2004-05-02",
+                "cep": "12393-637",
+                "phone": "(12) 5890-4751",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
+        },
+        {
+            "function": "person",
+            "options": {
+                "seed": 7,
+                "uf": "\u0000sp\u0000",
+                "referenceDate": "2026-12-23"
+            },
+            "output": {
+                "name": "Juliana Campos Machado",
+                "sex": "F",
+                "birthDate": "1976-05-20",
+                "age": 50,
+                "cpf": "42572175100",
+                "rg": "325292811",
+                "cnh": "12570956668",
+                "tituloEleitor": "236835180116",
+                "pis": "09860657926",
+                "cns": "968681955132888",
+                "uf": "SP",
+                "cep": "14982696",
+                "phone": "1754257815",
+                "mobile": "17945124410",
+                "email": "juliana.machado25@example.com",
+                "pix": null
+            }
+        },
+        {
+            "function": "company",
+            "options": {
+                "seed": 9,
+                "uf": "\u000bSP\r",
+                "referenceDate": "2026-12-23",
+                "formatted": true
+            },
+            "output": {
+                "legalName": "Pereira Serviços Contábeis Ltda",
+                "tradeName": "Contabilidade Pereira",
+                "cnpj": "87.629.166/5292-90",
+                "ie": "834042501184",
+                "uf": "SP",
+                "openingDate": "2004-05-02",
+                "cep": "12393-637",
+                "phone": "(12) 5890-4751",
+                "email": "contato@contabilidade-pereira.example.com"
+            }
         }
     ],
     "sequences": [
@@ -2912,13 +3004,6 @@
             "error": "unknown_uf"
         },
         {
-            "function": "person",
-            "options": {
-                "uf": " SP"
-            },
-            "error": "unknown_uf"
-        },
-        {
             "function": "company",
             "options": {
                 "uf": "Brasil"
@@ -3086,6 +3171,104 @@
                 "brand": "diners"
             },
             "error": "invalid_argument"
+        },
+        {
+            "function": "person",
+            "options": {
+                "uf": "\fSP"
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "company",
+            "options": {
+                "uf": "S P"
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "person",
+            "options": {
+                "uf": "S P"
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "company",
+            "options": {
+                "uf": " SP"
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "person",
+            "options": {
+                "uf": "SP "
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "company",
+            "options": {
+                "uf": "ＳＰ"
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "person",
+            "options": {
+                "uf": "ſp"
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "company",
+            "options": {
+                "uf": ""
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "person",
+            "options": {
+                "uf": " \t\n"
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "company",
+            "options": {
+                "uf": "XX"
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "person",
+            "options": {
+                "uf": "São Paulo"
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "company",
+            "options": {
+                "uf": "SP1"
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "person",
+            "options": {
+                "uf": "constructor"
+            },
+            "error": "unknown_uf"
+        },
+        {
+            "function": "company",
+            "options": {
+                "uf": "__proto__"
+            },
+            "error": "unknown_uf"
         }
     ]
 }

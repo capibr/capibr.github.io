@@ -24,7 +24,7 @@ export function parseDate(value: unknown): number {
         return days;
     }
     throw new RangeError(
-        `gerador: the reference date must be a YYYY-MM-DD date from 1900 on, got ${JSON.stringify(value)}`,
+        `fake-data: the reference date must be a YYYY-MM-DD date from 1900 on, got ${JSON.stringify(value)}`,
     );
 }
 

@@ -1,5 +1,5 @@
 // Números da seção de qualidade da home, tirados do capibr/br em 2026-12-24 (branch
-// integration/batch-2027-01, commit 05b9737). Atualize quando o spec ou as barreiras do CI
+// integration/batch-2027-01, commit c01d00d). Atualize quando o spec ou as barreiras do CI
 // mudarem.
 //   casos do spec: spec/*.json, itens em "cases" (mais "stateCases" na IE,
 //                  "buildCases" no pix-copia-e-cola, "byUf" no DDD e "sequences" e
@@ -19,23 +19,23 @@ export interface SpecCount {
 }
 
 export const specCases: SpecCount[] = [
-    { doc: 'IE', cases: 463, link: '/bibliotecas/ie' },
+    { doc: 'IE', cases: 474, link: '/bibliotecas/ie' },
     { doc: 'Telefone', cases: 227, link: '/bibliotecas/phone' },
-    { doc: 'DDD', cases: 157, link: '/bibliotecas/ddd' },
-    { doc: 'Gerador', cases: 140, link: '/bibliotecas/fake-data' },
+    { doc: 'DDD', cases: 172, link: '/bibliotecas/ddd' },
+    { doc: 'Gerador', cases: 157, link: '/bibliotecas/fake-data' },
     { doc: 'Copia e cola', cases: 97, link: '/bibliotecas/pix-copia-e-cola' },
+    { doc: 'Dias úteis', cases: 80, link: '/bibliotecas/business-days' },
     { doc: 'Extenso', cases: 79, link: '/bibliotecas/number-to-words' },
-    { doc: 'Boleto', cases: 64, link: '/bibliotecas/boleto' },
-    { doc: 'Feriados', cases: 60, link: '/bibliotecas/holidays' },
-    { doc: 'Dias úteis', cases: 57, link: '/bibliotecas/business-days' },
-    { doc: 'Conta', cases: 49, link: '/bibliotecas/bank-account' },
+    { doc: 'Feriados', cases: 75, link: '/bibliotecas/holidays' },
+    { doc: 'Boleto', cases: 71, link: '/bibliotecas/boleto' },
+    { doc: 'RG', cases: 58, link: '/bibliotecas/rg' },
     { doc: 'CNPJ', cases: 53, link: '/bibliotecas/cnpj' },
     { doc: 'Chave NF-e', cases: 53, link: '/bibliotecas/chave-nfe' },
     { doc: 'PIX', cases: 52, link: '/bibliotecas/pix' },
     { doc: 'CNH', cases: 50, link: '/bibliotecas/cnh' },
+    { doc: 'Conta', cases: 49, link: '/bibliotecas/bank-account' },
     { doc: 'Título', cases: 48, link: '/bibliotecas/titulo-eleitor' },
     { doc: 'Placa', cases: 43, link: '/bibliotecas/license-plate' },
-    { doc: 'RG', cases: 43, link: '/bibliotecas/rg' },
     { doc: 'CPF', cases: 42, link: '/bibliotecas/cpf' },
     { doc: 'CNS', cases: 40, link: '/bibliotecas/cns' },
     { doc: 'CEP', cases: 37, link: '/bibliotecas/cep' },

@@ -1,43 +1,13 @@
 import {
     AbstractValidatableDocument,
     documentMeta,
+    normalizeUf,
     randomDigits,
     ReasonCode,
     type DocumentMeta,
 } from '@capibr/core';
 import { Cpf } from '@capibr/cpf';
 import type { RgInfo, RgOptions } from './types.js';
-
-/** As 27 unidades federativas. */
-const UFS: readonly string[] = [
-    'AC',
-    'AL',
-    'AM',
-    'AP',
-    'BA',
-    'CE',
-    'DF',
-    'ES',
-    'GO',
-    'MA',
-    'MG',
-    'MS',
-    'MT',
-    'PA',
-    'PB',
-    'PE',
-    'PI',
-    'PR',
-    'RJ',
-    'RN',
-    'RO',
-    'RR',
-    'RS',
-    'SC',
-    'SE',
-    'SP',
-    'TO',
-];
 
 /** Põe em maiúscula só as letras ASCII, como faz o strtoupper() do PHP. */
 function upperAscii(value: string): string {
@@ -61,12 +31,11 @@ export class Rg extends AbstractValidatableDocument {
 
     constructor(value: string, options: RgOptions = {}) {
         super(value);
-        const uf =
-            typeof options.uf === 'string'
-                ? upperAscii(options.uf.replace(/[\t\n\v\f\r ]/g, ''))
-                : null;
-        this.ufUnknown = uf !== null && !UFS.includes(uf);
-        this.uf = this.ufUnknown ? null : uf;
+        // A UF segue a regra de todos os pacotes (normalizeUf() do @capibr/core); um valor dado
+        // que não indica estado deixa o número unknown_uf.
+        const given = typeof options.uf === 'string' ? options.uf : null;
+        this.uf = given === null ? null : normalizeUf(given);
+        this.ufUnknown = given !== null && this.uf === null;
         this.cin = options.cin === true;
     }
 

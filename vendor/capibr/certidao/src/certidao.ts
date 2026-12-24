@@ -36,9 +36,9 @@ export class Certidao extends AbstractValidatableDocument {
 
     /**
      * Gera uma matrícula válida de 32 dígitos: um código de serventia aleatório, acervo 01,
-     * RCPN 55, um ano de 1976 a 2025, um dos tipos de livro conhecidos, livro, folha e termo
-     * aleatórios e os dois dígitos verificadores. Só para dados de teste: não aponta para um
-     * registro real.
+     * RCPN 55, um ano de 1976 até o ano corrente (pelo relógio, em UTC), um dos tipos de livro
+     * conhecidos, livro, folha e termo aleatórios e os dois dígitos verificadores. Só para dados
+     * de teste: não aponta para um registro real.
      *
      * @returns Um número que sempre passa em {@link validate}.
      */
@@ -48,7 +48,7 @@ export class Certidao extends AbstractValidatableDocument {
             randomDigits(6) +
             '01' +
             '55' +
-            String(randomInt(1976, 2025)) +
+            String(randomInt(1976, new Date().getUTCFullYear())) +
             bookTypes[randomInt(0, bookTypes.length - 1)] +
             randomDigits(5) +
             randomDigits(3) +

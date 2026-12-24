@@ -10,3 +10,4 @@ export { ValidationException } from './exceptions/validation-exception.js';
 
 // Apoio
 export { randomInt, randomDigits } from './support/random.js';
+export { normalizeUf, UFS } from './support/uf.js';

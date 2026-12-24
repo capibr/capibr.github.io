@@ -32,7 +32,7 @@ export function sequence(seed: number): () => number {
 export function checkSeed(seed: unknown): number {
     if (!Number.isInteger(seed) || Math.abs(seed as number) > MAX_SEED) {
         throw new RangeError(
-            `gerador: the seed must be an integer from -${MAX_SEED} to ${MAX_SEED}`,
+            `fake-data: the seed must be an integer from -${MAX_SEED} to ${MAX_SEED}`,
         );
     }
     return seed as number;

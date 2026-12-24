@@ -396,6 +396,146 @@
                 "uf": null,
                 "checked": false
             }
+        },
+        {
+            "input": "12.345.678-9",
+            "uf": "sp",
+            "valid": true,
+            "normalized": "123456789",
+            "formatted": "123456789",
+            "info": {
+                "type": "rg",
+                "uf": "SP",
+                "checked": false
+            }
+        },
+        {
+            "input": "12.345.678-9",
+            "uf": " Sp ",
+            "valid": true,
+            "normalized": "123456789",
+            "formatted": "123456789",
+            "info": {
+                "type": "rg",
+                "uf": "SP",
+                "checked": false
+            }
+        },
+        {
+            "input": "12.345.678-9",
+            "uf": "\t sp\n",
+            "valid": true,
+            "normalized": "123456789",
+            "formatted": "123456789",
+            "info": {
+                "type": "rg",
+                "uf": "SP",
+                "checked": false
+            }
+        },
+        {
+            "input": "12.345.678-9",
+            "uf": "\u0000sp\u0000",
+            "valid": true,
+            "normalized": "123456789",
+            "formatted": "123456789",
+            "info": {
+                "type": "rg",
+                "uf": "SP",
+                "checked": false
+            }
+        },
+        {
+            "input": "12.345.678-9",
+            "uf": "\u000bSP\r",
+            "valid": true,
+            "normalized": "123456789",
+            "formatted": "123456789",
+            "info": {
+                "type": "rg",
+                "uf": "SP",
+                "checked": false
+            }
+        },
+        {
+            "input": "12.345.678-9",
+            "uf": "\fSP",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "123456789",
+            "formatted": "123456789"
+        },
+        {
+            "input": "12.345.678-9",
+            "uf": "S P",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "123456789",
+            "formatted": "123456789"
+        },
+        {
+            "input": "12.345.678-9",
+            "uf": " SP",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "123456789",
+            "formatted": "123456789"
+        },
+        {
+            "input": "12.345.678-9",
+            "uf": "SP ",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "123456789",
+            "formatted": "123456789"
+        },
+        {
+            "input": "12.345.678-9",
+            "uf": "ＳＰ",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "123456789",
+            "formatted": "123456789"
+        },
+        {
+            "input": "12.345.678-9",
+            "uf": "ſp",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "123456789",
+            "formatted": "123456789"
+        },
+        {
+            "input": "12.345.678-9",
+            "uf": " \t\n",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "123456789",
+            "formatted": "123456789"
+        },
+        {
+            "input": "12.345.678-9",
+            "uf": "SP1",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "123456789",
+            "formatted": "123456789"
+        },
+        {
+            "input": "12.345.678-9",
+            "uf": "constructor",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "123456789",
+            "formatted": "123456789"
+        },
+        {
+            "input": "12.345.678-9",
+            "uf": "__proto__",
+            "valid": false,
+            "reason": "unknown_uf",
+            "normalized": "123456789",
+            "formatted": "123456789"
         }
     ]
 }

@@ -1700,6 +1700,131 @@
                 "year": 1949
             },
             "error": true
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "sp"
+            },
+            "expected": true,
+            "source": "Lei SP nº 9.497/1997 (9 de julho); a UF é aparada como no trim() do PHP e só as letras ASCII mudam de caixa"
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-07-09",
+                "uf": " Sp "
+            },
+            "expected": true,
+            "source": "Lei SP nº 9.497/1997 (9 de julho); a UF é aparada como no trim() do PHP e só as letras ASCII mudam de caixa"
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "\t sp\n"
+            },
+            "expected": true,
+            "source": "Lei SP nº 9.497/1997 (9 de julho); a UF é aparada como no trim() do PHP e só as letras ASCII mudam de caixa"
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "\u0000sp\u0000"
+            },
+            "expected": true,
+            "source": "Lei SP nº 9.497/1997 (9 de julho); a UF é aparada como no trim() do PHP e só as letras ASCII mudam de caixa"
+        },
+        {
+            "function": "isHoliday",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "\u000bSP\r"
+            },
+            "expected": true,
+            "source": "Lei SP nº 9.497/1997 (9 de julho); a UF é aparada como no trim() do PHP e só as letras ASCII mudam de caixa"
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2026,
+                "uf": "\fSP"
+            },
+            "error": true
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2026,
+                "uf": "S P"
+            },
+            "error": true
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2026,
+                "uf": " SP"
+            },
+            "error": true
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2026,
+                "uf": "SP "
+            },
+            "error": true
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2026,
+                "uf": "ſp"
+            },
+            "error": true
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2026,
+                "uf": " \t\n"
+            },
+            "error": true
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2026,
+                "uf": "São Paulo"
+            },
+            "error": true
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2026,
+                "uf": "SP1"
+            },
+            "error": true
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2026,
+                "uf": "constructor"
+            },
+            "error": true
+        },
+        {
+            "function": "holidays",
+            "args": {
+                "year": 2026,
+                "uf": "__proto__"
+            },
+            "error": true
         }
     ]
 }

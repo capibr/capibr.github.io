@@ -498,6 +498,202 @@
             },
             "expected": "2026-01-21",
             "source": "Decreto AC nº 11.809/2025 (feriados estaduais de 2026)"
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "sp"
+            },
+            "expected": false,
+            "source": "Lei SP nº 9.497/1997 (9 de julho); a UF é aparada como no trim() do PHP e só as letras ASCII mudam de caixa"
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": " Sp "
+            },
+            "expected": false,
+            "source": "Lei SP nº 9.497/1997 (9 de julho); a UF é aparada como no trim() do PHP e só as letras ASCII mudam de caixa"
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "\t sp\n"
+            },
+            "expected": false,
+            "source": "Lei SP nº 9.497/1997 (9 de julho); a UF é aparada como no trim() do PHP e só as letras ASCII mudam de caixa"
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "\u0000sp\u0000"
+            },
+            "expected": false,
+            "source": "Lei SP nº 9.497/1997 (9 de julho); a UF é aparada como no trim() do PHP e só as letras ASCII mudam de caixa"
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "\u000bSP\r"
+            },
+            "expected": false,
+            "source": "Lei SP nº 9.497/1997 (9 de julho); a UF é aparada como no trim() do PHP e só as letras ASCII mudam de caixa"
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "\fSP"
+            },
+            "error": true
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "S P"
+            },
+            "error": true
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "S P"
+            },
+            "error": true
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": " SP"
+            },
+            "error": true
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "SP "
+            },
+            "error": true
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "ＳＰ"
+            },
+            "error": true
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "ſp"
+            },
+            "error": true
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": ""
+            },
+            "error": true
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": " \t\n"
+            },
+            "error": true
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "XX"
+            },
+            "error": true
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "São Paulo"
+            },
+            "error": true
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "SP1"
+            },
+            "error": true
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "constructor"
+            },
+            "error": true
+        },
+        {
+            "function": "isBusinessDay",
+            "args": {
+                "date": "2026-07-09",
+                "uf": "__proto__"
+            },
+            "error": true
+        },
+        {
+            "function": "addBusinessDays",
+            "args": {
+                "date": "2026-01-01",
+                "amount": 1000000
+            },
+            "expected": "5971-03-03",
+            "source": "Calculado dia a dia pela implementação sem cache (calendário federal e estadual das regras de @capibr/holidays)"
+        },
+        {
+            "function": "addBusinessDays",
+            "args": {
+                "date": "2026-01-01",
+                "amount": 1000000,
+                "uf": "SP",
+                "optional": true
+            },
+            "expected": "6029-11-06",
+            "source": "Calculado dia a dia pela implementação sem cache (calendário federal e estadual das regras de @capibr/holidays)"
+        },
+        {
+            "function": "addBusinessDays",
+            "args": {
+                "date": "9999-12-31",
+                "amount": -1000000,
+                "uf": "mt"
+            },
+            "expected": "6054-10-19",
+            "source": "Calculado dia a dia pela implementação sem cache (calendário federal e estadual das regras de @capibr/holidays)"
+        },
+        {
+            "function": "businessDaysBetween",
+            "args": {
+                "start": "2026-01-01",
+                "end": "5971-03-03"
+            },
+            "expected": 1000000,
+            "source": "Calculado dia a dia pela implementação sem cache (calendário federal e estadual das regras de @capibr/holidays)"
         }
     ]
 }

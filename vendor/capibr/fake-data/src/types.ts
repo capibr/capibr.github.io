@@ -27,7 +27,10 @@ export interface FakeDataOptions {
 
 /** Opções de {@link person}. */
 export interface PersonOptions extends FakeDataOptions {
-    /** Estado de residência (UF, em qualquer caixa); sorteado quando omitido. */
+    /**
+     * Estado de residência: a sigla da UF em qualquer caixa (só as letras ASCII), com os
+     * caracteres do trim() do PHP permitidos nas pontas; sorteado quando omitido.
+     */
     readonly uf?: string;
     /** Sorteado quando omitido. */
     readonly sex?: Sex;
@@ -43,7 +46,10 @@ export interface PersonOptions extends FakeDataOptions {
 
 /** Opções de {@link company}. */
 export interface CompanyOptions extends FakeDataOptions {
-    /** Estado da matriz (UF, em qualquer caixa); sorteado quando omitido. */
+    /**
+     * Estado da matriz: a sigla da UF em qualquer caixa (só as letras ASCII), com os
+     * caracteres do trim() do PHP permitidos nas pontas; sorteado quando omitido.
+     */
     readonly uf?: string;
     /**
      * Quando `true`, o CNPJ é alfanumérico (o formato que a Receita Federal emite a partir de
