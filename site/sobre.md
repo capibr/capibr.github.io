@@ -59,13 +59,13 @@ Toda biblioteca do Capibr segue as mesmas regras, conferidas no CI a cada pull r
 O roteiro é por fases, e cada fase só termina quando os pacotes estão publicados nas linguagens
 da fase, com a documentação neste site.
 
-| Fase | O que entra                                                                                                                                                                         | Situação                                                                                     |
-| :--: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-|  1   | A base: organização, [spec](/spec), este site, `core` e `cpf` em TypeScript e PHP.                                                                                                  | Em andamento: código pronto, primeira versão ainda não publicada                             |
-|  2   | Os documentos da identum, um pacote por documento: `cnpj` (com o alfanumérico), `ie`, `cnh`, `renavam`, `license-plate`, `titulo-eleitor`, `pis`, `cns`, `certidao`, e mais o `rg`. | Em andamento: todos com código pronto                                                        |
-|  3   | Pagamentos e fiscal: `pix`, `pix-copia-e-cola`, `payment-card`, `boleto`, `bank-account`, `bancos`, `chave-nfe`, `ncm`, `cfop`.                                                     | Em andamento: todos com código pronto, menos `bancos`, `ncm` e `cfop`                        |
-|  4   | Endereço, contato, datas e utilidades: `cep`, `phone`, `ddd`, `holidays`, `business-days`, `number-to-words` e o `fake-data`, com pessoas, empresas, veículos e cartões coerentes.  | Em andamento: todos com código pronto                                                        |
-|  5   | Novas linguagens e ferramentas: Python e Java, com os mesmos nomes e os mesmos casos do spec, a linha de comando `capibr` e o plugin do Faker.                                      | Em andamento: os 25 pacotes com código pronto em Python e em Java, e a CLI e o Faker prontos |
+| Fase | O que entra                                                                                                                                                                                | Situação                                                                                     |
+| :--: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+|  1   | A base: organização, [spec](/spec), este site, `core` e `cpf` em TypeScript e PHP.                                                                                                         | Em andamento: código pronto, primeira versão ainda não publicada                             |
+|  2   | Os documentos da identum, um pacote por documento: `cnpj` (com o alfanumérico), `ie`, `cnh`, `renavam`, `license-plate`, `titulo-eleitor`, `pis`, `cns`, `certidao`, e mais o `rg`.        | Em andamento: todos com código pronto                                                        |
+|  3   | Pagamentos e fiscal: `pix`, `pix-copia-e-cola`, `payment-card`, `boleto`, `bank-account`, `banks`, `chave-nfe`, `ncm`, `cfop`.                                                             | Em andamento: todos com código pronto                                                        |
+|  4   | Endereço, contato, datas e utilidades: `cep`, `phone`, `ddd`, `ibge`, `holidays`, `business-days`, `number-to-words` e o `fake-data`, com pessoas, empresas, veículos e cartões coerentes. | Em andamento: todos com código pronto                                                        |
+|  5   | Novas linguagens e ferramentas: Python e Java, com os mesmos nomes e os mesmos casos do spec, a linha de comando `capibr` e o plugin do Faker.                                             | Em andamento: os 29 pacotes com código pronto em Python e em Java, e a CLI e o Faker prontos |
 
 O que já existe e o que vem por aí, biblioteca por biblioteca, está no
 [catálogo](/bibliotecas/).
@@ -94,12 +94,12 @@ biblioteca erra.
 
 Os repositórios:
 
-| Repositório                                                               | O que tem                                                                                                             |
-| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| [capibr/br](https://github.com/capibr/br)                                 | Os 25 pacotes (o `core`, os documentos e as utilidades) em TypeScript, PHP, Python e Java, a CLI e o plugin do Faker. |
-| [capibr/spec](https://github.com/capibr/spec)                             | Os casos de teste compartilhados.                                                                                     |
-| [capibr/safeaccess-identum](https://github.com/capibr/safeaccess-identum) | A identum, com 13 documentos.                                                                                         |
-| [capibr/capibr.github.io](https://github.com/capibr/capibr.github.io)     | Este site.                                                                                                            |
+| Repositório                                                               | O que tem                                                                                                                         |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| [capibr/br](https://github.com/capibr/br)                                 | Os 29 pacotes (o `core`, os documentos, as tabelas e as utilidades) em TypeScript, PHP, Python e Java, a CLI e o plugin do Faker. |
+| [capibr/spec](https://github.com/capibr/spec)                             | Os casos de teste compartilhados.                                                                                                 |
+| [capibr/safeaccess-identum](https://github.com/capibr/safeaccess-identum) | A identum, com 13 documentos.                                                                                                     |
+| [capibr/capibr.github.io](https://github.com/capibr/capibr.github.io)     | Este site.                                                                                                                        |
 
 ## Segurança
 

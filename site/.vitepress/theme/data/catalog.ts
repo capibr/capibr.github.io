@@ -196,6 +196,34 @@ export const libraries: Library[] = [
         link: '/bibliotecas/bank-account',
     },
     {
+        name: 'banks',
+        label: 'Bancos',
+        summary: 'Os 473 participantes do STR, pelo código COMPE ou pelo ISPB.',
+        status: 'prerelease',
+        link: '/bibliotecas/banks',
+    },
+    {
+        name: 'ncm',
+        label: 'NCM',
+        summary: 'A tabela NCM vigente, com a hierarquia, a busca e as vigências desde 2022.',
+        status: 'prerelease',
+        link: '/bibliotecas/ncm',
+    },
+    {
+        name: 'cfop',
+        label: 'CFOP',
+        summary: 'Os 619 CFOP da tabela oficial, com vigência, indicadores e busca.',
+        status: 'prerelease',
+        link: '/bibliotecas/cfop',
+    },
+    {
+        name: 'ibge',
+        label: 'IBGE',
+        summary: 'As 27 UFs e os 5.571 municípios da DTB, com o dígito do código e a busca.',
+        status: 'prerelease',
+        link: '/bibliotecas/ibge',
+    },
+    {
         name: 'fake-data',
         label: 'Gerador',
         summary: 'Pessoa, empresa, veículo e cartão falsos e coerentes, para testes.',
@@ -229,8 +257,8 @@ export const libraries: Library[] = [
     },
 ];
 
-/** Documentos do roteiro, na ordem da página do catálogo. */
-export const upcoming: string[] = ['Bancos', 'NCM', 'CFOP'];
+/** Documentos do roteiro, na ordem da página do catálogo (vazio quando todos têm código pronto). */
+export const upcoming: string[] = [];
 
 export const statusLabel: Record<Status, string> = {
     prerelease: 'Pré-lançamento',

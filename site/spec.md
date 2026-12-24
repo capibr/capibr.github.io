@@ -73,9 +73,9 @@ de motivo, com a ordem em que são verificados, fica em
 | Python     | `packages/python/<nome>/tests/test_parity.py`                                |
 | Java       | `packages/java/<nome>/src/test/java/io/github/capibr/<nome>/ParityTest.java` |
 
-Os 25 pacotes de documentos e utilidades têm um teste de paridade em cada uma das quatro
+Os 29 pacotes de documentos, tabelas e utilidades têm um teste de paridade em cada uma das quatro
 linguagens, e todos leem os mesmos arquivos. Hoje o repositório [br](https://github.com/capibr/br)
-leva uma cópia dos casos dos pacotes dele em `spec/`: os 24 pacotes com casos (o `core` não tem) e
+leva uma cópia dos casos dos pacotes dele em `spec/`: os 28 pacotes com casos (o `core` não tem) e
 o `faker.json`, que confere que o plugin do Faker em JavaScript e em PHP gera documentos válidos
 para cada semente. O spec central reúne os 13 documentos herdados da identum e passa a ser a fonte
 única conforme cada pacote migra.

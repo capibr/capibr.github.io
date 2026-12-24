@@ -54,12 +54,12 @@ import { allLanguages, languageLabel, libraries, statusLabel, upcoming } from '.
                         </span>
                     </a>
                 </li>
-                <li>
+                <li v-if="upcoming.length > 0">
                     <a class="capi-lib-card is-more" :href="withBase('/bibliotecas/')">
                         <span class="capi-lib-name">Mais {{ upcoming.length }} a caminho</span>
                         <span class="capi-status is-soon">{{ statusLabel.soon }}</span>
                         <span class="capi-lib-summary">
-                            Bancos, NCM e CFOP. Veja o roteiro completo no catálogo.
+                            {{ upcoming.join(', ') }}. Veja o roteiro completo no catálogo.
                         </span>
                     </a>
                 </li>

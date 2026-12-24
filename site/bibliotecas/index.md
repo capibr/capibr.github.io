@@ -44,32 +44,33 @@ o SINTEGRA em BA, RS e PE de 14 dígitos, onde a identum divergia.
 
 ## Pagamentos
 
-| Biblioteca                                        | Status                                         | O que faz                                                                                                                |
-| ------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| [pix](/bibliotecas/pix)                           | <Badge type="warning" text="Pré-lançamento" /> | Chaves PIX (CPF, CNPJ, e-mail, telefone e aleatória), com o tipo da chave.                                               |
-| [pix-copia-e-cola](/bibliotecas/pix-copia-e-cola) | <Badge type="warning" text="Pré-lançamento" /> | Pix copia e cola (BR Code): lê os campos, confere a estrutura, a chave e o CRC, e monta o código estático.               |
-| [payment-card](/bibliotecas/payment-card)         | <Badge type="warning" text="Pré-lançamento" /> | Número de cartão de pagamento (Luhn), com a bandeira: Visa, Mastercard, Amex, Elo e Hipercard.                           |
-| [boleto](/bibliotecas/boleto)                     | <Badge type="warning" text="Pré-lançamento" /> | Linha digitável e código de barras de boletos bancários e de arrecadação, com banco, vencimento e valor.                 |
-| [bank-account](/bibliotecas/bank-account)         | <Badge type="warning" text="Pré-lançamento" /> | Agência e conta com dígito verificador do Banco do Brasil, Santander, Bradesco e Itaú, pelas regras dos próprios bancos. |
-| bancos                                            | <Badge type="info" text="Em breve" />          | Lista de bancos com código COMPE e ISPB.                                                                                 |
+| Biblioteca                                        | Status                                         | O que faz                                                                                                                            |
+| ------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| [pix](/bibliotecas/pix)                           | <Badge type="warning" text="Pré-lançamento" /> | Chaves PIX (CPF, CNPJ, e-mail, telefone e aleatória), com o tipo da chave.                                                           |
+| [pix-copia-e-cola](/bibliotecas/pix-copia-e-cola) | <Badge type="warning" text="Pré-lançamento" /> | Pix copia e cola (BR Code): lê os campos, confere a estrutura, a chave e o CRC, e monta o código estático.                           |
+| [payment-card](/bibliotecas/payment-card)         | <Badge type="warning" text="Pré-lançamento" /> | Número de cartão de pagamento (Luhn), com a bandeira: Visa, Mastercard, Amex, Elo e Hipercard.                                       |
+| [boleto](/bibliotecas/boleto)                     | <Badge type="warning" text="Pré-lançamento" /> | Linha digitável e código de barras de boletos bancários e de arrecadação, com banco, vencimento e valor.                             |
+| [bank-account](/bibliotecas/bank-account)         | <Badge type="warning" text="Pré-lançamento" /> | Agência e conta com dígito verificador do Banco do Brasil, Santander, Bradesco e Itaú, pelas regras dos próprios bancos.             |
+| [banks](/bibliotecas/banks)                       | <Badge type="warning" text="Pré-lançamento" /> | Os 473 bancos e demais participantes do STR, pela lista do Banco Central, com busca pelo código de três dígitos (COMPE) e pelo ISPB. |
 
 ## Fiscal
 
-| Biblioteca                          | Status                                         | O que faz                                                                                                     |
-| ----------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [chave-nfe](/bibliotecas/chave-nfe) | <Badge type="warning" text="Pré-lançamento" /> | Chave de acesso de 44 posições de NF-e, NFC-e, CT-e, MDF-e e outros oito documentos, com o CNPJ alfanumérico. |
-| ncm                                 | <Badge type="info" text="Em breve" />          | Códigos e descrições da Nomenclatura Comum do Mercosul.                                                       |
-| cfop                                | <Badge type="info" text="Em breve" />          | Código Fiscal de Operações e Prestações.                                                                      |
+| Biblioteca                          | Status                                         | O que faz                                                                                                                 |
+| ----------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| [chave-nfe](/bibliotecas/chave-nfe) | <Badge type="warning" text="Pré-lançamento" /> | Chave de acesso de 44 posições de NF-e, NFC-e, CT-e, MDF-e e outros oito documentos, com o CNPJ alfanumérico.             |
+| [ncm](/bibliotecas/ncm)             | <Badge type="warning" text="Pré-lançamento" /> | A tabela vigente da Nomenclatura Comum do Mercosul, com descrição, hierarquia, busca por texto e as vigências desde 2022. |
+| [cfop](/bibliotecas/cfop)           | <Badge type="warning" text="Pré-lançamento" /> | Os 619 Códigos Fiscais de Operações e Prestações da tabela oficial, com vigência, indicadores e busca.                    |
 
 ## Endereço, contato e datas
 
-| Biblioteca                                  | Status                                         | O que faz                                                                                            |
-| ------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| [cep](/bibliotecas/cep)                     | <Badge type="warning" text="Pré-lançamento" /> | CEP: formato, máscara e geração, sem consultar nenhum serviço.                                       |
-| [phone](/bibliotecas/phone)                 | <Badge type="warning" text="Pré-lançamento" /> | Telefone fixo, celular, satélite, 0800 e afins e códigos de emergência, pelas regras da Anatel.      |
-| [ddd](/bibliotecas/ddd)                     | <Badge type="warning" text="Pré-lançamento" /> | Os 67 DDDs em vigor, com o estado e municípios de cada um, pela tabela da Anatel.                    |
-| [holidays](/bibliotecas/holidays)           | <Badge type="warning" text="Pré-lançamento" /> | Feriados nacionais (incluindo os móveis) e estaduais e pontos facultativos federais, de 1950 a 9999. |
-| [business-days](/bibliotecas/business-days) | <Badge type="warning" text="Pré-lançamento" /> | Confere, soma e conta dias úteis, com os feriados nacionais e os do estado.                          |
+| Biblioteca                                  | Status                                         | O que faz                                                                                                                          |
+| ------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| [cep](/bibliotecas/cep)                     | <Badge type="warning" text="Pré-lançamento" /> | CEP: formato, máscara e geração, sem consultar nenhum serviço.                                                                     |
+| [phone](/bibliotecas/phone)                 | <Badge type="warning" text="Pré-lançamento" /> | Telefone fixo, celular, satélite, 0800 e afins e códigos de emergência, pelas regras da Anatel.                                    |
+| [ddd](/bibliotecas/ddd)                     | <Badge type="warning" text="Pré-lançamento" /> | Os 67 DDDs em vigor, com o estado e municípios de cada um, pela tabela da Anatel.                                                  |
+| [ibge](/bibliotecas/ibge)                   | <Badge type="warning" text="Pré-lançamento" /> | As 27 UFs e os 5.571 municípios da Divisão Territorial Brasileira do IBGE, com o dígito verificador do código e a busca pelo nome. |
+| [holidays](/bibliotecas/holidays)           | <Badge type="warning" text="Pré-lançamento" /> | Feriados nacionais (incluindo os móveis) e estaduais e pontos facultativos federais, de 1950 a 9999.                               |
+| [business-days](/bibliotecas/business-days) | <Badge type="warning" text="Pré-lançamento" /> | Confere, soma e conta dias úteis, com os feriados nacionais e os do estado.                                                        |
 
 ## Utilidades
 

@@ -27,8 +27,8 @@ que rodam este mesmo código.
 ::: info Validar não é consultar
 A validação prova que os números do boleto fecham, não que a cobrança existe, está em aberto ou
 já foi paga. Isso só o banco ou o convênio dizem. O pacote também não traz o nome do banco: o
-código (`bankCode`) é o da lista COMPE, que ganha um pacote próprio, `bancos`, no
-[roteiro](/bibliotecas/#pagamentos).
+código (`bankCode`) é o da lista COMPE, e o nome de cada código está no pacote
+[`banks`](/bibliotecas/banks).
 :::
 
 ## Instalação

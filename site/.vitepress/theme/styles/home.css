@@ -423,6 +423,11 @@
         grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
         gap: 40px;
     }
+
+    /* Sem nada a caminho, a faixa dos prontos ocupa a largura toda. */
+    .capi-strip-inner.is-single {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 .capi-strip-group {

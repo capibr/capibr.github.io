@@ -1258,8 +1258,8 @@ check('os números de qualidade somam certo e batem com os arquivos do spec', ()
         totalSpecCases,
         specCases.reduce((sum, item) => sum + item.cases, 0),
     );
-    assert.equal(totalSpecCases, 2094);
-    assert.equal(specCases.length, 24);
+    assert.equal(totalSpecCases, 2663);
+    assert.equal(specCases.length, 28);
 });
 
 const byLink = Object.fromEntries(specCases.map((item) => [item.link, item.cases]));
@@ -1275,15 +1275,36 @@ for (const name of [
     'ddd',
     'bank-account',
     'fake-data',
+    'banks',
+    'ibge',
+    'ncm',
+    'cfop',
 ]) {
     const spec = await readSpec(name);
-    const count =
-        spec.cases.length +
-        (spec.stateCases?.length ?? 0) +
-        (spec.buildCases?.length ?? 0) +
-        (spec.byUf?.length ?? 0) +
-        (spec.sequences?.length ?? 0) +
-        (spec.errors?.length ?? 0);
+    // As listas de casos de cada arquivo; as cópias da tabela (states, codes) não contam.
+    const count = [
+        'cases',
+        'stateCases',
+        'buildCases',
+        'byUf',
+        'sequences',
+        'errors',
+        'codeCases',
+        'ispbCases',
+        'findState',
+        'findMunicipality',
+        'isValidMunicipalityCode',
+        'municipalities',
+        'searchMunicipalities',
+        'format',
+        'chapter',
+        'search',
+        'searchLimitErrors',
+        'isValidOn',
+        'dateErrors',
+        'find',
+        'isValid',
+    ].reduce((sum, key) => sum + (spec[key]?.length ?? 0), 0);
     check(`qualidade: ${name} tem ${count} casos do spec na home`, () => {
         assert.equal(byLink[`/bibliotecas/${name}`], count);
     });

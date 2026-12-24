@@ -49,10 +49,14 @@ primeira versão ainda não foi publicada nos registros.
 | [rg](https://capibr.github.io/bibliotecas/rg)                             | RG pelo formato e a CIN pelo CPF.                                                                                        |
 | [boleto](https://capibr.github.io/bibliotecas/boleto)                     | Boleto bancário e de arrecadação, com banco, vencimento e valor.                                                         |
 | [bank-account](https://capibr.github.io/bibliotecas/bank-account)         | Agência e conta do Banco do Brasil, Santander, Bradesco e Itaú.                                                          |
+| [banks](https://capibr.github.io/bibliotecas/banks)                       | Os participantes do STR, pelo código COMPE ou pelo ISPB.                                                                 |
 | [pix-copia-e-cola](https://capibr.github.io/bibliotecas/pix-copia-e-cola) | Pix copia e cola (BR Code): leitura, validação e montagem.                                                               |
 | [chave-nfe](https://capibr.github.io/bibliotecas/chave-nfe)               | Chave de acesso de 44 posições de NF-e, NFC-e, CT-e e outros.                                                            |
+| [ncm](https://capibr.github.io/bibliotecas/ncm)                           | A tabela NCM vigente, com hierarquia, busca e vigências.                                                                 |
+| [cfop](https://capibr.github.io/bibliotecas/cfop)                         | Os 619 CFOP da tabela oficial, com vigência e indicadores.                                                               |
 | [phone](https://capibr.github.io/bibliotecas/phone)                       | Telefones pelas regras de numeração da Anatel.                                                                           |
 | [ddd](https://capibr.github.io/bibliotecas/ddd)                           | Os 67 DDDs em vigor, com estado e municípios.                                                                            |
+| [ibge](https://capibr.github.io/bibliotecas/ibge)                         | As 27 UFs e os 5.571 municípios do IBGE, com o dígito do código.                                                         |
 | [holidays](https://capibr.github.io/bibliotecas/holidays)                 | Feriados nacionais e estaduais e pontos facultativos.                                                                    |
 | [business-days](https://capibr.github.io/bibliotecas/business-days)       | Confere, soma e conta dias úteis.                                                                                        |
 | [number-to-words](https://capibr.github.io/bibliotecas/number-to-words)   | Números, valores em reais e ordinais por extenso.                                                                        |
@@ -113,7 +117,7 @@ O build falha se algum link interno estiver quebrado.
 As ferramentas online rodam o próprio código-fonte dos pacotes, para mostrar exatamente o que
 eles devolvem. Como o CI deste repositório não enxerga o
 [capibr/br](https://github.com/capibr/br), o código usado fica copiado em `vendor/capibr/`
-(os 25 pacotes, cada um com o seu `src`, e os casos do spec em `vendor/capibr/spec`) e o VitePress
+(os 29 pacotes, cada um com o seu `src`, e os casos do spec em `vendor/capibr/spec`) e o VitePress
 aponta os `@capibr/<nome>` para essas cópias. O `npm test` roda as ferramentas contra esses casos.
 
 **Não edite `vendor/` à mão.** Para atualizar depois de uma mudança no `br`:

@@ -7,7 +7,7 @@ const siteUrl = 'https://capibr.github.io';
 const org = 'https://github.com/capibr';
 const title = 'Capibr';
 const description =
-    'Bibliotecas abertas e sem dependências para o que só existe no Brasil: validar, formatar e gerar CPF, CNPJ, IE, PIX, boleto, agência e conta, CNH, placa, telefone, CEP e mais, além de feriados, dias úteis, valores por extenso e dados de teste coerentes, com a mesma API em TypeScript, PHP, Python e Java, além de uma linha de comando e um plugin do Faker.';
+    'Bibliotecas abertas e sem dependências para o que só existe no Brasil: validar, formatar e gerar CPF, CNPJ, IE, PIX, boleto, agência e conta, CNH, placa, telefone, CEP e mais, consultar bancos, municípios do IBGE, NCM e CFOP, além de feriados, dias úteis, valores por extenso e dados de teste coerentes, com a mesma API em TypeScript, PHP, Python e Java, além de uma linha de comando e um plugin do Faker.';
 
 const vendor = (path: string): string =>
     fileURLToPath(new URL(`../../vendor/capibr/${path}`, import.meta.url));
@@ -232,10 +232,14 @@ function sidebar() {
                 { text: 'payment-card', link: '/bibliotecas/payment-card' },
                 { text: 'boleto', link: '/bibliotecas/boleto' },
                 { text: 'bank-account', link: '/bibliotecas/bank-account' },
+                { text: 'banks', link: '/bibliotecas/banks' },
                 { text: 'chave-nfe', link: '/bibliotecas/chave-nfe' },
+                { text: 'ncm', link: '/bibliotecas/ncm' },
+                { text: 'cfop', link: '/bibliotecas/cfop' },
                 { text: 'cep', link: '/bibliotecas/cep' },
                 { text: 'phone', link: '/bibliotecas/phone' },
                 { text: 'ddd', link: '/bibliotecas/ddd' },
+                { text: 'ibge', link: '/bibliotecas/ibge' },
                 { text: 'holidays', link: '/bibliotecas/holidays' },
                 { text: 'business-days', link: '/bibliotecas/business-days' },
                 { text: 'number-to-words', link: '/bibliotecas/number-to-words' },

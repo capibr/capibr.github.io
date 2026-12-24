@@ -8,7 +8,7 @@ const ready = libraries.filter((lib) => lib.name !== 'core' && !lib.tool);
 
 <template>
     <section class="capi-strip" aria-label="Documentos cobertos">
-        <div class="capi-wrap capi-strip-inner">
+        <div class="capi-wrap capi-strip-inner" :class="{ 'is-single': upcoming.length === 0 }">
             <div class="capi-strip-group">
                 <h2 class="capi-strip-title">Prontos no código</h2>
                 <ul class="capi-strip-list">
@@ -25,7 +25,7 @@ const ready = libraries.filter((lib) => lib.name !== 'core' && !lib.tool);
                     </li>
                 </ul>
             </div>
-            <div class="capi-strip-group">
+            <div v-if="upcoming.length > 0" class="capi-strip-group">
                 <h2 class="capi-strip-title">A caminho</h2>
                 <ul class="capi-strip-list">
                     <li v-for="doc in upcoming" :key="doc">

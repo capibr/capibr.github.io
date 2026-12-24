@@ -3,7 +3,11 @@
 // mudarem.
 //   casos do spec: spec/*.json, itens em "cases" (mais "stateCases" na IE,
 //                  "buildCases" no pix-copia-e-cola, "byUf" no DDD e "sequences" e
-//                  "errors" no fake-data)
+//                  "errors" no fake-data); nas tabelas, as listas de casos de cada função
+//                  ("codeCases" e "ispbCases" em banks, "findState" a "searchMunicipalities"
+//                  em ibge, "format" a "dateErrors" em ncm e "find" a "search" em cfop), sem
+//                  as cópias da tabela ("states" em ibge, "codes" em cfop). banks, ibge, ncm e
+//                  cfop vêm dos branches feat/banks, feat/ibge, feat/ncm e feat/cfop.
 //   cobertura:     limites do vitest.config.ts em todo pacote JS (100), fail_under do
 //                  pyproject.toml em todo pacote Python (100) e o JaCoCo do pom.xml do
 //                  Java (100% de linhas, branches e métodos)
@@ -20,12 +24,16 @@ export interface SpecCount {
 
 export const specCases: SpecCount[] = [
     { doc: 'IE', cases: 474, link: '/bibliotecas/ie' },
+    { doc: 'IBGE', cases: 234, link: '/bibliotecas/ibge' },
     { doc: 'Telefone', cases: 227, link: '/bibliotecas/phone' },
     { doc: 'DDD', cases: 172, link: '/bibliotecas/ddd' },
     { doc: 'Gerador', cases: 157, link: '/bibliotecas/fake-data' },
+    { doc: 'NCM', cases: 132, link: '/bibliotecas/ncm' },
+    { doc: 'CFOP', cases: 127, link: '/bibliotecas/cfop' },
     { doc: 'Copia e cola', cases: 97, link: '/bibliotecas/pix-copia-e-cola' },
     { doc: 'Dias úteis', cases: 80, link: '/bibliotecas/business-days' },
     { doc: 'Extenso', cases: 79, link: '/bibliotecas/number-to-words' },
+    { doc: 'Bancos', cases: 76, link: '/bibliotecas/banks' },
     { doc: 'Feriados', cases: 75, link: '/bibliotecas/holidays' },
     { doc: 'Boleto', cases: 71, link: '/bibliotecas/boleto' },
     { doc: 'RG', cases: 58, link: '/bibliotecas/rg' },
@@ -57,7 +65,7 @@ export const gates: Gate[] = [
     {
         value: '100%',
         label: 'de cobertura',
-        detail: 'Linhas e branches, nos 103 pacotes: 27 em TypeScript (os 25 documentos, a CLI e o Faker), 26 em PHP, 25 em Python e 25 em Java. O CI falha abaixo disso.',
+        detail: 'Linhas e branches, nos 119 pacotes: 31 em TypeScript (os 29 de documentos, tabelas e utilidades, a CLI e o Faker), 30 em PHP, 29 em Python e 29 em Java. O CI falha abaixo disso.',
     },
     {
         value: '100%',
