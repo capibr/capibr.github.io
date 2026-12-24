@@ -271,6 +271,61 @@
     gap: 6px;
 }
 
+/* A hierarquia da NCM: do capítulo ao item consultado, um nível por linha. */
+.vp-doc .capi-tree {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.vp-doc .capi-tree li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    margin: 0;
+}
+
+.vp-doc .capi-tree li.is-current {
+    font-weight: 650;
+}
+
+.capi-tree-level {
+    color: var(--vp-c-text-2);
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.capi-tree-path {
+    display: block;
+    color: var(--vp-c-text-2);
+    font-size: 13px;
+}
+
+/* Os indicadores de um CFOP, que só informam e não são botões. */
+.capi-flag {
+    display: inline-flex;
+    align-items: center;
+    cursor: default;
+}
+
+/* Um texto longo (a nota explicativa do CFOP) quebra nas palavras, não em qualquer letra. */
+.capi-result dd.capi-prose {
+    word-break: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.55;
+}
+
+.capi-lazy-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
 .capi-reason-text {
     flex-basis: 100%;
     color: var(--vp-c-text-1);

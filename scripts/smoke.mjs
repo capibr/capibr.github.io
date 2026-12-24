@@ -34,6 +34,10 @@ await build({
             `export * from ${JSON.stringify(join(tools, 'ufs.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'bank-account.ts'))};`,
             `export * from ${JSON.stringify(join(tools, 'fake-data.ts'))};`,
+            `export * as banksTool from ${JSON.stringify(join(tools, 'banks.ts'))};`,
+            `export * as ibgeTool from ${JSON.stringify(join(tools, 'ibge.ts'))};`,
+            `export * as ncmTool from ${JSON.stringify(join(tools, 'ncm.ts'))};`,
+            `export * as cfopTool from ${JSON.stringify(join(tools, 'cfop.ts'))};`,
             `export * from ${JSON.stringify(join(root, 'site', '.vitepress', 'theme', 'data', 'quality.ts'))};`,
             `export * from ${JSON.stringify(join(root, 'site', '.vitepress', 'theme', 'data', 'catalog.ts'))};`,
             `export * from ${JSON.stringify(join(root, 'site', '.vitepress', 'moved.ts'))};`,
@@ -76,6 +80,10 @@ await build({
                 'rg',
                 'bank-account',
                 'fake-data',
+                'banks',
+                'ibge',
+                'ncm',
+                'cfop',
             ].map((name) => [
                 `@capibr/${name}`,
                 join(root, 'vendor', 'capibr', name, 'src', 'index.ts'),
@@ -166,6 +174,10 @@ const {
     FIELD_LABELS,
     literal,
     movedLibraries,
+    banksTool,
+    ibgeTool,
+    ncmTool,
+    cfopTool,
 } = await import(pathToFileURL(outfile).href);
 
 const specDir = join(root, 'vendor', 'capibr', 'spec');
@@ -1252,6 +1264,347 @@ check('fake-data: a ferramenta, as opções e os erros', () => {
     assert.equal(literal(42), '42');
     assert.equal(literal(true), 'true');
 });
+
+// Bancos, estados e municípios, NCM e CFOP: as ferramentas que baixam a tabela do pacote quando
+// aparecem na tela (tools/banks.ts, ibge.ts, ncm.ts e cfop.ts), contra todos os casos do spec.
+
+{
+    const spec = await readSpec('banks');
+    const { findByCode, findByIspb, all } = banksTool;
+    check(
+        `banks: todos os casos do spec/banks.json (${spec.codeCases.length} códigos, ${spec.ispbCases.length} ISPBs)`,
+        () => {
+            assert.equal(spec.document, 'banks');
+            for (const c of spec.codeCases) {
+                assert.deepEqual(findByCode(c.input), c.bank, JSON.stringify(c.input));
+                if (typeof c.input === 'string') {
+                    assert.deepEqual(banksTool.lookupBank('code', c.input).bank, c.bank);
+                }
+            }
+            for (const c of spec.ispbCases) {
+                assert.deepEqual(findByIspb(c.input), c.bank, JSON.stringify(c.input));
+                if (typeof c.input === 'string') {
+                    assert.deepEqual(banksTool.lookupBank('ispb', c.input).bank, c.bank);
+                }
+            }
+            const list = all();
+            assert.equal(list.length, spec.count);
+            assert.equal(list.filter((bank) => bank.code !== null).length, spec.withCode);
+            assert.deepEqual(list[0], spec.first);
+            assert.deepEqual(list.at(-1), spec.last);
+        },
+    );
+}
+
+check('banks: a ferramenta, os exemplos, os sem código e o filtro por nome', () => {
+    const { lookupBank, bankFacts, banksWithoutCode, filterBanksByName, BANK_EXAMPLES } = banksTool;
+    for (const by of ['code', 'ispb']) {
+        const examples = BANK_EXAMPLES[by];
+        assert.notEqual(lookupBank(by, examples[0]).bank, null, `${by} ${examples[0]}`);
+        assert.equal(lookupBank(by, examples.at(-1)).bank, null, `${by} ${examples.at(-1)}`);
+    }
+    assert.equal(lookupBank('code', ' 1 ').call, "findByCode(' 1 ')");
+    assert.equal(lookupBank('ispb', '208').call, "findByIspb('208')");
+    assert.equal(lookupBank('ispb', '00038121').bank.code, null);
+    const facts = bankFacts(lookupBank('code', '001').bank);
+    assert.deepEqual(
+        facts.map((f) => f.label),
+        [
+            'nome reduzido',
+            'nome extenso',
+            'código',
+            'ISPB',
+            'na Compe',
+            'acesso ao STR',
+            'início da operação',
+        ],
+    );
+    assert.equal(facts.find((f) => f.label === 'início da operação').value, '22/04/2002');
+    assert.equal(
+        bankFacts(lookupBank('ispb', '00038121').bank).find((f) => f.label === 'código').value,
+        'sem código de três dígitos',
+    );
+    const without = banksWithoutCode();
+    assert.equal(without.length, 10);
+    assert.deepEqual(
+        without.map((bank) => bank.shortName),
+        [
+            'Selic',
+            'Bacen',
+            'CIP SA Siloc',
+            'CIP SA Sitraf',
+            'CERC S.A.',
+            'Balcão B3',
+            'CIP SA C3',
+            'CSDBR',
+            'Câmara B3',
+            'Câmbio B3',
+        ],
+    );
+    const caixa = filterBanksByName('caixa economica');
+    assert.ok(caixa.banks.some((bank) => bank.code === '104'));
+    const many = filterBanksByName('banco');
+    assert.ok(many.total > many.banks.length);
+    assert.equal(many.banks.length, 20);
+    assert.deepEqual(filterBanksByName('   '), { total: 0, banks: [] });
+});
+
+{
+    const spec = await readSpec('ibge');
+    const t = ibgeTool;
+    const total =
+        spec.findState.length +
+        spec.findMunicipality.length +
+        spec.isValidMunicipalityCode.length +
+        spec.municipalities.length +
+        spec.searchMunicipalities.length;
+    check(`ibge: todos os casos do spec/ibge.json (${total})`, () => {
+        assert.equal(spec.document, 'ibge');
+        assert.deepEqual(t.states(), spec.states);
+        for (const c of spec.findState) {
+            assert.deepEqual(t.findState(c.input), c.state, JSON.stringify(c.input));
+        }
+        for (const c of spec.findMunicipality) {
+            assert.deepEqual(t.findMunicipality(c.input), c.municipality, JSON.stringify(c.input));
+        }
+        for (const c of spec.isValidMunicipalityCode) {
+            assert.equal(t.isValidMunicipalityCode(c.input), c.valid, JSON.stringify(c.input));
+            if (typeof c.input === 'string') {
+                assert.equal(t.checkMunicipalityCode(c.input).valid, c.valid, c.input);
+            }
+        }
+        for (const c of spec.municipalities) {
+            const list = 'uf' in c ? t.municipalities(c.uf) : t.municipalities();
+            assert.equal(list.length, c.count, JSON.stringify(c.uf));
+            if ('first' in c) {
+                assert.equal(list[0].code, c.first);
+                assert.equal(list.at(-1).code, c.last);
+            }
+        }
+        for (const c of spec.searchMunicipalities) {
+            const found =
+                'uf' in c ? t.searchMunicipalities(c.name, c.uf) : t.searchMunicipalities(c.name);
+            assert.deepEqual(
+                found.map((m) => m.code),
+                c.codes,
+                `${JSON.stringify(c.name)} ${JSON.stringify(c.uf)}`,
+            );
+            // No seletor da ferramenta, '' é "Todos"; no pacote, uma UF vazia não existe.
+            if ((typeof c.uf === 'string' && c.uf !== '') || !('uf' in c)) {
+                const viaTool = t.searchByName(c.name, c.uf ?? '', 10_000);
+                assert.deepEqual(
+                    viaTool.municipalities.map((m) => m.code),
+                    c.codes,
+                );
+            }
+        }
+        assert.equal(t.municipalities().length, spec.municipalityCount);
+    });
+
+    check('ibge: os nove códigos fora da regra do dígito e a conferência da ferramenta', () => {
+        assert.deepEqual([...t.CHECK_DIGIT_EXCEPTIONS], spec.checkDigitExceptions);
+        assert.equal(spec.checkDigitExceptions.length, 9);
+        let ruled = 0;
+        for (const m of t.municipalities()) {
+            const digits = String(m.code);
+            const exception = t.CHECK_DIGIT_EXCEPTIONS.includes(m.code);
+            const follows = t.expectedCheckDigit(digits) === Number(digits[6]);
+            assert.equal(follows, !exception, digits);
+            assert.equal(
+                t.checkMunicipalityCode(digits).verdict,
+                exception ? 'exception' : 'found',
+            );
+            if (follows) ruled++;
+        }
+        assert.equal(ruled, spec.municipalityCount - 9);
+        assert.equal(t.expectedCheckDigit('510340'), 3);
+        assert.deepEqual(
+            t.CODE_EXAMPLES.map((code) => t.checkMunicipalityCode(code).verdict),
+            ['found', 'bad_check_digit', 'exception', 'found', 'unknown_uf', 'invalid_format'],
+        );
+        assert.equal(t.checkMunicipalityCode('5103404').expectedDigit, 3);
+        // Um código com a forma, a UF e o dígito certos, mas fora da tabela.
+        let outside = null;
+        for (let n = 510000; n < 520000 && outside === null; n++) {
+            const code = `${n}${t.expectedCheckDigit(String(n))}`;
+            if (t.findMunicipality(code) === null) outside = code;
+        }
+        const unknown = t.checkMunicipalityCode(outside);
+        assert.equal(unknown.verdict, 'unknown');
+        assert.equal(unknown.valid, true);
+        assert.equal(unknown.municipality, null);
+        for (const example of t.SEARCH_EXAMPLES) {
+            assert.ok(t.searchByName(example, '').total > 0, example);
+        }
+        assert.equal(t.searchByName('sao paulo', '').municipalities[0].name, 'São Paulo');
+        assert.equal(t.searchByName('a', '', 25).municipalities.length, 25);
+        assert.deepEqual(t.stateSummary('MT'), {
+            state: { code: 51, uf: 'MT', name: 'Mato Grosso', region: 'Centro-Oeste' },
+            count: 142,
+        });
+        assert.equal(t.stateSummary('XX'), null);
+    });
+}
+
+{
+    const spec = await readSpec('ncm');
+    const t = ncmTool;
+    const total =
+        spec.cases.length +
+        spec.format.length +
+        spec.chapter.length +
+        spec.search.length +
+        spec.searchLimitErrors.length +
+        spec.isValidOn.length +
+        spec.dateErrors.length;
+    check(`ncm: todos os casos do spec/ncm.json (${total})`, () => {
+        assert.equal(spec.document, 'ncm');
+        for (const c of spec.cases) {
+            assert.equal(t.isValid(c.input), c.valid, c.input);
+            assert.deepEqual(t.find(c.input), c.find ?? null, c.input);
+            const lookup = t.lookupNcm(c.input);
+            if (lookup.kind === 'code') {
+                assert.deepEqual(lookup.info, c.find ?? null, c.input);
+                assert.equal(lookup.valid, c.valid, c.input);
+            }
+        }
+        for (const c of spec.format) assert.equal(t.format(c.input), c.formatted, c.input);
+        for (const c of spec.chapter) assert.deepEqual(t.chapter(c.input), c.chapter, c.input);
+        for (const c of spec.search) {
+            const found = 'limit' in c ? t.search(c.text, c.limit) : t.search(c.text);
+            assert.deepEqual(
+                found.map((item) => item.code),
+                c.codes,
+                c.text,
+            );
+        }
+        for (const limit of spec.searchLimitErrors) {
+            assert.throws(() => t.search('cavalos', limit), RangeError);
+        }
+        for (const c of spec.isValidOn) {
+            assert.equal(t.isValidOn(c.input, c.date), c.valid, `${c.input} ${c.date}`);
+            const viaTool = t.inForceOn(c.input, c.date);
+            if (/^\d{4}-\d{2}-\d{2}$/.test(c.date)) {
+                assert.deepEqual(viaTool, { ok: true, value: c.valid }, `${c.input} ${c.date}`);
+            }
+        }
+        for (const date of spec.dateErrors) {
+            assert.throws(() => t.isValidOn('01012100', date), date);
+            assert.equal(t.inForceOn('01012100', date).ok, false, date);
+        }
+    });
+
+    check('ncm: a ferramenta lê código ou texto e mostra a hierarquia', () => {
+        for (const example of t.NCM_EXAMPLES) {
+            const lookup = t.lookupNcm(example);
+            if (lookup.kind === 'search') assert.ok(lookup.results.length > 0, example);
+        }
+        const horse = t.lookupNcm('0101.21.00');
+        assert.equal(horse.kind, 'code');
+        assert.equal(horse.valid, true);
+        assert.equal(horse.eightDigits, true);
+        assert.deepEqual(
+            horse.info.hierarchy.map((item) => t.levelOf(item.code)),
+            ['capítulo', 'posição', 'subposição'],
+        );
+        assert.equal(t.levelOf(horse.info.code), 'subitem');
+        const honey = t.lookupNcm('0409.00.00');
+        assert.deepEqual(
+            honey.info.hierarchy.map((item) => item.code),
+            ['04'],
+        );
+        const position = t.lookupNcm('0101');
+        assert.equal(position.valid, false);
+        assert.equal(position.eightDigits, false);
+        assert.equal(position.info.description, 'Cavalos, asininos e muares, vivos.');
+        const gone = t.lookupNcm('0207.12.00');
+        assert.equal(gone.info, null);
+        assert.equal(gone.chapter.code, '02');
+        assert.deepEqual(t.inForceOn('0207.12.00', '2023-03-31'), { ok: true, value: true });
+        assert.deepEqual(t.inForceOn('0207.12.00', '2023-04-01'), { ok: true, value: false });
+        assert.equal(t.inForceOn('0207.12.00', '2022-03-31').ok, false);
+        assert.equal(t.inForceOn('0207.12.00', '2023-02-30').ok, false);
+        assert.equal(t.inForceOn('0207.12.00', '').ok, false);
+        const many = t.lookupNcm('outros', 25);
+        assert.equal(many.kind, 'search');
+        assert.equal(many.results.length, 25);
+        assert.equal(many.more, true);
+        assert.deepEqual(t.lookupNcm('xyzxyz'), { kind: 'search', results: [], more: false });
+    });
+}
+
+{
+    const spec = await readSpec('cfop');
+    const t = cfopTool;
+    const total = spec.find.length + spec.isValid.length + spec.format.length + spec.search.length;
+    check(`cfop: todos os casos do spec/cfop.json (${total})`, () => {
+        assert.equal(spec.document, 'cfop');
+        const list = t.all();
+        assert.equal(list.length, spec.count);
+        assert.deepEqual(
+            list.map((entry) => entry.code),
+            spec.codes,
+        );
+        for (const c of spec.find) {
+            assert.deepEqual(t.find(c.input), c.info ?? null, JSON.stringify(c.input));
+        }
+        for (const c of spec.isValid) {
+            const label = `${JSON.stringify(c.input)} ${c.date}`;
+            if (c.error) {
+                assert.throws(() => t.isValid(c.input, c.date), label);
+                if (typeof c.input === 'string' && t.format(c.input) !== null) {
+                    assert.equal(t.lookupCfop(c.input, c.date).valid, null, label);
+                }
+                continue;
+            }
+            const valid = 'date' in c ? t.isValid(c.input, c.date) : t.isValid(c.input);
+            assert.equal(valid, c.valid, label);
+            // Um texto sem a forma de CFOP vai para a busca, não para isValid().
+            if (typeof c.input === 'string' && 'date' in c && t.format(c.input) !== null) {
+                assert.equal(t.lookupCfop(c.input, c.date).valid, c.valid, label);
+            }
+        }
+        for (const c of spec.format) {
+            assert.equal(t.format(c.input), c.formatted, JSON.stringify(c.input));
+        }
+        for (const c of spec.search) {
+            assert.deepEqual(
+                t.search(c.text).map((entry) => entry.code),
+                c.codes,
+                c.text,
+            );
+        }
+    });
+
+    check('cfop: a ferramenta lê código ou texto, com a operação e os indicadores', () => {
+        for (const example of t.CFOP_EXAMPLES) {
+            const lookup = t.lookupCfop(example, '2026-12-24');
+            if (lookup.kind === 'search') assert.ok(lookup.total > 0, example);
+        }
+        const sale = t.lookupCfop('5102', '2026-12-24');
+        assert.equal(sale.kind, 'code');
+        assert.equal(sale.formatted, '5.102');
+        assert.equal(sale.valid, true);
+        assert.equal(t.describeOperation(sale.info), 'Saída, dentro do estado');
+        assert.ok(t.activeFlags(sale.info).some((flag) => flag.column === 'indNFe'));
+        assert.equal(t.lookupCfop('5452', '2019-11-30').valid, false);
+        assert.equal(t.lookupCfop('5452', '2019-12-01').valid, true);
+        const missing = t.lookupCfop('5100', '2026-12-24');
+        assert.equal(missing.info, null);
+        assert.equal(missing.formatted, '5.100');
+        assert.equal(t.lookupCfop('5102', '2026-02-30').valid, null);
+        const fuel = t.lookupCfop('combustiveis armazenagem', '2026-12-24');
+        assert.equal(fuel.total, 12);
+        const many = t.lookupCfop('a', '2026-12-24', 30);
+        assert.equal(many.results.length, 30);
+        assert.ok(many.total > 30);
+        assert.equal(t.CFOP_FLAGS.length, 9);
+        for (const entry of t.all()) {
+            assert.ok(t.describeOperation(entry).includes(','), entry.code);
+            for (const flag of t.activeFlags(entry)) assert.ok(flag.label, entry.code);
+        }
+    });
+}
 
 check('os números de qualidade somam certo e batem com os arquivos do spec', () => {
     assert.equal(

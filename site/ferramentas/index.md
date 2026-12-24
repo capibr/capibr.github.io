@@ -1,5 +1,5 @@
 ---
-description: Valide e gere CPF, CNPJ (com o alfanumérico), chave PIX, Pix copia e cola, boleto, agência e conta, chave de NF-e, Inscrição Estadual, CNH, RENAVAM, placa, título de eleitor, RG, certidão, PIS, CNS, cartão de teste, CEP e telefone online, consulte DDD e feriados, conte dias úteis, escreva valores por extenso e gere pessoas, empresas e veículos falsos para teste, no navegador, com o código das bibliotecas Capibr. Nada do que você digita sai da página.
+description: Valide e gere CPF, CNPJ (com o alfanumérico), chave PIX, Pix copia e cola, boleto, agência e conta, chave de NF-e, Inscrição Estadual, CNH, RENAVAM, placa, título de eleitor, RG, certidão, PIS, CNS, cartão de teste, CEP e telefone online, consulte bancos, NCM, CFOP, municípios do IBGE, DDD e feriados, conte dias úteis, escreva valores por extenso e gere pessoas, empresas e veículos falsos para teste, no navegador, com o código das bibliotecas Capibr. Nada do que você digita sai da página.
 outline: [2, 3]
 ---
 
@@ -23,17 +23,17 @@ Teste as bibliotecas sem instalar nada. Estas ferramentas rodam o próprio códi
 pacotes Capibr no seu navegador, na mesma versão que está no site, então o resultado é
 exatamente o que o pacote devolveria. **Nada do que você digita sai da página.**
 
-| Grupo               | Ferramentas                                                                                                                                                       |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cadastro e empresas | [CPF](#validador-de-cpf), [CNPJ](#validador-de-cnpj), [chave PIX](#validador-de-chave-pix) e [IE](#validador-de-ie)                                               |
-| Documentos pessoais | [Título de eleitor](#titulo-eleitor), [certidão](#certidao) e [RG](#rg)                                                                                           |
-| Veículos            | [CNH](#cnh), [RENAVAM](#renavam) e [placa](#license-plate)                                                                                                        |
-| Saúde e trabalho    | [PIS](#pis) e [CNS](#cns)                                                                                                                                         |
-| Pagamentos          | [Cartão](#payment-card), [boleto](#boleto), [Pix copia e cola](#pix-copia-e-cola), com o [montador](#montar-pix-copia-e-cola), e [agência e conta](#bank-account) |
-| Fiscal              | [Chave de NF-e](#chave-nfe)                                                                                                                                       |
-| Endereço e telefone | [CEP](#cep), [telefone](#phone) e [DDD](#ddd)                                                                                                                     |
-| Datas               | [Feriados](#holidays) e [dias úteis](#business-days)                                                                                                              |
-| Utilidades          | [Por extenso](#number-to-words) e [gerador de dados de teste](#fake-data)                                                                                         |
+| Grupo               | Ferramentas                                                                                                                                                                        |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cadastro e empresas | [CPF](#validador-de-cpf), [CNPJ](#validador-de-cnpj), [chave PIX](#validador-de-chave-pix) e [IE](#validador-de-ie)                                                                |
+| Documentos pessoais | [Título de eleitor](#titulo-eleitor), [certidão](#certidao) e [RG](#rg)                                                                                                            |
+| Veículos            | [CNH](#cnh), [RENAVAM](#renavam) e [placa](#license-plate)                                                                                                                         |
+| Saúde e trabalho    | [PIS](#pis) e [CNS](#cns)                                                                                                                                                          |
+| Pagamentos          | [Cartão](#payment-card), [boleto](#boleto), [Pix copia e cola](#pix-copia-e-cola), com o [montador](#montar-pix-copia-e-cola), [agência e conta](#bank-account) e [bancos](#banks) |
+| Fiscal              | [Chave de NF-e](#chave-nfe), [NCM](#ncm) e [CFOP](#cfop)                                                                                                                           |
+| Endereço e telefone | [CEP](#cep), [telefone](#phone), [DDD](#ddd) e [estados e municípios](#ibge)                                                                                                       |
+| Datas               | [Feriados](#holidays) e [dias úteis](#business-days)                                                                                                                               |
+| Utilidades          | [Por extenso](#number-to-words) e [gerador de dados de teste](#fake-data)                                                                                                          |
 
 ## Validador de CPF
 
@@ -315,7 +315,8 @@ são cartões reais e não pagam nada.
 A linha digitável (47 dígitos no bancário, 48 na arrecadação) ou o código de barras de 44
 dígitos, com ou sem a máscara. O resultado mostra o tipo, o banco, o vencimento, o valor ou o
 segmento, o código de barras e a linha digitável. O nome do banco vem de uma lista curta desta
-página; o pacote devolve só o código. Documentação: [boleto](/bibliotecas/boleto).
+página; o pacote devolve só o código, e a [consulta de bancos](#banks) tem a lista completa.
+Documentação: [boleto](/bibliotecas/boleto).
 
 <ClientOnly>
     <DocTool doc="boleto" />
@@ -418,6 +419,46 @@ BankAccount.validate("001", "1234-3", "12345678-9");
 
 :::
 
+### Bancos {#banks}
+
+Procure um banco ou outro participante do STR pelo código de três dígitos (o código COMPE dos
+boletos e das transferências) ou pelo ISPB, com ou sem zeros à esquerda. O resultado mostra o nome
+reduzido e o extenso, se ele está na Compe, o acesso ao STR e o início da operação, pela lista do
+Banco Central de 24/12/2026. A lista só é baixada quando o cartão aparece. Documentação:
+[banks](/bibliotecas/banks).
+
+<ClientOnly>
+    <BanksTool />
+</ClientOnly>
+
+::: code-group
+
+```ts [TypeScript]
+import { findByCode } from '@capibr/banks';
+
+findByCode('001');
+```
+
+```php [PHP]
+use Capibr\Banks\Banks;
+
+Banks::findByCode('001');
+```
+
+```python [Python]
+from capibr import banks
+
+banks.find_by_code("001")
+```
+
+```java [Java]
+import io.github.capibr.banks.Banks;
+
+Banks.findByCode("001");
+```
+
+:::
+
 ## Fiscal
 
 ### Chave de NF-e {#chave-nfe}
@@ -430,6 +471,93 @@ documento, UF, mês de emissão, emitente, série, número e dígito verificador
 <ClientOnly>
     <DocTool doc="chave-nfe" />
 </ClientOnly>
+
+### NCM {#ncm}
+
+Digite um código NCM, com ou sem os pontos, para ver a descrição, o início da vigência e os itens
+acima dele, do capítulo ao item; ou digite palavras para buscar nas descrições, sem diferença de
+acento e caixa. Para um código de oito dígitos, confira também se ele estava em vigor numa data,
+desde 01/04/2022. A tabela é a vigente em 24/12/2026 (Resolução Gecex nº 948/2026), com cerca de
+800 kB, e só é baixada quando o cartão aparece. Documentação: [ncm](/bibliotecas/ncm).
+
+<ClientOnly>
+    <NcmTool />
+</ClientOnly>
+
+::: code-group
+
+```ts [TypeScript]
+import { find, search } from '@capibr/ncm';
+
+find('0101.21.00');
+search('café torrado');
+```
+
+```php [PHP]
+use Capibr\Ncm\Ncm;
+
+Ncm::find('0101.21.00');
+Ncm::search('café torrado');
+```
+
+```python [Python]
+from capibr import ncm
+
+ncm.find("0101.21.00")
+ncm.search("café torrado")
+```
+
+```java [Java]
+import io.github.capibr.ncm.Ncm;
+
+Ncm.find("0101.21.00");
+Ncm.search("café torrado");
+```
+
+:::
+
+### CFOP {#cfop}
+
+Digite um CFOP, com ou sem o ponto, para ver o título, a nota explicativa, a vigência e os
+indicadores da tabela, e se ele está em vigor na data escolhida; ou digite palavras para buscar no
+título e na descrição, sem diferença de acento e caixa. A tabela é a do Informe Técnico 2023.002,
+versão 2.10, e só é baixada quando o cartão aparece. Documentação: [cfop](/bibliotecas/cfop).
+
+<ClientOnly>
+    <CfopTool />
+</ClientOnly>
+
+::: code-group
+
+```ts [TypeScript]
+import { find, isValid } from '@capibr/cfop';
+
+find('5102');
+isValid('5.102', '2026-12-24');
+```
+
+```php [PHP]
+use Capibr\Cfop\Cfop;
+
+Cfop::find('5102');
+Cfop::isValid('5.102', '2026-12-24');
+```
+
+```python [Python]
+from capibr import cfop
+
+cfop.find("5102")
+cfop.is_valid("5.102", "2026-12-24")
+```
+
+```java [Java]
+import io.github.capibr.cfop.Cfop;
+
+Cfop.find("5102");
+Cfop.isValid("5.102", "2026-12-24");
+```
+
+:::
 
 ## Endereço e telefone
 
@@ -460,6 +588,51 @@ lista dos 67 códigos em vigor. Documentação: [ddd](/bibliotecas/ddd).
 <ClientOnly>
     <DddTool />
 </ClientOnly>
+
+### Estados e municípios {#ibge}
+
+Busque um município pelo nome, sem diferença de acento e caixa, em todo o Brasil ou num estado, e
+confira um código IBGE de município de sete dígitos: o resultado diz se o dígito verificador
+confere, qual seria o certo e se o município está na tabela. Nove municípios oficiais têm o dígito
+fora da regra, e o pacote os aceita como estão. A tabela é a DTB 2025 do IBGE (data base
+31/12/2025), com os 5.571 municípios, e só é baixada quando o cartão aparece. Documentação:
+[ibge](/bibliotecas/ibge).
+
+<ClientOnly>
+    <IbgeTool />
+</ClientOnly>
+
+::: code-group
+
+```ts [TypeScript]
+import { isValidMunicipalityCode, searchMunicipalities } from '@capibr/ibge';
+
+searchMunicipalities('sao paulo');
+isValidMunicipalityCode('5103403');
+```
+
+```php [PHP]
+use Capibr\Ibge\Ibge;
+
+Ibge::searchMunicipalities('sao paulo');
+Ibge::isValidMunicipalityCode('5103403');
+```
+
+```python [Python]
+from capibr import ibge
+
+ibge.search_municipalities("sao paulo")
+ibge.is_valid_municipality_code("5103403")
+```
+
+```java [Java]
+import io.github.capibr.ibge.Ibge;
+
+Ibge.searchMunicipalities("sao paulo");
+Ibge.isValidMunicipalityCode("5103403");
+```
+
+:::
 
 ## Datas
 

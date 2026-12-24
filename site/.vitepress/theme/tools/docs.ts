@@ -171,7 +171,8 @@ export const RG_KINDS: readonly DocOption[] = [
 
 /**
  * Alguns códigos de banco (COMPE) do boleto bancário, para dar o nome do banco no cartão. O pacote
- * devolve só o código; a lista completa vem com o pacote bancos, planejado.
+ * devolve só o código; a lista completa está no @capibr/banks, que a página só baixa na consulta
+ * de bancos, para o cartão do boleto continuar leve.
  */
 export const BANK_NAMES: Readonly<Record<string, string>> = {
     '001': 'Banco do Brasil',

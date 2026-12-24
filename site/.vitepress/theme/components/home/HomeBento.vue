@@ -113,9 +113,10 @@ const cnpj = ['12.', 'ABC', '.345/01', 'DE', '-35'];
                     <h3>Teste no navegador</h3>
                     <p>
                         Validadores e geradores de 19 documentos, de CPF e CNPJ a boleto, agência e
-                        conta e chave de NF-e, além de feriados, dias úteis, DDD, valores por
-                        extenso e um gerador de dados de teste, rodam o próprio código das
-                        bibliotecas, direto na página. Nada do que você digita sai dela.
+                        conta e chave de NF-e, consultas de bancos, NCM, CFOP e municípios, além de
+                        feriados, dias úteis, DDD, valores por extenso e um gerador de dados de
+                        teste, rodam o próprio código das bibliotecas, direto na página. Nada do que
+                        você digita sai dela.
                     </p>
                     <a class="capi-tile-link" :href="withBase('/ferramentas/')">
                         Abrir as ferramentas

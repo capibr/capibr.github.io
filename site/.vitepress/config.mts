@@ -110,6 +110,11 @@ export default defineConfig({
         ];
     },
     vite: {
+        build: {
+            // A tabela da NCM fica num pedaço próprio de cerca de 800 kB (190 kB com gzip), que
+            // a página das ferramentas só baixa quando o cartão da NCM aparece.
+            chunkSizeWarningLimit: 850,
+        },
         resolve: {
             alias: {
                 // As ferramentas rodam as bibliotecas a partir do código-fonte (cópias
@@ -140,6 +145,10 @@ export default defineConfig({
                 '@capibr/rg': vendor('rg/src/index.ts'),
                 '@capibr/bank-account': vendor('bank-account/src/index.ts'),
                 '@capibr/fake-data': vendor('fake-data/src/index.ts'),
+                '@capibr/banks': vendor('banks/src/index.ts'),
+                '@capibr/ibge': vendor('ibge/src/index.ts'),
+                '@capibr/ncm': vendor('ncm/src/index.ts'),
+                '@capibr/cfop': vendor('cfop/src/index.ts'),
             },
         },
     },

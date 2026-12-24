@@ -96,5 +96,23 @@ export default {
             'FakeDataTool',
             defineAsyncComponent(() => import('./components/FakeDataTool.vue')),
         );
+        // Bancos, estados e municípios, NCM e CFOP: cada uma baixa a tabela do pacote só quando o
+        // cartão aparece na tela (tools/lazy.ts).
+        app.component(
+            'BanksTool',
+            defineAsyncComponent(() => import('./components/BanksTool.vue')),
+        );
+        app.component(
+            'IbgeTool',
+            defineAsyncComponent(() => import('./components/IbgeTool.vue')),
+        );
+        app.component(
+            'NcmTool',
+            defineAsyncComponent(() => import('./components/NcmTool.vue')),
+        );
+        app.component(
+            'CfopTool',
+            defineAsyncComponent(() => import('./components/CfopTool.vue')),
+        );
     },
 } satisfies Theme;
