@@ -127,8 +127,10 @@ CAPIBR_BR_PATH=../br npm run sync-libs
 npm test
 ```
 
-O script também atualiza `vendor/capibr/README.md` com o commit de origem. Quando os pacotes
-saírem no npm, a ideia é trocar as cópias por dependências normais.
+O script também atualiza `vendor/capibr/README.md` com o commit de origem. Um pacote que ainda está
+num branch próprio vem de um segundo clone, listado depois do principal e separado por `:`
+(`CAPIBR_BR_PATH=../br:../br-feature`); cada pacote sai do primeiro clone que o tem. Quando os
+pacotes saírem no npm, a ideia é trocar as cópias por dependências normais.
 
 ## Publicação
 
