@@ -9,6 +9,9 @@ import {
     isBusinessDay,
     nextBusinessDay,
 } from '@capibr/business-days';
+import { brDate, todayIso } from './dates';
+
+export { brDate, todayIso };
 
 export { easter, holidays, isHoliday, nextHoliday };
 export { addBusinessDays, businessDaysBetween, isBusinessDay, nextBusinessDay };
@@ -37,12 +40,6 @@ const HOLIDAY_TYPE_LABELS: Readonly<Record<string, string>> = {
 export function weekdayOf(iso: string): string {
     const [year, month, day] = iso.split('-').map(Number);
     return WEEKDAYS[new Date(Date.UTC(year!, month! - 1, day!)).getUTCDay()] as string;
-}
-
-/** '2026-04-21' como '21/04/2026'. */
-export function brDate(iso: string): string {
-    const [year, month, day] = iso.split('-');
-    return `${day}/${month}/${year}`;
 }
 
 /** '2026-04-21' como '21/04/2026, terça-feira'. */
@@ -168,10 +165,4 @@ export function countDays(
         () => businessDaysBetween(start, end, { uf: ufOption(uf), optional: withOptional }),
         DATE_ERROR,
     );
-}
-
-/** Hoje no calendário de quem visita, como yyyy-mm-dd. */
-export function todayIso(now: Date = new Date()): string {
-    const pad = (n: number): string => String(n).padStart(2, '0');
-    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
