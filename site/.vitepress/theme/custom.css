@@ -357,7 +357,7 @@
 
 .capi-result dl {
     display: grid;
-    grid-template-columns: max-content 1fr;
+    grid-template-columns: max-content minmax(0, 1fr);
     align-items: center;
     gap: 6px 16px;
     margin: 0;
@@ -374,17 +374,24 @@
 .capi-result dd {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
     min-width: 0;
     margin: 0;
     min-height: 32px;
+    /* Um número longo sem espaços (o código de barras de um boleto) quebra em vez de
+       alargar a página no celular. */
+    overflow-wrap: anywhere;
 }
 
-/* Valores longos (um BR Code, um JSON de meta) quebram onde precisam, sem cortar no meio de
-   uma palavra curta, e o botão de copiar fica ao lado. */
 .capi-result dd > code {
     min-width: 0;
     overflow-wrap: anywhere;
+}
+
+/* Com o botão de copiar ao lado, o valor ocupa o resto da linha e o botão não desce. */
+.capi-result dd > code:has(+ .capi-copybtn) {
+    flex: 1 1 0;
 }
 
 .capi-result dd > .capi-copybtn {
