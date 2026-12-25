@@ -139,7 +139,8 @@ function pick(kind: RecordKind): void {
         </div>
         <p class="capi-hint">
             Com a mesma semente e a mesma data de referência, as mesmas opções dão sempre o mesmo
-            registro, aqui e nos pacotes das quatro linguagens. Sem semente, cada clique sorteia outro.
+            registro, aqui e nos pacotes das quatro linguagens. Sem semente, cada clique sorteia
+            outro.
         </p>
 
         <div

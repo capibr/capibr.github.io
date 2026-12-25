@@ -134,7 +134,8 @@ export default defineConfig({
                     if (token.type !== 'inline' || !token.children) continue;
                     const link = token.children.find(
                         (child) =>
-                            child.type === 'link_open' && child.attrGet('class') === 'header-anchor',
+                            child.type === 'link_open' &&
+                            child.attrGet('class') === 'header-anchor',
                     );
                     if (!link) continue;
                     const text = token.children
