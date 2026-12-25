@@ -247,7 +247,7 @@ Certidao.strip("Matrícula: 00188301551987100018050000056665"); // "001883015519
 ## Gerar matrículas para teste
 
 `generate()` monta uma matrícula com um código de cartório aleatório, acervo `01`, serviço `55`,
-um ano de 1976 a 2025, um dos tipos de livro da tabela, livro, folha e termo aleatórios e os dois
+um ano de 1976 até o ano corrente (em UTC), um dos tipos de livro da tabela, livro, folha e termo aleatórios e os dois
 dígitos verificadores. Ela sempre passa na validação, mas não aponta para um registro real.
 
 ::: code-group
