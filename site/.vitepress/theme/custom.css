@@ -63,6 +63,9 @@
 }
 
 .capi-tool select {
+    /* Uma opção longa (nome de banco, regra de UF) não pode alargar a página no celular. */
+    max-width: 100%;
+    min-width: 0;
     min-height: 38px;
     padding: 6px 10px;
     border: 1px solid var(--capi-line-strong);
@@ -104,6 +107,8 @@
 
 .capi-inline,
 .capi-check {
+    max-width: 100%;
+    min-width: 0;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -519,4 +524,10 @@
    lateral. */
 .VPDoc .aside-curtain {
     display: none;
+}
+
+.capi-field,
+.capi-row > * {
+    min-width: 0;
+    max-width: 100%;
 }

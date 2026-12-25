@@ -711,19 +711,34 @@ O mesmo resultado em código:
 ```ts [TypeScript]
 import { person } from '@capibr/fake-data';
 
-person({ seed: 42, uf: 'MT', formatted: true, referenceDate: '2026-12-23' });
+person({
+    seed: 42,
+    uf: 'MT',
+    formatted: true,
+    referenceDate: '2026-12-23',
+});
 ```
 
 ```php [PHP]
 use Capibr\FakeData\FakeData;
 
-FakeData::person(uf: 'MT', seed: 42, formatted: true, referenceDate: '2026-12-23');
+FakeData::person(
+    uf: 'MT',
+    seed: 42,
+    formatted: true,
+    referenceDate: '2026-12-23',
+);
 ```
 
 ```python [Python]
 from capibr import fake_data
 
-fake_data.person(seed=42, uf="MT", formatted=True, reference_date="2026-12-23")
+fake_data.person(
+    seed=42,
+    uf="MT",
+    formatted=True,
+    reference_date="2026-12-23",
+)
 ```
 
 ```java [Java]
