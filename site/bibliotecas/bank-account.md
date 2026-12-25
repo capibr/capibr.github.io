@@ -310,7 +310,7 @@ import { generate } from '@capibr/bank-account';
 
 generate('341'); // por exemplo { branch: '1447', account: '186568' }
 generate('001', true); // por exemplo { branch: '9689-X', account: '39060081-4' }
-generate('104'); // RangeError: conta-bancaria: unsupported bank "104"
+generate('104'); // RangeError: bank-account: unsupported bank "104"
 ```
 
 ```php [PHP]
@@ -328,7 +328,7 @@ from capibr import bank_account
 
 bank_account.generate("341")                  # por exemplo BranchAndAccount(branch='1447', account='186568')
 bank_account.generate("001", formatted=True)  # por exemplo BranchAndAccount(branch='9689-X', account='39060081-4')
-bank_account.generate("104")                  # ValueError: conta-bancaria: unsupported bank '104'
+bank_account.generate("104")                  # ValueError: bank-account: unsupported bank '104'
 ```
 
 ```java [Java]
@@ -336,7 +336,7 @@ import io.github.capibr.bankaccount.BankAccount;
 
 BankAccount.generate("341");       // por exemplo BranchAndAccount[branch=1447, account=186568]
 BankAccount.generate("001", true); // por exemplo BranchAndAccount[branch=9689-X, account=39060081-4]
-BankAccount.generate("104");       // IllegalArgumentException: conta-bancaria: unsupported bank "104"
+BankAccount.generate("104");       // IllegalArgumentException: bank-account: unsupported bank "104"
 ```
 
 :::
