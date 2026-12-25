@@ -32,7 +32,8 @@ import { allLanguages, languageLabel, libraries, statusLabel, upcoming } from '.
                             <span
                                 v-for="language in lib.languages ?? allLanguages"
                                 :key="language"
-                                >{{ languageLabel[language] }}</span
+                                :title="languageLabel[language]"
+                                >{{ language === 'ts' ? 'TS' : languageLabel[language] }}</span
                             >
                         </span>
                     </a>

@@ -878,7 +878,7 @@
 }
 
 .capi-code-duo.vp-doc div[class*='language-'] code {
-    font-size: 13.5px;
+    font-size: 13px;
 }
 
 .capi-code-duo.vp-doc div[class*='language-'] > span.lang {
@@ -954,6 +954,7 @@
 /* As linguagens de um pacote, abaixo do resumo. */
 .capi-lib-langs {
     display: flex;
+    /* TypeScript aparece como TS no cartão, para as quatro linguagens caberem numa linha. */
     flex-wrap: wrap;
     gap: 5px;
     margin-top: auto;

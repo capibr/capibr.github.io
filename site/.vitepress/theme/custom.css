@@ -5,6 +5,8 @@
  */
 .capi-tool {
     display: grid;
+    /* minmax(0, 1fr): uma tabela larga rola dentro do cartão em vez de alargar a página. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     margin: 20px 0 28px;
     padding: 22px;
@@ -511,4 +513,10 @@
 
 .capi-form-grid .capi-field {
     font-size: 14px;
+}
+
+/* O degradê no pé do índice "Nesta página" passava por cima do rodapé nas páginas sem barra
+   lateral. */
+.VPDoc .aside-curtain {
+    display: none;
 }
