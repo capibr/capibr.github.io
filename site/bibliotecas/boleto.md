@@ -162,15 +162,16 @@ bad.reason(); // ReasonCode.BAD_CHECK_DIGIT
 
 Na ordem em que são conferidos (as listas vêm antes do cálculo):
 
-| Entrada                                              | `reason`          | Por quê                                                               |
-| ---------------------------------------------------- | ----------------- | --------------------------------------------------------------------- |
-| `null`, número ou objeto                             | `invalid_format`  | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java). |
-| na `denyList`                                        | `denied`          | Bloqueado por quem chamou.                                            |
-| `'0339902827033566612435780020101482046000002737'`   | `wrong_length`    | Sobram 46 dígitos; o boleto tem 44, 47 ou 48.                         |
-| `'766200001232456700010006000000000000000000000000'` | `invalid_format`  | Linha de 48 dígitos que não começa com 8.                             |
-| `'80620000123456700010000000000000000000000000'`     | `invalid_format`  | Arrecadação com segmento `0`, que não existe.                         |
-| `'03399028280335666124357800201014820460000027371'`  | `bad_check_digit` | O dígito verificador do primeiro campo não confere.                   |
-| `'03399204600000273719028203356661245780020101'`     | `bad_check_digit` | O dígito verificador geral do código de barras não confere.           |
+| Entrada                                              | `reason`          | Por quê                                                                        |
+| ---------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------ |
+| `null`, número ou objeto                             | `invalid_format`  | Não é texto (JavaScript sem tipos, `None` no Python, `null` no Java).          |
+| na `denyList`                                        | `denied`          | Bloqueado por quem chamou.                                                     |
+| `'0339902827033566612435780020101482046000002737'`   | `wrong_length`    | Sobram 46 dígitos; o boleto tem 44, 47 ou 48.                                  |
+| `'766200001232456700010006000000000000000000000000'` | `invalid_format`  | Linha de 48 dígitos que não começa com 8.                                      |
+| `'80620000123456700010000000000000000000000000'`     | `invalid_format`  | Arrecadação com segmento `0`, que não existe.                                  |
+| `'23719204600000273719028203356661245780020101'`     | `invalid_format`  | Bancário com moeda (posição 4) `1`: só `9` (real) e `0` (outra moeda) existem. |
+| `'03399028280335666124357800201014820460000027371'`  | `bad_check_digit` | O dígito verificador do primeiro campo não confere.                            |
+| `'03399204600000273719028203356661245780020101'`     | `bad_check_digit` | O dígito verificador geral do código de barras não confere.                    |
 
 Esses casos (menos os dois últimos) estão em
 [`boleto.json`](https://github.com/capibr/br/blob/main/spec/boleto.json) e as quatro linguagens
@@ -273,20 +274,20 @@ Boleto.parse("123"); // Optional.empty
 
 :::
 
-| Campo             | Bancário                                  | Arrecadação                                                  |
-| ----------------- | ----------------------------------------- | ------------------------------------------------------------ |
-| `type`            | `'bank'`                                  | `'collection'`                                               |
-| `barcode`         | o código de barras de 44 dígitos          | o código de barras de 44 dígitos                             |
-| `digitableLine`   | a linha de 47 dígitos                     | a linha de 48 dígitos                                        |
-| `bankCode`        | o código do banco (posições 1 a 3)        | `null`                                                       |
-| `currencyCode`    | o código da moeda (posição 4, `9` é real) | `null`                                                       |
-| `dueFactor`       | o fator de vencimento (posições 6 a 9)    | `null`                                                       |
-| `dueDate`         | o vencimento `AAAA-MM-DD`, ou `null`      | `null`                                                       |
-| `amountInCents`   | o valor em centavos (posições 10 a 19)    | o valor em centavos (identificação `6` ou `8`), senão `null` |
-| `segment`         | `null`                                    | o segmento (posição 2)                                       |
-| `segmentName`     | `null`                                    | o nome do segmento                                           |
-| `valueIdentifier` | `null`                                    | a identificação do valor (posição 3)                         |
-| `freeField`       | o campo livre do banco (posições 20 a 44) | `null`                                                       |
+| Campo             | Bancário                                                     | Arrecadação                                                  |
+| ----------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `type`            | `'bank'`                                                     | `'collection'`                                               |
+| `barcode`         | o código de barras de 44 dígitos                             | o código de barras de 44 dígitos                             |
+| `digitableLine`   | a linha de 47 dígitos                                        | a linha de 48 dígitos                                        |
+| `bankCode`        | o código do banco (posições 1 a 3)                           | `null`                                                       |
+| `currencyCode`    | o código da moeda (posição 4: `9` é real, `0` é outra moeda) | `null`                                                       |
+| `dueFactor`       | o fator de vencimento (posições 6 a 9)                       | `null`                                                       |
+| `dueDate`         | o vencimento `AAAA-MM-DD`, ou `null`                         | `null`                                                       |
+| `amountInCents`   | o valor em centavos (posições 10 a 19)                       | o valor em centavos (identificação `6` ou `8`), senão `null` |
+| `segment`         | `null`                                                       | o segmento (posição 2)                                       |
+| `segmentName`     | `null`                                                       | o nome do segmento                                           |
+| `valueIdentifier` | `null`                                                       | a identificação do valor (posição 3)                         |
+| `freeField`       | o campo livre do banco (posições 20 a 44)                    | `null`                                                       |
 
 ### O fator de vencimento
 
