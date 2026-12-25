@@ -1,13 +1,13 @@
 // Números da seção de qualidade da home, tirados do capibr/br em 2026-12-24 (branch
-// integration/batch-2027-01, commit c01d00d). Atualize quando o spec ou as barreiras do CI
-// mudarem.
+// integration/batch-2027-01, commit c01d00d) e conferidos de novo em 2026-12-25 no commit
+// 8413401 do mesmo branch, que já traz banks, ibge, ncm e cfop. Atualize quando o spec ou as
+// barreiras do CI mudarem.
 //   casos do spec: spec/*.json, itens em "cases" (mais "stateCases" na IE,
 //                  "buildCases" no pix-copia-e-cola, "byUf" no DDD e "sequences" e
 //                  "errors" no fake-data); nas tabelas, as listas de casos de cada função
 //                  ("codeCases" e "ispbCases" em banks, "findState" a "searchMunicipalities"
 //                  em ibge, "format" a "dateErrors" em ncm e "find" a "search" em cfop), sem
-//                  as cópias da tabela ("states" em ibge, "codes" em cfop). banks, ibge, ncm e
-//                  cfop vêm dos branches feat/banks, feat/ibge, feat/ncm e feat/cfop.
+//                  as cópias da tabela ("states" em ibge, "codes" em cfop).
 //   cobertura:     limites do vitest.config.ts em todo pacote JS (100), fail_under do
 //                  pyproject.toml em todo pacote Python (100) e o JaCoCo do pom.xml do
 //                  Java (100% de linhas, branches e métodos)

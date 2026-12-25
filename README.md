@@ -132,6 +132,22 @@ num branch próprio vem de um segundo clone, listado depois do principal e separ
 (`CAPIBR_BR_PATH=../br:../br-feature`); cada pacote sai do primeiro clone que o tem. Quando os
 pacotes saírem no npm, a ideia é trocar as cópias por dependências normais.
 
+**Depois do merge da integração no `main` do `br`** (previsto para 1º de janeiro de 2027), sincronize
+de novo a partir de um clone do `br` no `main`, com um clone só, para que o `vendor/capibr/README.md`
+aponte para o `main` em vez dos branches de hoje:
+
+```sh
+git -C ../br switch main
+git -C ../br pull
+CAPIBR_BR_PATH=../br npm run sync-libs
+npm test
+npm run build
+```
+
+Confira que todas as linhas do `vendor/capibr/README.md` dizem `main` e, se o spec ou os pacotes
+mudaram, atualize os números de `site/.vitepress/theme/data/quality.ts` e o status em
+`data/catalog.ts` (e no `bibliotecas/index.md`) quando as versões saírem nos registros.
+
 ## Publicação
 
 O workflow [`deploy.yml`](.github/workflows/deploy.yml) roda o teste e o build em todo pull
