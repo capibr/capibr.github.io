@@ -77,8 +77,7 @@ Os 29 pacotes de documentos, tabelas e utilidades têm um teste de paridade em c
 linguagens, e todos leem os mesmos arquivos. Hoje o repositório [br](https://github.com/capibr/br)
 leva uma cópia dos casos dos pacotes dele em `spec/`: os 28 pacotes com casos (o `core` não tem) e
 o `faker.json`, que confere que o plugin do Faker em JavaScript e em PHP gera documentos válidos
-para cada semente. O spec central reúne os 13 documentos herdados da identum e passa a ser a fonte
-única conforme cada pacote migra.
+para cada semente. O spec central vira a fonte única à medida que cada pacote passa a lê-lo.
 
 ## Contribuir com um caso
 

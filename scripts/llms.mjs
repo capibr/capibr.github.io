@@ -56,7 +56,7 @@ const sections = [
 const skipped = new Set(['index.md', 'ferramentas/index.md', 'bibliotecas/[old].md']);
 
 const summary =
-    'Capibr: bibliotecas abertas e sem dependências para o que só existe no Brasil (CPF, CNPJ, IE, Pix, boleto, agência e conta, chave de NF-e, CNH, placa, CEP, telefone, bancos, municípios do IBGE, NCM, CFOP, feriados, dias úteis, valores por extenso, dados de teste e mais), com a mesma API em TypeScript (@capibr/<nome> no npm, Node.js 22+), PHP (capibr/<nome> no Packagist, PHP 8.3+), Python (capibr-<nome> no PyPI, Python 3.10+) e Java (io.github.capibr:capibr-<nome> no Maven Central, Java 17+), e casos de teste compartilhados que as quatro linguagens passam. São 29 pacotes: core, cpf, cnpj (com o CNPJ alfanumérico), ie (27 estados), pix, pix-copia-e-cola, boleto, chave-nfe, cnh, renavam, license-plate, titulo-eleitor, rg, certidao, pis, cns, payment-card, cep, phone, ddd, holidays, business-days, number-to-words, bank-account (BB, Santander, Bradesco e Itaú), fake-data, banks (participantes do STR), ibge (UFs e municípios), ncm e cfop, mais a linha de comando @capibr/cli e o plugin do Faker (@capibr/faker e capibr/faker-provider). Tudo em pré-lançamento: o código está pronto e testado, mas a primeira versão ainda não foi publicada nos registros. A @safeaccess/identum, com 13 documentos, está publicada.';
+    'Capibr: bibliotecas abertas e sem dependências para o que só existe no Brasil (CPF, CNPJ, IE, Pix, boleto, agência e conta, chave de NF-e, CNH, placa, CEP, telefone, bancos, municípios do IBGE, NCM, CFOP, feriados, dias úteis, valores por extenso, dados de teste e mais), com a mesma API em TypeScript (@capibr/<nome> no npm, Node.js 22+), PHP (capibr/<nome> no Packagist, PHP 8.3+), Python (capibr-<nome> no PyPI, Python 3.10+) e Java (io.github.capibr:capibr-<nome> no Maven Central, Java 17+), e casos de teste compartilhados que as quatro linguagens passam. São 29 pacotes: core, cpf, cnpj (com o CNPJ alfanumérico), ie (27 estados), pix, pix-copia-e-cola, boleto, chave-nfe, cnh, renavam, license-plate, titulo-eleitor, rg, certidao, pis, cns, payment-card, cep, phone, ddd, holidays, business-days, number-to-words, bank-account (BB, Santander, Bradesco e Itaú), fake-data, banks (participantes do STR), ibge (UFs e municípios), ncm e cfop, mais a linha de comando @capibr/cli e o plugin do Faker (@capibr/faker e capibr/faker-provider). Tudo em pré-lançamento: o código está pronto e testado, mas a primeira versão ainda não foi publicada nos registros.';
 
 function stripFrontmatter(markdown) {
     return markdown.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
@@ -151,7 +151,6 @@ index.push(
     '- [Organização no GitHub](https://github.com/capibr): código, issues e discussões',
     '- [Repositório br](https://github.com/capibr/br): os 29 pacotes (core, cpf, cnpj, ie, pix, pix-copia-e-cola, boleto, bank-account, banks, chave-nfe, ncm, cfop, cnh, renavam, license-plate, titulo-eleitor, rg, certidao, pis, cns, payment-card, cep, phone, ddd, ibge, holidays, business-days, number-to-words e fake-data) em TypeScript, PHP, Python e Java, a CLI e o plugin do Faker',
     '- [Spec](https://capibr.github.io/spec): como funcionam os casos de teste compartilhados',
-    '- [Safe Access Identum](https://capibr.github.io/safeaccess-identum/llms.txt): llms.txt da identum, com 13 documentos',
     '',
 );
 

@@ -329,9 +329,9 @@ respostas.
 "Dígitos" conta só os números, sem a máscara e sem o `P` do produtor rural de SP.
 
 ::: tip BA, RS e PE de 14 dígitos seguem o SINTEGRA
-Nesses três casos as implementações que circulam por aí (a identum incluída)
-divergiam do roteiro oficial. O pacote segue o roteiro de crítica da IE de cada estado publicado
-no SINTEGRA e aceita os exemplos que o próprio roteiro traz:
+Nesses três casos muitas implementações que circulam por aí divergem do roteiro oficial. O pacote
+segue o roteiro de crítica da IE de cada estado publicado no SINTEGRA e aceita os exemplos que o
+próprio roteiro traz:
 
 - **Bahia:** o módulo 10 soma os produtos (não os algarismos de cada produto), e na IE de 8
   dígitos quem escolhe entre módulo 10 e 11 é o 1º dígito (na de 9, o 2º). `123456-63`,
@@ -340,7 +340,6 @@ no SINTEGRA e aceita os exemplos que o próprio roteiro traz:
 - **Pernambuco, 14 dígitos (CACEPE):** pesos 5, 4, 3, 2, 1, 9, 8, ..., 2 e 11 menos o resto,
   sem a dezena. `18.1.001.0000004-9` passa.
 
-Os outros 24 estados dão exatamente a resposta da identum.
 :::
 
 ## Formatar e tirar a máscara

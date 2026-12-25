@@ -22,25 +22,19 @@ instalada hoje. <Badge type="info" text="Em breve" /> planejada, o nome do pacot
 
 ## Documentos
 
-| Biblioteca                                              | Status                                         | O que faz                                                                                                                                           |
-| ------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [cpf](/bibliotecas/cpf)                                 | <Badge type="warning" text="Pré-lançamento" /> | Valida, formata e gera CPF, e informa a região fiscal.                                                                                              |
-| [cnpj](/bibliotecas/cnpj)                               | <Badge type="warning" text="Pré-lançamento" /> | CNPJ numérico e alfanumérico (julho de 2026), com matriz ou filial.                                                                                 |
-| [ie](/bibliotecas/ie)                                   | <Badge type="warning" text="Pré-lançamento" /> | Inscrição Estadual dos 27 estados, com a regra de cada UF.                                                                                          |
-| [cnh](/bibliotecas/cnh)                                 | <Badge type="warning" text="Pré-lançamento" /> | Número de registro da Carteira Nacional de Habilitação.                                                                                             |
-| [renavam](/bibliotecas/renavam)                         | <Badge type="warning" text="Pré-lançamento" /> | Registro Nacional de Veículos Automotores.                                                                                                          |
-| [license-plate](/bibliotecas/license-plate)             | <Badge type="warning" text="Pré-lançamento" /> | Placa de veículo no padrão Mercosul e no antigo, com o padrão detectado.                                                                            |
-| [titulo-eleitor](/bibliotecas/titulo-eleitor)           | <Badge type="warning" text="Pré-lançamento" /> | Título de eleitor, com o código do estado de emissão (01 a 28).                                                                                     |
-| [rg](/bibliotecas/rg)                                   | <Badge type="warning" text="Pré-lançamento" /> | RG pelo formato (nenhum estado publica o dígito verificador) e a Carteira de Identidade Nacional pelo CPF.                                          |
-| [pis](/bibliotecas/pis)                                 | <Badge type="warning" text="Pré-lançamento" /> | PIS, PASEP, NIS e NIT.                                                                                                                              |
-| [cns](/bibliotecas/cns)                                 | <Badge type="warning" text="Pré-lançamento" /> | Cartão Nacional de Saúde, definitivo ou provisório.                                                                                                 |
-| [certidao](/bibliotecas/certidao)                       | <Badge type="warning" text="Pré-lançamento" /> | Matrícula das certidões de nascimento, casamento e óbito, com o tipo de certidão.                                                                   |
-| [identum](https://capibr.github.io/safeaccess-identum/) | <Badge type="tip" text="Publicada" />          | 13 documentos num pacote só: CPF, CNPJ (com o alfanumérico), CNH, CEP, CNS, PIS, IE dos 27 estados, RENAVAM, placa, título, cartão, Pix e certidão. |
-
-A `@safeaccess/identum` está publicada no npm e no Packagist (`safeaccess/identum`) e foi dividida
-nos pacotes desta página, um por documento, sem perder nenhum caso de teste: todos os 13
-documentos dela já têm o seu pacote Capibr, com o código pronto. No caminho, a IE passou a seguir
-o SINTEGRA em BA, RS e PE de 14 dígitos, onde a identum divergia.
+| Biblioteca                                    | Status                                         | O que faz                                                                                                  |
+| --------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| [cpf](/bibliotecas/cpf)                       | <Badge type="warning" text="Pré-lançamento" /> | Valida, formata e gera CPF, e informa a região fiscal.                                                     |
+| [cnpj](/bibliotecas/cnpj)                     | <Badge type="warning" text="Pré-lançamento" /> | CNPJ numérico e alfanumérico (julho de 2026), com matriz ou filial.                                        |
+| [ie](/bibliotecas/ie)                         | <Badge type="warning" text="Pré-lançamento" /> | Inscrição Estadual dos 27 estados, com a regra de cada UF.                                                 |
+| [cnh](/bibliotecas/cnh)                       | <Badge type="warning" text="Pré-lançamento" /> | Número de registro da Carteira Nacional de Habilitação.                                                    |
+| [renavam](/bibliotecas/renavam)               | <Badge type="warning" text="Pré-lançamento" /> | Registro Nacional de Veículos Automotores.                                                                 |
+| [license-plate](/bibliotecas/license-plate)   | <Badge type="warning" text="Pré-lançamento" /> | Placa de veículo no padrão Mercosul e no antigo, com o padrão detectado.                                   |
+| [titulo-eleitor](/bibliotecas/titulo-eleitor) | <Badge type="warning" text="Pré-lançamento" /> | Título de eleitor, com o código do estado de emissão (01 a 28).                                            |
+| [rg](/bibliotecas/rg)                         | <Badge type="warning" text="Pré-lançamento" /> | RG pelo formato (nenhum estado publica o dígito verificador) e a Carteira de Identidade Nacional pelo CPF. |
+| [pis](/bibliotecas/pis)                       | <Badge type="warning" text="Pré-lançamento" /> | PIS, PASEP, NIS e NIT.                                                                                     |
+| [cns](/bibliotecas/cns)                       | <Badge type="warning" text="Pré-lançamento" /> | Cartão Nacional de Saúde, definitivo ou provisório.                                                        |
+| [certidao](/bibliotecas/certidao)             | <Badge type="warning" text="Pré-lançamento" /> | Matrícula das certidões de nascimento, casamento e óbito, com o tipo de certidão.                          |
 
 ## Pagamentos
 

@@ -38,23 +38,6 @@ import { allLanguages, languageLabel, libraries, statusLabel, upcoming } from '.
                         </span>
                     </a>
                 </li>
-                <li>
-                    <a
-                        class="capi-lib-card"
-                        href="https://capibr.github.io/safeaccess-identum/"
-                        target="_blank"
-                        rel="noopener"
-                    >
-                        <span class="capi-lib-name">
-                            <span class="capi-lib-scope">@safeaccess/</span>identum
-                        </span>
-                        <span class="capi-status is-published">{{ statusLabel.published }}</span>
-                        <span class="capi-lib-summary">
-                            13 documentos num pacote só, já no npm e no Packagist. Foi dividida nos
-                            pacotes Capibr acima.
-                        </span>
-                    </a>
-                </li>
                 <li v-if="upcoming.length > 0">
                     <a class="capi-lib-card is-more" :href="withBase('/bibliotecas/')">
                         <span class="capi-lib-name">Mais {{ upcoming.length }} a caminho</span>

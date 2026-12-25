@@ -14,9 +14,7 @@ Os pacotes de documentos e utilidades, do [`cpf`](/bibliotecas/cpf) ao
 [repositório br](https://github.com/capibr/br) em TypeScript, PHP, Python e Java, assim como a
 [linha de comando](/bibliotecas/cli) e o [plugin do Faker](/bibliotecas/faker), com 100% de
 cobertura e teste de mutação. A primeira versão ainda não foi publicada no npm, no Packagist, no
-PyPI nem no Maven Central: os comandos abaixo passam a funcionar quando ela sair. Precisa validar
-documentos hoje? Use a [`@safeaccess/identum`](https://capibr.github.io/safeaccess-identum/), que
-já está publicada e vai migrar para o Capibr.
+PyPI nem no Maven Central: os comandos abaixo passam a funcionar quando ela sair.
 :::
 
 ## Requisitos
