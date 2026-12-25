@@ -324,6 +324,61 @@ No Python a exceção se chama `ValidationError` e também é exportada como `Va
 Java, `ValidationException` é uma exceção não checada, com `document()`, `reason()` e
 `normalized()`.
 
+## A regra de UF
+
+Todo pacote que recebe a sigla de um estado lê a UF do mesmo jeito: [`ie`](/bibliotecas/ie),
+[`holidays`](/bibliotecas/holidays), [`business-days`](/bibliotecas/business-days),
+[`ddd`](/bibliotecas/ddd) (`byUf`), [`rg`](/bibliotecas/rg), [`ibge`](/bibliotecas/ibge),
+[`fake-data`](/bibliotecas/fake-data) e a opção `--uf` da [CLI](/bibliotecas/cli). Das pontas saem
+só espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical (o que o `trim()`
+do PHP tira), só as letras ASCII mudam de caixa e o resultado precisa ser uma das 27 UFs. Nada de
+dentro do valor é removido: `' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebra
+(U+00A0) e `'ＳＰ'` (letras de largura total) não são estado. Um valor recusado falha do jeito que
+cada pacote já falha com uma UF desconhecida (`unknown_uf`, uma exceção ou uma lista vazia).
+
+| TypeScript        | PHP                  | Python             | Java               | O que faz                                                           |
+| ----------------- | -------------------- | ------------------ | ------------------ | ------------------------------------------------------------------- |
+| `normalizeUf(uf)` | `Uf::normalize($uf)` | `normalize_uf(uf)` | `Uf.normalize(uf)` | A sigla em maiúsculas, ou `null` (`None`, `Optional` vazio no Java) |
+| `UFS`             | `Uf::ALL`            | `UFS`              | `Uf.ALL`           | As 27 siglas, em ordem alfabética                                   |
+
+::: code-group
+
+```ts [TypeScript]
+import { UFS, normalizeUf } from '@capibr/core';
+
+normalizeUf(' mt '); // 'MT'
+normalizeUf('S P'); // null
+UFS.length; // 27
+```
+
+```php [PHP]
+use Capibr\Core\Support\Uf;
+
+Uf::normalize(' mt '); // 'MT'
+Uf::normalize('S P');  // null
+count(Uf::ALL);        // 27
+```
+
+```python [Python]
+from capibr.core import UFS, normalize_uf
+
+normalize_uf(" mt ")  # 'MT'
+normalize_uf("S P")  # None
+len(UFS)  # 27
+```
+
+```java [Java]
+import io.github.capibr.core.Uf;
+
+Uf.normalize(" mt "); // Optional[MT]
+Uf.normalize("S P");  // Optional.empty
+Uf.ALL.size();        // 27
+```
+
+:::
+
+O [`holidays`](/bibliotecas/holidays) não depende do core e guarda uma cópia da mesma regra.
+
 ## Aleatórios
 
 Usados pelos geradores de documentos de teste. Não servem para criptografia.

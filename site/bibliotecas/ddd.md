@@ -67,8 +67,9 @@ implementation("io.github.capibr:capibr-ddd:0.1.0")
 | Todos os códigos        | `all()`        | `Ddd::all()`         | `ddd.all()`         | `Ddd.all()`        | os 67 códigos em vigor, em ordem crescente                              |
 
 `ddd` pode ser número (`11`) ou texto com dois dígitos, com espaços e parênteses em volta e um `0`
-de prefixo nacional na frente (`' (011) '`). `uf` é a sigla do estado, em qualquer caixa e com
-espaços em volta.
+de prefixo nacional na frente (`' (011) '`). `uf` é a sigla do estado, pela
+[regra de UF](/bibliotecas/core#a-regra-de-uf) (`' sp '` vale `'SP'`, mas `'S P'` não, e uma sigla que não é
+de estado dá uma lista vazia).
 
 ## Conferir e consultar um código
 

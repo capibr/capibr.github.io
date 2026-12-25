@@ -128,6 +128,8 @@ capibr validar cnpj --json < cnpjs.txt > resultado.json
 - Código de saída: `0` quando tudo é válido, `1` quando algum valor é inválido (em `validar`,
   `boleto`, `pix`, `nfe`, `telefone` e `ddd`) e `2` em erro de uso (opção desconhecida, valor que
   falta, UF que não existe). As mensagens de erro vão para a saída de erro.
+- `--uf` segue a [regra de UF](/bibliotecas/core#a-regra-de-uf) de todas as bibliotecas: `' mt '`
+  vale `MT`, mas `'m t'` não, e dá erro de uso.
 
 ```sh
 $ capibr validar cpf 529.982.247-25 --json

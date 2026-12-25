@@ -159,11 +159,11 @@ bad.reason(); // ReasonCode.BAD_CHECK_DIGIT
 O estado escolhe a regra, então ele é obrigatório em `validate()`, `isValid()`, `format()`,
 `generate()` e no construtor. Ele pode vir de três jeitos:
 
-| Forma          | Exemplos                        | Observação                                                              |
-| -------------- | ------------------------------- | ----------------------------------------------------------------------- |
-| Sigla da UF    | `'SP'`, `'sp'`, `' Sp '`        | Qualquer caixa; os espaços em volta são ignorados.                      |
-| Código do IBGE | `35`, `'35'`, `'035'`           | Em número ou em texto só com dígitos.                                   |
-| `StateEnum`    | `StateEnum.SP`, `StateEnum::SP` | O objeto no TypeScript, o enum no PHP e no Java, o `IntEnum` no Python. |
+| Forma          | Exemplos                        | Observação                                                                                                    |
+| -------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Sigla da UF    | `'SP'`, `'sp'`, `' Sp '`        | Pela [regra de UF](/bibliotecas/core#a-regra-de-uf): qualquer caixa e espaços só em volta (`'S P'` não vale). |
+| Código do IBGE | `35`, `'35'`, `'035'`           | Em número ou em texto só com dígitos.                                                                         |
+| `StateEnum`    | `StateEnum.SP`, `StateEnum::SP` | O objeto no TypeScript, o enum no PHP e no Java, o `IntEnum` no Python.                                       |
 
 `meta.uf` sempre devolve a sigla em maiúsculas, seja qual for a forma usada.
 

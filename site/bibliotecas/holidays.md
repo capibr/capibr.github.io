@@ -70,8 +70,8 @@ implementation("io.github.capibr:capibr-holidays:0.1.0")
 | As 27 UFs          | `UFS`                        | `Holidays::UFS`                                | `holidays.UFS`                                | `Holidays.UFS`                               | as siglas, em ordem alfabética                                                      |
 
 `date` é um texto `yyyy-mm-dd` ou uma data (`Date` no TypeScript, `DateTimeInterface` no PHP,
-`datetime.date` no Python e `LocalDate` no Java), lido pelo dia do calendário. `uf` ignora
-maiúsculas e espaços em volta (`' sp '` vale `'SP'`). No TypeScript as opções vêm num objeto (`{ uf,
+`datetime.date` no Python e `LocalDate` no Java), lido pelo dia do calendário. `uf` segue a
+[regra de UF](/bibliotecas/core#a-regra-de-uf) de todos os pacotes (`' sp '` vale `'SP'`, mas `'S P'` não). No TypeScript as opções vêm num objeto (`{ uf,
 optional }`); no PHP são argumentos, e dá para passar só uma delas pelo nome:
 `Holidays::isHoliday('2026-02-17', optional: true)`. No Python são argumentos nomeados (`uf="SP"`,
 `optional=True`); no Java, um `HolidayOptions` (`HolidayOptions.defaults().withOptional(true)`). As

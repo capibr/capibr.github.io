@@ -91,7 +91,8 @@ teste sai de `Rg.generateCin(formatted)`.
 No RG, espaços, pontos, hífens e barras saem e as letras viram maiúsculas; qualquer outro
 caractere fica e torna o número `invalid_format`. Letras de UF antes do número (`MG-12.345.678`)
 não são aceitas: passe a UF na opção `uf`. A UF não muda a regra, já que nenhuma foi confirmada;
-ela só é conferida (uma sigla que não é de estado dá `unknown_uf`) e devolvida em `meta.uf`.
+ela só é conferida, pela [regra de UF](/bibliotecas/core#a-regra-de-uf) (uma sigla que não é de estado dá `unknown_uf`), e
+devolvida em `meta.uf`.
 
 ::: code-group
 

@@ -68,13 +68,13 @@ dependência de fora do Capibr.
 
 ## API em um relance
 
-| O que                           | TypeScript             | PHP                              | Python                                    | Java                                       | Devolve                                                     |
-| ------------------------------- | ---------------------- | -------------------------------- | ----------------------------------------- | ------------------------------------------ | ----------------------------------------------------------- |
-| Uma pessoa                      | `person(options)`      | `FakeData::person(...)`          | `fake_data.person(seed=, uf=, ...)`       | `FakeData.person(PersonOptions)`           | nome, nascimento, CPF, RG, CNH, título, PIS, CNS e contatos |
-| Uma empresa                     | `company(options)`     | `FakeData::company(...)`         | `fake_data.company(seed=, uf=, ...)`      | `FakeData.company(CompanyOptions)`         | razão social, nome fantasia, CNPJ, IE, abertura e contatos  |
-| Um veículo                      | `vehicle(options)`     | `FakeData::vehicle(...)`         | `fake_data.vehicle(seed=, ...)`           | `FakeData.vehicle(VehicleOptions)`         | placa, RENAVAM e ano do modelo                              |
-| Um cartão de teste              | `paymentCard(options)` | `FakeData::paymentCard(...)`     | `fake_data.payment_card(seed=, ...)`      | `FakeData.paymentCard(PaymentCardOptions)` | número de uma bandeira e validade                           |
-| Vários registros de uma semente | `withSeed(seed, fn)`   | `FakeData::withSeed($seed, $fn)` | `fake_data.with_seed(seed, fn)`           | `FakeData.withSeed(seed, fn)`              | o que `fn` devolver                                         |
+| O que                           | TypeScript             | PHP                              | Python                               | Java                                       | Devolve                                                     |
+| ------------------------------- | ---------------------- | -------------------------------- | ------------------------------------ | ------------------------------------------ | ----------------------------------------------------------- |
+| Uma pessoa                      | `person(options)`      | `FakeData::person(...)`          | `fake_data.person(seed=, uf=, ...)`  | `FakeData.person(PersonOptions)`           | nome, nascimento, CPF, RG, CNH, título, PIS, CNS e contatos |
+| Uma empresa                     | `company(options)`     | `FakeData::company(...)`         | `fake_data.company(seed=, uf=, ...)` | `FakeData.company(CompanyOptions)`         | razão social, nome fantasia, CNPJ, IE, abertura e contatos  |
+| Um veículo                      | `vehicle(options)`     | `FakeData::vehicle(...)`         | `fake_data.vehicle(seed=, ...)`      | `FakeData.vehicle(VehicleOptions)`         | placa, RENAVAM e ano do modelo                              |
+| Um cartão de teste              | `paymentCard(options)` | `FakeData::paymentCard(...)`     | `fake_data.payment_card(seed=, ...)` | `FakeData.paymentCard(PaymentCardOptions)` | número de uma bandeira e validade                           |
+| Vários registros de uma semente | `withSeed(seed, fn)`   | `FakeData::withSeed($seed, $fn)` | `fake_data.with_seed(seed, fn)`      | `FakeData.withSeed(seed, fn)`              | o que `fn` devolver                                         |
 
 No TypeScript as opções vão num objeto; no PHP e no Python, como argumentos nomeados (no Python em
 `snake_case`: `reference_date`, `min_age`, `old_plate`); no Java, num record de opções
@@ -411,19 +411,19 @@ dígito verificador; o CEP está na faixa da UF, mas não é conferido no cadast
 
 Todas são opcionais.
 
-| Opção           | Geradores           | Padrão       | O que faz                                                                                    |
-| --------------- | ------------------- | ------------ | -------------------------------------------------------------------------------------------- |
-| `seed`          | todos               | sorteio novo | Inteiro de -(2^53 - 1) a 2^53 - 1: mesma semente, mesmos dados, nas quatro linguagens        |
-| `formatted`     | todos               | `false`      | Documentos com máscara saem mascarados (CPF, CNPJ, PIS, CNS, CEP, telefones, placa e cartão) |
-| `referenceDate` | todos               | hoje (UTC)   | Dia (`YYYY-MM-DD`, de 1900 em diante) de onde contam idade, abertura, ano e validade         |
-| `uf`            | `person`, `company` | sorteada     | Sigla da UF, maiúsculas ou minúsculas                                                        |
-| `sex`           | `person`            | sorteado     | `'F'` ou `'M'`                                                                               |
-| `minAge`        | `person`            | `18`         | Idade mínima, de 18 a 100                                                                    |
-| `maxAge`        | `person`            | `80`         | Idade máxima, de 18 a 100 e não menor que `minAge`                                           |
-| `pix`           | `person`            | sem chave    | `'cpf'`, `'email'`, `'phone'` ou `'evp'`                                                     |
-| `alphanumeric`  | `company`           | `false`      | CNPJ alfanumérico                                                                            |
-| `oldPlate`      | `vehicle`           | `false`      | Placa no padrão antigo (ABC1234) em vez do Mercosul (ABC1D23)                                |
-| `brand`         | `paymentCard`       | `'visa'`     | `'visa'`, `'mastercard'`, `'amex'`, `'elo'` ou `'hipercard'`                                 |
+| Opção           | Geradores           | Padrão       | O que faz                                                                                                   |
+| --------------- | ------------------- | ------------ | ----------------------------------------------------------------------------------------------------------- |
+| `seed`          | todos               | sorteio novo | Inteiro de -(2^53 - 1) a 2^53 - 1: mesma semente, mesmos dados, nas quatro linguagens                       |
+| `formatted`     | todos               | `false`      | Documentos com máscara saem mascarados (CPF, CNPJ, PIS, CNS, CEP, telefones, placa e cartão)                |
+| `referenceDate` | todos               | hoje (UTC)   | Dia (`YYYY-MM-DD`, de 1900 em diante) de onde contam idade, abertura, ano e validade                        |
+| `uf`            | `person`, `company` | sorteada     | Sigla da UF, pela [regra de UF](/bibliotecas/core#a-regra-de-uf) (uma sigla que não é de estado lança erro) |
+| `sex`           | `person`            | sorteado     | `'F'` ou `'M'`                                                                                              |
+| `minAge`        | `person`            | `18`         | Idade mínima, de 18 a 100                                                                                   |
+| `maxAge`        | `person`            | `80`         | Idade máxima, de 18 a 100 e não menor que `minAge`                                                          |
+| `pix`           | `person`            | sem chave    | `'cpf'`, `'email'`, `'phone'` ou `'evp'`                                                                    |
+| `alphanumeric`  | `company`           | `false`      | CNPJ alfanumérico                                                                                           |
+| `oldPlate`      | `vehicle`           | `false`      | Placa no padrão antigo (ABC1234) em vez do Mercosul (ABC1D23)                                               |
+| `brand`         | `paymentCard`       | `'visa'`     | `'visa'`, `'mastercard'`, `'amex'`, `'elo'` ou `'hipercard'`                                                |
 
 Uma UF que não existe lança `ValidationException` com o motivo `unknown_uf`. As outras opções fora
 do intervalo lançam `RangeError` no TypeScript, `InvalidArgumentException` no PHP, `ValueError` no

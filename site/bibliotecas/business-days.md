@@ -73,7 +73,7 @@ O pacote depende só do `holidays`, que vem junto na instalação.
 `DateTimeInterface` no PHP, `datetime.date` no Python e `LocalDate` no Java), lidos pelo dia do
 calendário. As datas devolvidas são textos `yyyy-mm-dd` no TypeScript e no PHP, `datetime.date`
 no Python e `LocalDate` no Java. As opções são `uf` (a sigla
-do estado; maiúsculas e espaços em volta não importam) e `optional` (`true` fecha também os
+do estado, pela [regra de UF](/bibliotecas/core#a-regra-de-uf): `' sp '` vale `'SP'`, mas `'S P'` não) e `optional` (`true` fecha também os
 pontos facultativos; o padrão é `false`). No TypeScript elas vêm num objeto; no PHP são
 argumentos, e dá para passar só uma pelo nome: `BusinessDays::isBusinessDay($d, optional: true)`.
 No Python são argumentos nomeados (`uf="SP"`, `optional=True`); no Java, um
