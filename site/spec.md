@@ -5,7 +5,7 @@ description: O spec do Capibr é o repositório com os casos de teste que toda l
 # Spec: os casos compartilhados
 
 Uma biblioteca do Capibr existe em várias linguagens, e todas precisam dar **a mesma resposta
-para a mesma entrada**. Quem garante isso é o [spec](https://github.com/capibr/spec): um
+para a mesma entrada**. Quem garante isso é o [spec](https://github.com/capibr/br/tree/main/spec): um
 repositório só com casos de teste, em JSON, que os testes de todas as linguagens leem.
 
 Se o PHP diz que um CPF é válido e o TypeScript diz que não, um dos dois está errado, e o CI
@@ -50,9 +50,9 @@ motivo](/bibliotecas/core#codigos-de-motivo) esperado.
   byte, as sequências de `withSeed()` e as opções que precisam ser recusadas.
 
 O formato dos arquivos segue um [JSON
-Schema](https://github.com/capibr/spec/blob/main/schema/document.schema.json), e a lista de códigos
+Schema](https://github.com/capibr/br/blob/main/spec/schema/document.schema.json), e a lista de códigos
 de motivo, com a ordem em que são verificados, fica em
-[`schema/reasons.json`](https://github.com/capibr/spec/blob/main/schema/reasons.json).
+[`schema/reasons.json`](https://github.com/capibr/br/blob/main/spec/schema/reasons.json).
 
 ## As regras
 
@@ -82,7 +82,7 @@ para cada semente. O spec central vira a fonte única à medida que cada pacote 
 ## Contribuir com um caso
 
 Achou uma entrada em que uma biblioteca erra? Esse é o melhor tipo de contribuição: abra um pull
-request no [spec](https://github.com/capibr/spec) com o caso e, se for uma regra oficial, o link
+request no [spec](https://github.com/capibr/br/tree/main/spec) com o caso e, se for uma regra oficial, o link
 da norma. Antes de enviar, rode a verificação (sem dependências, Node 22 ou mais recente):
 
 ```sh

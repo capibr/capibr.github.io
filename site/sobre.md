@@ -88,7 +88,7 @@ Os repositórios:
 | Repositório                                                           | O que tem                                                                                                                         |
 | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | [capibr/br](https://github.com/capibr/br)                             | Os 29 pacotes (o `core`, os documentos, as tabelas e as utilidades) em TypeScript, PHP, Python e Java, a CLI e o plugin do Faker. |
-| [capibr/spec](https://github.com/capibr/spec)                         | Os casos de teste compartilhados.                                                                                                 |
+| [capibr/br/spec](https://github.com/capibr/br/tree/main/spec)         | Os casos de teste compartilhados.                                                                                                 |
 | [capibr/capibr.github.io](https://github.com/capibr/capibr.github.io) | Este site.                                                                                                                        |
 
 ## Segurança

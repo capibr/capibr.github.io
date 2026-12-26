@@ -78,7 +78,7 @@ No Python, `ReasonCode` é um enum de `str`: `ReasonCode.BAD_CHECK_DIGIT == 'bad
 `True`. No Java, `ReasonCode.BAD_CHECK_DIGIT.code()` (e o `toString()`) devolve `'bad_check_digit'`.
 
 A lista oficial, com a ordem, fica em
-[`spec/schema/reasons.json`](https://github.com/capibr/spec/blob/main/schema/reasons.json) e é
+[`spec/schema/reasons.json`](https://github.com/capibr/br/blob/main/spec/schema/reasons.json) e é
 conferida pelos testes de paridade de cada linguagem.
 
 ## O resultado (`ValidationResult`)
