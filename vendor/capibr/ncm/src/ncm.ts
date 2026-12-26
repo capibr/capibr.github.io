@@ -14,7 +14,20 @@ import type { NcmInfo, NcmItem } from './types.js';
 const DIGITS = /^(?:\d{2}|\d{4,8})$/;
 
 /** Os caracteres que o trim() do PHP tira das pontas. */
-const EDGES = /^[ \t\n\r\0\v]+|[ \t\n\r\0\v]+$/g;
+const EDGES = new Set([' ', '\t', '\n', '\r', '\0', '\v']);
+
+/** Tira das pontas os caracteres de {@link EDGES}, sem expressão regular, em tempo linear. */
+function trimEdges(value: string): string {
+    let start = 0;
+    while (EDGES.has(value.charAt(start))) {
+        start++;
+    }
+    let end = value.length;
+    while (EDGES.has(value.charAt(end - 1))) {
+        end--;
+    }
+    return value.slice(start, end);
+}
 
 /** Os espaços em branco ASCII que separam as palavras da busca. */
 const SPACE = /[\t\n\v\f\r ]/;
@@ -39,7 +52,7 @@ function normalize(value: unknown): string {
     if (typeof value !== 'string') {
         return '';
     }
-    const text = value.replace(EDGES, '');
+    const text = trimEdges(value);
     const digits = text.replaceAll('.', '');
     if (!DIGITS.test(digits)) {
         return '';

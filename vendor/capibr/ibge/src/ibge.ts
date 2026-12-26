@@ -11,7 +11,20 @@ import {
 import type { Municipality, StateInfo } from './types.js';
 
 /** O que o trim() do PHP tira das pontas: espaço, tabulação, LF, CR, NUL e tabulação vertical. */
-const TRIMMED = /^[ \t\n\r\0\v]+|[ \t\n\r\0\v]+$/g;
+const EDGES = new Set([' ', '\t', '\n', '\r', '\0', '\v']);
+
+/** Tira das pontas os caracteres de {@link EDGES}, sem expressão regular, em tempo linear. */
+function trimEdges(value: string): string {
+    let start = 0;
+    while (EDGES.has(value.charAt(start))) {
+        start++;
+    }
+    let end = value.length;
+    while (EDGES.has(value.charAt(end - 1))) {
+        end--;
+    }
+    return value.slice(start, end);
+}
 
 /** As letras acentuadas que a busca troca pela letra sem acento, na ordem de {@link PLAIN}. */
 const ACCENTED = 'ÀÁÂÃÄÅàáâãäåÇçÈÉÊËèéêëÌÍÎÏìíîïÑñÒÓÔÕÖòóôõöÙÚÛÜùúûüÝýÿ';
@@ -39,7 +52,7 @@ const FOLDED_NAMES = MUNICIPALITIES.map((row) => fold(row[1]));
  */
 function text(value: unknown): string {
     if (typeof value === 'string') {
-        return value.replace(TRIMMED, '');
+        return trimEdges(value);
     }
     return String(typeof value === 'number' ? value : Number.NaN);
 }
