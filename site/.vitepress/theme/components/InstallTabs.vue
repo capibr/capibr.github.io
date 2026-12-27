@@ -16,7 +16,7 @@ const commands: Record<string, (name: string) => string> = {
     bun: (name) => `bun add @capibr/${name}`,
     composer: (name) => `composer require capibr/${name}`,
     pip: (name) => `pip install capibr-${name}`,
-    gradle: (name) => `implementation("io.github.capibr:capibr-${name}:0.1.0")`,
+    gradle: (name) => `implementation("io.github.capibr:capibr-${name}:0.1.1")`,
 };
 
 // O Gradle não é um comando de terminal: a linha vai no build.gradle.kts, sem o prompt.

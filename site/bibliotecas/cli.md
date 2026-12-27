@@ -2,7 +2,7 @@
 description: '@capibr/cli: a linha de comando capibr valida, formata e gera documentos brasileiros, lê boletos, Pix copia e cola e chaves de NF-e, lista feriados e mais, offline.'
 ---
 
-# cli <Badge type="warning" text="Pré-lançamento" />
+# cli <Badge type="tip" text="Publicada" />
 
 Os pacotes Capibr na linha de comando: o `capibr` valida, formata, limpa e gera documentos
 brasileiros, lê boletos, Pix copia e cola e chaves de NF-e, lista feriados, soma e conta dias
@@ -13,7 +13,7 @@ e não depende de nada além dos próprios pacotes Capibr.
 | ---------------------------------------------------------- | ---------- | ------------------------------------------------------------------------- |
 | [`@capibr/cli`](https://www.npmjs.com/package/@capibr/cli) | Node.js 22 | [packages/js/cli](https://github.com/capibr/br/tree/main/packages/js/cli) |
 
-O link do npm passa a funcionar quando a primeira versão for publicada. A CLI existe só em
+A CLI existe só em
 JavaScript, e roda igual em qualquer sistema com Node.js.
 
 ## Instalação

@@ -2,7 +2,7 @@
 description: '@capibr/titulo-eleitor, capibr/titulo-eleitor, capibr-titulo-eleitor e io.github.capibr:capibr-titulo-eleitor: validação e geração do título de eleitor (número de inscrição eleitoral) em TypeScript, PHP, Python e Java, com o código do estado de 01 a 28.'
 ---
 
-# titulo-eleitor <Badge type="warning" text="Pré-lançamento" />
+# titulo-eleitor <Badge type="tip" text="Publicada" />
 
 <LibHeader name="titulo-eleitor" />
 
@@ -18,8 +18,7 @@ o art. 36 da Resolução TSE nº 23.659/2021.
 | Python                  | [`capibr-titulo-eleitor`](https://pypi.org/project/capibr-titulo-eleitor/)                                               | Python 3.10 | [packages/python/titulo-eleitor](https://github.com/capibr/br/tree/main/packages/python/titulo-eleitor) |
 | Java                    | [`io.github.capibr:capibr-titulo-eleitor`](https://central.sonatype.com/artifact/io.github.capibr/capibr-titulo-eleitor) | Java 17     | [packages/java/titulo-eleitor](https://github.com/capibr/br/tree/main/packages/java/titulo-eleitor)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o gerador
+Para testar no navegador, use o [validador e o gerador
 online](/ferramentas/#titulo-eleitor), que rodam este mesmo código.
 
 ::: info Só o número
@@ -47,12 +46,12 @@ pip install capibr-titulo-eleitor
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-titulo-eleitor</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-titulo-eleitor:0.1.0")
+implementation("io.github.capibr:capibr-titulo-eleitor:0.1.1")
 ```
 
 :::

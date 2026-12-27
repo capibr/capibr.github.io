@@ -2,7 +2,7 @@
 description: '@capibr/core, capibr/core, capibr-core e io.github.capibr:capibr-core: a base comum dos pacotes Capibr em TypeScript, PHP, Python e Java, com códigos de motivo, formato do resultado, classe base e aleatórios.'
 ---
 
-# core <Badge type="warning" text="Pré-lançamento" />
+# core <Badge type="tip" text="Publicada" />
 
 <LibHeader name="core" />
 
@@ -21,9 +21,6 @@ os tipos).
 | PHP                     | [`capibr/core`](https://packagist.org/packages/capibr/core)                                          | PHP 8.3     | [packages/php/core](https://github.com/capibr/br/tree/main/packages/php/core)       |
 | Python                  | [`capibr-core`](https://pypi.org/project/capibr-core/)                                               | Python 3.10 | [packages/python/core](https://github.com/capibr/br/tree/main/packages/python/core) |
 | Java                    | [`io.github.capibr:capibr-core`](https://central.sonatype.com/artifact/io.github.capibr/capibr-core) | Java 17     | [packages/java/core](https://github.com/capibr/br/tree/main/packages/java/core)     |
-
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada.
 
 ## Instalação
 
@@ -45,12 +42,12 @@ pip install capibr-core
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-core</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-core:0.1.0")
+implementation("io.github.capibr:capibr-core:0.1.1")
 ```
 
 :::

@@ -2,7 +2,7 @@
 description: '@capibr/pix-copia-e-cola, capibr/pix-copia-e-cola, capibr-pix-copia-e-cola e io.github.capibr:capibr-pix-copia-e-cola: leitura, validação e geração do Pix copia e cola (BR Code) em TypeScript, PHP, Python e Java, com a chave, o valor, o recebedor e o CRC conferidos.'
 ---
 
-# pix-copia-e-cola <Badge type="warning" text="Pré-lançamento" />
+# pix-copia-e-cola <Badge type="tip" text="Publicada" />
 
 <LibHeader name="pix-copia-e-cola" />
 
@@ -20,8 +20,7 @@ nome, da cidade, do valor e do txid.
 | Python                  | [`capibr-pix-copia-e-cola`](https://pypi.org/project/capibr-pix-copia-e-cola/)                                               | Python 3.10 | [packages/python/pix-copia-e-cola](https://github.com/capibr/br/tree/main/packages/python/pix-copia-e-cola) |
 | Java                    | [`io.github.capibr:capibr-pix-copia-e-cola`](https://central.sonatype.com/artifact/io.github.capibr/capibr-pix-copia-e-cola) | Java 17     | [packages/java/pix-copia-e-cola](https://github.com/capibr/br/tree/main/packages/java/pix-copia-e-cola)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o montador
+Para testar no navegador, use o [validador e o montador
 online](/ferramentas/#pix-copia-e-cola), que rodam este mesmo código.
 
 ::: info Só o código, sem consulta
@@ -50,12 +49,12 @@ pip install capibr-pix-copia-e-cola
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-pix-copia-e-cola</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-pix-copia-e-cola:0.1.0")
+implementation("io.github.capibr:capibr-pix-copia-e-cola:0.1.1")
 ```
 
 :::

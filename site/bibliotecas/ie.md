@@ -2,7 +2,7 @@
 description: '@capibr/ie, capibr/ie, capibr-ie e io.github.capibr:capibr-ie: validação e geração de Inscrição Estadual (IE) dos 27 estados em TypeScript, PHP, Python e Java, com a regra de cada UF.'
 ---
 
-# ie <Badge type="warning" text="Pré-lançamento" />
+# ie <Badge type="tip" text="Publicada" />
 
 <LibHeader name="ie" />
 
@@ -18,8 +18,7 @@ estado**. Funciona offline.
 | Python                  | [`capibr-ie`](https://pypi.org/project/capibr-ie/)                                               | Python 3.10 | [packages/python/ie](https://github.com/capibr/br/tree/main/packages/python/ie) |
 | Java                    | [`io.github.capibr:capibr-ie`](https://central.sonatype.com/artifact/io.github.capibr/capibr-ie) | Java 17     | [packages/java/ie](https://github.com/capibr/br/tree/main/packages/java/ie)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o gerador
+Para testar no navegador, use o [validador e o gerador
 online](/ferramentas/#validador-de-ie), que rodam este mesmo código.
 
 ::: info Só a forma do número
@@ -47,12 +46,12 @@ pip install capibr-ie
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-ie</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-ie:0.1.0")
+implementation("io.github.capibr:capibr-ie:0.1.1")
 ```
 
 :::

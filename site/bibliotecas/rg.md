@@ -2,7 +2,7 @@
 description: '@capibr/rg, capibr/rg, capibr-rg e io.github.capibr:capibr-rg: validação, formatação e geração de RG (carteira de identidade) pelo formato e da Carteira de Identidade Nacional (CIN) pelo CPF, em TypeScript, PHP, Python e Java.'
 ---
 
-# rg <Badge type="warning" text="Pré-lançamento" />
+# rg <Badge type="tip" text="Publicada" />
 
 <LibHeader name="rg" />
 
@@ -18,8 +18,7 @@ dígitos verificadores do [`cpf`](/bibliotecas/cpf). O estado emissor é opciona
 | Python                  | [`capibr-rg`](https://pypi.org/project/capibr-rg/)                                               | Python 3.10 | [packages/python/rg](https://github.com/capibr/br/tree/main/packages/python/rg) |
 | Java                    | [`io.github.capibr:capibr-rg`](https://central.sonatype.com/artifact/io.github.capibr/capibr-rg) | Java 17     | [packages/java/rg](https://github.com/capibr/br/tree/main/packages/java/rg)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o gerador online](/ferramentas/#rg), que
+Para testar no navegador, use o [validador e o gerador online](/ferramentas/#rg), que
 rodam este mesmo código.
 
 ::: warning O que é conferido, e o que não é
@@ -58,12 +57,12 @@ pip install capibr-rg
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-rg</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-rg:0.1.0")
+implementation("io.github.capibr:capibr-rg:0.1.1")
 ```
 
 :::

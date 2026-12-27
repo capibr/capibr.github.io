@@ -2,7 +2,7 @@
 description: '@capibr/cep, capibr/cep, capibr-cep e io.github.capibr:capibr-cep: validação, formatação e geração de CEP (Código de Endereçamento Postal) em TypeScript, PHP, Python e Java, sem consultar nenhum serviço.'
 ---
 
-# cep <Badge type="warning" text="Pré-lançamento" />
+# cep <Badge type="tip" text="Publicada" />
 
 <LibHeader name="cep" />
 
@@ -17,8 +17,7 @@ CEP não tem dígito verificador.
 | Python                  | [`capibr-cep`](https://pypi.org/project/capibr-cep/)                                               | Python 3.10 | [packages/python/cep](https://github.com/capibr/br/tree/main/packages/python/cep) |
 | Java                    | [`io.github.capibr:capibr-cep`](https://central.sonatype.com/artifact/io.github.capibr/capibr-cep) | Java 17     | [packages/java/cep](https://github.com/capibr/br/tree/main/packages/java/cep)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o gerador online](/ferramentas/#cep),
+Para testar no navegador, use o [validador e o gerador online](/ferramentas/#cep),
 que rodam este mesmo código.
 
 ::: info Só o formato, sem faixa
@@ -48,12 +47,12 @@ pip install capibr-cep
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-cep</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-cep:0.1.0")
+implementation("io.github.capibr:capibr-cep:0.1.1")
 ```
 
 :::

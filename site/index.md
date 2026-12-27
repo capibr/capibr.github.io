@@ -26,11 +26,11 @@ markdownStyles: false
 import * as cpf from '@capibr/cpf';
 
 cpf.isValid('529.982.247-25'); // true
-cpf.format('52998224725');     // '529.982.247-25'
-cpf.generate(true);            // CPF válido, com máscara
+cpf.format('52998224725'); // '529.982.247-25'
+cpf.generate(true); // CPF válido, com máscara
 
 const r = cpf.validate('529.982.247-24');
-r.reason;                      // 'bad_check_digit'
+r.reason; // 'bad_check_digit'
 ```
 
 </div>

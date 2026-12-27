@@ -2,7 +2,7 @@
 description: '@capibr/cns, capibr/cns, capibr-cns e io.github.capibr:capibr-cns: validação, formatação e geração do Cartão Nacional de Saúde (CNS), definitivo ou provisório, em TypeScript, PHP, Python e Java.'
 ---
 
-# cns <Badge type="warning" text="Pré-lançamento" />
+# cns <Badge type="tip" text="Publicada" />
 
 <LibHeader name="cns" />
 
@@ -17,8 +17,7 @@ cartão, e devolve o tipo em `meta.type`: definitivo (começa com 1 ou 2) ou pro
 | Python                  | [`capibr-cns`](https://pypi.org/project/capibr-cns/)                                               | Python 3.10 | [packages/python/cns](https://github.com/capibr/br/tree/main/packages/python/cns) |
 | Java                    | [`io.github.capibr:capibr-cns`](https://central.sonatype.com/artifact/io.github.capibr/capibr-cns) | Java 17     | [packages/java/cns](https://github.com/capibr/br/tree/main/packages/java/cns)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o gerador online](/ferramentas/#cns),
+Para testar no navegador, use o [validador e o gerador online](/ferramentas/#cns),
 que rodam este mesmo código.
 
 ::: info Só o número
@@ -46,12 +45,12 @@ pip install capibr-cns
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-cns</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-cns:0.1.0")
+implementation("io.github.capibr:capibr-cns:0.1.1")
 ```
 
 :::

@@ -2,7 +2,7 @@
 description: '@capibr/boleto, capibr/boleto, capibr-boleto e io.github.capibr:capibr-boleto: validação, conversão, leitura e geração de boletos bancários e de arrecadação (linha digitável e código de barras) em TypeScript, PHP, Python e Java, com banco, vencimento e valor.'
 ---
 
-# boleto <Badge type="warning" text="Pré-lançamento" />
+# boleto <Badge type="tip" text="Publicada" />
 
 <LibHeader name="boleto" />
 
@@ -20,8 +20,7 @@ valor e segmento.
 | Python                  | [`capibr-boleto`](https://pypi.org/project/capibr-boleto/)                                               | Python 3.10 | [packages/python/boleto](https://github.com/capibr/br/tree/main/packages/python/boleto) |
 | Java                    | [`io.github.capibr:capibr-boleto`](https://central.sonatype.com/artifact/io.github.capibr/capibr-boleto) | Java 17     | [packages/java/boleto](https://github.com/capibr/br/tree/main/packages/java/boleto)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o gerador online](/ferramentas/#boleto),
+Para testar no navegador, use o [validador e o gerador online](/ferramentas/#boleto),
 que rodam este mesmo código.
 
 ::: info Validar não é consultar
@@ -51,12 +50,12 @@ pip install capibr-boleto
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-boleto</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-boleto:0.1.0")
+implementation("io.github.capibr:capibr-boleto:0.1.1")
 ```
 
 :::

@@ -2,7 +2,7 @@
 description: '@capibr/cpf, capibr/cpf e capibr-cpf: validação, formatação e geração de CPF em TypeScript, PHP, Python e Java, com a região fiscal.'
 ---
 
-# cpf <Badge type="warning" text="Pré-lançamento" />
+# cpf <Badge type="tip" text="Publicada" />
 
 <LibHeader name="cpf" />
 
@@ -17,8 +17,7 @@ o tamanho, as sequências reservadas (`111.111.111-11`) e os dois dígitos verif
 | Python                  | [`capibr-cpf`](https://pypi.org/project/capibr-cpf/)                                               | Python 3.10 | [packages/python/cpf](https://github.com/capibr/br/tree/main/packages/python/cpf) |
 | Java                    | [`io.github.capibr:capibr-cpf`](https://central.sonatype.com/artifact/io.github.capibr/capibr-cpf) | Java 17     | [packages/java/cpf](https://github.com/capibr/br/tree/main/packages/java/cpf)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o gerador
+Para testar no navegador, use o [validador e o gerador
 online](/ferramentas/), que rodam este mesmo código.
 
 ## Instalação
@@ -41,12 +40,12 @@ pip install capibr-cpf
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-cpf</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-cpf:0.1.0")
+implementation("io.github.capibr:capibr-cpf:0.1.1")
 ```
 
 :::

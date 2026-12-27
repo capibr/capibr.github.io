@@ -2,7 +2,7 @@
 description: '@capibr/pis, capibr/pis, capibr-pis e io.github.capibr:capibr-pis: validação, formatação e geração de PIS, PASEP, NIS e NIT em TypeScript, PHP, Python e Java.'
 ---
 
-# pis <Badge type="warning" text="Pré-lançamento" />
+# pis <Badge type="tip" text="Publicada" />
 
 <LibHeader name="pis" />
 
@@ -18,8 +18,7 @@ valida os quatro. Funciona offline: confere o tamanho, as sequências reservadas
 | Python                  | [`capibr-pis`](https://pypi.org/project/capibr-pis/)                                               | Python 3.10 | [packages/python/pis](https://github.com/capibr/br/tree/main/packages/python/pis) |
 | Java                    | [`io.github.capibr:capibr-pis`](https://central.sonatype.com/artifact/io.github.capibr/capibr-pis) | Java 17     | [packages/java/pis](https://github.com/capibr/br/tree/main/packages/java/pis)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o gerador online](/ferramentas/#pis),
+Para testar no navegador, use o [validador e o gerador online](/ferramentas/#pis),
 que rodam este mesmo código.
 
 ## Instalação
@@ -42,12 +41,12 @@ pip install capibr-pis
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-pis</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-pis:0.1.0")
+implementation("io.github.capibr:capibr-pis:0.1.1")
 ```
 
 :::

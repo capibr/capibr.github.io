@@ -2,7 +2,7 @@
 description: '@capibr/phone, capibr/phone, capibr-phone e io.github.capibr:capibr-phone: validação, formatação e geração de telefones do Brasil (fixo, celular, satélite, 0800 e afins e códigos de emergência) em TypeScript, PHP, Python e Java, pelas regras de numeração da Anatel.'
 ---
 
-# phone <Badge type="warning" text="Pré-lançamento" />
+# phone <Badge type="tip" text="Publicada" />
 
 <LibHeader name="phone" />
 
@@ -19,8 +19,7 @@ do número vem em `meta.type`.
 | Python                  | [`capibr-phone`](https://pypi.org/project/capibr-phone/)                                               | Python 3.10 | [packages/python/phone](https://github.com/capibr/br/tree/main/packages/python/phone) |
 | Java                    | [`io.github.capibr:capibr-phone`](https://central.sonatype.com/artifact/io.github.capibr/capibr-phone) | Java 17     | [packages/java/phone](https://github.com/capibr/br/tree/main/packages/java/phone)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o gerador
+Para testar no navegador, use o [validador e o gerador
 online](/ferramentas/#phone), que rodam este mesmo código.
 
 ::: info Só a forma
@@ -49,12 +48,12 @@ pip install capibr-phone
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-phone</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-phone:0.1.0")
+implementation("io.github.capibr:capibr-phone:0.1.1")
 ```
 
 :::

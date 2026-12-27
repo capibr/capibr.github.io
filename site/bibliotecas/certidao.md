@@ -2,7 +2,7 @@
 description: '@capibr/certidao, capibr/certidao, capibr-certidao e io.github.capibr:capibr-certidao: validação e geração da matrícula de 32 dígitos das certidões de nascimento, casamento e óbito em TypeScript, PHP, Python e Java, com o tipo de certidão.'
 ---
 
-# certidao <Badge type="warning" text="Pré-lançamento" />
+# certidao <Badge type="tip" text="Publicada" />
 
 <LibHeader name="certidao" />
 
@@ -18,8 +18,7 @@ Provimento nº 149/2023. Funciona offline: confere o tamanho e os dois dígitos 
 | Python                  | [`capibr-certidao`](https://pypi.org/project/capibr-certidao/)                                               | Python 3.10 | [packages/python/certidao](https://github.com/capibr/br/tree/main/packages/python/certidao) |
 | Java                    | [`io.github.capibr:capibr-certidao`](https://central.sonatype.com/artifact/io.github.capibr/capibr-certidao) | Java 17     | [packages/java/certidao](https://github.com/capibr/br/tree/main/packages/java/certidao)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o gerador
+Para testar no navegador, use o [validador e o gerador
 online](/ferramentas/#certidao), que rodam este mesmo código.
 
 ::: info Só a matrícula
@@ -47,12 +46,12 @@ pip install capibr-certidao
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-certidao</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-certidao:0.1.0")
+implementation("io.github.capibr:capibr-certidao:0.1.1")
 ```
 
 :::

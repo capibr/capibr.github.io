@@ -2,7 +2,7 @@
 description: '@capibr/bank-account, capibr/bank-account, capibr-bank-account e io.github.capibr:capibr-bank-account: validação, formatação e geração de agência e conta com dígito verificador do Banco do Brasil, Santander, Bradesco e Itaú, pelas regras que os próprios bancos publicam, em TypeScript, PHP, Python e Java.'
 ---
 
-# bank-account <Badge type="warning" text="Pré-lançamento" />
+# bank-account <Badge type="tip" text="Publicada" />
 
 <LibHeader name="bank-account" />
 
@@ -18,8 +18,7 @@ que os próprios bancos publicam: Banco do Brasil (001), Santander (033), Brades
 | Python                  | [`capibr-bank-account`](https://pypi.org/project/capibr-bank-account/)                                               | Python 3.10 | [packages/python/bank-account](https://github.com/capibr/br/tree/main/packages/python/bank-account) |
 | Java                    | [`io.github.capibr:capibr-bank-account`](https://central.sonatype.com/artifact/io.github.capibr/capibr-bank-account) | Java 17     | [packages/java/bank-account](https://github.com/capibr/br/tree/main/packages/java/bank-account)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o gerador
+Para testar no navegador, use o [validador e o gerador
 online](/ferramentas/#bank-account), que rodam este mesmo código.
 
 ::: info Validar não é consultar
@@ -47,12 +46,12 @@ pip install capibr-bank-account
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-bank-account</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-bank-account:0.1.0")
+implementation("io.github.capibr:capibr-bank-account:0.1.1")
 ```
 
 :::

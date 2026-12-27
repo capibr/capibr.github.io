@@ -2,7 +2,7 @@
 description: '@capibr/fake-data, capibr/fake-data, capibr-fake-data e io.github.capibr:capibr-fake-data: dados de teste coerentes do Brasil (pessoa, empresa, veículo e cartão), com documentos válidos, UF consistente e o mesmo resultado por semente em TypeScript, PHP, Python e Java.'
 ---
 
-# fake-data <Badge type="warning" text="Pré-lançamento" />
+# fake-data <Badge type="tip" text="Publicada" />
 
 <LibHeader name="fake-data" />
 
@@ -24,8 +24,7 @@ reais nem para se passar por ninguém.
 | Python                  | [`capibr-fake-data`](https://pypi.org/project/capibr-fake-data/)                                               | Python 3.10 | [packages/python/fake-data](https://github.com/capibr/br/tree/main/packages/python/fake-data) |
 | Java                    | [`io.github.capibr:capibr-fake-data`](https://central.sonatype.com/artifact/io.github.capibr/capibr-fake-data) | Java 17     | [packages/java/fake-data](https://github.com/capibr/br/tree/main/packages/java/fake-data)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [gerador online](/ferramentas/#fake-data), que roda
+Para testar no navegador, use o [gerador online](/ferramentas/#fake-data), que roda
 este mesmo código.
 
 ## Instalação
@@ -48,12 +47,12 @@ pip install capibr-fake-data
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-fake-data</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-fake-data:0.1.0")
+implementation("io.github.capibr:capibr-fake-data:0.1.1")
 ```
 
 :::

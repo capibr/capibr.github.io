@@ -2,7 +2,7 @@
 description: '@capibr/ddd, capibr/ddd, capibr-ddd e io.github.capibr:capibr-ddd: os 67 códigos DDD em vigor no Brasil, com o estado e municípios de cada um, pela tabela da Anatel, em TypeScript, PHP, Python e Java.'
 ---
 
-# ddd <Badge type="warning" text="Pré-lançamento" />
+# ddd <Badge type="tip" text="Publicada" />
 
 <LibHeader name="ddd" />
 
@@ -17,8 +17,7 @@ pacote. É a tabela que o [`phone`](/bibliotecas/phone) usa para conferir o DDD 
 | Python                  | [`capibr-ddd`](https://pypi.org/project/capibr-ddd/)                                               | Python 3.10 | [packages/python/ddd](https://github.com/capibr/br/tree/main/packages/python/ddd) |
 | Java                    | [`io.github.capibr:capibr-ddd`](https://central.sonatype.com/artifact/io.github.capibr/capibr-ddd) | Java 17     | [packages/java/ddd](https://github.com/capibr/br/tree/main/packages/java/ddd)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use a [consulta online](/ferramentas/#ddd), que roda este
+Para testar no navegador, use a [consulta online](/ferramentas/#ddd), que roda este
 mesmo código.
 
 ::: info Uma tabela, não um validador de documento
@@ -47,12 +46,12 @@ pip install capibr-ddd
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-ddd</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-ddd:0.1.0")
+implementation("io.github.capibr:capibr-ddd:0.1.1")
 ```
 
 :::

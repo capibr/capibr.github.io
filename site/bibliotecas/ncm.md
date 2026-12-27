@@ -2,7 +2,7 @@
 description: '@capibr/ncm, capibr/ncm, capibr-ncm e io.github.capibr:capibr-ncm: a tabela vigente da Nomenclatura Comum do Mercosul (NCM) embutida no pacote, com descrição, hierarquia, formatação, busca por texto e as vigências desde 2022, em TypeScript, PHP, Python e Java.'
 ---
 
-# ncm <Badge type="warning" text="Pré-lançamento" />
+# ncm <Badge type="tip" text="Publicada" />
 
 <LibHeader name="ncm" />
 
@@ -18,8 +18,7 @@ desde 01/04/2022. Funciona offline. O código de oito dígitos é o que vai em c
 | Python                  | [`capibr-ncm`](https://pypi.org/project/capibr-ncm/)                                               | Python 3.10 | [packages/python/ncm](https://github.com/capibr/br/tree/main/packages/python/ncm) |
 | Java                    | [`io.github.capibr:capibr-ncm`](https://central.sonatype.com/artifact/io.github.capibr/capibr-ncm) | Java 17     | [packages/java/ncm](https://github.com/capibr/br/tree/main/packages/java/ncm)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use a [consulta online](/ferramentas/#ncm), que roda este
+Para testar no navegador, use a [consulta online](/ferramentas/#ncm), que roda este
 mesmo código. O pacote não tem dependências, nem mesmo o `core`.
 
 ::: info Uma tabela, não um validador de documento
@@ -48,12 +47,12 @@ pip install capibr-ncm
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-ncm</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-ncm:0.1.0")
+implementation("io.github.capibr:capibr-ncm:0.1.1")
 ```
 
 :::

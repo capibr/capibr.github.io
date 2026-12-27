@@ -2,7 +2,7 @@
 description: '@capibr/business-days, capibr/business-days, capibr-business-days e io.github.capibr:capibr-business-days: confere, soma e conta dias úteis no Brasil, com os feriados nacionais, os do estado e, se você quiser, os pontos facultativos federais, em TypeScript, PHP, Python e Java.'
 ---
 
-# business-days <Badge type="warning" text="Pré-lançamento" />
+# business-days <Badge type="tip" text="Publicada" />
 
 <LibHeader name="business-days" />
 
@@ -18,8 +18,7 @@ regras, fontes e limites.
 | Python                  | [`capibr-business-days`](https://pypi.org/project/capibr-business-days/)                                               | Python 3.10 | [packages/python/business-days](https://github.com/capibr/br/tree/main/packages/python/business-days) |
 | Java                    | [`io.github.capibr:capibr-business-days`](https://central.sonatype.com/artifact/io.github.capibr/capibr-business-days) | Java 17     | [packages/java/business-days](https://github.com/capibr/br/tree/main/packages/java/business-days)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use a [calculadora online](/ferramentas/#business-days),
+Para testar no navegador, use a [calculadora online](/ferramentas/#business-days),
 que roda este mesmo código.
 
 ::: warning Não é prazo processual nem bancário
@@ -48,12 +47,12 @@ pip install capibr-business-days
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-business-days</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-business-days:0.1.0")
+implementation("io.github.capibr:capibr-business-days:0.1.1")
 ```
 
 :::

@@ -2,7 +2,7 @@
 description: '@capibr/cnh, capibr/cnh, capibr-cnh e io.github.capibr:capibr-cnh: validação e geração do número de registro da CNH (Carteira Nacional de Habilitação) em TypeScript, PHP, Python e Java.'
 ---
 
-# cnh <Badge type="warning" text="Pré-lançamento" />
+# cnh <Badge type="tip" text="Publicada" />
 
 <LibHeader name="cnh" />
 
@@ -18,8 +18,7 @@ do segundo dígito quando o primeiro estoura.
 | Python                  | [`capibr-cnh`](https://pypi.org/project/capibr-cnh/)                                               | Python 3.10 | [packages/python/cnh](https://github.com/capibr/br/tree/main/packages/python/cnh) |
 | Java                    | [`io.github.capibr:capibr-cnh`](https://central.sonatype.com/artifact/io.github.capibr/capibr-cnh) | Java 17     | [packages/java/cnh](https://github.com/capibr/br/tree/main/packages/java/cnh)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o gerador online](/ferramentas/#cnh),
+Para testar no navegador, use o [validador e o gerador online](/ferramentas/#cnh),
 que rodam este mesmo código.
 
 ::: info Só o número
@@ -48,12 +47,12 @@ pip install capibr-cnh
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-cnh</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-cnh:0.1.0")
+implementation("io.github.capibr:capibr-cnh:0.1.1")
 ```
 
 :::

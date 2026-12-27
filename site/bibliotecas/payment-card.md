@@ -2,7 +2,7 @@
 description: '@capibr/payment-card, capibr/payment-card, capibr-payment-card e io.github.capibr:capibr-payment-card: validação de número de cartão de pagamento (Luhn), com a bandeira (Visa, Mastercard, Amex, Elo e Hipercard), e geração de números de teste em TypeScript, PHP, Python e Java.'
 ---
 
-# payment-card <Badge type="warning" text="Pré-lançamento" />
+# payment-card <Badge type="tip" text="Publicada" />
 
 <LibHeader name="payment-card" />
 
@@ -18,8 +18,7 @@ em `meta.brand`, com atenção às brasileiras Elo e Hipercard.
 | Python                  | [`capibr-payment-card`](https://pypi.org/project/capibr-payment-card/)                                               | Python 3.10 | [packages/python/payment-card](https://github.com/capibr/br/tree/main/packages/python/payment-card) |
 | Java                    | [`io.github.capibr:capibr-payment-card`](https://central.sonatype.com/artifact/io.github.capibr/capibr-payment-card) | Java 17     | [packages/java/payment-card](https://github.com/capibr/br/tree/main/packages/java/payment-card)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o gerador
+Para testar no navegador, use o [validador e o gerador
 online](/ferramentas/#payment-card), que rodam este mesmo código.
 
 ::: warning Validar não é autorizar
@@ -49,12 +48,12 @@ pip install capibr-payment-card
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-payment-card</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-payment-card:0.1.0")
+implementation("io.github.capibr:capibr-payment-card:0.1.1")
 ```
 
 :::
