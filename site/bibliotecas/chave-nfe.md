@@ -2,7 +2,7 @@
 description: '@capibr/chave-nfe, capibr/chave-nfe, capibr-chave-nfe e io.github.capibr:capibr-chave-nfe: validação, formatação, leitura e geração da chave de acesso de 44 posições de NF-e, NFC-e, CT-e, MDF-e e outros documentos fiscais, com o CNPJ alfanumérico, em TypeScript, PHP, Python e Java.'
 ---
 
-# chave-nfe <Badge type="warning" text="Pré-lançamento" />
+# chave-nfe <Badge type="tip" text="Publicada" />
 
 <LibHeader name="chave-nfe" />
 
@@ -19,8 +19,7 @@ e devolve cada campo da chave já separado.
 | Python                  | [`capibr-chave-nfe`](https://pypi.org/project/capibr-chave-nfe/)                                               | Python 3.10 | [packages/python/chave-nfe](https://github.com/capibr/br/tree/main/packages/python/chave-nfe) |
 | Java                    | [`io.github.capibr:capibr-chave-nfe`](https://central.sonatype.com/artifact/io.github.capibr/capibr-chave-nfe) | Java 17     | [packages/java/chave-nfe](https://github.com/capibr/br/tree/main/packages/java/chave-nfe)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o gerador
+Para testar no navegador, use o [validador e o gerador
 online](/ferramentas/#chave-nfe), que rodam este mesmo código.
 
 ::: info Validar não é consultar a SEFAZ
@@ -49,12 +48,12 @@ pip install capibr-chave-nfe
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-chave-nfe</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-chave-nfe:0.1.0")
+implementation("io.github.capibr:capibr-chave-nfe:0.1.1")
 ```
 
 :::

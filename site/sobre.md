@@ -59,13 +59,13 @@ Toda biblioteca do Capibr segue as mesmas regras, conferidas no CI a cada pull r
 O roteiro é por fases, e cada fase só termina quando os pacotes estão publicados nas linguagens
 da fase, com a documentação neste site.
 
-| Fase | O que entra                                                                                                                                                                                | Situação                                                                                     |
-| :--: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-|  1   | A base: organização, [spec](/spec), este site, `core` e `cpf` em TypeScript e PHP.                                                                                                         | Em andamento: código pronto, primeira versão ainda não publicada                             |
-|  2   | Os outros documentos, um pacote por documento: `cnpj` (com o alfanumérico), `ie`, `cnh`, `renavam`, `license-plate`, `titulo-eleitor`, `pis`, `cns`, `certidao`, e mais o `rg`.            | Em andamento: todos com código pronto                                                        |
-|  3   | Pagamentos e fiscal: `pix`, `pix-copia-e-cola`, `payment-card`, `boleto`, `bank-account`, `banks`, `chave-nfe`, `ncm`, `cfop`.                                                             | Em andamento: todos com código pronto                                                        |
-|  4   | Endereço, contato, datas e utilidades: `cep`, `phone`, `ddd`, `ibge`, `holidays`, `business-days`, `number-to-words` e o `fake-data`, com pessoas, empresas, veículos e cartões coerentes. | Em andamento: todos com código pronto                                                        |
-|  5   | Novas linguagens e ferramentas: Python e Java, com os mesmos nomes e os mesmos casos do spec, a linha de comando `capibr` e o plugin do Faker.                                             | Em andamento: os 29 pacotes com código pronto em Python e em Java, e a CLI e o Faker prontos |
+| Fase | O que entra                                                                                                                                                                                | Situação                                 |
+| :--: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
+|  1   | A base: organização, [spec](/spec), este site, `core` e `cpf` em TypeScript e PHP.                                                                                                         | Concluída: publicada em dezembro de 2026 |
+|  2   | Os outros documentos, um pacote por documento: `cnpj` (com o alfanumérico), `ie`, `cnh`, `renavam`, `license-plate`, `titulo-eleitor`, `pis`, `cns`, `certidao`, e mais o `rg`.            | Concluída: publicada em dezembro de 2026 |
+|  3   | Pagamentos e fiscal: `pix`, `pix-copia-e-cola`, `payment-card`, `boleto`, `bank-account`, `banks`, `chave-nfe`, `ncm`, `cfop`.                                                             | Concluída: publicada em dezembro de 2026 |
+|  4   | Endereço, contato, datas e utilidades: `cep`, `phone`, `ddd`, `ibge`, `holidays`, `business-days`, `number-to-words` e o `fake-data`, com pessoas, empresas, veículos e cartões coerentes. | Concluída: publicada em dezembro de 2026 |
+|  5   | Novas linguagens e ferramentas: Python e Java, com os mesmos nomes e os mesmos casos do spec, a linha de comando `capibr` e o plugin do Faker.                                             | Concluída: publicada em dezembro de 2026 |
 
 O que já existe e o que vem por aí, biblioteca por biblioteca, está no
 [catálogo](/bibliotecas/).

@@ -2,7 +2,7 @@
 description: '@capibr/banks, capibr/banks, capibr-banks e io.github.capibr:capibr-banks: os bancos e demais participantes do STR pela lista do Banco Central, com busca pelo código de três dígitos (COMPE) e pelo ISPB, em TypeScript, PHP, Python e Java.'
 ---
 
-# banks <Badge type="warning" text="Pré-lançamento" />
+# banks <Badge type="tip" text="Publicada" />
 
 <LibHeader name="banks" />
 
@@ -19,8 +19,7 @@ do código de banco que o [`boleto`](/bibliotecas/boleto) e o
 | Python                  | [`capibr-banks`](https://pypi.org/project/capibr-banks/)                                               | Python 3.10 | [packages/python/banks](https://github.com/capibr/br/tree/main/packages/python/banks) |
 | Java                    | [`io.github.capibr:capibr-banks`](https://central.sonatype.com/artifact/io.github.capibr/capibr-banks) | Java 17     | [packages/java/banks](https://github.com/capibr/br/tree/main/packages/java/banks)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use a [consulta online](/ferramentas/#banks), que roda
+Para testar no navegador, use a [consulta online](/ferramentas/#banks), que roda
 este mesmo código. O pacote não tem dependências, nem mesmo o `core`.
 
 ::: info Uma lista, não um validador de documento
@@ -49,12 +48,12 @@ pip install capibr-banks
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-banks</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-banks:0.1.0")
+implementation("io.github.capibr:capibr-banks:0.1.1")
 ```
 
 :::

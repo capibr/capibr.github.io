@@ -7,14 +7,13 @@ import { allLanguages, languageLabel, libraries, statusLabel, upcoming } from '.
     <section class="capi-section" aria-labelledby="capi-catalog-title">
         <div class="capi-wrap">
             <header class="capi-section-head">
-                <h2 id="capi-catalog-title" class="capi-section-title">O que já está pronto</h2>
+                <h2 id="capi-catalog-title" class="capi-section-title">O que já está publicado</h2>
                 <p class="capi-section-lede">
-                    O código destes pacotes está pronto e testado no
+                    Estes pacotes estão publicados no npm, no Packagist, no PyPI e no Maven Central,
+                    em TypeScript, PHP, Python e Java, com o código no
                     <a href="https://github.com/capibr/br" target="_blank" rel="noopener"
                         >repositório br</a
-                    >, em TypeScript, PHP, Python e Java. A primeira versão ainda não saiu no npm,
-                    no Packagist, no PyPI nem no Maven Central; enquanto isso, as ferramentas do
-                    site rodam este mesmo código.
+                    >. As ferramentas do site rodam este mesmo código.
                 </p>
             </header>
 

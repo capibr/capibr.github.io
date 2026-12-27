@@ -8,13 +8,12 @@ O Capibr é uma família de bibliotecas pequenas, uma por assunto: `cpf`, `cnpj`
 assim por diante. Você instala só o que usa. Todas seguem o mesmo desenho, então depois da
 primeira as outras ficam óbvias.
 
-::: warning Pré-lançamento
+::: tip Publicada
 Os pacotes de documentos e utilidades, do [`cpf`](/bibliotecas/cpf) ao
-[`fake-data`](/bibliotecas/fake-data), e a base `core` estão prontos no
-[repositório br](https://github.com/capibr/br) em TypeScript, PHP, Python e Java, assim como a
-[linha de comando](/bibliotecas/cli) e o [plugin do Faker](/bibliotecas/faker), com 100% de
-cobertura e teste de mutação. A primeira versão ainda não foi publicada no npm, no Packagist, no
-PyPI nem no Maven Central: os comandos abaixo passam a funcionar quando ela sair.
+[`fake-data`](/bibliotecas/fake-data), e a base `core` estão publicados no npm, no Packagist, no
+PyPI e no Maven Central, assim como a [linha de comando](/bibliotecas/cli) e o
+[plugin do Faker](/bibliotecas/faker), com 100% de cobertura e teste de mutação. O código fica no
+[repositório br](https://github.com/capibr/br).
 :::
 
 ## Requisitos
@@ -57,12 +56,12 @@ pip install capibr-cpf
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-cpf</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-cpf:0.1.0")
+implementation("io.github.capibr:capibr-cpf:0.1.1")
 ```
 
 :::

@@ -2,7 +2,7 @@
 description: '@capibr/renavam, capibr/renavam, capibr-renavam e io.github.capibr:capibr-renavam: validação e geração do RENAVAM (Registro Nacional de Veículos Automotores) em TypeScript, PHP, Python e Java.'
 ---
 
-# renavam <Badge type="warning" text="Pré-lançamento" />
+# renavam <Badge type="tip" text="Publicada" />
 
 <LibHeader name="renavam" />
 
@@ -17,8 +17,7 @@ reservadas (`11111111111`) e o dígito verificador (módulo 11).
 | Python                  | [`capibr-renavam`](https://pypi.org/project/capibr-renavam/)                                               | Python 3.10 | [packages/python/renavam](https://github.com/capibr/br/tree/main/packages/python/renavam) |
 | Java                    | [`io.github.capibr:capibr-renavam`](https://central.sonatype.com/artifact/io.github.capibr/capibr-renavam) | Java 17     | [packages/java/renavam](https://github.com/capibr/br/tree/main/packages/java/renavam)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o gerador
+Para testar no navegador, use o [validador e o gerador
 online](/ferramentas/#renavam), que rodam este mesmo código.
 
 ::: info Só o número
@@ -46,12 +45,12 @@ pip install capibr-renavam
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-renavam</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-renavam:0.1.0")
+implementation("io.github.capibr:capibr-renavam:0.1.1")
 ```
 
 :::

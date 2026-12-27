@@ -2,7 +2,7 @@
 description: '@capibr/ibge, capibr/ibge, capibr-ibge e io.github.capibr:capibr-ibge: as 27 UFs e os 5.571 municípios do Brasil pela Divisão Territorial Brasileira do IBGE, com o dígito verificador do código de município e a busca pelo nome sem acento, em TypeScript, PHP, Python e Java.'
 ---
 
-# ibge <Badge type="warning" text="Pré-lançamento" />
+# ibge <Badge type="tip" text="Publicada" />
 
 <LibHeader name="ibge" />
 
@@ -19,8 +19,7 @@ Funciona offline, com a tabela embutida no pacote.
 | Python                  | [`capibr-ibge`](https://pypi.org/project/capibr-ibge/)                                               | Python 3.10 | [packages/python/ibge](https://github.com/capibr/br/tree/main/packages/python/ibge) |
 | Java                    | [`io.github.capibr:capibr-ibge`](https://central.sonatype.com/artifact/io.github.capibr/capibr-ibge) | Java 17     | [packages/java/ibge](https://github.com/capibr/br/tree/main/packages/java/ibge)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use a [consulta online](/ferramentas/#ibge), que roda
+Para testar no navegador, use a [consulta online](/ferramentas/#ibge), que roda
 este mesmo código. A única dependência é o [`core`](/bibliotecas/core), de onde vem a regra que lê
 a sigla da UF.
 
@@ -50,12 +49,12 @@ pip install capibr-ibge
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-ibge</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-ibge:0.1.0")
+implementation("io.github.capibr:capibr-ibge:0.1.1")
 ```
 
 :::

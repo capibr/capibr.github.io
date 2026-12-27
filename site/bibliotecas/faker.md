@@ -2,7 +2,7 @@
 description: '@capibr/faker e capibr/faker-provider: documentos brasileiros válidos no Faker, em JavaScript e PHP, reproduzíveis pela semente do próprio Faker.'
 ---
 
-# faker <Badge type="warning" text="Pré-lançamento" />
+# faker <Badge type="tip" text="Publicada" />
 
 Plugin do Faker com documentos brasileiros que passam na validação dos pacotes Capibr: CPF, CNPJ
 (numérico e alfanumérico), Inscrição Estadual, CNH, RENAVAM, placa, PIS, CNS, título de eleitor,
@@ -15,7 +15,7 @@ próprio Faker, então a semente do Faker os torna reproduzíveis. Funciona offl
 | JavaScript / TypeScript | [`@capibr/faker`](https://www.npmjs.com/package/@capibr/faker)                  | Node.js 22 e `@faker-js/faker` 10 | [packages/js/faker](https://github.com/capibr/br/tree/main/packages/js/faker)                     |
 | PHP                     | [`capibr/faker-provider`](https://packagist.org/packages/capibr/faker-provider) | PHP 8.3 e `fakerphp/faker` 1.24   | [packages/php/faker-provider](https://github.com/capibr/br/tree/main/packages/php/faker-provider) |
 
-Os links do npm e do Packagist passam a funcionar quando a primeira versão for publicada. Python e
+Python e
 Java não têm este pacote: neles, use o [`fake-data`](/bibliotecas/fake-data), que tem semente
 própria.
 

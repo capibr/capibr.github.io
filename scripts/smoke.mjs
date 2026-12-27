@@ -1681,7 +1681,7 @@ for (const lib of libraries) {
             const expected = languages.includes(language);
             assert.equal(page.includes(tabOf[language]), expected, `${lib.name}: aba ${language}`);
         }
-        assert.match(page, /<Badge type="warning" text="Pré-lançamento" \/>/);
+        assert.match(page, /<Badge type="tip" text="Publicada" \/>/);
         assert.doesNotMatch(page, /text="Disponível"/);
     });
 }

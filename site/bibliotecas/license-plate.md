@@ -2,7 +2,7 @@
 description: '@capibr/license-plate, capibr/license-plate, capibr-license-plate e io.github.capibr:capibr-license-plate: validação e geração de placas de veículo no padrão Mercosul e no antigo, em TypeScript, PHP, Python e Java, com o padrão detectado.'
 ---
 
-# license-plate <Badge type="warning" text="Pré-lançamento" />
+# license-plate <Badge type="tip" text="Publicada" />
 
 <LibHeader name="license-plate" />
 
@@ -17,8 +17,7 @@ posição das letras e dos números, e devolve o padrão em `meta.pattern`.
 | Python                  | [`capibr-license-plate`](https://pypi.org/project/capibr-license-plate/)                                               | Python 3.10 | [packages/python/license-plate](https://github.com/capibr/br/tree/main/packages/python/license-plate) |
 | Java                    | [`io.github.capibr:capibr-license-plate`](https://central.sonatype.com/artifact/io.github.capibr/capibr-license-plate) | Java 17     | [packages/java/license-plate](https://github.com/capibr/br/tree/main/packages/java/license-plate)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador e o gerador
+Para testar no navegador, use o [validador e o gerador
 online](/ferramentas/#license-plate), que rodam este mesmo código.
 
 ::: info Só a forma
@@ -46,12 +45,12 @@ pip install capibr-license-plate
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-license-plate</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-license-plate:0.1.0")
+implementation("io.github.capibr:capibr-license-plate:0.1.1")
 ```
 
 :::

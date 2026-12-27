@@ -2,7 +2,7 @@
 description: '@capibr/number-to-words, capibr/number-to-words, capibr-number-to-words e io.github.capibr:capibr-number-to-words: números, valores em reais e ordinais por extenso em português do Brasil, com as regras do "e", o feminino e o "de reais" dos milhões, em TypeScript, PHP, Python e Java.'
 ---
 
-# number-to-words <Badge type="warning" text="Pré-lançamento" />
+# number-to-words <Badge type="tip" text="Publicada" />
 
 <LibHeader name="number-to-words" />
 
@@ -17,8 +17,7 @@ contrato ou numa nota promissória. O pacote não tem dependências, nem mesmo o
 | Python                  | [`capibr-number-to-words`](https://pypi.org/project/capibr-number-to-words/)                                               | Python 3.10 | [packages/python/number-to-words](https://github.com/capibr/br/tree/main/packages/python/number-to-words) |
 | Java                    | [`io.github.capibr:capibr-number-to-words`](https://central.sonatype.com/artifact/io.github.capibr/capibr-number-to-words) | Java 17     | [packages/java/number-to-words](https://github.com/capibr/br/tree/main/packages/java/number-to-words)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [conversor online](/ferramentas/#number-to-words),
+Para testar no navegador, use o [conversor online](/ferramentas/#number-to-words),
 que roda este mesmo código.
 
 ## Instalação
@@ -41,12 +40,12 @@ pip install capibr-number-to-words
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-number-to-words</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-number-to-words:0.1.0")
+implementation("io.github.capibr:capibr-number-to-words:0.1.1")
 ```
 
 :::

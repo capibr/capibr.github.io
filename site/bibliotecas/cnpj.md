@@ -2,7 +2,7 @@
 description: '@capibr/cnpj, capibr/cnpj e capibr-cnpj: validação, formatação e geração de CNPJ numérico e alfanumérico em TypeScript, PHP, Python e Java, com matriz ou filial.'
 ---
 
-# cnpj <Badge type="warning" text="Pré-lançamento" />
+# cnpj <Badge type="tip" text="Publicada" />
 
 <LibHeader name="cnpj" />
 
@@ -19,8 +19,7 @@ Funciona offline: confere o tamanho, os caracteres, as sequências reservadas
 | Python                  | [`capibr-cnpj`](https://pypi.org/project/capibr-cnpj/)                                               | Python 3.10 | [packages/python/cnpj](https://github.com/capibr/br/tree/main/packages/python/cnpj) |
 | Java                    | [`io.github.capibr:capibr-cnpj`](https://central.sonatype.com/artifact/io.github.capibr/capibr-cnpj) | Java 17     | [packages/java/cnpj](https://github.com/capibr/br/tree/main/packages/java/cnpj)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o
+Para testar no navegador, use o
 [validador e o gerador online](/ferramentas/#validador-de-cnpj), que rodam este mesmo código.
 
 ## Instalação
@@ -43,12 +42,12 @@ pip install capibr-cnpj
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-cnpj</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-cnpj:0.1.0")
+implementation("io.github.capibr:capibr-cnpj:0.1.1")
 ```
 
 :::

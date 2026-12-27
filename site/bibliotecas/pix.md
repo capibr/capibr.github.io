@@ -2,7 +2,7 @@
 description: '@capibr/pix, capibr/pix, capibr-pix e io.github.capibr:capibr-pix: validação e geração de chaves Pix (CPF, CNPJ, e-mail, telefone e chave aleatória) em TypeScript, PHP, Python e Java, com o tipo da chave.'
 ---
 
-# pix <Badge type="warning" text="Pré-lançamento" />
+# pix <Badge type="tip" text="Publicada" />
 
 <LibHeader name="pix" />
 
@@ -17,8 +17,7 @@ o dígito verificador do CPF e do CNPJ e devolve o tipo em `meta.keyType`.
 | Python                  | [`capibr-pix`](https://pypi.org/project/capibr-pix/)                                               | Python 3.10 | [packages/python/pix](https://github.com/capibr/br/tree/main/packages/python/pix) |
 | Java                    | [`io.github.capibr:capibr-pix`](https://central.sonatype.com/artifact/io.github.capibr/capibr-pix) | Java 17     | [packages/java/pix](https://github.com/capibr/br/tree/main/packages/java/pix)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use o [validador
+Para testar no navegador, use o [validador
 online](/ferramentas/#validador-de-chave-pix), que roda este mesmo código.
 
 ::: info Só a forma da chave
@@ -47,12 +46,12 @@ pip install capibr-pix
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-pix</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-pix:0.1.0")
+implementation("io.github.capibr:capibr-pix:0.1.1")
 ```
 
 :::

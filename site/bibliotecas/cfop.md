@@ -2,7 +2,7 @@
 description: '@capibr/cfop, capibr/cfop, capibr-cfop e io.github.capibr:capibr-cfop: a Tabela de CFOP do Informe Técnico 2023.002 do Portal da NF-e, versão 2.10, com título, nota explicativa, vigência e indicadores de cada código, validação numa data e busca sem acento, em TypeScript, PHP, Python e Java.'
 ---
 
-# cfop <Badge type="warning" text="Pré-lançamento" />
+# cfop <Badge type="tip" text="Publicada" />
 
 <LibHeader name="cfop" />
 
@@ -19,8 +19,7 @@ offline, com a tabela embutida no pacote. O CFOP vai em cada item da
 | Python                  | [`capibr-cfop`](https://pypi.org/project/capibr-cfop/)                                               | Python 3.10 | [packages/python/cfop](https://github.com/capibr/br/tree/main/packages/python/cfop) |
 | Java                    | [`io.github.capibr:capibr-cfop`](https://central.sonatype.com/artifact/io.github.capibr/capibr-cfop) | Java 17     | [packages/java/cfop](https://github.com/capibr/br/tree/main/packages/java/cfop)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use a [consulta online](/ferramentas/#cfop), que roda
+Para testar no navegador, use a [consulta online](/ferramentas/#cfop), que roda
 este mesmo código. O pacote não tem dependências, nem mesmo o `core`.
 
 ::: info Uma tabela, não um validador de documento
@@ -49,12 +48,12 @@ pip install capibr-cfop
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-cfop</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-cfop:0.1.0")
+implementation("io.github.capibr:capibr-cfop:0.1.1")
 ```
 
 :::

@@ -2,7 +2,7 @@
 description: '@capibr/holidays, capibr/holidays, capibr-holidays e io.github.capibr:capibr-holidays: feriados nacionais e estaduais do Brasil e pontos facultativos federais, de 1950 a 9999, com a base legal de cada data, em TypeScript, PHP, Python e Java.'
 ---
 
-# holidays <Badge type="warning" text="Pré-lançamento" />
+# holidays <Badge type="tip" text="Publicada" />
 
 <LibHeader name="holidays" />
 
@@ -19,8 +19,7 @@ e a base legal. Para somar e contar dias úteis em cima destes feriados, use o
 | Python                  | [`capibr-holidays`](https://pypi.org/project/capibr-holidays/)                                               | Python 3.10 | [packages/python/holidays](https://github.com/capibr/br/tree/main/packages/python/holidays) |
 | Java                    | [`io.github.capibr:capibr-holidays`](https://central.sonatype.com/artifact/io.github.capibr/capibr-holidays) | Java 17     | [packages/java/holidays](https://github.com/capibr/br/tree/main/packages/java/holidays)     |
 
-Os links do npm, do Packagist, do PyPI e do Maven Central passam a funcionar quando a primeira
-versão for publicada. Para testar agora, use a [lista de feriados online](/ferramentas/#holidays),
+Para testar no navegador, use a [lista de feriados online](/ferramentas/#holidays),
 que roda este mesmo código. O pacote não tem dependências, nem mesmo o `core`.
 
 ::: info Feriados municipais não entram
@@ -49,12 +48,12 @@ pip install capibr-holidays
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-holidays</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ```kotlin [Gradle]
-implementation("io.github.capibr:capibr-holidays:0.1.0")
+implementation("io.github.capibr:capibr-holidays:0.1.1")
 ```
 
 :::
