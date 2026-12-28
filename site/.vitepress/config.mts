@@ -277,7 +277,10 @@ function sidebar() {
     return [
         {
             text: 'Guia',
-            items: [{ text: 'Começar', link: '/guia/comecar' }],
+            items: [
+                { text: 'Começar', link: '/guia/comecar' },
+                { text: 'CNPJ alfanumérico', link: '/guia/cnpj-alfanumerico' },
+            ],
         },
         {
             text: 'Bibliotecas',
