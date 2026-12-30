@@ -14,7 +14,18 @@ const siteUrl = 'https://capibr.github.io';
 // ferramentas são interativas, e bibliotecas/[old].md só leva os endereços antigos das bibliotecas
 // aos novos, então ficam de fora.
 const sections = [
-    ['Guia', ['guia/comecar.md', 'guia/cnpj-alfanumerico.md']],
+    [
+        'Guia',
+        [
+            'guia/comecar.md',
+            'guia/cnpj-alfanumerico.md',
+            'guia/pix-copia-e-cola.md',
+            'guia/boleto.md',
+            'guia/dias-uteis.md',
+            'guia/inscricao-estadual.md',
+            'guia/migracao.md',
+        ],
+    ],
     [
         'Bibliotecas',
         [

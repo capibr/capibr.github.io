@@ -280,6 +280,11 @@ function sidebar() {
             items: [
                 { text: 'Começar', link: '/guia/comecar' },
                 { text: 'CNPJ alfanumérico', link: '/guia/cnpj-alfanumerico' },
+                { text: 'Pix copia e cola', link: '/guia/pix-copia-e-cola' },
+                { text: 'Boleto', link: '/guia/boleto' },
+                { text: 'Dias úteis', link: '/guia/dias-uteis' },
+                { text: 'Inscrição Estadual', link: '/guia/inscricao-estadual' },
+                { text: 'Vindo de outra biblioteca', link: '/guia/migracao' },
             ],
         },
         {
