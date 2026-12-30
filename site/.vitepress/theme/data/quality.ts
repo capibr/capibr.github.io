@@ -23,7 +23,7 @@ export interface SpecCount {
 }
 
 export const specCases: SpecCount[] = [
-    { doc: 'IE', cases: 474, link: '/bibliotecas/ie' },
+    { doc: 'IE', cases: 476, link: '/bibliotecas/ie' },
     { doc: 'IBGE', cases: 234, link: '/bibliotecas/ibge' },
     { doc: 'Telefone', cases: 227, link: '/bibliotecas/phone' },
     { doc: 'DDD', cases: 172, link: '/bibliotecas/ddd' },

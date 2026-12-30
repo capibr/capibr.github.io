@@ -179,12 +179,12 @@ function pr(digits: string): boolean {
 }
 
 /**
- * RO: 14 dígitos com um dígito verificador de módulo 11, ou os antigos 9 dígitos, em
- * que o verificador cobre só os dígitos 4 a 8 e um resultado 10 ou 11 descarta a dezena.
+ * RO: 14 dígitos ou os antigos 9, com um dígito verificador de 11 menos o resto por 11, e
+ * um resultado 10 ou 11 descarta a dezena; nos 9 dígitos, o verificador cobre só os dígitos 4 a 8.
  */
 function ro(digits: string): boolean {
     if (digits.length === 14) {
-        return lastMod11(digits, cyclic(13, 9));
+        return endsWith(digits, mod11DropTen(weightedSum(digits, cyclic(13, 9))));
     }
     return endsWith(digits, mod11DropTen(weightedSum(digits.slice(3), descending(5))));
 }
