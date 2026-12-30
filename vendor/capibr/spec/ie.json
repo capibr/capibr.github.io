@@ -146,6 +146,24 @@
             }
         },
         {
+            "input": "09281590139621",
+            "state": "RO",
+            "valid": true,
+            "normalized": "09281590139621",
+            "formatted": "09281590139621",
+            "meta": {
+                "uf": "RO"
+            }
+        },
+        {
+            "input": "09281590139620",
+            "state": "RO",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "09281590139620",
+            "formatted": "09281590139620"
+        },
+        {
             "input": "01.004.823/001-12",
             "state": "AC",
             "valid": true,
