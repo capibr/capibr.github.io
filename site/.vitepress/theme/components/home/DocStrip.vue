@@ -10,7 +10,7 @@ const ready = libraries.filter((lib) => lib.name !== 'core' && !lib.tool);
     <section class="capi-strip" aria-label="Documentos cobertos">
         <div class="capi-wrap capi-strip-inner" :class="{ 'is-single': upcoming.length === 0 }">
             <div class="capi-strip-group">
-                <h2 class="capi-strip-title">Prontos no código</h2>
+                <h2 class="capi-strip-title">Publicados</h2>
                 <ul class="capi-strip-list">
                     <li v-for="lib in ready" :key="lib.name">
                         <a

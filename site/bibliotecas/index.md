@@ -1,5 +1,5 @@
 ---
-description: Catálogo das bibliotecas Capibr em TypeScript, PHP, Python e Java, com o que já está pronto e o que vem por aí.
+description: Catálogo das bibliotecas Capibr em TypeScript, PHP, Python e Java, todas publicadas no npm, no Packagist, no PyPI e no Maven Central.
 ---
 
 # Catálogo de bibliotecas
@@ -11,7 +11,7 @@ TypeScript, PHP, Python e Java, 100% de cobertura e os casos do [spec](/spec). V
 [as linguagens](#linguagens).
 
 **Legenda:** <Badge type="tip" text="Publicada" /> já está no registro e pode ser
-instalada hoje. <Badge type="info" text="Em breve" /> planejada, o nome do pacote é o previsto.
+instalada hoje.
 
 ## Base
 

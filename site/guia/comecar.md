@@ -161,6 +161,6 @@ instância.
 ## Próximos passos
 
 - Veja tudo o que o pacote de CPF faz em [cpf](/bibliotecas/cpf).
-- Confira o que já existe e o que vem por aí no [catálogo](/bibliotecas/).
+- Confira todas as bibliotecas no [catálogo](/bibliotecas/).
 - Teste no navegador, sem instalar nada, nas [ferramentas online](/ferramentas/).
 - No terminal, use a [linha de comando `capibr`](/bibliotecas/cli).

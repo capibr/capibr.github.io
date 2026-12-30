@@ -67,8 +67,7 @@ da fase, com a documentação neste site.
 |  4   | Endereço, contato, datas e utilidades: `cep`, `phone`, `ddd`, `ibge`, `holidays`, `business-days`, `number-to-words` e o `fake-data`, com pessoas, empresas, veículos e cartões coerentes. | Concluída: publicada em dezembro de 2026 |
 |  5   | Novas linguagens e ferramentas: Python e Java, com os mesmos nomes e os mesmos casos do spec, a linha de comando `capibr` e o plugin do Faker.                                             | Concluída: publicada em dezembro de 2026 |
 
-O que já existe e o que vem por aí, biblioteca por biblioteca, está no
-[catálogo](/bibliotecas/).
+O que cada biblioteca faz, e em quais linguagens, está no [catálogo](/bibliotecas/).
 
 ## Contribuir
 
